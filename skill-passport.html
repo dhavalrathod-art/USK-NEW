@@ -489,7 +489,7 @@ textarea.ui-input.sp-cf-desc{min-height:96px;padding-top:var(--space-8);resize:v
 <header class="sp-header">
   <div class="sp-wrap">
     <a class="sp-brand" href="index.html#dashboard" aria-label="USK home">
-      <img src="LOGO-USK-sm.png" alt="Uccha-Shiksha Samiksha Kendra logo">
+      <img src="img/logo/LOGO-USK-sm.png" alt="Uccha-Shiksha Samiksha Kendra logo">
       <span><b>UCCHA-SHIKSHA SAMIKSHA KENDRA</b><small>Higher Education Department - Gujarat</small></span>
     </a>
     <div class="sp-head-actions">
@@ -1731,7 +1731,7 @@ function cfFree() {   // empty the preview first, so nothing still points at the
 }
 /* Sample certificate page (the real file is not stored in this prototype) */
 function certDocHtml(c) {
-  return `<div class="sp-doc"><div><img src="LOGO-USK-sm.png" alt=""><span class="sub">${esc(c.kind || "Certificate of Completion")} · Sample document</span>
+  return `<div class="sp-doc"><div><img src="img/logo/LOGO-USK-sm.png" alt=""><span class="sub">${esc(c.kind || "Certificate of Completion")} · Sample document</span>
     <p>This is to certify that</p><h3>${esc($("#spName").textContent)}</h3><p>${esc(c.verb || "has successfully completed")}</p><h2>${esc(c.title || "Certificate")}</h2>
     <p>${esc(c.byLabel || "offered by")} ${esc(c.by || "the issuing organization")}</p>
     <div class="sign"><span>Issued on: <b>${esc(c.date || "–")}</b></span><span>Certificate ID: <b>${esc(c.id || "–")}</b></span></div></div></div>`;

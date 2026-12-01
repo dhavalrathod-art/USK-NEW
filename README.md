@@ -14,9 +14,9 @@
 | `css/usk-design-system.css` | **આખી Design System નું એક જ CSS** (tokens + components). બંને page આ વાપરે છે |
 | `CLAUDE.md` | Claude માટે આખા project ની માહિતી. નવા account / chat માં આ file આપો |
 | `img/` | Skill Passport banner ના photos |
-| `Design-System-Guide.md` | Design System નું planning document (કયા components જોઈએ) |
-| `LOGO-USK.png` | મોટો logo (original) |
-| `LOGO-USK-sm.png` | નાનો logo, sidebar અને header માં વપરાય છે |
+| `documents/design/Design-System-Guide.md` | Design System નું planning document (કયા components જોઈએ) |
+| `img/logo/LOGO-USK.png` | મોટો logo (original) |
+| `img/logo/LOGO-USK-sm.png` | નાનો logo, sidebar અને header માં વપરાય છે |
 | `icons/` | બધા icons ની SVG files: `filled/`, `outline/`, `line/` |
 | `build-icons.js` | `icons/` folder માંથી `icons.js` બનાવતી script |
 | `icons.js` | Script થી બનેલી file, HTML તેમાંથી icons લે છે. **હાથથી edit ન કરવી.** |
