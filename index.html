@@ -64,6 +64,7 @@ svg{flex-shrink:0}
 .h-user-chev{color:var(--color-text-secondary);transition:transform .15s}
 .h-user-btn[aria-expanded="true"] .h-user-chev{transform:rotate(180deg)}
 .h-user-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:200px;background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:10px;box-shadow:0 10px 28px rgba(15,31,49,.14);padding:6px}
+.h-user-item[hidden]{display:none}
 .h-user-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:6px;border:0;background:none;font:inherit;font-size:var(--font-size-body-sm);color:var(--color-text-heading);text-align:left;cursor:pointer}
 .h-user-item:hover{background:var(--color-bg-page)}
 .h-user-item.is-danger{color:var(--color-error)}
@@ -354,6 +355,9 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .un-decls{display:grid;gap:var(--space-12)}
 .un-acts-cell{display:flex;align-items:center;gap:var(--space-8)}
 .un-head-btns{display:flex;gap:var(--space-8);flex-wrap:wrap}
+.un-elig{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16) var(--space-20);margin-bottom:var(--space-16);border-color:var(--color-error-border);background:var(--color-error-bg)}
+.un-elig[hidden]{display:none}
+.un-elig p{margin:0;font-size:var(--font-size-body);color:var(--color-error-text);font-weight:var(--font-weight-medium)}
 .un-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-16) var(--space-20)}
 .un-row3 .ui-field{min-width:0}
 .un-row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16) var(--space-20)}
@@ -1593,22 +1597,73 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .db-md-desc{margin-bottom:var(--space-16);font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--color-text-body)}
 
 /* Student Profile page (19/11, from the header account dropdown; data level = the live site's /profile for now) */
-/* Layout (19/11, round 2, user's screenshot): left card sticky, right column = the 3 accordion sections, not stacked in one column */
-.pf-layout{display:grid;grid-template-columns:340px minmax(0,1fr);align-items:start;gap:var(--space-24)}
-.pf-left{position:sticky;top:var(--space-20);display:flex;flex-direction:column;gap:var(--space-16)}
-.pf-right{display:flex;flex-direction:column;gap:var(--space-16);min-width:0}
-.pf-right .pf-acc{margin:0}
-@media (max-width:991.98px){.pf-layout{grid-template-columns:1fr}.pf-left{position:static}}
+/* Layout (30/11, user: "layout thodo change karo, kaik alag"): hero card on top, Personal + Family side by side, Social Media full width */
+.pf-hero{padding:0;overflow:hidden;margin-bottom:var(--space-16)}
+.pf-cover{height:96px;background:linear-gradient(135deg,var(--color-primary-700),var(--color-primary-500));border-bottom:3px solid var(--color-accent-500)}
+.pf-hero-body{display:flex;align-items:flex-end;gap:var(--space-16);padding:0 var(--space-24);margin-top:-44px}
+.pf-hero-id{min-width:0;padding-bottom:var(--space-4)}
+.pf-hero-name{display:flex;align-items:center;gap:var(--space-8);flex-wrap:wrap}
+.pf-hero-id small{color:var(--color-text-secondary)}
+.pf-ctiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-16);padding:var(--space-20) var(--space-24) var(--space-24)}
+.pf-ctile{display:flex;align-items:center;gap:var(--space-12);min-width:0;padding:var(--space-12) var(--space-16);border:1px solid var(--color-border-default);border-radius:8px;background:var(--color-bg-page)}
+.pf-ctile > div{min-width:0}
+.pf-ctile small{display:block;font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.pf-ctile b{display:flex;align-items:center;gap:var(--space-8);font-size:var(--font-size-body);color:var(--color-text-heading)}
+.pf-ctile b span{overflow-wrap:anywhere}
+.pf-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-ed-card{padding:0;overflow:hidden;margin-bottom:var(--space-16)}
+.pf-ed-head{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-20) var(--space-24);border-bottom:1px solid var(--color-border-default)}
+.pf-ed-ic{width:50px;height:50px;border-radius:50%;background:var(--color-icon-bg-primary);color:var(--color-icon-primary);display:grid;place-items:center;flex:none}
+.pf-ed-head h5{font-size:var(--font-size-h3);line-height:var(--line-height-h3);color:var(--color-text-heading)}
+.pf-ed-head p{margin:2px 0 0;font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
+.pf-ed-body{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-20) var(--space-24) var(--space-24)}
+.pf-ed-foot{display:flex;justify-content:flex-end}
+.pf-ed-photobody{align-items:flex-start;gap:var(--space-12)}
+.pf-ed-photoacts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12)}
+.pf-ed-one{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}
+.pf-ed-col{min-width:0;display:flex;flex-direction:column}
+.pf-ed-col + .pf-ed-col{border-left:1px solid var(--color-border-default)}
+.pf-ed-col .pf-ed-head{padding:var(--space-16) var(--space-20)}
+.pf-ed-col .pf-ed-ic{width:40px;height:40px}
+.pf-ed-col .pf-ed-head h5{font-size:var(--font-size-h4);line-height:var(--line-height-h4)}
+.pf-ed-col .pf-ed-body{flex:1;gap:var(--space-12);padding:var(--space-16) var(--space-20)}
+.pf-ed-col .pf-ed-foot{margin-top:auto}
+.pf-ed-grid .pf-ed-card{margin-bottom:0}
+.pf-otp{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-16);border:1px dashed var(--color-border-strong);border-radius:8px;background:var(--color-bg-page)}
+.pf-otp[hidden]{display:none}
+.pf-otp-row{display:flex;gap:var(--space-8);align-items:flex-start}
+.pf-otp-row .ui-input{flex:1;min-width:0}
+@media (max-width:991.98px){.pf-ed-one{grid-template-columns:1fr}.pf-ed-col + .pf-ed-col{border-left:0;border-top:1px solid var(--color-border-default)}}
+@media (max-width:575.98px){.pf-ed-head,.pf-ed-body{padding-left:var(--space-16);padding-right:var(--space-16)}.pf-ed-foot .ui-btn{width:100%}.pf-otp-row{flex-direction:column}.pf-otp-row .ui-btn{width:100%}}
+.pf-fam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
+@media (max-width:575.98px){.pf-fam-grid{grid-template-columns:1fr}}
+.pf-cc-btn{display:flex;align-items:center;gap:var(--space-8);height:var(--input-height);padding:0 var(--space-12);background:var(--color-gray-100);border:1px solid var(--input-border);border-right:0;border-radius:var(--input-radius) 0 0 var(--input-radius);color:var(--color-text-secondary);font:inherit;font-weight:500;cursor:pointer;flex:none}
+.pf-cc-btn:hover{background:var(--color-gray-200)}
+.pf-cc-btn:focus-visible{outline:2px solid var(--color-focus-ring);outline-offset:-2px}
+.pf-flag{width:24px;height:18px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px var(--color-border-default);flex:none}
+.pf-cc-menu{position:fixed;z-index:1200;width:320px;max-width:calc(100vw - 24px);background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:8px;box-shadow:0 8px 24px rgba(15,31,49,.18);padding:var(--space-8)}
+.pf-cc-menu[hidden]{display:none}
+.pf-cc-list{list-style:none;margin:var(--space-8) 0 0;padding:0;max-height:260px;overflow-y:auto}
+.pf-cc-list li{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-8);border-radius:6px;cursor:pointer;color:var(--color-text-body)}
+.pf-cc-list li:hover,.pf-cc-list li.is-sel{background:var(--color-primary-50)}
+.pf-cc-list li.is-sel{font-weight:600}
+.pf-cc-list li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-cc-list li small{color:var(--color-text-secondary);flex:none}
+.pf-cc-empty{padding:var(--space-12);color:var(--color-text-secondary);cursor:default}
+.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16);margin-bottom:var(--space-16)}
+.pf-sec-title{display:flex;align-items:center;gap:var(--space-12);min-width:0}
+.pf-sec-title h5{font-size:var(--font-size-h3);line-height:var(--line-height-h3);color:var(--color-text-heading)}
+.pf-sec-title p{margin:2px 0 0;font-size:var(--font-size-body-sm);line-height:var(--line-height-body-sm);color:var(--color-text-secondary)}
+.pf-soc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12)}
+@media (max-width:991.98px){.pf-grid,.pf-ctiles{grid-template-columns:1fr}}
+@media (max-width:575.98px){.pf-head-card .page-head{flex-wrap:wrap;gap:var(--space-12)}.pf-title-row{flex:1 1 100%}}
+@media (max-width:991.98px){.pf-soc-grid{grid-template-columns:1fr}}
+@media (max-width:767.98px){.pf-hero-body{padding:0 var(--space-16)}.pf-ctiles{padding:var(--space-16)}}
 .pf-head-acts{display:flex;align-items:center;gap:var(--space-8);flex:none}
 .pf-card{padding:var(--space-24);margin-bottom:0}
-.pf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-8);padding-bottom:var(--space-20);margin-bottom:var(--space-20);border-bottom:1px solid var(--color-border-default)}
 .pf-avatar-wrap{position:relative}
-.pf-avatar-edit{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;border:2px solid var(--color-bg-surface);background:var(--color-primary-600);color:#fff;display:grid;place-items:center;cursor:pointer}
-.pf-avatar-edit:hover{background:var(--color-primary-700)}
-.pf-avatar{width:88px;height:88px;border-radius:50%;background:var(--color-accent-500);color:#fff;display:grid;place-items:center;font-size:var(--font-size-h1);font-weight:var(--font-weight-bold)}
+.pf-avatar{overflow:hidden;flex:none;width:96px;height:96px;border:4px solid var(--color-bg-surface);border-radius:50%;background:var(--color-accent-500);color:#fff;display:grid;place-items:center;font-size:var(--font-size-h1);font-weight:var(--font-weight-bold)}
 .pf-name{font-size:var(--font-size-h4);line-height:var(--line-height-h4);color:var(--color-text-heading)}
-.pf-apaar{display:flex;align-items:center;gap:var(--space-8);font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
-.pf-apaar span{font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
 .pf-kv{display:grid;grid-template-columns:1fr;gap:var(--space-12)}
 .pf-kv > div{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);padding-bottom:var(--space-12);border-bottom:1px solid var(--color-border-default)}
 .pf-kv > div > span{color:var(--color-text-secondary);font-size:var(--font-size-body-sm)}
@@ -1620,21 +1675,12 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .pf-title-row .ui-icon-box{border:1px solid var(--color-primary-100)}
 .pf-head-card{padding:var(--space-20) var(--space-24);margin-bottom:var(--space-16);border:1px solid var(--color-border-default)}
 .pf-head-card .page-head{margin-bottom:0}
-.pf-recs{display:flex;flex-direction:column;gap:var(--space-20)}
-.pf-rec+.pf-rec{padding-top:var(--space-20);border-top:1px solid var(--color-border-default)}
-.pf-rec-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);margin-bottom:var(--space-16);padding-left:var(--space-12);border-left:3px solid var(--color-primary-600)}
-.pf-rec-head b{font-size:var(--font-size-h6);line-height:var(--line-height-h6);color:var(--color-text-heading)}
 .pf-sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-16)}
 .pf-soc-row{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12);border:1px solid var(--color-border-default);border-radius:8px}
 .pf-soc-txt{flex:1;min-width:0}
 .pf-soc-txt small{display:block;color:var(--color-text-secondary);overflow-wrap:anywhere}
 .pf-soc-acts{display:flex;gap:var(--space-4);flex:none}
-.pf-acc .ui-acc-title{display:flex;align-items:center}
-.pf-acc-row-head{position:relative}
-.ui-acc-item.is-open > .pf-acc-row-head > .ui-acc-head{background:var(--acc-head-open);box-shadow:inset 3px 0 0 var(--acc-active-line)}
-.pf-acc-row-head .ui-acc-title{margin-right:160px}
-.pf-acc-add{position:absolute;top:50%;right:44px;transform:translateY(-50%);z-index:1}
-@media (max-width:767.98px){.pf-kv,.pf-kv2{grid-template-columns:1fr}.pf-acc-row-head .ui-acc-title{margin-right:0}.pf-acc-add{position:static;transform:none;margin:0 16px 12px 56px}}
+@media (max-width:767.98px){.pf-kv,.pf-kv2{grid-template-columns:1fr}}
 
 @media (max-width:1439.98px){
   .db-profile{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -2419,7 +2465,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
             <span class="h-user-chev" data-icon="chevron-down:l:14"></span>
           </button>
           <div class="h-user-panel" id="hUserPanel" role="menu" aria-label="Account menu" hidden>
-            <a class="h-user-item" href="#profile" role="menuitem"><span data-icon="user:o:18"></span>Profile</a>
+            <a class="h-user-item" href="#profile" role="menuitem" data-role="student"><span data-icon="user:o:18"></span>Profile</a>
             <button class="h-user-item" type="button" role="menuitem" data-dbsoon="Settings"><span data-icon="settings:o:18"></span>Settings</button>
             <div class="h-user-sep"></div>
             <button class="h-user-item is-danger h-user-logout" type="button" role="menuitem"><span data-icon="logout:l:18"></span>Logout</button>
@@ -4928,6 +4974,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           <button class="ui-btn ui-btn-primary" type="button" data-un-new="student"><span data-icon="plus:l:16"></span>New Application</button>
         </div>
       </div>
+      <section class="card un-elig" id="unElig" hidden role="alert"><span class="ui-icon-box is-error"><span data-icon="warning:f:20"></span></span><p id="unEligTx"></p></section>
       <section class="card ksy-info">
         <div class="ksy-info-grid">
           <div><span>Assistance</span><b>Full course examination fee paid back by DBT</b></div>
@@ -5408,119 +5455,142 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     <main class="content" id="view-profile" hidden>
       <div class="card pf-head-card">
         <div class="page-head">
-          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="user:f:18"></span></span><div><h3>My Profile</h3><p>View and manage your personal and academic details.</p></div></div>
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="user:f:18"></span></span><div><h3>My Profile</h3><p>View and manage your personal details, family details and social media.</p></div></div>
           <div class="pf-head-acts">
-            <button class="ui-btn ui-btn-outline ui-btn-sm" type="button" data-dbsoon="Edit profile"><span data-icon="edit:o:16"></span>Edit</button>
+            <a class="ui-btn ui-btn-outline ui-btn-sm" href="#profile-edit"><span data-icon="edit:o:16"></span>Edit</a>
             <a class="ui-btn ui-btn-outline ui-btn-sm" href="#dashboard"><span data-icon="arrow-left:l:16"></span>Back</a>
           </div>
         </div>
       </div>
 
-      <div class="pf-layout">
-        <div class="pf-left">
-          <section class="card pf-card">
-            <div class="pf-top">
-              <div class="pf-avatar-wrap"><div class="pf-avatar">AP</div><button class="pf-avatar-edit" type="button" data-dbsoon="Change profile photo" title="Change photo" aria-label="Change photo"><span data-icon="edit:f:14"></span></button></div>
-              <b class="pf-name">Aarav Patel</b>
-              <div class="pf-apaar">APAAR / ABC ID : <span data-dbmask="apaar"></span><button class="db-eye" type="button" data-dbreveal></button></div>
-            </div>
-            <div class="pf-kv">
-              <div><span>Mobile No. :</span><b><span data-dbmask="mobile"></span><button class="db-eye" type="button" data-dbreveal></button></b></div>
-              <div><span>Email Address :</span><b><span data-dbmask="email"></span><button class="db-eye" type="button" data-dbreveal></button></b></div>
-              <div><span>Date Of Birth :</span><b>11/06/2004</b></div>
-              <div><span>Gender :</span><b>Male</b></div>
-              <div><span>Student Category :</span><b>General</b></div>
-              <div><span>Religion :</span><b>Hindu</b></div>
-              <div><span>Are you a Non-Gujarat Domicile? :</span><b>No</b></div>
-              <div><span>Person with Disability (PWD)? :</span><b>No</b></div>
-            </div>
-          </section>
+      <section class="card pf-hero">
+        <div class="pf-cover" aria-hidden="true"></div>
+        <div class="pf-hero-body">
+          <div class="pf-avatar-wrap"><div class="pf-avatar">AP</div></div>
+          <div class="pf-hero-id">
+            <div class="pf-hero-name"><b class="pf-name">Aarav Patel</b><span class="ui-badge ui-badge-approved">Verified</span></div>
+            <small>Student</small>
+          </div>
+        </div>
+        <div class="pf-ctiles">
+          <div class="pf-ctile"><span class="ui-icon-box is-primary"><span data-icon="user:f:18"></span></span><div><small>APAAR / ABC ID</small><b><span data-dbmask="apaar"></span><button class="db-eye" type="button" data-dbreveal></button></b></div></div>
+          <div class="pf-ctile"><span class="ui-icon-box is-primary"><span data-icon="phone:f:18"></span></span><div><small>Mobile No.</small><b><span data-dbmask="mobile"></span><button class="db-eye" type="button" data-dbreveal></button></b></div></div>
+          <div class="pf-ctile"><span class="ui-icon-box is-primary"><span data-icon="mail:f:18"></span></span><div><small>Email Address</small><b><span data-dbmask="email"></span><button class="db-eye" type="button" data-dbreveal></button></b></div></div>
+        </div>
+      </section>
 
-          <section class="card pf-card">
-            <div class="pf-sec-head"><h5>Social Media</h5><button class="ui-btn ui-btn-primary ui-btn-sm" type="button" data-dbsoon="Add social media"><span data-icon="plus:l:14"></span>Add</button></div>
-            <div class="pf-soc-row">
+      <div class="pf-grid">
+        <section class="card pf-card" id="pfPersonal">
+          <div class="pf-sec-head"><div class="pf-sec-title"><span class="ui-icon-box is-primary"><span data-icon="user:f:18"></span></span><div><h5>Personal Details</h5><p>Your date of birth, gender and other basic details.</p></div></div></div>
+          <div class="pf-kv pf-kv2">
+            <div><span>Date Of Birth</span><b>11/06/2004</b></div>
+            <div><span>Gender</span><b>Male</b></div>
+            <div><span>Student Category</span><b>General</b></div>
+            <div><span>Religion</span><b>Hindu</b></div>
+            <div><span>Are you a Non-Gujarat Domicile?</span><b>No</b></div>
+            <div><span>Person with Disability (PWD)?</span><b>No</b></div>
+          </div>
+        </section>
+        <section class="card pf-card" id="pfFamily">
+          <div class="pf-sec-head"><div class="pf-sec-title"><span class="ui-icon-box is-primary"><span data-icon="home:f:18"></span></span><div><h5>Family Details</h5><p>Details of your parents or guardian and your family income.</p></div></div><button class="ui-btn ui-btn-outline ui-btn-sm" type="button" id="pfFamEdit"><span data-icon="edit:o:16"></span>Edit</button></div>
+          <div class="pf-kv pf-kv2" id="pfFamKv">
+              <div><span>Father's Name</span><b>Hitesh Patel</b></div>
+              <div><span>Father's Occupation</span><b>Business</b></div>
+              <div><span>Mother's Name</span><b>Nita Patel</b></div>
+              <div><span>Mother's Occupation</span><b>Homemaker</b></div>
+              <div><span>Parent / Guardian Contact No.</span><b>98XXXX5521</b></div>
+              <div><span>Annual Family Income</span><b>₹4,20,000</b></div>
+              <div><span>Number of Family Members</span><b>4</b></div>
+              <div><span>Are you an orphan?</span><b>No</b></div>
+            </div>
+          
+        </section>
+      </div>
+
+      <section class="card pf-card pf-social">
+        <div class="pf-sec-head"><div class="pf-sec-title"><span class="ui-icon-box is-primary"><span data-icon="share:f:18"></span></span><div><h5>Social Media</h5><p>Links to your professional and social profiles.</p></div></div><button class="ui-btn ui-btn-primary ui-btn-sm" type="button" data-dbsoon="Add social media"><span data-icon="plus:l:14"></span>Add</button></div>
+        <div class="pf-soc-grid">
+          <div class="pf-soc-row">
               <span class="ui-icon-box is-info"><span data-icon="linkedin:f:18"></span></span>
               <div class="pf-soc-txt"><b>LinkedIn</b><small>https://linkedin.com/in/aaravpatel</small></div>
               <div class="pf-soc-acts"><button class="ui-act ui-act-edit" type="button" data-dbsoon="Edit social link" title="Edit" aria-label="Edit"><span data-icon="edit:f:18"></span></button><button class="ui-act ui-act-delete" type="button" data-dbsoon="Remove social link" title="Remove" aria-label="Remove"><span data-icon="delete:f:18"></span></button></div>
             </div>
-          </section>
+          <div class="pf-soc-row">
+              <span class="ui-icon-box is-info"><span data-icon="instagram:f:18"></span></span>
+              <div class="pf-soc-txt"><b>Instagram</b><small>https://instagram.com/aarav.patel</small></div>
+              <div class="pf-soc-acts"><button class="ui-act ui-act-edit" type="button" data-dbsoon="Edit social link" title="Edit" aria-label="Edit"><span data-icon="edit:f:18"></span></button><button class="ui-act ui-act-delete" type="button" data-dbsoon="Remove social link" title="Remove" aria-label="Remove"><span data-icon="delete:f:18"></span></button></div>
+            </div>
+          <div class="pf-soc-row">
+              <span class="ui-icon-box is-info"><span data-icon="github:f:18"></span></span>
+              <div class="pf-soc-txt"><b>GitHub</b><small>https://github.com/aaravpatel</small></div>
+              <div class="pf-soc-acts"><button class="ui-act ui-act-edit" type="button" data-dbsoon="Edit social link" title="Edit" aria-label="Edit"><span data-icon="edit:f:18"></span></button><button class="ui-act ui-act-delete" type="button" data-dbsoon="Remove social link" title="Remove" aria-label="Remove"><span data-icon="delete:f:18"></span></button></div>
+            </div>
         </div>
+      </section>
+    </main>
 
-        <div class="pf-right">
-          <div class="ui-acc pf-acc">
-            <div class="ui-acc-item is-open">
-              <button class="ui-acc-head" type="button" aria-expanded="true"><span class="ui-icon-box is-primary"><span data-icon="graduation:f:18"></span></span><span class="ui-acc-title"><b>Current Academic Information</b></span><svg class="ui-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
-              <div class="ui-acc-panel"><div class="ui-acc-content">
-                <div class="pf-kv pf-kv2">
-                  <div><span>University :</span><b>Gujarat Technological University, Ahmedabad</b></div>
-                  <div><span>Institute :</span><b>L.D. COLLEGE OF ENGINEERING</b></div>
-                  <div><span>Programme Level :</span><b>UG</b></div>
-                  <div><span>Degree/Program :</span><b>BE/B-Tech</b></div>
-                  <div><span>Branch :</span><b>COMPUTER ENGINEERING</b></div>
-                  <div><span>Enrollment No. :</span><b>221260107055</b></div>
-                  <div><span>Admission Year :</span><b>2022-2023</b></div>
-                  <div><span>Admission Type :</span><b>Regular</b></div>
-                  <div><span>Current Semester :</span><b>Sem-5</b></div>
-                  <div><span>Agency :</span><b>ACPC</b></div>
-                  <div><span>Academic Status :</span><b>PURSUING</b></div>
-                </div>
-              </div></div>
-            </div>
-          </div>
-
-          <div class="ui-acc pf-acc">
-            <div class="ui-acc-item">
-            <div class="pf-acc-row-head">
-              <button class="ui-acc-head" type="button" aria-expanded="false"><span class="ui-icon-box is-primary"><span data-icon="document:f:18"></span></span><span class="ui-acc-title"><b>Previous Academic Organization Records</b></span><svg class="ui-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
-              <button class="ui-btn ui-btn-primary ui-btn-sm pf-acc-add" type="button" data-dbsoon="Add new record"><span data-icon="plus:l:14"></span>Add New Record</button>
-            </div>
-              <div class="ui-acc-panel"><div class="ui-acc-content"><div class="pf-recs">
-                <div class="pf-rec">
-                  <div class="pf-rec-head"><b>SSC Academic Records :</b><button class="ui-act ui-act-edit" type="button" data-dbsoon="Edit SSC record" title="Edit" aria-label="Edit SSC record"><span data-icon="edit:f:18"></span></button></div>
-                  <div class="pf-kv pf-kv2">
-                    <div><span>Board Name :</span><b>CBSE</b></div>
-                    <div><span>School Name :</span><b>Ankur International School</b></div>
-                    <div><span>Seat Number :</span><b>A1278789</b></div>
-                    <div><span>Passing Year :</span><b>2018-2019</b></div>
-                    <div><span>Percentage (%) :</span><b>82.25%</b></div>
-                  </div>
-                </div>
-                <div class="pf-rec">
-                  <div class="pf-rec-head"><b>HSC Academic Records :</b><button class="ui-act ui-act-edit" type="button" data-dbsoon="Edit HSC record" title="Edit" aria-label="Edit HSC record"><span data-icon="edit:f:18"></span></button></div>
-                  <div class="pf-kv pf-kv2">
-                    <div><span>Board Name :</span><b>CBSE</b></div>
-                    <div><span>Stream :</span><b>Science</b></div>
-                    <div><span>School Name :</span><b>Anant School Of Excellence</b></div>
-                    <div><span>Seat Number :</span><b>A7168192</b></div>
-                    <div><span>Passing Year :</span><b>2020-2021</b></div>
-                    <div><span>Percentage (%) :</span><b>84.58%</b></div>
-                  </div>
-                </div>
-                <div class="pf-rec">
-                  <div class="pf-rec-head"><b>UG Information :</b><button class="ui-act ui-act-edit" type="button" data-dbsoon="Edit UG record" title="Edit" aria-label="Edit UG record"><span data-icon="edit:f:18"></span></button></div>
-                  <div class="pf-kv pf-kv2">
-                    <div><span>University :</span><b>Gujarat Technological University, Ahmedabad</b></div>
-                    <div><span>Institute :</span><b>L.D. COLLEGE OF ENGINEERING</b></div>
-                    <div><span>Enrollment No. :</span><b>221260107055</b></div>
-                    <div><span>Obtained CGPA :</span><b>8.92</b></div>
-                    <div><span>Passing Year :</span><b>2025-2026</b></div>
-                  </div>
-                </div>
-              </div></div></div>
-            </div>
-          </div>
-
-          <div class="ui-acc pf-acc">
-            <div class="ui-acc-item">
-              <button class="ui-acc-head" type="button" aria-expanded="false"><span class="ui-icon-box is-primary"><span data-icon="home:f:18"></span></span><span class="ui-acc-title"><b>Address Information</b></span><svg class="ui-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
-              <div class="ui-acc-panel"><div class="ui-acc-content">
-                <p class="t-body-sm" style="margin:0">B-12, Shreeji Residency, Nr. Gota Over Bridge<br>Gota, Ahmedabad<br>Gujarat - 382481<br>India</p>
-              </div></div>
-            </div>
-          </div>
+    <!-- ===== VIEW: Edit Profile (30/11) – photo + mobile / email with OTP ===== -->
+    <main class="content" id="view-profile-edit" hidden>
+      <div class="card pf-head-card">
+        <div class="page-head">
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="edit:f:18"></span></span><div><h3>Edit Profile</h3><p>Change your profile photo, mobile number and email address.</p></div></div>
+          <div class="pf-head-acts"><a class="ui-btn ui-btn-outline ui-btn-sm" href="#profile"><span data-icon="arrow-left:l:16"></span>Back to Profile</a></div>
         </div>
       </div>
+
+            <section class="card pf-ed-card pf-ed-one">
+        <div class="pf-ed-col" id="pePhotoCol">
+          <div class="pf-ed-head"><span class="pf-ed-ic"><span data-icon="image:f:20"></span></span><div><h5>Profile Photo</h5><p>Upload a clear photo of your face.</p></div></div>
+          <div class="pf-ed-body pf-ed-photobody">
+            <div class="pf-avatar" id="peAvatar">AP</div>
+            <div class="pf-ed-photoacts">
+              <input type="file" id="peFile" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+              <button class="ui-btn ui-btn-primary" type="button" id="peChange"><span data-icon="upload:l:16"></span>Change Photo</button>
+              <button class="ui-btn ui-btn-danger-soft" type="button" id="peRemove" disabled><span data-icon="delete:f:16"></span>Remove Photo</button>
+            </div>
+            <span class="ui-help" id="peHelp">JPG or PNG · up to 2 MB</span>
+          </div>
+        </div>
+        <div class="pf-ed-col" id="peMobCard">
+          <div class="pf-ed-head"><span class="pf-ed-ic"><span data-icon="phone:f:20"></span></span><div><h5>Mobile Number</h5><p>Verify a new number with OTP.</p></div></div>
+          <div class="pf-ed-body">
+            <div class="ui-field">
+              <label class="ui-label" for="peMob">Mobile Number<span class="ui-req">*</span></label>
+              <div class="ui-input-group pf-cc-group">
+                <button class="pf-cc-btn" type="button" id="peCcBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select country code"><img class="pf-flag" id="peCcFlag" alt="" width="24" height="18"><span id="peCcDial">+91</span><span data-icon="chevron-down:l:14"></span></button>
+                <input class="ui-input" id="peMob" inputmode="numeric" maxlength="10" placeholder="Enter 10 digit mobile number" autocomplete="off">
+              </div>
+              <div class="pf-cc-menu" id="peCcMenu" hidden><input class="ui-input" id="peCcSearch" placeholder="Search country or code" autocomplete="off"><ul class="pf-cc-list" id="peCcList" role="listbox"></ul></div>
+              <span class="ui-help" id="peMobHelp"></span>
+            </div>
+            <div class="pf-otp" id="peMobOtp" hidden>
+              <label class="ui-label" for="peMobCode">Enter OTP<span class="ui-req">*</span></label>
+              <div class="pf-otp-row"><input class="ui-input" id="peMobCode" inputmode="numeric" maxlength="6" placeholder="6 digit OTP" autocomplete="off"><button class="ui-btn ui-btn-primary" type="button" id="peMobVerify">Verify OTP</button></div>
+              <span class="ui-help" id="peMobOtpHelp"></span>
+            </div>
+            <div class="pf-ed-foot"><button class="ui-btn ui-btn-primary" type="button" id="peMobSend"><span data-icon="send:f:16"></span>Send OTP</button></div>
+          </div>
+        </div>
+        <div class="pf-ed-col" id="peMailCard">
+          <div class="pf-ed-head"><span class="pf-ed-ic"><span data-icon="mail:f:20"></span></span><div><h5>Email Address</h5><p>Verify a new email with OTP.</p></div></div>
+          <div class="pf-ed-body">
+            <div class="ui-field">
+              <label class="ui-label" for="peMail">Email Address<span class="ui-req">*</span></label>
+              <input class="ui-input" id="peMail" type="email" placeholder="Enter email address" autocomplete="off">
+              <span class="ui-help" id="peMailHelp"></span>
+            </div>
+            <div class="pf-otp" id="peMailOtp" hidden>
+              <label class="ui-label" for="peMailCode">Enter OTP<span class="ui-req">*</span></label>
+              <div class="pf-otp-row"><input class="ui-input" id="peMailCode" inputmode="numeric" maxlength="6" placeholder="6 digit OTP" autocomplete="off"><button class="ui-btn ui-btn-primary" type="button" id="peMailVerify">Verify OTP</button></div>
+              <span class="ui-help" id="peMailOtpHelp"></span>
+            </div>
+            <div class="pf-ed-foot"><button class="ui-btn ui-btn-primary" type="button" id="peMailSend"><span data-icon="send:f:16"></span>Send OTP</button></div>
+          </div>
+        </div>
+      </section>
     </main>
+
+
 
     <!-- ===== VIEW: Job Opportunities (student) ===== -->
     <main class="content" id="view-jobs" hidden>
@@ -6157,6 +6227,30 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     <div class="ui-modal-foot">
       <button class="ui-btn ui-btn-outline" data-modal-close>Cancel</button>
       <button class="ui-btn ui-btn-primary" id="cjNewSave">Add Skills</button>
+    </div>
+  </div>
+</div>
+<!-- ===== Edit Family Details (30/11) ===== -->
+<div class="ui-modal-backdrop" id="mdFam" data-static>
+  <div class="ui-modal ui-modal-lg" role="dialog" aria-modal="true" aria-labelledby="mdFamTitle">
+    <div class="ui-modal-head">
+      <span class="ui-modal-icon"><span data-icon="home:f:20"></span></span>
+      <div class="ui-modal-title"><h4 id="mdFamTitle">Edit Family Details</h4><p>Update your parents or guardian and family income details.</p></div>
+      <button class="ui-modal-close" data-modal-close title="Close"><span data-icon="close:l:20"></span></button>
+    </div>
+    <div class="ui-modal-body"><div class="pf-fam-grid">
+      <div class="ui-field"><label class="ui-label" for="famFName">Father's Name<span class="ui-req">*</span></label><input class="ui-input" id="famFName" maxlength="60" placeholder="Enter father's name" autocomplete="off"><span class="ui-help" hidden></span></div>
+      <div class="ui-field"><label class="ui-label" for="famFOcc">Father's Occupation<span class="ui-req">*</span></label><input class="ui-input" id="famFOcc" maxlength="60" placeholder="Enter father's occupation" autocomplete="off"><span class="ui-help" hidden></span></div>
+      <div class="ui-field"><label class="ui-label" for="famMName">Mother's Name<span class="ui-req">*</span></label><input class="ui-input" id="famMName" maxlength="60" placeholder="Enter mother's name" autocomplete="off"><span class="ui-help" hidden></span></div>
+      <div class="ui-field"><label class="ui-label" for="famMOcc">Mother's Occupation<span class="ui-req">*</span></label><input class="ui-input" id="famMOcc" maxlength="60" placeholder="Enter mother's occupation" autocomplete="off"><span class="ui-help" hidden></span></div>
+      <div class="ui-field"><label class="ui-label" for="famPhone">Parent / Guardian Contact No.<span class="ui-req">*</span></label><input class="ui-input" id="famPhone" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number" autocomplete="off"><span class="ui-help" hidden></span></div>
+      <div class="ui-field"><label class="ui-label" for="famIncome">Annual Family Income (₹)<span class="ui-req">*</span></label><input class="ui-input" id="famIncome" inputmode="numeric" maxlength="9" placeholder="Enter annual income" autocomplete="off"><span class="ui-help" hidden></span></div>
+      <div class="ui-field"><label class="ui-label" for="famMembers">Number of Family Members<span class="ui-req">*</span></label><input class="ui-input" id="famMembers" inputmode="numeric" maxlength="2" placeholder="Enter number" autocomplete="off"><span class="ui-help" hidden></span></div>
+      <div class="ui-field" id="famOrphanF"><label class="ui-label">Are you an orphan?<span class="ui-req">*</span></label><div class="ui-select" id="famOrphan" data-ph="Select"></div><span class="ui-help" hidden></span></div>
+    </div></div>
+    <div class="ui-modal-foot">
+      <button class="ui-btn ui-btn-outline" data-modal-close>Cancel</button>
+      <button class="ui-btn ui-btn-primary" type="button" id="famSave">Save Changes</button>
     </div>
   </div>
 </div>
@@ -9989,6 +10083,7 @@ function roleSet(r, go) {
   try { sessionStorage.setItem("usk-role", ROLE); } catch (e) {}
   $$(".nav a[data-role]").forEach(a => a.hidden = a.dataset.role !== ROLE);
   $$(".nav a[data-role-hide]").forEach(a => a.hidden = a.dataset.roleHide.split(" ").includes(ROLE));   // hidden only for the listed roles
+  $$("#hUserPanel [data-role]").forEach(a => a.hidden = a.dataset.role !== ROLE);   // 30/11: Profile in the account menu only for the student
   notiBadge();                                                      // the bell shows the student's unread notifications
   const sel = $("#roleSel"); if (cjpVal(sel) !== ROLE_NAME[ROLE]) cjpSel(sel, Object.values(ROLE_NAME), ROLE_NAME[ROLE]);
   if (go) location.hash === "#" + ROLE_HOME[ROLE] ? showView(ROLE_HOME[ROLE]) : (location.hash = ROLE_HOME[ROLE]);
@@ -11356,6 +11451,16 @@ const UN_AAD_CONSENT = "I agree that my Aadhaar number is used to verify my iden
 const UN_DECL1 = "I declare that the above particulars of facts and information stated are correct to the best of my belief and knowledge.";
 const UN_DECL2 = "I declare that the above requested course did not take any kind of assistance / scholarship.";
 const UN_SRC_STUDENT = { name: "DigiLocker", gender: "DigiLocker", email: "Agency data", mobile: "Agency data", college: "Agency data", collegeType: "Agency data", stream: "Agency data", semester: "Agency data" };
+const UN_COLLEGE_LIST = VER_COLLEGES.concat(["Gujarat University, Ahmedabad", "Sardar Patel University, Vallabh Vidyanagar", "Government Science College, Gandhinagar", "Government Arts and Commerce College, Surat"]);
+const UN_STREAM_LIST = ["BE/B-Tech · Computer Engineering", "BE/B-Tech · Information Technology", "BE/B-Tech · Electrical Engineering", "BE/B-Tech · Mechanical Engineering", "BE/B-Tech · Civil Engineering", "B.Sc · Physics", "B.Com · Commerce", "BA · Arts", "BBA", "BCA", "MBA", "MCA"];
+const UN_SEM_LIST = ["Sem-1", "Sem-2", "Sem-3", "Sem-4", "Sem-5", "Sem-6", "Sem-7", "Sem-8"];
+const UN_ELIG_MSG = "UNNATI is available only for Government and Grant-in-Aid colleges and Government universities of Higher Education.";
+/* UNN-01: before the student form opens, the college type of the admission record is checked */
+const unCollegeOk = t => /^(government|grant-in-aid)/i.test(String(t || "").trim());
+function unEligRender(msg) {
+  const el = $("#unElig"); if (!el) return;
+  el.hidden = !msg; if (msg) $("#unEligTx").textContent = msg;
+}
 const UN_TODAY = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
 const unDay = n => new Date(UN_TODAY.getTime() + n * 864e5);
 const unRs = n => "₹" + Math.round(+n || 0).toLocaleString("en-IN");
@@ -11372,7 +11477,7 @@ const unEarly = r => { const s = cjpDate(r.f.start); return !!(s && r.appr && s 
 function unBlank(kind) {
   const base = { course: "", provider: "", mode: "", coordinator: "", start: "", end: "", perDay: "", fee: "", category: "", aadhaar: SF_AADHAAR_TEST, aadConsent: false, aadOk: false, photo: null, catalog: null, decl1: false, decl2: false };
   return kind === "student"
-    ? Object.assign(base, { name: DB_STUDENT.name, gender: "Male", email: DB_STUDENT.email, mobile: DB_STUDENT.mobile, college: "L.D. College of Engineering, Ahmedabad", collegeType: "Technical", area: "", stream: DB_STUDENT.programme + " · " + DB_STUDENT.branch, semester: DB_STUDENT.semester })
+    ? Object.assign(base, { name: DB_STUDENT.name, gender: "Male", email: DB_STUDENT.email, mobile: DB_STUDENT.mobile, college: "L.D. College of Engineering, Ahmedabad", collegeType: "Government - Higher", area: "", stream: DB_STUDENT.programme + " · " + DB_STUDENT.branch, semester: DB_STUDENT.semester })
     : Object.assign(base, { type: "", name: "", gender: "", email: "", mobile: "", inst: "", designation: "", dept: "", empId: "" });
 }
 
@@ -11395,7 +11500,7 @@ function unSeed(o) {
   UN_APPS.push(r);
 }
 const unC = (n, extra) => Object.assign({ course: UN_COURSES[n][0], category: UN_COURSES[n][1], provider: UN_COURSES[n][2] }, extra);
-const UN_ST = (name, gender, email, mobile, college, stream, semester, area) => ({ name, gender, email, mobile, college, stream, semester, area, collegeType: "Technical" });
+const UN_ST = (name, gender, email, mobile, college, stream, semester, area) => ({ name, gender, email, mobile, college, stream, semester, area, collegeType: "Government - Higher" });
 const UN_SF = (type, name, gender, email, mobile, inst, designation, dept, empId) => ({ type, name, gender, email, mobile, inst, designation, dept, empId });
 [
   // the signed-in student's own applications
@@ -11441,6 +11546,10 @@ function unMyRender() {
 }
 $("#view-unnati").addEventListener("click", e => {
   const b = e.target.closest("[data-un-new]"); if (!b) return;
+  if (b.dataset.unNew === "student") {
+    if (!unCollegeOk(unBlank("student").collegeType)) { unEligRender(UN_ELIG_MSG); return; }   // the form does not open
+    unEligRender("");
+  }
   UN.kind = b.dataset.unNew; UN.draftId = null; UN.f = unBlank(UN.kind); UN.step = 0; UN.maxStep = 0; location.hash = "unnati-form";
 });
 $("#unMyBody").addEventListener("click", e => {
@@ -11494,14 +11603,14 @@ function unStepHtml() {
     + unSec("Employment Details", "Your application goes to the Principal / Registrar / authority of the institution you select.",
       `${unSel("inst", "Name Of College / University / Office", UN_INSTITUTIONS, true)}${unInp("designation", "Designation")}${unInp("dept", "Department / Subject")}${unInp("empId", "Employee ID", "", true)}`);
   if (k === "acad") return unSec("Current Academic Details", "From your admission record. Select the Area.",
-    `${unInp("college", "Name Of College")}${unInp("collegeType", "Type Of College (Higher)")}${unRad("area", "Area", ["Urban", "Rural"])}${unInp("stream", "Stream")}${unInp("semester", "Semester")}`);
+    `${unSel("college", "Name Of College", UN_COLLEGE_LIST)}${unInp("collegeType", "Type Of College (Higher)", 'placeholder="e.g. Government - Higher"')}${unRad("area", "Area", ["Urban", "Rural"])}${unSel("stream", "Stream", UN_STREAM_LIST)}${unSel("semester", "Semester", UN_SEM_LIST)}`);
   if (k === "course") {
     const n = unDays(f.start, f.end), s = cjpDate(f.start), e = cjpDate(f.end);
     const sErr = s && s < UN_TODAY ? "Course Start Date must be today or a later date." : "", eErr = s && e && e <= s ? "Course End Date must be after the Course Start Date." : "";
     const help = m => m ? `<span class="ui-help is-error">${HELP_ICON["is-error"] || ""}${esc(m)}</span>` : `<span class="ui-help" hidden></span>`;
     return unSec("Certified Course", "Online or offline certificate course. KCG approves it before it starts, so the start date must be today or later.",
       `<div class="sf-full un-row2">${unInp("course", "Name Of Course", 'maxlength="150" placeholder="(e.g. Google Data Analytics Professional Certificate)"')}${unInp("coordinator", "Course Coordinator")}</div>
-      <div class="sf-full un-row3">${unRad("mode", "Course Mode", ["Online", "Offline"])}${unInp("provider", "Training Provider / Platform", 'maxlength="100" placeholder="(e.g. Google, Coursera, NPTEL)"')}${unInp("category", "Course Category", 'maxlength="100" placeholder="(e.g. Data Analytics, Cloud Computing)"')}</div>
+      <div class="sf-full un-row3">${unSel("mode", "Course Mode", ["Online", "Offline"])}${unInp("provider", "Training Provider / Platform", 'maxlength="100" placeholder="(e.g. Google, Coursera, NPTEL)"')}${unInp("category", "Course Category", 'maxlength="100" placeholder="(e.g. Data Analytics, Cloud Computing)"')}</div>
       <div class="sf-full un-row3"><div class="ui-field"><label class="ui-label" for="un-start">Course Start Date${unReq}</label><input class="ui-input${sErr ? " is-error" : ""}" type="date" id="un-start" data-un-date="start" value="${cjpDmyToIso(f.start)}">${help(sErr)}</div>
       <div class="ui-field"><label class="ui-label" for="un-end">Course End Date${unReq}</label><input class="ui-input${eErr ? " is-error" : ""}" type="date" id="un-end" data-un-date="end" value="${cjpDmyToIso(f.end)}">${help(eErr)}</div>
       <div class="ui-field"><span class="ui-label">Course Total Duration<span class="sf-src">${iconSvg("lock", "o", 12)}Calculated</span></span><input class="ui-input" readonly id="unDur" value="${n ? n + " days" : "Calculated from the dates"}"></div></div>
@@ -11512,6 +11621,7 @@ function unStepHtml() {
       <div class="ui-field" data-field="aadhaar"><label class="ui-label" for="unAadhaar">Aadhaar Card Number${unReq}</label>
         <div class="sf-inline"><input class="ui-input" id="unAadhaar" value="${esc(f.aadhaar)}" placeholder="12 digits" inputmode="numeric" maxlength="12" ${f.aadOk ? "readonly" : ""}><button class="ui-btn ui-btn-primary" type="button" id="unAadVerify" ${f.aadOk || !f.aadConsent ? "disabled" : ""} title="${f.aadOk || f.aadConsent ? "" : "Tick the consent below to verify"}">${f.aadOk ? "Verified" : "Verify with DigiLocker"}</button></div>
         ${f.aadOk ? `<span class="ui-help is-success">${iconSvg("check", "l", 14)}Aadhaar verified with DigiLocker · last 4 digits ${SF_AADHAAR_LAST4}.${st ? " Your DigiLocker photo is added to Upload Documents." : ""}</span>` : `<span class="ui-help" hidden></span>`}</div>
+      <div class="ui-field" data-field="aadLast4"><span class="ui-label">Last 4 digits of Aadhaar<span class="sf-src">${iconSvg("lock", "o", 12)}DigiLocker</span></span><input class="ui-input" readonly id="unAadLast4" value="${f.aadOk ? "XXXX XXXX " + SF_AADHAAR_LAST4 : ""}" placeholder="Fetched from DigiLocker after verification"></div>
       <label class="sf-decl sf-consent sf-full${f.aadConsent ? " is-on" : ""}"><input class="ui-cb" type="checkbox" id="unAadConsent" ${f.aadConsent ? "checked" : ""} ${f.aadOk && f.aadConsent ? "disabled" : ""}><span><b>Consent for Aadhaar use<span class="ui-req">*</span></b>${esc(UN_AAD_CONSENT)}</span></label>
     </div></section>`;
   if (k === "docs") return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Upload Documents</h5><p>Maximum file size 2 MB per file.</p></div><div class="sf-docs">
@@ -11536,7 +11646,7 @@ function unPendingOf(key) {
     if (!unEmailOk(f.email)) out.push("E-Mail ID (valid email)"); if (!unMobOk(f.mobile)) out.push("Contact Details (10 digit mobile)");
     if (!st) { need("inst", "Name Of College / University / Office"); need("designation", "Designation"); need("dept", "Department / Subject"); }
   }
-  if (key === "acad") { need("college", "Name Of College"); need("collegeType", "Type Of College"); need("area", "Area"); need("stream", "Stream"); need("semester", "Semester"); }
+  if (key === "acad") { need("college", "Name Of College"); need("collegeType", "Type Of College"); if (String(f.collegeType || "").trim() && !unCollegeOk(f.collegeType)) out.push("Type Of College (Government / Grant-in-Aid only)"); need("area", "Area"); need("stream", "Stream"); need("semester", "Semester"); }
   if (key === "course") {
     need("course", "Name Of Course"); need("provider", "Training Provider / Platform"); need("mode", "Course Mode"); need("coordinator", "Course Coordinator");
     const s = cjpDate(f.start), e = cjpDate(f.end);
@@ -12119,16 +12229,143 @@ function hSchNavSet(mod) {                                             // the he
   const [label, links] = H_SCH_NAV[mod]; nav.dataset.mod = mod; nav.setAttribute("aria-label", label);
   nav.innerHTML = links.map(([v, ic, t]) => { const [n, st, z] = ic.split(":"); return `<a class="ui-btn ui-btn-ghost ui-btn-sm" href="#${v}" data-schnav="${v}" title="${t}">${iconSvg(n, st, +z)}${t}</a>`; }).join("");
 }
+/* ===== EDIT PROFILE (30/11): photo + mobile / email with OTP – demo OTP 123456 ===== */
+const PE = { photo: null, demoOtp: "123456", sent: { mob: "", mail: "" } };
+const peMaskMob = v => v.slice(0, 2) + "XXXX" + v.slice(-4);
+const peMaskMail = v => { const [u, d] = v.split("@"); return u[0] + "•••••" + (u.length > 1 ? u.slice(-1) : "") + "@" + d; };
+function peApplyPhoto() {
+  $$(".pf-avatar").forEach(a => { a.innerHTML = PE.photo ? `<img src="${PE.photo}" alt="Profile photo">` : esc(DB_STUDENT.initials); });
+  $("#peRemove").disabled = !PE.photo;
+}
+function peHelp(id, msg, tone) { const h = $("#" + id); h.textContent = msg || ""; h.classList.toggle("is-error", tone === "error"); h.classList.toggle("is-success", tone === "ok"); }
+function peOpen() {
+  { const m = DB_STUDENT.mobile.match(/^\+(\d+) (.+)$/), c = m && PE_CC_LIST.find(x => x.dial === m[1]); peCcSet(c || PE_CC_LIST.find(x => x.iso === "IN")); $("#peMob").value = c ? m[2] : DB_STUDENT.mobile; peCcClose(); }
+  $("#peMail").value = DB_STUDENT.email;
+  ["mob", "mail"].forEach(k => { PE.sent[k] = ""; $("#pe" + (k === "mob" ? "Mob" : "Mail") + "Otp").hidden = true; });
+  peHelp("peMobHelp", ""); peHelp("peMailHelp", ""); peHelp("peMobOtpHelp", ""); peHelp("peMailOtpHelp", ""); peHelp("peHelp", "JPG or PNG · up to 2 MB");
+  ["peMob", "peMail"].forEach(id => $("#" + id).classList.remove("is-error"));
+  peApplyPhoto();
+}
+/* photo */
+$("#peChange").addEventListener("click", () => $("#peFile").click());
+$("#peFile").addEventListener("change", e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!/\.(jpe?g|png)$/i.test(f.name)) return peHelp("peHelp", "Only JPG or PNG files are allowed.", "error");
+  if (f.size > 2 * 1024 * 1024) return peHelp("peHelp", "File size must be up to 2 MB.", "error");
+  if (PE.photo) URL.revokeObjectURL(PE.photo);
+  PE.photo = URL.createObjectURL(f); peApplyPhoto(); peHelp("peHelp", "Photo updated.", "ok"); toast("Profile photo updated");
+});
+$("#peRemove").addEventListener("click", () => { if (PE.photo) URL.revokeObjectURL(PE.photo); PE.photo = null; peApplyPhoto(); peHelp("peHelp", "Photo removed. JPG or PNG · up to 2 MB"); toast("Profile photo removed"); });
+/* country code picker for the mobile number (30/11, flags = flag-icons SVGs from jsdelivr) */
+const PE_CC_LIST = "AF|Afghanistan|93;AL|Albania|355;DZ|Algeria|213;AD|Andorra|376;AO|Angola|244;AR|Argentina|54;AM|Armenia|374;AU|Australia|61;AT|Austria|43;AZ|Azerbaijan|994;BS|Bahamas|1242;BH|Bahrain|973;BD|Bangladesh|880;BB|Barbados|1246;BY|Belarus|375;BE|Belgium|32;BZ|Belize|501;BJ|Benin|229;BT|Bhutan|975;BO|Bolivia|591;BA|Bosnia and Herzegovina|387;BW|Botswana|267;BR|Brazil|55;BN|Brunei|673;BG|Bulgaria|359;BF|Burkina Faso|226;BI|Burundi|257;KH|Cambodia|855;CM|Cameroon|237;CA|Canada|1;CV|Cape Verde|238;CF|Central African Republic|236;TD|Chad|235;CL|Chile|56;CN|China|86;CO|Colombia|57;KM|Comoros|269;CG|Congo|242;CD|Congo (DRC)|243;CR|Costa Rica|506;HR|Croatia|385;CU|Cuba|53;CY|Cyprus|357;CZ|Czech Republic|420;DK|Denmark|45;DJ|Djibouti|253;DO|Dominican Republic|1809;EC|Ecuador|593;EG|Egypt|20;SV|El Salvador|503;GQ|Equatorial Guinea|240;ER|Eritrea|291;EE|Estonia|372;SZ|Eswatini|268;ET|Ethiopia|251;FJ|Fiji|679;FI|Finland|358;FR|France|33;GA|Gabon|241;GM|Gambia|220;GE|Georgia|995;DE|Germany|49;GH|Ghana|233;GR|Greece|30;GT|Guatemala|502;GN|Guinea|224;GY|Guyana|592;HT|Haiti|509;HN|Honduras|504;HK|Hong Kong|852;HU|Hungary|36;IS|Iceland|354;IN|India|91;ID|Indonesia|62;IR|Iran|98;IQ|Iraq|964;IE|Ireland|353;IL|Israel|972;IT|Italy|39;CI|Ivory Coast|225;JM|Jamaica|1876;JP|Japan|81;JO|Jordan|962;KZ|Kazakhstan|7;KE|Kenya|254;KW|Kuwait|965;KG|Kyrgyzstan|996;LA|Laos|856;LV|Latvia|371;LB|Lebanon|961;LS|Lesotho|266;LR|Liberia|231;LY|Libya|218;LI|Liechtenstein|423;LT|Lithuania|370;LU|Luxembourg|352;MO|Macau|853;MG|Madagascar|261;MW|Malawi|265;MY|Malaysia|60;MV|Maldives|960;ML|Mali|223;MT|Malta|356;MR|Mauritania|222;MU|Mauritius|230;MX|Mexico|52;MD|Moldova|373;MC|Monaco|377;MN|Mongolia|976;ME|Montenegro|382;MA|Morocco|212;MZ|Mozambique|258;MM|Myanmar|95;NA|Namibia|264;NP|Nepal|977;NL|Netherlands|31;NZ|New Zealand|64;NI|Nicaragua|505;NE|Niger|227;NG|Nigeria|234;KP|North Korea|850;MK|North Macedonia|389;NO|Norway|47;OM|Oman|968;PK|Pakistan|92;PS|Palestine|970;PA|Panama|507;PG|Papua New Guinea|675;PY|Paraguay|595;PE|Peru|51;PH|Philippines|63;PL|Poland|48;PT|Portugal|351;PR|Puerto Rico|1787;QA|Qatar|974;RO|Romania|40;RU|Russia|7;RW|Rwanda|250;SA|Saudi Arabia|966;SN|Senegal|221;RS|Serbia|381;SC|Seychelles|248;SL|Sierra Leone|232;SG|Singapore|65;SK|Slovakia|421;SI|Slovenia|386;SO|Somalia|252;ZA|South Africa|27;KR|South Korea|82;SS|South Sudan|211;ES|Spain|34;LK|Sri Lanka|94;SD|Sudan|249;SR|Suriname|597;SE|Sweden|46;CH|Switzerland|41;SY|Syria|963;TW|Taiwan|886;TJ|Tajikistan|992;TZ|Tanzania|255;TH|Thailand|66;TG|Togo|228;TT|Trinidad and Tobago|1868;TN|Tunisia|216;TR|Turkey|90;TM|Turkmenistan|993;UG|Uganda|256;UA|Ukraine|380;AE|United Arab Emirates|971;GB|United Kingdom|44;US|United States|1;UY|Uruguay|598;UZ|Uzbekistan|998;VA|Vatican City|39;VE|Venezuela|58;VN|Vietnam|84;YE|Yemen|967;ZM|Zambia|260;ZW|Zimbabwe|263".split(";").map(r => { const p = r.split("|"); return { iso: p[0], name: p[1], dial: p[2] }; });
+const PE_CC = { cur: PE_CC_LIST.find(c => c.iso === "IN") };
+const peFlag = iso => "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/" + iso.toLowerCase() + ".svg";
+const peFull = v => PE_CC.cur.dial === "91" ? v : "+" + PE_CC.cur.dial + " " + v;
+function peCcSet(c) {
+  PE_CC.cur = c; $("#peCcFlag").src = peFlag(c.iso); $("#peCcFlag").alt = c.name; $("#peCcDial").textContent = "+" + c.dial;
+  const ind = c.dial === "91"; $("#peMob").maxLength = ind ? 10 : 14; $("#peMob").placeholder = ind ? "Enter 10 digit mobile number" : "Enter mobile number";
+}
+function peCcList(q) {
+  q = (q || "").trim().toLowerCase().replace("+", "");
+  const rows = PE_CC_LIST.filter(c => !q || c.name.toLowerCase().includes(q) || c.dial.startsWith(q));
+  $("#peCcList").innerHTML = rows.length ? rows.map(c => `<li role="option" data-iso="${c.iso}" class="${c.iso === PE_CC.cur.iso ? "is-sel" : ""}" aria-selected="${c.iso === PE_CC.cur.iso}"><img class="pf-flag" src="${peFlag(c.iso)}" alt="" width="24" height="18" loading="lazy"><span>${esc(c.name)}</span><small>+${c.dial}</small></li>`).join("") : '<li class="pf-cc-empty">No country found.</li>';
+}
+function peCcClose() { $("#peCcMenu").hidden = true; $("#peCcBtn").setAttribute("aria-expanded", "false"); }
+function peCcOpen() {
+  const b = $("#peCcBtn").getBoundingClientRect(), m = $("#peCcMenu");
+  $("#peCcSearch").value = ""; peCcList(""); m.hidden = false;
+  const h = m.offsetHeight, below = innerHeight - b.bottom - 8;
+  m.style.left = Math.max(12, Math.min(b.left, innerWidth - m.offsetWidth - 12)) + "px";
+  m.style.top = (below >= h || below >= b.top ? b.bottom + 4 : Math.max(8, b.top - h - 4)) + "px";
+  $("#peCcBtn").setAttribute("aria-expanded", "true"); $("#peCcSearch").focus({ preventScroll: true });
+  const sel = $("#peCcList .is-sel"); if (sel) sel.scrollIntoView({ block: "center" });
+}
+$("#peCcBtn").addEventListener("click", () => $("#peCcMenu").hidden ? peCcOpen() : peCcClose());
+$("#peCcSearch").addEventListener("input", e => peCcList(e.target.value));
+$("#peCcList").addEventListener("click", e => {
+  const li = e.target.closest("li[data-iso]"); if (!li) return;
+  peCcSet(PE_CC_LIST.find(c => c.iso === li.dataset.iso)); peCcClose();
+  $("#peMob").classList.remove("is-error"); peHelp("peMobHelp", ""); PE.sent.mob = ""; $("#peMobOtp").hidden = true; $("#peMob").focus();
+});
+document.addEventListener("click", e => { if (!$("#peCcMenu").hidden && !e.target.closest("#peCcMenu, #peCcBtn")) peCcClose(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#peCcMenu").hidden) { peCcClose(); $("#peCcBtn").focus(); } });
+window.addEventListener("resize", peCcClose); window.addEventListener("scroll", peCcClose, true);
+/* mobile + email: Send OTP → Verify OTP */
+const PE_KIND = {
+  mob: { box: "Mob", input: "peMob", cur: () => DB_STUDENT.mobile, ok: v => PE_CC.cur.dial === "91" ? /^[6-9][0-9]{9}$/.test(v) : /^[0-9]{6,14}$/.test(v),
+    get bad() { return PE_CC.cur.dial === "91" ? "Enter a valid 10 digit mobile number." : "Enter a valid mobile number (6 to 14 digits)."; }, same: "Enter a different mobile number.",
+    to: v => "+" + PE_CC.cur.dial + " " + peMaskMob(v), done: v => { DB_STUDENT.mobile = peFull(v); DB_STUDENT.mobileMasked = PE_CC.cur.dial === "91" ? peMaskMob(v) : "+" + PE_CC.cur.dial + " " + peMaskMob(v); }, label: "Mobile number" },
+  mail: { box: "Mail", input: "peMail", cur: () => DB_STUDENT.email, ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), bad: "Enter a valid email ID.", same: "Enter a different email address.",
+    to: v => peMaskMail(v), done: v => { DB_STUDENT.email = v; DB_STUDENT.emailMasked = peMaskMail(v); }, label: "Email address" }
+};
+function peSend(k) {
+  const c = PE_KIND[k], inp = $("#" + c.input), v = inp.value.trim().toLowerCase();
+  const msg = !c.ok(v) ? c.bad : (k === "mob" ? peFull(v) : v) === c.cur().toLowerCase() ? c.same : "";
+  inp.classList.toggle("is-error", !!msg); peHelp("pe" + c.box + "Help", msg, msg ? "error" : "");
+  if (msg) return;
+  PE.sent[k] = v; $("#pe" + c.box + "Code").value = ""; $("#pe" + c.box + "Otp").hidden = false;
+  peHelp("pe" + c.box + "OtpHelp", `OTP sent to ${c.to(v)}. Demo OTP: ${PE.demoOtp}`); $("#pe" + c.box + "Code").focus();
+  toast("OTP sent");
+}
+function peVerify(k) {
+  const c = PE_KIND[k], code = $("#pe" + c.box + "Code").value.trim();
+  if (!/^\d{6}$/.test(code)) return peHelp("pe" + c.box + "OtpHelp", "Enter the 6 digit OTP.", "error");
+  if (code !== PE.demoOtp) return peHelp("pe" + c.box + "OtpHelp", "Invalid OTP. Please try again.", "error");
+  c.done(PE.sent[k]); dbRenderMask();
+  $("#pe" + c.box + "Otp").hidden = true; PE.sent[k] = "";
+  peHelp("pe" + c.box + "Help", `${c.label} verified and updated.`, "ok"); toast(`${c.label} updated`);
+}
+$("#peMobSend").addEventListener("click", () => peSend("mob"));
+$("#peMailSend").addEventListener("click", () => peSend("mail"));
+$("#peMobVerify").addEventListener("click", () => peVerify("mob"));
+$("#peMailVerify").addEventListener("click", () => peVerify("mail"));
+$("#peMobCode").addEventListener("keydown", e => { if (e.key === "Enter") peVerify("mob"); });
+$("#peMailCode").addEventListener("keydown", e => { if (e.key === "Enter") peVerify("mail"); });
+$("#peMob").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, ""); e.target.classList.remove("is-error"); peHelp("peMobHelp", ""); if (PE.sent.mob && e.target.value !== PE.sent.mob) { PE.sent.mob = ""; $("#peMobOtp").hidden = true; } });
+$("#peMail").addEventListener("input", e => { e.target.classList.remove("is-error"); peHelp("peMailHelp", ""); if (PE.sent.mail && e.target.value.trim().toLowerCase() !== PE.sent.mail) { PE.sent.mail = ""; $("#peMailOtp").hidden = true; } });
+
+/* ===== FAMILY DETAILS edit (30/11) – sample data, in memory ===== */
+const FAM = { fName: "Hitesh Patel", fOcc: "Business", mName: "Nita Patel", mOcc: "Homemaker", phone: "9812345521", income: "420000", members: "4", orphan: "No" };
+const FAM_FIELDS = [["famFName", "fName", "Enter father's name."], ["famFOcc", "fOcc", "Enter father's occupation."], ["famMName", "mName", "Enter mother's name."], ["famMOcc", "mOcc", "Enter mother's occupation."]];
+function famRender() {
+  const rows = [["Father's Name", FAM.fName], ["Father's Occupation", FAM.fOcc], ["Mother's Name", FAM.mName], ["Mother's Occupation", FAM.mOcc],
+    ["Parent / Guardian Contact No.", FAM.phone.slice(0, 2) + "XXXX" + FAM.phone.slice(-4)], ["Annual Family Income", "₹" + Number(FAM.income).toLocaleString("en-IN")],
+    ["Number of Family Members", FAM.members], ["Are you an orphan?", FAM.orphan]];
+  $("#pfFamKv").innerHTML = rows.map(r => `<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join("");
+}
+function famErr(id, msg) { const f = $("#" + id).closest(".ui-field"); cjpErr(f, msg); }
+$("#pfFamEdit").addEventListener("click", () => {
+  FAM_FIELDS.forEach(([id, k]) => { $("#" + id).value = FAM[k]; famErr(id, ""); });
+  $("#famPhone").value = FAM.phone; $("#famIncome").value = FAM.income; $("#famMembers").value = FAM.members;
+  ["famPhone", "famIncome", "famMembers"].forEach(id => famErr(id, ""));
+  cjpSel($("#famOrphan"), ["Yes", "No"], FAM.orphan); cjpErr($("#famOrphanF"), "");
+  openModal("mdFam");
+});
+["famPhone", "famIncome", "famMembers"].forEach(id => $("#" + id).addEventListener("input", e => { e.target.value = e.target.value.replace(/[^0-9]/g, ""); }));
+$("#mdFam").addEventListener("input", e => { if (e.target.id && e.target.closest(".ui-field")) famErr(e.target.id, ""); });
+$("#famSave").addEventListener("click", () => {
+  let bad = false; const v = {};
+  FAM_FIELDS.forEach(([id, k, m]) => { v[k] = $("#" + id).value.trim(); const e = !v[k] ? m : !/^[A-Za-z .'-]+$/.test(v[k]) && k.endsWith("Name") ? "Use letters only." : ""; if (e) bad = true; famErr(id, e); });
+  v.phone = $("#famPhone").value; { const e = !/^[6-9][0-9]{9}$/.test(v.phone) ? "Enter a valid 10 digit mobile number." : ""; if (e) bad = true; famErr("famPhone", e); }
+  v.income = $("#famIncome").value; { const e = !(+v.income > 0) ? "Enter the annual family income." : ""; if (e) bad = true; famErr("famIncome", e); }
+  v.members = $("#famMembers").value; { const e = !(+v.members >= 1 && +v.members <= 30) ? "Enter a number from 1 to 30." : ""; if (e) bad = true; famErr("famMembers", e); }
+  const o = $("#famOrphan .ui-option.is-selected"); v.orphan = o ? o.dataset.v : ""; { const e = v.orphan ? "" : "Select Yes or No."; if (e) bad = true; cjpErr($("#famOrphanF"), e); }
+  if (bad) return;
+  Object.assign(FAM, v); famRender(); closeModal($("#mdFam")); toast("Family details updated");
+});
+famRender();
 function showView(name) {
   if (!document.getElementById("view-" + name)) name = "dashboard";
+  if (/^profile(-edit)?$/.test(name) && ROLE !== "student") name = ROLE_HOME[ROLE];   // the Student Profile is only for the student
   if (name === "dashboard" && ROLE !== "student") name = ROLE_HOME[ROLE];   // Help Center / Commissioner Office have no student dashboard
   $$(".content[id^='view-']").forEach(v => v.hidden = v.id !== "view-" + name);
+  if (name === "profile-edit") peOpen();
   // 26/11 (user): Kaushalya Sahaay Yojana + Unnati Yojana work like Scholarships – full width, no sidebar, 2 module buttons in the header
   const modOf = n => /^(scholarships|sch-declare|sch-form|my-apps|my-apps-view|ma-update)$/.test(n) ? "sch" : /^(ksy|ksy-form|ksy-my|ksy-review)$/.test(n) ? "ksy" : /^(unnati|unnati-form|unnati-complete|unnati-my|un-review)$/.test(n) ? "un" : "";
   const schMod = ROLE === "student" ? modOf(name) : "";
   const schFull = !!schMod; // student scholarship / KSY / Unnati pages: full width (17/11, 26/11)
   if (schMod) hSchNavSet(schMod);
-  const pfFull = ROLE === "student" && /^(profile|app-flows|app-login|app-passport)$/.test(name); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
+  const pfFull = ROLE === "student" && /^(profile|profile-edit|app-flows|app-login|app-passport)$/.test(name); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
   $("#app").classList.toggle("is-dash", name === "dashboard" || schFull || pfFull); // Dashboard + student scholarship pages + Profile have no sidebar
   $("#app").classList.toggle("is-sch", schFull);
   $("#app").classList.toggle("is-pf", pfFull);
@@ -12137,7 +12374,7 @@ function showView(name) {
   $$("[data-schnav]").forEach(a => { const on = schFull && a.dataset.schnav === schTab; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
   $$(".nav a").forEach(a => a.classList.toggle("active", a.dataset.view === navName));
-  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-passport": "Mobile App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
+  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-passport": "Mobile App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
   if (/^(unnati|un-)/.test(name)) $(".h-title h2").textContent = "Unnati Yojana";
   if (name === "unnati-my") unMyRender();
   if (name === "ksy-my") ksyMyRender();
