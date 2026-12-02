@@ -355,6 +355,21 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .un-decls{display:grid;gap:var(--space-12)}
 .un-acts-cell{display:flex;align-items:center;gap:var(--space-8)}
 .un-head-btns{display:flex;gap:var(--space-8);flex-wrap:wrap}
+.un-info2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
+.un-info-card{padding:var(--space-20)}
+.un-info-h{display:flex;align-items:center;gap:var(--space-12);margin-bottom:var(--space-12)}
+.un-info-h h5{font-size:var(--font-size-h4);line-height:var(--line-height-h4);color:var(--color-text-heading)}
+.un-info-card ul{margin:0;padding-left:var(--space-20);display:flex;flex-direction:column;gap:var(--space-8);color:var(--color-text-body)}
+.un-sig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16);padding:var(--space-16) var(--space-20) var(--space-20)}
+.un-sig{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-8) var(--space-12);border:1px solid var(--color-border-strong);border-radius:var(--input-radius);background:var(--color-bg-input)}
+.un-sig-prev{flex:none;width:48px;height:48px;border-radius:8px;display:grid;place-items:center;overflow:hidden;background:var(--color-bg-surface);border:1px dashed var(--color-border-strong);color:var(--color-text-secondary)}
+.un-sig-prev img,.un-sig-img{max-width:100%;max-height:100%;object-fit:contain}
+.un-sig-img{display:block;height:40px}
+.un-sig-tx{flex:1;min-width:0}
+.un-sig-tx b{display:block;font-size:var(--font-size-body);color:var(--color-text-heading);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.un-sig-tx small{font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.un-sig-btn{cursor:pointer;flex:none}
+@media (max-width:767.98px){.un-info2,.un-sig-grid{grid-template-columns:1fr}}
 .un-elig{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16) var(--space-20);margin-bottom:var(--space-16);border-color:var(--color-error-border);background:var(--color-error-bg)}
 .un-elig[hidden]{display:none}
 .un-elig p{margin:0;font-size:var(--font-size-body);color:var(--color-error-text);font-weight:var(--font-weight-medium)}
@@ -5199,22 +5214,31 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <div class="page-head">
         <div>
           <h3>Unnati Yojana</h3>
-          <p>Get the fee of a certified course in an emerging area paid back by the Knowledge Consortium of Gujarat (KCG).</p>
+          <p>Get the fee of a certified course paid back by the Knowledge Consortium of Gujarat (KCG) after you complete it.</p>
         </div>
         <div class="un-head-btns">
-          <button class="ui-btn ui-btn-outline" type="button" data-un-new="staff" title="Demo: the form for faculty, officers and employees"><span data-icon="user:o:16"></span>Faculty / Staff Form (Demo)</button>
-          <button class="ui-btn ui-btn-primary" type="button" data-un-new="student"><span data-icon="plus:l:16"></span>New Application</button>
+          <a class="ui-btn ui-btn-outline" href="#unnati-my"><span data-icon="user:o:16"></span>My Application</a>
+          <button class="ui-btn ui-btn-primary" type="button" id="unApply" data-un-new="student"><span data-icon="plus:l:16"></span>Apply Now</button>
         </div>
       </div>
       <section class="card un-elig" id="unElig" hidden role="alert"><span class="ui-icon-box is-error"><span data-icon="warning:f:20"></span></span><p id="unEligTx"></p></section>
-      <section class="card ksy-info">
-        <div class="ksy-info-grid">
-          <div><span>Assistance</span><b>Full course examination fee paid back by DBT</b></div>
-          <div><span>Courses</span><b>Online or offline certificate courses in AI, Data Analytics, Cloud, Cybersecurity, Financial Modeling, Business Intelligence</b></div>
-          <div><span>Who can apply</span><b>Students and faculty of Government / grant-in-aid colleges and Government universities, and officers / employees of Higher Education offices</b></div>
-        </div>
-        <p class="ksy-note"><span data-icon="info:o:16"></span>Your institution signs and forwards your application, and KCG approves the course before it starts. After the course ends, claim the reimbursement with the completion certificate and fee receipt. The amount is paid by DBT to the bank account linked with your Aadhaar.</p>
-      </section>
+      <div class="un-info2">
+        <section class="card un-info-card">
+          <div class="un-info-h"><span class="ui-icon-box is-primary"><span data-icon="check:l:18"></span></span><h5>Eligibility Criteria</h5></div>
+          <ul>
+            <li>The student studies in a Government college, a Grant-in-Aid college or a Government university of Higher Education.</li>
+            <li>The course is an online or offline certificate course.</li>
+            <li>The student starts the course only after the approval of KCG.</li>
+          </ul>
+        </section>
+        <section class="card un-info-card">
+          <div class="un-info-h"><span class="ui-icon-box is-success"><span data-icon="award:f:18"></span></span><h5>Benefits</h5></div>
+          <ul>
+            <li>The course fee is reimbursed after the course is completed, on the completion certificate and the fee receipt.</li>
+            <li>The amount is paid by DBT to the bank account linked with your Aadhaar.</li>
+          </ul>
+        </section>
+      </div>
       <div id="unMyNote"></div>
     </main>
 
@@ -5223,7 +5247,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <div class="page-head"><div><h3>My Applications</h3><p>Your Unnati Yojana applications, latest first. Claim the reimbursement of an approved course after it ends.</p></div></div>
       <section class="card table-card">
         <div class="table-wrap"><table>
-          <thead><tr><th>Application ID</th><th>Course</th><th>Applicant Type</th><th>Course Dates</th><th>Applied On</th><th>Status</th><th>Action</th></tr></thead>
+          <thead><tr><th>Application ID</th><th>Course Name</th><th>Training Provider / Platform</th><th>Course Start Date – End Date</th><th>Applied On</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="unMyBody"></tbody>
         </table></div>
       </section>
@@ -5280,15 +5304,11 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
     <!-- ===== VIEW: Unnati Yojana – Institution (Principal / Registrar / Authority): UNN-INS-01 applications + UNN-INS-02 claims ===== -->
     <main class="content" id="view-un-inst" hidden>
-      <div class="page-head"><div><h3>Unnati Yojana – Institution</h3><p>Sign and forward the applications of your institution to KCG, and certify the reimbursement claims before you forward the certified list to KCG.</p></div></div>
+      <div class="page-head"><div><h3>Unnati Yojana – Principal / Registrar</h3><p>Check the applications and the reimbursement claims of your college or university, and forward them to KCG with your Sign and Seal.</p></div></div>
       <div class="un-tabs" id="unInstTabs" role="tablist"></div>
       <div class="ver-stats" id="unInstStats"></div>
       <div id="unInstFlt"></div>
       <section class="card table-card">
-        <div class="ui-bulk" id="unInstBulk" hidden>
-          <span class="ui-bulk-count"><b id="unInstBulkText">No claims selected</b></span>
-          <button class="ui-btn ui-btn-primary" type="button" id="unInstFwd" disabled><span data-icon="arrow-right:l:16"></span>Forward Certified List to KCG (0)</button>
-        </div>
         <div class="ma-toolbar"><span id="unInstCount"></span><span>Latest first</span></div>
         <div class="table-wrap"><table>
           <thead id="unInstHead"></thead>
@@ -5299,11 +5319,11 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
     <!-- ===== VIEW: Unnati Yojana – KCG (one KCG role): UNN-KCG-01 applications + UNN-KCG-02 claims ===== -->
     <main class="content" id="view-un-kcg" hidden>
-      <div class="page-head"><div><h3>Unnati Yojana – KCG</h3><p>Approve the courses forwarded by the institutions before they start, and approve the payment of the certified claims by DBT.</p></div></div>
+      <div class="page-head"><div><h3>Unnati Yojana – KCG</h3><p>Approve the applications and the reimbursement claims forwarded by the colleges and universities.</p></div></div>
       <div class="un-tabs" id="unKcgTabs" role="tablist"></div>
       <div class="ver-stats" id="unKcgStats"></div>
       <section class="card un-card" id="unBudgetCard" hidden>
-        <div class="sf-rv-head"><h5>Budget</h5><span class="ui-badge ui-badge-neutral">For information – a payment is not blocked</span></div>
+        <div class="sf-rv-head"><h5>Budget</h5><span class="ui-badge ui-badge-neutral">For information</span></div>
         <div class="un-bud" id="unBudget"></div>
       </section>
       <div id="unKcgFlt"></div>
@@ -12048,7 +12068,7 @@ const UN_STEPS = { student: [["basic", "Basic Details"], ["acad", "Academic Deta
   staff: [["basic", "Basic Details"], ["course", "Course Details"], ["aad", "Aadhaar Verification"], ["docs", "Upload Documents"], ["decl", "Declaration"]] };
 const UN_STAGE = {
   draft: { st: "Draft", badge: "neutral" }, submitted: { st: "Submitted", badge: "review" }, forwarded: { st: "Forwarded", badge: "shortlisted" },
-  approved: { st: "Approved", badge: "approved" }, claim: { st: "Claim Submitted", badge: "review" }, claimfwd: { st: "Claim Forwarded", badge: "shortlisted" }, paid: { st: "Paid", badge: "approved" }
+  approved: { st: "Approved", badge: "approved" }, claim: { st: "Claim Submitted", badge: "review" }, claimfwd: { st: "Claim Forwarded", badge: "shortlisted" }, paid: { st: "Claim Approved", badge: "approved" }
 };
 const UN_ORDER = ["submitted", "forwarded", "approved", "claim", "claimfwd", "paid"];
 const UN_AAD_CONSENT = "I agree that my Aadhaar number is used to verify my identity with DigiLocker, and that the course amount is paid by DBT to the bank account linked (seeded) with this Aadhaar.";
@@ -12077,7 +12097,8 @@ const unBranchList = () => [...new Set(unStu().map(unBranch).filter(x => x !== "
 const unInst = r => (r.kind === "student" ? r.f.college : r.f.inst) || "–";
 const unSigner = inst => /University/i.test(inst || "") ? "Registrar" : /College/i.test(inst || "") ? "Principal" : "Competent Authority";
 const unDays = (a, b) => { const x = cjpDate(a), y = cjpDate(b); return x && y && y >= x ? Math.round((y - x) / 864e5) + 1 : 0; };
-const unBadge = r => `<span class="ui-badge ui-badge-${UN_STAGE[r.stage].badge}">${esc(UN_STAGE[r.stage].st)}</span>`;
+const unStLabel = r => (ROLE !== "principal" && r.stage === "forwarded") ? "Under Review" : (ROLE !== "principal" && r.stage === "claimfwd") ? "Claim Under Review" : UN_STAGE[r.stage].st;   // Principal / Registrar see "Forwarded", KCG and the student "Under Review"
+const unBadge = r => `<span class="ui-badge ui-badge-${UN_STAGE[r.stage].badge}">${esc(unStLabel(r))}</span>`;
 const unMaskMail = v => { const [a, b] = String(v || "").split("@"); return b ? a.slice(0, 1) + "•••••" + a.slice(-1) + "@" + b : v; };
 const unMaskMob = v => v ? String(v).slice(0, 2) + "XXXX" + String(v).slice(-4) : v;
 const unAt = (r, k) => r.stage !== "draft" && UN_ORDER.indexOf(r.stage) >= UN_ORDER.indexOf(k);   // reached stage k (or later)
@@ -12105,7 +12126,7 @@ function unSeed(o) {
   if (d.appr != null) { r.appr = { d: unDay(-d.appr), order: "KCG/UNNATI/2026/" + o.id.slice(-4) }; r.log.push({ d: r.appr.d, t: "Approved by the CEO, KCG – Approval Order generated" }); }
   if (d.claim != null) { r.claim = { cert: { name: "Completion_Certificate.pdf", size: 301000 }, receipt: { name: "Fee_Receipt.pdf", size: 120000 }, d: unDay(-d.claim) }; r.log.push({ d: r.claim.d, t: "Reimbursement claim submitted by the applicant" }); }
   if (d.cert != null) { r.cert = { d: unDay(-d.cert), by: who }; r.log.push({ d: r.cert.d, t: `Claim certified by the ${who}` }); }
-  if (d.cfwd != null) { r.cfwd = { d: unDay(-d.cfwd) }; r.log.push({ d: r.cfwd.d, t: "Claim forwarded to KCG in the certified list" }); }
+  if (d.cfwd != null) { r.cfwd = { d: unDay(-d.cfwd), by: who }; r.log.push({ d: r.cfwd.d, t: "Claim forwarded to KCG in the certified list" }); }
   if (d.paid != null) { r.paid = { d: unDay(-d.paid), utr: "UTR" + o.id.slice(-6) + "417", amount: +f.fee }; r.log.push({ d: r.paid.d, t: "Payment approved by the CEO, KCG – paid by DBT" }); }
   UN_APPS.push(r);
 }
@@ -12115,32 +12136,35 @@ const UN_SF = (type, name, gender, email, mobile, inst, designation, dept, empId
 [
   // the signed-in student's own applications
   { id: "UN2026110012", own: true, kind: "student", stage: "draft", step: 2, startIn: 30, len: 56, f: { area: "Urban" }, d: { sub: 1 } },
-  { id: "UN2026110002", own: true, kind: "student", stage: "submitted", startIn: 12, len: 28, f: unC(2, { mode: "Online", coordinator: "Ms. Neha Kapoor", perDay: "2", fee: "4500", area: "Urban" }), d: { sub: 3 } },
-  { id: "UN2026110013", own: true, kind: "student", stage: "approved", startIn: -6, len: 40, f: unC(7, { mode: "Online", coordinator: "Prof. B. Ravindran", perDay: "1", fee: "1000", area: "Urban" }), d: { sub: 16, fwd: 14, appr: 9 } },
-  { id: "UN2026110001", own: true, kind: "student", stage: "approved", startIn: -50, len: 45, f: unC(0, { mode: "Online", coordinator: "Mr. Rohan Mehta", perDay: "2", fee: "3999", area: "Urban" }), d: { sub: 62, fwd: 60, appr: 55 } },
-  { id: "UN2026110014", own: true, kind: "student", stage: "approved", startIn: -30, len: 25, f: unC(5, { mode: "Online", coordinator: "Dr. A. K. Sharma", perDay: "1.5", fee: "2500", area: "Urban" }), d: { sub: 36, fwd: 33, appr: 26 } },
-  { id: "UN2026110015", own: true, kind: "student", stage: "paid", startIn: -90, len: 30, f: unC(8, { mode: "Online", coordinator: "Ms. Ananya Iyer", perDay: "1", fee: "2999", area: "Urban" }), d: { sub: 100, fwd: 98, appr: 94, claim: 50, cert: 48, cfwd: 47, paid: 40 } },
+  { id: "UN2026110002", own: true, kind: "student", stage: "submitted", startIn: 12, len: 28, f: unC(2, { mode: "Online", coordinator: "Ms. Neha Kapoor", perDay: "2 hours", fee: "4500", area: "Urban" }), d: { sub: 3 } },
+  { id: "UN2026110013", own: true, kind: "student", stage: "approved", startIn: -6, len: 40, f: unC(7, { mode: "Online", coordinator: "Prof. B. Ravindran", perDay: "1 hour", fee: "1000", area: "Urban" }), d: { sub: 16, fwd: 14, appr: 9 } },
+  { id: "UN2026110001", own: true, kind: "student", stage: "approved", startIn: -50, len: 45, f: unC(0, { mode: "Online", coordinator: "Mr. Rohan Mehta", perDay: "2 hours", fee: "3999", area: "Urban" }), d: { sub: 62, fwd: 60, appr: 55 } },
+  { id: "UN2026110014", own: true, kind: "student", stage: "approved", startIn: -30, len: 25, f: unC(5, { mode: "Online", coordinator: "Dr. A. K. Sharma", perDay: "1.5 hours", fee: "2500", area: "Urban" }), d: { sub: 36, fwd: 33, appr: 26 } },
+  { id: "UN2026110015", own: true, kind: "student", stage: "paid", startIn: -90, len: 30, f: unC(8, { mode: "Online", coordinator: "Ms. Ananya Iyer", perDay: "1 hour", fee: "2999", area: "Urban" }), d: { sub: 100, fwd: 98, appr: 94, claim: 50, cert: 48, cfwd: 47, paid: 40 } },
   // other applicants – Institution and KCG lists
-  { id: "UN2026110003", kind: "student", stage: "submitted", startIn: 9, len: 42, f: Object.assign(UN_ST("Priya Mehta", "Female", "priya.mehta@vgec.ac.in", "9824012345", VER_COLLEGES[1], "BE/B-Tech · Information Technology", "Sem-6", "Urban"), unC(5, { mode: "Online", coordinator: "Dr. A. K. Sharma", perDay: "1.5", fee: "2500" })), d: { sub: 2 } },
-  { id: "UN2026110004", kind: "staff", stage: "submitted", startIn: 20, len: 35, f: Object.assign(UN_SF("Faculty", "Dr. Kiran Shah", "Female", "kiran.shah@gecg28.ac.in", "9825098250", VER_COLLEGES[2], "Assistant Professor", "Computer Engineering", "GECG-1043"), unC(8, { mode: "Online", coordinator: "Prof. Mira Rao", perDay: "1", fee: "6999" })), d: { sub: 4 } },
-  { id: "UN2026110005", kind: "staff", stage: "forwarded", startIn: 6, len: 5, f: Object.assign(UN_SF("Officer", "Nirav Desai", "Male", "nirav.desai@kcg.gov.in", "9909012345", "Knowledge Consortium of Gujarat (KCG)", "Data Officer", "Monitoring Cell", ""), unC(9, { mode: "Offline", coordinator: "Mr. Sameer Joshi", perDay: "6", fee: "12000" })), d: { sub: 9, fwd: 6 } },
-  { id: "UN2026110007", kind: "staff", stage: "forwarded", startIn: 15, len: 84, f: Object.assign(UN_SF("Faculty", "Prof. Mehul Trivedi", "Male", "mehul.trivedi@vgec.ac.in", "9879012345", VER_COLLEGES[1], "Associate Professor", "Information Technology", "VGEC-0877"), unC(7, { mode: "Online", coordinator: "Prof. B. Ravindran", perDay: "1", fee: "1000" })), d: { sub: 7, fwd: 3 } },
-  { id: "UN2026110018", kind: "student", stage: "forwarded", startIn: 8, len: 30, f: Object.assign(UN_ST("Nisha Parmar", "Female", "nisha.parmar@gecg28.ac.in", "9825044455", VER_COLLEGES[2], "BE/B-Tech · Civil Engineering", "Sem-5", "Urban"), unC(3, { mode: "Online", coordinator: "Ms. Ananya Iyer", perDay: "2", fee: "3500" })), d: { sub: 6, fwd: 2 } },
-  { id: "UN2026110019", kind: "student", stage: "forwarded", startIn: 14, len: 40, f: Object.assign(UN_ST("Harsh Vyas", "Male", "harsh.vyas@vgec.ac.in", "9825066677", VER_COLLEGES[1], "BE/B-Tech · Computer Engineering", "Sem-7", "Rural"), unC(0, { mode: "Online", coordinator: "Mr. Rohan Mehta", perDay: "2", fee: "3999" })), d: { sub: 5, fwd: 1 } },
-  { id: "UN2026110006", kind: "student", stage: "approved", startIn: 4, len: 30, f: Object.assign(UN_ST("Hetal Joshi", "Female", "hetal.joshi@ldce.ac.in", "9825011122", VER_COLLEGES[0], "BE/B-Tech · Information Technology", "Sem-7", "Urban"), unC(10, { mode: "Online", coordinator: "Mr. Paul Martin", perDay: "2", fee: "5499" })), d: { sub: 12, fwd: 10, appr: 5 } },
-  { id: "UN2026110008", kind: "student", stage: "claim", startIn: -45, len: 30, f: Object.assign(UN_ST("Sneha Rana", "Female", "sneha.rana@gecg28.ac.in", "9998012345", VER_COLLEGES[2], "BE/B-Tech · Computer Engineering", "Sem-7", "Rural"), unC(3, { mode: "Online", coordinator: "Ms. Ananya Iyer", perDay: "2", fee: "3500" })), d: { sub: 58, fwd: 55, appr: 50, claim: 4 } },
-  { id: "UN2026110009", kind: "staff", stage: "claim", startIn: -60, len: 40, f: Object.assign(UN_SF("Employee", "Kunal Shah", "Male", "kunal.shah@che.gujarat.gov.in", "9427012345", "Commissionerate of Higher Education (CHE)", "Section Officer", "Scholarship Branch", "CHE-2210"), unC(6, { mode: "Online", coordinator: "Mr. Arjun Nair", perDay: "1", fee: "4200" })), d: { sub: 72, fwd: 70, appr: 64, claim: 6, cert: 2 } },
-  { id: "UN2026110016", kind: "student", stage: "claim", startIn: -40, len: 28, f: Object.assign(UN_ST("Rahul Patel", "Male", "rahul.patel@ldce.ac.in", "9825033344", VER_COLLEGES[0], "BE/B-Tech · Computer Engineering", "Sem-7", "Urban"), unC(1, { mode: "Online", coordinator: "Dr. P. K. Singh", perDay: "1.5", fee: "2999" })), d: { sub: 50, fwd: 48, appr: 44, claim: 5, cert: 1 } },
-  { id: "UN2026110010", kind: "student", stage: "claimfwd", startIn: -70, len: 42, f: Object.assign(UN_ST("Jay Thakkar", "Male", "jay.thakkar@gecg28.ac.in", "9825055566", VER_COLLEGES[2], "BE/B-Tech · Electrical Engineering", "Sem-7", "Rural"), unC(4, { mode: "Online", coordinator: "Mr. Vikram Das", perDay: "1", fee: "4200" })), d: { sub: 80, fwd: 78, appr: 74, claim: 12, cert: 9, cfwd: 8 } },
-  { id: "UN2026110011", kind: "staff", stage: "claimfwd", startIn: -65, len: 30, f: Object.assign(UN_SF("Faculty", "Dr. Meera Solanki", "Female", "meera.solanki@gujaratuniversity.ac.in", "9427098765", "Gujarat University, Ahmedabad", "Professor", "Statistics", "GU-0451"), unC(9, { mode: "Offline", coordinator: "Mr. Sameer Joshi", perDay: "4", fee: "9500" })), d: { sub: 76, fwd: 73, appr: 70, claim: 10, cert: 7, cfwd: 5 } },
-  { id: "UN2026110017", kind: "student", stage: "paid", startIn: -110, len: 42, f: Object.assign(UN_ST("Foram Desai", "Female", "foram.desai@vgec.ac.in", "9825077788", VER_COLLEGES[1], "BE/B-Tech · Computer Engineering", "Sem-8", "Urban"), unC(2, { mode: "Online", coordinator: "Ms. Neha Kapoor", perDay: "2", fee: "4500" })), d: { sub: 125, fwd: 122, appr: 118, claim: 60, cert: 57, cfwd: 56, paid: 50 } }
+  { id: "UN2026110003", kind: "student", stage: "submitted", startIn: 9, len: 42, f: Object.assign(UN_ST("Priya Mehta", "Female", "priya.mehta@vgec.ac.in", "9824012345", VER_COLLEGES[1], "BE/B-Tech · Information Technology", "Sem-6", "Urban"), unC(5, { mode: "Online", coordinator: "Dr. A. K. Sharma", perDay: "1.5 hours", fee: "2500" })), d: { sub: 2 } },
+  { id: "UN2026110004", kind: "staff", stage: "submitted", startIn: 20, len: 35, f: Object.assign(UN_SF("Faculty", "Dr. Kiran Shah", "Female", "kiran.shah@gecg28.ac.in", "9825098250", VER_COLLEGES[2], "Assistant Professor", "Computer Engineering", "GECG-1043"), unC(8, { mode: "Online", coordinator: "Prof. Mira Rao", perDay: "1 hour", fee: "6999" })), d: { sub: 4 } },
+  { id: "UN2026110005", kind: "staff", stage: "forwarded", startIn: 6, len: 5, f: Object.assign(UN_SF("Officer", "Nirav Desai", "Male", "nirav.desai@kcg.gov.in", "9909012345", "Knowledge Consortium of Gujarat (KCG)", "Data Officer", "Monitoring Cell", ""), unC(9, { mode: "Offline", coordinator: "Mr. Sameer Joshi", perDay: "6 hours", fee: "12000" })), d: { sub: 9, fwd: 6 } },
+  { id: "UN2026110007", kind: "staff", stage: "forwarded", startIn: 15, len: 84, f: Object.assign(UN_SF("Faculty", "Prof. Mehul Trivedi", "Male", "mehul.trivedi@vgec.ac.in", "9879012345", VER_COLLEGES[1], "Associate Professor", "Information Technology", "VGEC-0877"), unC(7, { mode: "Online", coordinator: "Prof. B. Ravindran", perDay: "1 hour", fee: "1000" })), d: { sub: 7, fwd: 3 } },
+  { id: "UN2026110018", kind: "student", stage: "forwarded", startIn: 8, len: 30, f: Object.assign(UN_ST("Nisha Parmar", "Female", "nisha.parmar@gecg28.ac.in", "9825044455", VER_COLLEGES[2], "BE/B-Tech · Civil Engineering", "Sem-5", "Urban"), unC(3, { mode: "Online", coordinator: "Ms. Ananya Iyer", perDay: "2 hours", fee: "3500" })), d: { sub: 6, fwd: 2 } },
+  { id: "UN2026110019", kind: "student", stage: "forwarded", startIn: 14, len: 40, f: Object.assign(UN_ST("Harsh Vyas", "Male", "harsh.vyas@vgec.ac.in", "9825066677", VER_COLLEGES[1], "BE/B-Tech · Computer Engineering", "Sem-7", "Rural"), unC(0, { mode: "Online", coordinator: "Mr. Rohan Mehta", perDay: "2 hours", fee: "3999" })), d: { sub: 5, fwd: 1 } },
+  { id: "UN2026110006", kind: "student", stage: "approved", startIn: 4, len: 30, f: Object.assign(UN_ST("Hetal Joshi", "Female", "hetal.joshi@ldce.ac.in", "9825011122", VER_COLLEGES[0], "BE/B-Tech · Information Technology", "Sem-7", "Urban"), unC(10, { mode: "Online", coordinator: "Mr. Paul Martin", perDay: "2 hours", fee: "5499" })), d: { sub: 12, fwd: 10, appr: 5 } },
+  { id: "UN2026110008", kind: "student", stage: "claim", startIn: -45, len: 30, f: Object.assign(UN_ST("Sneha Rana", "Female", "sneha.rana@gecg28.ac.in", "9998012345", VER_COLLEGES[2], "BE/B-Tech · Computer Engineering", "Sem-7", "Rural"), unC(3, { mode: "Online", coordinator: "Ms. Ananya Iyer", perDay: "2 hours", fee: "3500" })), d: { sub: 58, fwd: 55, appr: 50, claim: 4 } },
+  { id: "UN2026110009", kind: "staff", stage: "claim", startIn: -60, len: 40, f: Object.assign(UN_SF("Employee", "Kunal Shah", "Male", "kunal.shah@che.gujarat.gov.in", "9427012345", "Commissionerate of Higher Education (CHE)", "Section Officer", "Scholarship Branch", "CHE-2210"), unC(6, { mode: "Online", coordinator: "Mr. Arjun Nair", perDay: "1 hour", fee: "4200" })), d: { sub: 72, fwd: 70, appr: 64, claim: 6, cert: 2 } },
+  { id: "UN2026110016", kind: "student", stage: "claim", startIn: -40, len: 28, f: Object.assign(UN_ST("Rahul Patel", "Male", "rahul.patel@ldce.ac.in", "9825033344", VER_COLLEGES[0], "BE/B-Tech · Computer Engineering", "Sem-7", "Urban"), unC(1, { mode: "Online", coordinator: "Dr. P. K. Singh", perDay: "1.5 hours", fee: "2999" })), d: { sub: 50, fwd: 48, appr: 44, claim: 5, cert: 1 } },
+  { id: "UN2026110010", kind: "student", stage: "claimfwd", startIn: -70, len: 42, f: Object.assign(UN_ST("Jay Thakkar", "Male", "jay.thakkar@gecg28.ac.in", "9825055566", VER_COLLEGES[2], "BE/B-Tech · Electrical Engineering", "Sem-7", "Rural"), unC(4, { mode: "Online", coordinator: "Mr. Vikram Das", perDay: "1 hour", fee: "4200" })), d: { sub: 80, fwd: 78, appr: 74, claim: 12, cert: 9, cfwd: 8 } },
+  { id: "UN2026110011", kind: "staff", stage: "claimfwd", startIn: -65, len: 30, f: Object.assign(UN_SF("Faculty", "Dr. Meera Solanki", "Female", "meera.solanki@gujaratuniversity.ac.in", "9427098765", "Gujarat University, Ahmedabad", "Professor", "Statistics", "GU-0451"), unC(9, { mode: "Offline", coordinator: "Mr. Sameer Joshi", perDay: "4 hours", fee: "9500" })), d: { sub: 76, fwd: 73, appr: 70, claim: 10, cert: 7, cfwd: 5 } },
+  { id: "UN2026110017", kind: "student", stage: "paid", startIn: -110, len: 42, f: Object.assign(UN_ST("Foram Desai", "Female", "foram.desai@vgec.ac.in", "9825077788", VER_COLLEGES[1], "BE/B-Tech · Computer Engineering", "Sem-8", "Urban"), unC(2, { mode: "Online", coordinator: "Ms. Neha Kapoor", perDay: "2 hours", fee: "4500" })), d: { sub: 125, fwd: 122, appr: 118, claim: 60, cert: 57, cfwd: 56, paid: 50 } }
 ].forEach(unSeed);
 const UN = { draftId: null, kind: "student", step: 0, maxStep: 0, f: null, rid: null, cmpId: null, cmp: null, tab: { principal: "app", kcg: "app" }, act: null, sel: new Set(), flt: {} };
 
 /* ---------- applicant: landing note + My Applications ---------- */
-function unNoteRender() {
-  const mine = UN_APPS.filter(r => r.own), ready = mine.filter(r => r.stage === "approved" && unEnded(r)).length;
-  $("#unMyNote").innerHTML = mine.length ? `<section class="card ksy-mynote">${iconSvg("info", "o", 16)}<span>You have <b>${mine.length}</b> Unnati Yojana application${mine.length === 1 ? "" : "s"}${ready ? ` – <b>${ready}</b> ready for reimbursement` : ""}. Track them in My Applications.</span><a class="ui-btn ui-btn-outline ui-btn-sm" href="#unnati-my">My Applications${iconSvg("arrow-right", "l", 14)}</a></section>` : "";
+const unEligMsg = () => "You are not eligible for UNNATI. Reason: your college type is " + (unBlank("student").collegeType || "not available") + ".";
+function unNoteRender() {                                   // UNN-06: when the page opens the college of the student is checked
+  const ok = unCollegeOk(unBlank("student").collegeType);
+  unEligRender(ok ? "" : unEligMsg());
+  $("#unApply").disabled = !ok;
+  $("#unMyNote").innerHTML = "";
 }
 function unMyRender() {
   const list = UN_APPS.filter(r => r.own).sort((a, b) => b.date - a.date);
@@ -12150,16 +12174,15 @@ function unMyRender() {
       : `<a class="ui-act ui-act-view" href="#un-review" data-un-view="${r.id}" title="View application" aria-label="View application ${r.id}">${iconSvg("view", "f", 18)}</a>`;
     const rb = r.stage !== "approved" ? "" : unEnded(r)
       ? `<button class="ui-btn ui-btn-primary ui-btn-sm" type="button" data-un-cmp="${r.id}">Reimbursement</button>`
-      : `<button class="ui-btn ui-btn-primary ui-btn-sm" type="button" disabled title="Available after the Course End Date (${esc(r.f.end)})">Reimbursement</button>`;
-    const type = r.kind === "student" ? "Student" : r.f.type || "–";
-    return `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td><b>${esc(r.f.course || "Course not selected yet")}</b><span class="un-sub">${esc(r.f.category || "–")}</span></td><td>${esc(type)}</td>
+      : `<button class="ui-btn ui-btn-primary ui-btn-sm" type="button" disabled title="Available from ${esc(r.f.end)}">Reimbursement</button>`;
+    return `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td><b>${esc(r.f.course || "Course not selected yet")}</b></td><td>${esc(r.f.provider || "–")}</td>
       <td>${r.f.start ? esc(r.f.start) + " – " + esc(r.f.end) : "–"}</td><td>${r.sub ? fmt(r.sub) : "–"}</td><td>${unBadge(r)}</td><td><div class="un-acts-cell"><div class="ui-acts">${acts}</div>${rb}</div></td></tr>`;
-  }).join("") || `<tr class="ver-empty"><td colspan="7">You have not applied for Unnati Yojana yet. Click New Application to apply for a course.</td></tr>`;
+  }).join("") || `<tr class="ver-empty"><td colspan="7">You have not applied yet.</td></tr>`;
 }
 $("#view-unnati").addEventListener("click", e => {
   const b = e.target.closest("[data-un-new]"); if (!b) return;
   if (b.dataset.unNew === "student") {
-    if (!unCollegeOk(unBlank("student").collegeType)) { unEligRender(UN_ELIG_MSG); return; }   // the form does not open
+    if (!unCollegeOk(unBlank("student").collegeType)) { unEligRender(unEligMsg()); return; }   // the form does not open
     unEligRender("");
   }
   UN.kind = b.dataset.unNew; UN.draftId = null; UN.f = unBlank(UN.kind); UN.step = 0; UN.maxStep = 0; location.hash = "unnati-form";
@@ -12204,7 +12227,7 @@ function unAcadRows(r) {
 }
 function unCourseRows(r) {
   const f = r.f, n = unDays(f.start, f.end);
-  return [["Name Of Course", f.course], ["Training Provider / Platform", f.provider], ["Course Category", f.category], ["Course Mode", f.mode], ["Course Coordinator", f.coordinator], ["Course Start Date", f.start], ["Course End Date", f.end], ["Course Total Duration", n ? n + " days" : "–"], ["Course Per Day Duration", f.perDay ? f.perDay + " hours" : "–"], ["Course Examination Fees", f.fee ? unRs(f.fee) : "–"]];
+  return [["Name Of Course", f.course], ["Training Provider / Platform", f.provider], ["Course Category", f.category], ["Course Mode", f.mode], ["Course Coordinator", f.coordinator], ["Course Start Date", f.start], ["Course End Date", f.end], ["Course Total Duration", n ? n + " days" : "–"], ["Course Per Day Duration", f.perDay || "–"], ["Course Examination Fees", f.fee ? unRs(f.fee) : "–"]];
 }
 function unStepHtml() {
   const f = UN.f, k = unKey(), st = UN.kind === "student";
@@ -12226,7 +12249,7 @@ function unStepHtml() {
       <div class="sf-full un-row3"><div class="ui-field"><label class="ui-label" for="un-start">Course Start Date${unReq}</label><input class="ui-input${sErr ? " is-error" : ""}" type="date" id="un-start" data-un-date="start" value="${cjpDmyToIso(f.start)}">${help(sErr)}</div>
       <div class="ui-field"><label class="ui-label" for="un-end">Course End Date${unReq}</label><input class="ui-input${eErr ? " is-error" : ""}" type="date" id="un-end" data-un-date="end" value="${cjpDmyToIso(f.end)}">${help(eErr)}</div>
       <div class="ui-field"><span class="ui-label">Course Total Duration<span class="sf-src">${iconSvg("lock", "o", 12)}Calculated</span></span><input class="ui-input" readonly id="unDur" value="${n ? n + " days" : "Calculated from the dates"}"></div></div>
-      <div class="sf-full un-row2">${unInp("perDay", "Course Per Day Duration (hours)", 'inputmode="decimal" maxlength="5" placeholder="Up to 24 (e.g. 2)"')}${unInp("fee", "Course Examination Fees (₹)", 'inputmode="numeric" placeholder="(e.g. 4500)"')}</div>
+      <div class="sf-full un-row2">${unInp("perDay", "Course Per Day Duration", 'maxlength="50" placeholder="(e.g. 2 hours)"')}${unInp("fee", "Course Examination Fees (₹)", 'inputmode="numeric" placeholder="(e.g. 4500)"')}</div>
       <div class="sf-note sf-full">${iconSvg("info", "o", 16)}<span>The Course Examination Fees is the amount paid back to you by DBT after the course is completed and the claim is approved.</span></div>`);
   }
   if (k === "aad") return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Aadhaar Verification</h5><p>Your application is submitted with this verified Aadhaar. The amount is paid by DBT to the bank account linked with it – bank details are not asked.</p></div><div class="sf-grid">
@@ -12264,7 +12287,7 @@ function unPendingOf(key) {
     const s = cjpDate(f.start), e = cjpDate(f.end);
     if (!s) out.push("Course Start Date"); else if (s < UN_TODAY) out.push("Course Start Date (today or a later date)");
     if (!e) out.push("Course End Date"); else if (s && e <= s) out.push("Course End Date (after the start date)");
-    if (!(+f.perDay > 0 && +f.perDay <= 24)) out.push("Course Per Day Duration"); if (!(+f.fee > 0)) out.push("Course Examination Fees"); need("category", "Course Category");
+    if (!String(f.perDay || "").trim()) out.push("Course Per Day Duration"); if (!(+f.fee > 0)) out.push("Course Examination Fees"); need("category", "Course Category");
   }
   if (key === "aad") { if (!f.aadConsent) out.push("Consent for Aadhaar use"); if (!f.aadOk) out.push("Aadhaar verification via DigiLocker"); }
   if (key === "docs") { if (st && !f.photo) out.push("Colour Photograph"); if (!f.catalog) out.push("Catalog Of Course"); }
@@ -12303,7 +12326,7 @@ $("#unBody").addEventListener("input", e => {
   const t = e.target, k = t.dataset.un, d = t.dataset.unDate;
   if (t.id === "unAadhaar") { const v = t.value.replace(/\D/g, ""); if (v !== t.value) t.value = v; UN.f.aadhaar = v; const h = t.closest(".ui-field").querySelector(".ui-help"); if (h) h.hidden = true; return; }
   if (k && t.type !== "radio") {
-    let v = t.value; if (k === "mobile" || k === "fee") { v = v.replace(/\D/g, ""); if (v !== t.value) t.value = v; } if (k === "perDay") { v = v.replace(/[^\d.]/g, ""); if (+v > 24) { v = UN.f.perDay || ""; t.value = v; return cjpErr(t.closest(".ui-field"), "Course Per Day Duration can be up to 24 hours."); } cjpErr(t.closest(".ui-field"), ""); if (v !== t.value) t.value = v; }
+    let v = t.value; if (k === "mobile" || k === "fee") { v = v.replace(/\D/g, ""); if (v !== t.value) t.value = v; }
     UN.f[k] = v; unSync();
   }
   if (d) { UN.f[d] = cjpIsoToDmy(t.value); const y = scrollY; unRender(); scrollTo(0, y); const el = $("#un-" + d); if (el) el.focus(); }
@@ -12426,22 +12449,32 @@ $("#ucBody").addEventListener("change", e => {
 /* ---------- Institution / KCG lists (statistics cards + DS Advanced Filter + table) ---------- */
 const unCatList = () => [...new Set(UN_APPS.map(r => (r.f.category || "").trim()).filter(Boolean))].sort();   // Course Category is typed now (28/11)
 const UN_LISTS = {
-  "principal-app": { rows: () => unStu().filter(r => r.stage === "submitted"), empty: "No applications to forward.", get fields() { return [["prog", "Program", unProgList()], ["branch", "Branch", unBranchList()], ["sem", "Semester", unSemList()]]; } },
-  "principal-claim": { rows: () => unStu().filter(r => r.stage === "claim"), empty: "No claims to certify.", get fields() { return [["prog", "Program", unProgList()], ["branch", "Branch", unBranchList()], ["sem", "Semester", unSemList()], ["certified", "Certified", ["Yes", "No"]]]; } },
-  "kcg-app": { rows: () => unStu().filter(r => r.stage === "forwarded"), empty: "No applications to approve.", get fields() { return [["prog", "Program", unProgList()], ["branch", "Branch", unBranchList()], ["sem", "Semester", unSemList()], ["inst", "Institution", UN_INSTITUTIONS]]; } },
-  "kcg-claim": { rows: () => unStu().filter(r => r.stage === "claimfwd"), empty: "No claims to approve.", get fields() { return [["prog", "Program", unProgList()], ["branch", "Branch", unBranchList()], ["sem", "Semester", unSemList()], ["inst", "Institution", UN_INSTITUTIONS]]; } }
+  /* UNN-02 (Principal / Registrar) – every application of the college: statuses Submitted / Forwarded / Approved; claims: Claim Submitted / Claim Forwarded / Claim Approved */
+  "principal-app": { rows: () => unStu().filter(r => r.stage !== "draft"), empty: "No applications found.", get fields() { return [["prog", "Program", unProgList()], ["branch", "Branch", unBranchList()], ["sem", "Semester", unSemList()], ["status", "Status", ["Submitted", "Forwarded", "Approved"]]]; } },
+  "principal-claim": { rows: () => unStu().filter(r => ["claim", "claimfwd", "paid"].includes(r.stage)), empty: "No claims found.", get fields() { return [["prog", "Program", unProgList()], ["branch", "Branch", unBranchList()], ["sem", "Semester", unSemList()], ["status", "Status", ["Claim Submitted", "Claim Forwarded", "Claim Approved"]]]; } },
+  /* UNN-03 (KCG): College / University, Status, Search */
+  "kcg-app": { rows: () => unStu().filter(r => unAt(r, "forwarded")), empty: "No applications found.", get fields() { return [["inst", "College / University", UN_INSTITUTIONS], ["status", "Status", ["Under Review", "Approved"]]]; } },
+  "kcg-claim": { rows: () => unStu().filter(r => ["claimfwd", "paid"].includes(r.stage)), empty: "No claims found.", get fields() { return [["inst", "College / University", UN_INSTITUTIONS], ["status", "Status", ["Claim Under Review", "Claim Approved"]]]; } }
 };
+/* the status shown in a list depends on who looks: Principal / Registrar "Forwarded", KCG and the student "Under Review" */
+const unListStatus = (r, key) => {
+  const s = r.stage;
+  if (key === "principal-app") return s === "submitted" ? "Submitted" : s === "forwarded" ? "Forwarded" : "Approved";
+  if (key === "principal-claim") return s === "claim" ? "Claim Submitted" : s === "claimfwd" ? "Claim Forwarded" : "Claim Approved";
+  if (key === "kcg-app") return s === "forwarded" ? "Under Review" : "Approved";
+  return s === "claimfwd" ? "Claim Under Review" : "Claim Approved";
+};
+const unListBadge = (r, key) => { const l = unListStatus(r, key); return `<span class="ui-badge ui-badge-${/Approved$/.test(l) ? "approved" : /Under Review|Forwarded$/.test(l) ? "shortlisted" : "review"}">${esc(l)}</span>`; };
 const unType = r => r.kind === "student" ? "Student" : r.f.type;
 const unFltOf = key => UN.flt[key] || (UN.flt[key] = { search: "" });
-function unMatch(r, v) {
+function unMatch(r, v, key) {
   const q = (v.search || "").trim().toLowerCase();
   if (q && !(r.id.toLowerCase().includes(q) || (r.f.name || "").toLowerCase().includes(q) || String(r.f.enrol || "").includes(q))) return false;
   if (v.prog && v.prog !== "All" && unProg(r) !== v.prog) return false;
   if (v.branch && v.branch !== "All" && unBranch(r) !== v.branch) return false;
   if (v.sem && v.sem !== "All" && r.f.semester !== v.sem) return false;
-  if (v.cat && v.cat !== "All" && r.f.category !== v.cat) return false;
   if (v.inst && v.inst !== "All" && unInst(r) !== v.inst) return false;
-  if (v.certified && v.certified !== "All" && (v.certified === "Yes") !== !!r.cert) return false;
+  if (v.status && v.status !== "All" && unListStatus(r, key) !== v.status) return false;
   return true;
 }
 function unFltHtml(key, wrap) {
@@ -12472,7 +12505,7 @@ function unFltChips(key, box) {
   const cnt = box.querySelector("[data-unf-cnt]"); cnt.hidden = !keys.length; cnt.textContent = keys.length;
 }
 function unFltPreview(key, box) {
-  const n = UN_LISTS[key].rows().filter(r => unMatch(r, unFltRead(box))).length;
+  const n = UN_LISTS[key].rows().filter(r => unMatch(r, unFltRead(box), key)).length;
   box.querySelector("[data-unf-preview]").innerHTML = `<b>${n}</b> ${key.endsWith("claim") ? "claim" : "application"}${n === 1 ? " matches" : "s match"} these filters`;
 }
 function unFltMount(key, wrap, render) {
@@ -12505,56 +12538,41 @@ const unWho = r => `<b>${esc(r.f.name)}</b>`;
 function unInstRender() {
   const key = unTabs("#unInstTabs", "principal"), claims = key.endsWith("claim"), all = unStu().filter(r => r.stage !== "draft");
   $("#unInstStats").innerHTML = claims
-    ? verStat(all.filter(r => unAt(r, "claim")).length, "Total Claims", "document:f", "primary") + verStat(all.filter(r => r.stage === "claim" && !r.cert).length, "To Certify", "view:f", "info")
-      + verStat(all.filter(r => r.stage === "claim" && r.cert).length, "Certified (not forwarded yet)", "check:l", "warning") + verStat(all.filter(r => unAt(r, "claimfwd")).length, "Forwarded", "arrow-right:l", "success")
+    ? verStat(all.filter(r => ["claim", "claimfwd", "paid"].includes(r.stage)).length, "Total Claims", "document:f", "primary") + verStat(all.filter(r => r.stage === "claim").length, "To Forward", "view:f", "info") + verStat(all.filter(r => unAt(r, "claimfwd")).length, "Forwarded", "arrow-right:l", "success")
     : verStat(all.length, "Total Applications", "document:f", "primary") + verStat(all.filter(r => r.stage === "submitted").length, "To Forward", "view:f", "info") + verStat(all.filter(r => unAt(r, "forwarded")).length, "Forwarded", "arrow-right:l", "success");
   unFltMount(key, "#unInstFlt", unInstRender);
-  const v = unFltOf(key), list = UN_LISTS[key].rows().filter(r => unMatch(r, v)).sort((a, b) => claims ? b.claim.d - a.claim.d : b.sub - a.sub);
-  [...UN.sel].forEach(id => { const r = list.find(x => x.id === id); if (!r || !r.cert) UN.sel.delete(id); });
-  $("#unInstBulk").hidden = !claims;
+  const v = unFltOf(key), list = UN_LISTS[key].rows().filter(r => unMatch(r, v, key)).sort((a, b) => claims ? b.claim.d - a.claim.d : b.sub - a.sub);
   $("#unInstCount").innerHTML = `<b>${list.length}</b> ${claims ? "claim" : "application"}${list.length === 1 ? "" : "s"}`;
-  const certable = list.filter(r => r.cert);
+  const stu = r => `<td>${esc(unProg(r))}</td><td>${esc(unBranch(r))}</td><td>${esc(r.f.semester || "–")}</td><td>${esc(r.f.enrol || "–")}</td>`;
   $("#unInstHead").innerHTML = claims
-    ? `<tr><th style="width:44px"><input type="checkbox" class="ui-cb" id="unInstAll" aria-label="Select all certified claims" ${certable.length ? "" : "disabled"} ${certable.length && certable.every(r => UN.sel.has(r.id)) ? "checked" : ""}></th><th>Application ID</th><th>Student Name</th><th>Enrollment Number</th><th>Program</th><th>Branch</th><th>Semester</th><th>Course Name</th><th>Course Dates</th><th>Claim Submitted On</th><th>Certified</th><th>Status</th><th>Action</th></tr>`
-    : `<tr><th>Application ID</th><th>Student Name</th><th>Enrollment Number</th><th>Program</th><th>Branch</th><th>Semester</th><th>Course Name</th><th>Course Category</th><th>Applied On</th><th>Status</th><th>Action</th></tr>`;
+    ? `<tr><th>Application ID</th><th>Student Name</th><th>Program</th><th>Branch</th><th>Semester</th><th>Enrollment Number</th><th>Course Name</th><th>Course End Date</th><th>Claim Submitted On</th><th>Status</th><th>Action</th></tr>`
+    : `<tr><th>Application ID</th><th>Student Name</th><th>Program</th><th>Branch</th><th>Semester</th><th>Enrollment Number</th><th>Course Name</th><th>Training Provider / Platform</th><th>Course Start Date – End Date</th><th>Applied On</th><th>Status</th><th>Action</th></tr>`;
   $("#unInstBody").innerHTML = list.map(r => claims
-    ? `<tr><td><input type="checkbox" class="ui-cb" data-un-sel="${r.id}" aria-label="Select ${r.id}" ${r.cert ? "" : 'disabled title="Certify the claim first"'} ${UN.sel.has(r.id) ? "checked" : ""}></td><td><span class="ma-id">${esc(r.id)}</span></td><td>${unWho(r)}</td><td>${esc(r.f.enrol || "–")}</td><td>${esc(unProg(r))}</td><td>${esc(unBranch(r))}</td><td>${esc(r.f.semester || "–")}</td><td>${esc(r.f.course)}</td><td>${esc(r.f.start)} – ${esc(r.f.end)}</td><td>${fmt(r.claim.d)}</td><td><span class="ui-badge ui-badge-${r.cert ? "approved" : "neutral"}">${r.cert ? "Yes" : "No"}</span></td><td>${unBadge(r)}</td><td>${unView(r)}</td></tr>`
-    : `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td>${unWho(r)}</td><td>${esc(r.f.enrol || "–")}</td><td>${esc(unProg(r))}</td><td>${esc(unBranch(r))}</td><td>${esc(r.f.semester || "–")}</td><td>${esc(r.f.course)}</td><td>${esc(r.f.category)}</td><td>${fmt(r.sub)}</td><td>${unBadge(r)}</td><td>${unView(r)}</td></tr>`).join("")
-    || `<tr class="ver-empty"><td colspan="${claims ? 13 : 11}">${esc(UN_LISTS[key].rows().length ? (claims ? "No claims found." : "No applications found.") : UN_LISTS[key].empty)}</td></tr>`;
-  unInstBulkSync();
+    ? `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td>${unWho(r)}</td>${stu(r)}<td>${esc(r.f.course)}</td><td>${esc(r.f.end)}</td><td>${fmt(r.claim.d)}</td><td>${unListBadge(r, key)}</td><td>${unView(r)}</td></tr>`
+    : `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td>${unWho(r)}</td>${stu(r)}<td>${esc(r.f.course)}</td><td>${esc(r.f.provider || "–")}</td><td>${esc(r.f.start)} – ${esc(r.f.end)}</td><td>${fmt(r.sub)}</td><td>${unListBadge(r, key)}</td><td>${unView(r)}</td></tr>`).join("")
+    || `<tr class="ver-empty"><td colspan="${claims ? 11 : 12}">${esc(UN_LISTS[key].rows().length ? (claims ? "No claims found." : "No applications found.") : UN_LISTS[key].empty)}</td></tr>`;
 }
-function unInstBulkSync() {
-  const n = UN.sel.size;
-  $("#unInstBulkText").textContent = n ? `${n} certified claim${n === 1 ? "" : "s"} selected` : "No claims selected";
-  $("#unInstFwd").disabled = !n; $("#unInstFwd").innerHTML = `${iconSvg("arrow-right", "l", 16)}Forward Certified List to KCG (${n})`;
-}
-$("#unInstBody").addEventListener("change", e => { const c = e.target.closest("[data-un-sel]"); if (c) { c.checked ? UN.sel.add(c.dataset.unSel) : UN.sel.delete(c.dataset.unSel); unInstRender(); } });
-$("#unInstHead").addEventListener("change", e => {
-  if (e.target.id !== "unInstAll") return;
-  $$("#unInstBody [data-un-sel]:not(:disabled)").forEach(c => e.target.checked ? UN.sel.add(c.dataset.unSel) : UN.sel.delete(c.dataset.unSel)); unInstRender();
-});
-$("#unInstFwd").addEventListener("click", () => { if (UN.sel.size) unAsk("fwdlist", [...UN.sel]); });
 function unKcgRender() {
   const key = unTabs("#unKcgTabs", "kcg"), claims = key.endsWith("claim"), all = unStu().filter(r => unAt(r, claims ? "claimfwd" : "forwarded"));
   $("#unKcgStats").innerHTML = claims
-    ? verStat(all.length, "Total Claims", "document:f", "primary") + verStat(all.filter(r => r.stage === "claimfwd").length, "To Approve", "view:f", "info") + verStat(all.filter(r => r.stage === "paid").length, "Paid", "check:l", "success")
+    ? verStat(all.length, "Total Claims", "document:f", "primary") + verStat(all.filter(r => r.stage === "claimfwd").length, "To Approve", "view:f", "info") + verStat(all.filter(r => r.stage === "paid").length, "Approved", "check:l", "success")
     : verStat(all.length, "Total Applications", "document:f", "primary") + verStat(all.filter(r => r.stage === "forwarded").length, "To Approve", "view:f", "info") + verStat(all.filter(r => unAt(r, "approved")).length, "Approved", "check:l", "success");
   $("#unBudgetCard").hidden = !claims;
   if (claims) $("#unBudget").innerHTML = unBudgetHtml();
   unFltMount(key, "#unKcgFlt", unKcgRender);
-  const v = unFltOf(key), list = UN_LISTS[key].rows().filter(r => unMatch(r, v)).sort((a, b) => claims ? b.cfwd.d - a.cfwd.d : b.fwd.d - a.fwd.d);
+  const v = unFltOf(key), list = UN_LISTS[key].rows().filter(r => unMatch(r, v, key)).sort((a, b) => claims ? b.cfwd.d - a.cfwd.d : b.fwd.d - a.fwd.d);
   $("#unKcgCount").innerHTML = `<b>${list.length}</b> ${claims ? "claim" : "application"}${list.length === 1 ? "" : "s"}`;
   $("#unKcgHead").innerHTML = claims
-    ? `<tr><th>Application ID</th><th>Student Name</th><th>Enrollment Number</th><th>Program</th><th>Branch</th><th>Semester</th><th>Institution</th><th>Course Name</th><th>Course amount</th><th>Forwarded On</th><th>Status</th><th>Action</th></tr>`
-    : `<tr><th>Application ID</th><th>Student Name</th><th>Enrollment Number</th><th>Program</th><th>Branch</th><th>Semester</th><th>Institution</th><th>Course Name</th><th>Course Category</th><th>Course Dates</th><th>Course Examination Fees</th><th>Forwarded On</th><th>Status</th><th>Action</th></tr>`;
+    ? `<tr><th>Application ID</th><th>Student Name</th><th>Enrollment Number</th><th>College / University</th><th>Course Name</th><th>Course amount</th><th>Claim Forwarded On</th><th>Status</th><th>Action</th></tr>`
+    : `<tr><th>Application ID</th><th>Student Name</th><th>Enrollment Number</th><th>College / University</th><th>Course Name</th><th>Training Provider / Platform</th><th>Course Start Date – End Date</th><th>Course Examination Fees</th><th>Forwarded On</th><th>Status</th><th>Action</th></tr>`;
   $("#unKcgBody").innerHTML = list.map(r => claims
-    ? `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td>${unWho(r)}</td><td>${esc(r.f.enrol || "–")}</td><td>${esc(unProg(r))}</td><td>${esc(unBranch(r))}</td><td>${esc(r.f.semester || "–")}</td><td>${esc(unInst(r))}</td><td>${esc(r.f.course)}</td><td>${unRs(r.f.fee)}</td><td>${fmt(r.cfwd.d)}</td><td>${unBadge(r)}</td><td>${unView(r)}</td></tr>`
-    : `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td>${unWho(r)}</td><td>${esc(r.f.enrol || "–")}</td><td>${esc(unProg(r))}</td><td>${esc(unBranch(r))}</td><td>${esc(r.f.semester || "–")}</td><td>${esc(unInst(r))}</td><td>${esc(r.f.course)}</td><td>${esc(r.f.category)}</td><td>${esc(r.f.start)} – ${esc(r.f.end)}</td><td>${unRs(r.f.fee)}</td><td>${fmt(r.fwd.d)}</td><td>${unBadge(r)}</td><td>${unView(r)}</td></tr>`).join("")
-    || `<tr class="ver-empty"><td colspan="${claims ? 12 : 14}">${esc(UN_LISTS[key].rows().length ? (claims ? "No claims found." : "No applications found.") : UN_LISTS[key].empty)}</td></tr>`;
+    ? `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td>${unWho(r)}</td><td>${esc(r.f.enrol || "–")}</td><td>${esc(unInst(r))}</td><td>${esc(r.f.course)}</td><td>${unRs(r.f.fee)}</td><td>${fmt(r.cfwd.d)}</td><td>${unListBadge(r, key)}</td><td>${unView(r)}</td></tr>`
+    : `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td>${unWho(r)}</td><td>${esc(r.f.enrol || "–")}</td><td>${esc(unInst(r))}</td><td>${esc(r.f.course)}</td><td>${esc(r.f.provider || "–")}</td><td>${esc(r.f.start)} – ${esc(r.f.end)}</td><td>${unRs(r.f.fee)}</td><td>${fmt(r.fwd.d)}</td><td>${unListBadge(r, key)}</td><td>${unView(r)}</td></tr>`).join("")
+    || `<tr class="ver-empty"><td colspan="${claims ? 9 : 11}">${esc(UN_LISTS[key].rows().length ? (claims ? "No claims found." : "No applications found.") : UN_LISTS[key].empty)}</td></tr>`;
 }
 function unBudgetHtml() {
   const paid = UN_APPS.filter(r => r.stage === "paid").reduce((s, r) => s + (r.paid ? r.paid.amount : 0), 0);
-  return `<div><span>Total Budget</span><b>${unRs(UN_BUDGET)}</b></div><div><span>Amount Paid</span><b>${unRs(paid)}</b></div><div><span>Balance</span><b>${unRs(UN_BUDGET - paid)}</b></div>`;
+  return `<div><span>Total Budget</span><b>${unRs(UN_BUDGET)}</b></div><div><span>Approved Amount</span><b>${unRs(paid)}</b></div><div><span>Balance</span><b>${unRs(UN_BUDGET - paid)}</b></div>`;
 }
 $("#unInstTabs").addEventListener("click", e => { const b = e.target.closest("[data-un-tab]"); if (b) { UN.tab.principal = b.dataset.unTab; UN.sel.clear(); unInstRender(); } });
 $("#unKcgTabs").addEventListener("click", e => { const b = e.target.closest("[data-un-tab]"); if (b) { UN.tab.kcg = b.dataset.unTab; unKcgRender(); } });
@@ -12562,57 +12580,83 @@ $("#unKcgTabs").addEventListener("click", e => { const b = e.target.closest("[da
 
 /* ---------- one application (status, details, documents, action bar) ---------- */
 function unOpenReview(id) { UN.rid = id; location.hash === "#un-review" ? unReviewRender() : (location.hash = "un-review"); }
+const UN_SIGN = { sign: null, seal: null };   // Sign and Seal of the Principal / Registrar (UNN-02.1): uploaded once, prefilled for the next applications and claims
+const UN_SIGNERS = { Principal: "Dr. Hiren Patel", Registrar: "Dr. Nita Shah", "Competent Authority": "Shri A. B. Joshi" };
+const unDT = d => fmt(d) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 function unTracker(r) {
-  const T = ["Submitted", "Signed & Forwarded", "Approved by KCG", "Claim Submitted", "Claim Certified & Forwarded", "Paid"];
-  const cur = r.stage === "claim" && r.cert ? 4 : r.stage === "paid" ? 6 : UN_ORDER.indexOf(r.stage) + 1;
-  const msg = ({ submitted: () => `Waiting for the ${unSigner(unInst(r))} of ${unInst(r)} to sign and forward it to KCG.`, forwarded: () => "Signed and forwarded. Waiting for the approval of KCG.",
+  const inst = ROLE === "principal", T = ["Submitted", inst ? "Forwarded" : "Under Review", "Approved", "Claim Submitted", inst ? "Claim Forwarded" : "Claim Under Review", "Claim Approved"];
+  const cur = r.stage === "paid" ? 6 : UN_ORDER.indexOf(r.stage) + 1;
+  const msg = ({ submitted: () => `Waiting for the ${unSigner(unInst(r))} of ${unInst(r)} to check it and forward it to KCG.`, forwarded: () => "Forwarded to KCG. Waiting for the approval of the CEO, KCG.",
     approved: () => unEarly(r) ? `Approved on ${fmt(r.appr.d)}, but the course started on ${r.f.start} – before the approval, so no assistance is given.` : unEnded(r) ? "Approved. The course has ended – submit the reimbursement claim." : `Approved on ${fmt(r.appr.d)}. Complete the course; claim the reimbursement after ${r.f.end}.`,
-    claim: () => r.cert ? "Claim certified by the institution. Waiting to be forwarded to KCG." : "Claim submitted. Waiting for the institution to certify it.", claimfwd: () => "Claim forwarded to KCG. Waiting for the payment approval.",
-    paid: () => `${unRs(r.paid.amount)} paid by DBT (${r.paid.utr}) on ${fmt(r.paid.d)}.` }[r.stage] || (() => ""))();
+    claim: () => `Claim submitted. Waiting for the ${unSigner(unInst(r))} to check it and forward it to KCG.`, claimfwd: () => "Claim forwarded to KCG. Waiting for the approval of the CEO, KCG.",
+    paid: () => `Claim approved on ${fmt(r.paid.d)}. Course amount ${unRs(r.paid.amount)}.` }[r.stage] || (() => ""))();
   return `<section class="card sf-sec"><div class="sf-rv-head"><h5>Status</h5>${unBadge(r)}</div>
     <ol class="ui-steps" style="margin-top:var(--space-12)">${T.map((t, i) => `<li class="ui-step${i < cur ? " is-done" : i === cur ? " is-current" : ""}"><span class="ui-step-dot">${i < cur ? iconSvg("check", "l", 16) : i + 1}</span><div class="ui-step-body"><span class="ui-step-title">${esc(t)}</span></div></li>`).join("")}</ol>
     <p class="ui-help${r.stage === "paid" ? " is-success" : ""}" style="margin-top:var(--space-12)">${esc(msg)}</p></section>`;
 }
-function unReviewRender() {
-  const r = UN_APPS.find(x => x.id === UN.rid), back = ROLE === "student" ? "unnati-my" : ROLE === "principal" ? "un-inst" : "un-kcg";
+function unOrderPdf(r) {                                   // UNN-04.1: Download Approval Order
+  try {
+    const { jsPDF } = window.jspdf, d = new jsPDF(); let y = 22;
+    d.setFontSize(16); d.text("UNNATI Yojana - Approval Order", 14, y); y += 12; d.setFontSize(11);
+    [["Order No.", r.appr.order], ["Application ID", r.id], ["Student Name", r.f.name], ["College / University", unInst(r)], ["Course Name", r.f.course], ["Training Provider / Platform", r.f.provider || "-"],
+      ["Course Start Date - End Date", r.f.start + " - " + r.f.end], ["Course Examination Fees", "Rs. " + Math.round(+r.f.fee).toLocaleString("en-IN")], ["Approval Date", fmt(r.appr.d)], ["Approved by", "CEO, KCG"]]
+      .forEach(([l, v]) => { d.text(l + ": " + v, 14, y); y += 9; });
+    d.save(r.appr.order.replace(/\//g, "_") + ".pdf"); toast("Approval Order downloaded");
+  } catch (e) { toast("Approval Order is not available. Please try again."); }
+}
+function unReviewRender(keep) {
+  const r = UN_APPS.find(x => x.id === UN.rid), back = ROLE === "student" ? "unnati-my" : ROLE === "principal" ? "un-inst" : "un-kcg", y = scrollY;
   $("#urBack").href = "#" + back;
   if (!r || r.stage === "draft" || (ROLE === "student" && !r.own)) { $("#urTitle").textContent = "Application not found"; $("#urSub").textContent = ""; $("#urBody").innerHTML = ""; return; }
   const f = r.f, inst = unInst(r), st = r.kind === "student";
   $("#urTitle").textContent = `Unnati Yojana – ${r.id}`;
-  $("#urSub").innerHTML = `${esc(f.name)} · ${esc(unType(r))} · ${esc(inst)}`;
+  $("#urSub").innerHTML = `${esc(f.name)} · ${esc(inst)}`;
   const kv = (t, rows) => `<section class="card sf-sec"><div class="sf-rv-head"><h5>${t}</h5></div><div class="sf-kv">${rows.map(([l, v]) => `<div><span>${esc(l)}</span><b>${v && v.html ? v.html : esc(v || "–")}</b></div>`).join("")}</div></section>`;
   const doc = (l, file) => `<div class="sf-doc"><div class="sf-doc-name"><b>${esc(l)}</b><small>${esc(file ? file.name : "PDF")}</small></div><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-ur-doc="${esc(l)}">${iconSvg("view", "f", 14)}View</button></div>`;
-  const aad = kv("Aadhaar Verification", [["Aadhaar Number", { html: `XXXX XXXX ${SF_AADHAAR_LAST4} <span class="ui-badge ui-badge-approved">Verified</span>` }], ["Payment", "DBT to the Aadhaar-seeded bank account"]]);
+  const aad = kv("Aadhaar Verification", [["Aadhaar Number", { html: `XXXX XXXX ${SF_AADHAAR_LAST4} <span class="ui-badge ui-badge-approved">Verified</span>` }]]);
   const docs = `<section class="card sf-sec"><div class="sf-rv-head"><h5>Uploaded Documents</h5></div><div class="sf-docs">${st ? doc("Colour Photograph", f.photo) : ""}${doc("Catalog Of Course", f.catalog)}</div></section>`;
-  const sign = r.fwd ? kv("Sign and Seal of the Institution", [["Signed and sealed by", `${r.fwd.by}, ${inst}`], ["Forwarded On", fmt(r.fwd.d)]]) : "";
-  const order = r.appr ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Approval Order</h5></div><div class="sf-kv"><div><span>Order No.</span><b>${esc(r.appr.order)}</b></div><div><span>Approved On</span><b>${fmt(r.appr.d)} by the CEO, KCG</b></div></div><div class="sf-docs" style="margin-top:var(--space-12)">${doc("Approval Order", { name: r.appr.order.replace(/\//g, "_") + ".pdf" })}</div></section>` : "";
+  const decl = kv("Declarations Accepted", [[UN_DECL1, "Accepted"], [UN_DECL2, "Accepted"]]);
+  const canFwd = ROLE === "principal" && (r.stage === "submitted" || r.stage === "claim");
+  const sigRow = (k, label) => { const s = UN_SIGN[k]; return `<div class="ui-field"><span class="ui-label">${label}<span class="ui-req">*</span></span><div class="un-sig"><span class="un-sig-prev">${s && s.url ? `<img src="${s.url}" alt="">` : iconSvg("image", "f", 20)}</span><div class="un-sig-tx"><b>${s ? esc(s.name) : "Not uploaded"}</b><small>png / jpg</small></div><label class="ui-btn ui-btn-outline ui-btn-sm un-sig-btn">${s ? "Replace" : "Upload"}<input type="file" hidden accept=".png,.jpg,.jpeg" data-un-sig="${k}"></label></div><span class="ui-help is-error" data-un-sig-err="${k}" hidden></span></div>`; };
+  const signCard = canFwd ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Sign and Seal</h5><span class="ui-help">${UN_SIGN.sign && UN_SIGN.seal ? "Saved earlier – upload a new one only to change it." : "First time: upload your Sign and Seal (png / jpg). They are saved for the next applications and claims."}</span></div><div class="un-sig-grid">${sigRow("sign", "Sign")}${sigRow("seal", "Seal")}</div></section>` : "";
+  const sg = ["claimfwd", "paid"].includes(r.stage) && r.cfwd ? r.cfwd : r.fwd;
+  const sigImg = s => s ? (s.url ? `<img class="un-sig-img" src="${s.url}" alt="">` : esc(s.name || "On file")) : "On file";
+  const ver = sg && ROLE !== "student" ? kv("Recommended and verified by", [["Sign", { html: sigImg(sg.sign) }], ["Seal", { html: sigImg(sg.seal) }], ["Name", UN_SIGNERS[sg.by] || "–"], ["Designation", sg.by], ["College / University", inst], ["Date and time", unDT(sg.d)]]) : "";
+  const dl = ROLE === "student" && r.stage === "approved" ? `<button class="ui-btn ui-btn-primary ui-btn-sm" type="button" data-ur-act="orderdl">${iconSvg("download", "l", 14)}Download Approval Order</button>` : "";
+  const order = r.appr ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Approval Order</h5>${dl}</div><div class="sf-kv"><div><span>Order No.</span><b>${esc(r.appr.order)}</b></div><div><span>Approved On</span><b>${fmt(r.appr.d)} by the CEO, KCG</b></div></div><div class="sf-docs" style="margin-top:var(--space-12)">${doc("Approval Order", { name: r.appr.order.replace(/\//g, "_") + ".pdf" })}</div></section>` : "";
   const claim = r.claim ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Reimbursement Claim</h5><span class="ui-help">Submitted on ${fmt(r.claim.d)} · course amount ${unRs(f.fee)}</span></div>
-    <div class="sf-kv" style="margin-bottom:var(--space-12)"><div><span>Course Start Date and End Date</span><b>${esc(f.start)} – ${esc(f.end)}</b></div><div><span>Certified by the institution</span><b>${r.cert ? `Yes – ${esc(r.cert.by)}, ${fmt(r.cert.d)}` : "No"}</b></div>${r.cfwd ? `<div><span>Forwarded to KCG</span><b>${fmt(r.cfwd.d)}</b></div>` : ""}</div>
+    <div class="sf-kv" style="margin-bottom:var(--space-12)"><div><span>Course Start Date and End Date</span><b>${esc(f.start)} – ${esc(f.end)}</b></div>${r.cfwd ? `<div><span>Forwarded to KCG</span><b>${fmt(r.cfwd.d)}</b></div>` : ""}</div>
     <div class="sf-docs">${doc("Completion Certificate", r.claim.cert)}${doc("Fee Receipt", r.claim.receipt)}</div></section>` : "";
-  const pay = r.paid ? kv("Payment", [["Amount", unRs(r.paid.amount)], ["Mode", "DBT – Aadhaar-seeded bank account"], ["UTR", r.paid.utr], ["Paid On", fmt(r.paid.d)]]) : "";
-  const budget = ROLE === "kcg" && r.stage === "claimfwd" ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Budget</h5><span class="ui-badge ui-badge-neutral">For information</span></div><div class="un-bud">${unBudgetHtml()}</div></section>` : "";
-  const act = ROLE === "principal" && r.stage === "submitted" ? ["sign", "Sign and Forward", `Read the application, then sign and forward it to the CEO, KCG with the digital sign and seal of the ${unSigner(inst)}.`]
-    : ROLE === "principal" && r.stage === "claim" && !r.cert ? ["certify", "Certify", `Check the completion certificate against the course dates (${f.start} – ${f.end}) and the fee receipt, then certify the claim.`]
-    : ROLE === "kcg" && r.stage === "forwarded" ? ["approve", "Approve", "Approve the course in advance. An Approval Order is generated for the applicant."]
-    : ROLE === "kcg" && r.stage === "claimfwd" ? ["pay", "Approve Payment", `Check the documents. On approval ${unRs(f.fee)} is paid by DBT to the applicant's Aadhaar-seeded bank account.`] : null;
-  const note = ROLE === "principal" && r.stage === "claim" && r.cert ? `<div class="sf-note" style="margin-bottom:var(--space-16)">${iconSvg("info", "o", 16)}<span>This claim is certified. Select it in Reimbursement Claims and forward the certified list to KCG.</span></div>` : "";
-  $("#urBody").innerHTML = `${note}${unTracker(r)}${kv("Personal Details", unPersonalRows(r))}${kv(st ? "Current Academic Details" : "Employment Details", unAcadRows(r))}${kv("Course Details", unCourseRows(r))}${aad}${docs}${sign}${order}${claim}${budget}${pay}
-    ${act ? `<section class="card ver-bar"><span class="ui-help">${esc(act[2])}</span><div class="ver-bar-btns"><button class="ui-btn ui-btn-primary" type="button" data-ur-act="${act[0]}">${esc(act[1])}</button></div></section>` : ""}`;
-  scrollTo(0, 0);
+  const budget = ROLE === "kcg" && ["claimfwd", "paid"].includes(r.stage) ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Budget</h5><span class="ui-badge ui-badge-neutral">For information</span></div><div class="un-bud">${unBudgetHtml()}</div></section>` : "";
+  const act = canFwd ? ["fwd", "Forward to KCG", r.stage === "claim" ? `Check the Completion Certificate against the course dates (${f.start} – ${f.end}) and the Fee Receipt, then forward the claim to KCG with your Sign and Seal.` : "Read the application, check the Sign and Seal, then forward it to KCG."]
+    : ROLE === "kcg" && r.stage === "forwarded" ? ["approve", "Approve", "Check the application. On approval the status becomes Approved and the Approval Order is generated."]
+    : ROLE === "kcg" && r.stage === "claimfwd" ? ["pay", "Approve", `Check the claim and the documents. On approval the status becomes Claim Approved and ${unRs(f.fee)} is added to the Approved Amount of the budget.`] : null;
+  const off = act && act[0] === "fwd" && !(UN_SIGN.sign && UN_SIGN.seal);
+  $("#urBody").innerHTML = `${unTracker(r)}${kv("Personal Details", unPersonalRows(r))}${kv(st ? "Current Academic Details" : "Employment Details", unAcadRows(r))}${kv("Course Details", unCourseRows(r))}${aad}${docs}${decl}${signCard}${ver}${order}${claim}${budget}
+    ${act ? `<section class="card ver-bar"><span class="ui-help${off ? " is-error" : ""}">${esc(off ? "Upload the Sign and the Seal to forward." : act[2])}</span><div class="ver-bar-btns"><button class="ui-btn ui-btn-primary" type="button" data-ur-act="${act[0]}" ${off ? "disabled" : ""}>${esc(act[1])}</button></div></section>` : ""}`;
+  scrollTo(0, keep ? y : 0);
 }
 $("#urBody").addEventListener("click", e => {
   const r = UN_APPS.find(x => x.id === UN.rid);
   const d = e.target.closest("[data-ur-doc]"); if (d) return verDocView(d.dataset.urDoc, { name: r.f.name, id: r.id, date: r.sub });
-  const a = e.target.closest("[data-ur-act]"); if (a) unAsk(a.dataset.urAct, [r.id]);
+  const a = e.target.closest("[data-ur-act]"); if (!a || a.disabled) return;
+  if (a.dataset.urAct === "orderdl") return unOrderPdf(r);
+  unAsk(a.dataset.urAct, [r.id]);
+});
+$("#urBody").addEventListener("change", e => {
+  const i = e.target.closest("[data-un-sig]"); if (!i) return;
+  const k = i.dataset.unSig, file = i.files[0]; i.value = ""; if (!file) return;
+  if (!/\.(png|jpe?g)$/i.test(file.name)) { const h = $(`[data-un-sig-err="${k}"]`); h.hidden = false; h.textContent = "Only png or jpg files are allowed."; return; }
+  UN_SIGN[k] = { name: file.name, url: URL.createObjectURL(file) };
+  unReviewRender(true);
 });
 function unAsk(kind, ids) {
-  const r = UN_APPS.find(x => x.id === ids[0]), n = ids.length;
+  const r = UN_APPS.find(x => x.id === ids[0]);
   const C = {
-    sign: ["Sign and forward this application?", `Your digital sign and seal is added and the application goes to the CEO, KCG for approval.`, "", "Sign and Forward"],
-    certify: ["Certify this claim?", `You have checked the completion certificate against the course dates (${r.f.start} – ${r.f.end}) and the fee receipt. Your digital sign and seal is added.`, "is-success", "Certify"],
-    fwdlist: [`Forward ${n} certified claim${n === 1 ? "" : "s"} to KCG?`, "These claims go to KCG as the certified list of your institution for payment.", "", "Confirm"],
-    approve: ["Approve this course?", "The status becomes Approved and an Approval Order is generated for the applicant.", "is-success", "Approve"],
-    pay: ["Approve this payment?", `${unRs(r.f.fee)} is paid by DBT to the applicant's Aadhaar-seeded bank account.`, "is-success", "Approve Payment"]
+    fwd: r.stage === "claim" ? ["Forward this claim to KCG?", "Your Sign and Seal, name, designation, college or university and the date and time are put on the claim and it goes to KCG.", "", "Forward to KCG"]
+      : ["Forward this application to KCG?", "Your Sign and Seal, name, designation, college or university and the date and time are put on the application and it goes to KCG.", "", "Forward to KCG"],
+    approve: ["Approve this course?", "The status becomes Approved and the Approval Order is generated for the student.", "is-success", "Approve"],
+    pay: ["Approve this claim?", `The status becomes Claim Approved and ${unRs(r.f.fee)} is added to the Approved Amount of the budget.`, "is-success", "Approve"]
   }[kind];
   UN.act = { kind, ids };
   $("#mdUnActTitle").textContent = C[0]; $("#mdUnActSub").textContent = C[1];
@@ -12621,20 +12665,18 @@ function unAsk(kind, ids) {
   openModal("mdUnAct");
 }
 $("#unActYes").addEventListener("click", () => {
-  const A = UN.act; if (!A) return; const now = new Date();
+  const A = UN.act; if (!A) return; const now = new Date(), was = (UN_APPS.find(x => x.id === A.ids[0]) || {}).stage;
+  if (A.kind === "fwd" && !(UN_SIGN.sign && UN_SIGN.seal)) { closeModal($("#mdUnAct")); return toast("Upload the Sign and the Seal first."); }
   A.ids.forEach(id => {
     const r = UN_APPS.find(x => x.id === id); if (!r) return; const who = unSigner(unInst(r));
-    if (A.kind === "sign" && r.stage === "submitted") { r.fwd = { d: now, by: who }; r.stage = "forwarded"; r.log.push({ d: now, t: `Signed and forwarded by the ${who}` }); }
-    if (A.kind === "certify" && r.stage === "claim") { r.cert = { d: now, by: who }; r.log.push({ d: now, t: `Claim certified by the ${who}` }); }
-    if (A.kind === "fwdlist" && r.stage === "claim" && r.cert) { r.cfwd = { d: now }; r.stage = "claimfwd"; r.log.push({ d: now, t: "Claim forwarded to KCG in the certified list" }); }
+    if (A.kind === "fwd" && r.stage === "submitted") { r.fwd = { d: now, by: who, sign: UN_SIGN.sign, seal: UN_SIGN.seal }; r.stage = "forwarded"; r.log.push({ d: now, t: `Forwarded to KCG by the ${who}` }); }
+    else if (A.kind === "fwd" && r.stage === "claim") { r.cfwd = { d: now, by: who, sign: UN_SIGN.sign, seal: UN_SIGN.seal }; r.stage = "claimfwd"; r.log.push({ d: now, t: `Claim forwarded to KCG by the ${who}` }); }
     if (A.kind === "approve" && r.stage === "forwarded") { r.appr = { d: now, order: "KCG/UNNATI/2026/" + r.id.slice(-4) }; r.stage = "approved"; r.log.push({ d: now, t: "Approved by the CEO, KCG – Approval Order generated" }); }
-    if (A.kind === "pay" && r.stage === "claimfwd") { r.paid = { d: now, utr: "UTR" + String(Date.now()).slice(-6) + Math.floor(100 + Math.random() * 900), amount: +r.f.fee }; r.stage = "paid"; r.log.push({ d: now, t: "Payment approved by the CEO, KCG – paid by DBT" }); }
+    if (A.kind === "pay" && r.stage === "claimfwd") { r.paid = { d: now, amount: +r.f.fee }; r.stage = "paid"; r.log.push({ d: now, t: "Claim approved by the CEO, KCG" }); }
   });
   UN.act = null; closeModal($("#mdUnAct"));
-  const n = A.ids.length;
-  toast({ sign: "Application signed and forwarded to KCG", certify: "Claim certified", fwdlist: `${n} certified claim${n === 1 ? "" : "s"} forwarded to KCG`, approve: "Course approved – Approval Order generated", pay: "Payment approved – paid by DBT" }[A.kind]);
-  if (A.kind === "fwdlist") { UN.sel.clear(); return unInstRender(); }
-  if (A.kind === "certify" || A.kind === "sign") UN.tab.principal = A.kind === "certify" ? "claim" : "app";
+  toast({ fwd: was === "claim" ? "Claim forwarded to KCG" : "Application forwarded to KCG", approve: "Course approved – Approval Order generated", pay: "Claim approved" }[A.kind]);
+  if (A.kind === "fwd") UN.tab.principal = was === "claim" ? "claim" : "app";
   if (A.kind === "approve" || A.kind === "pay") UN.tab.kcg = A.kind === "pay" ? "claim" : "app";
   location.hash = ROLE === "principal" ? "un-inst" : "un-kcg";
 });
