@@ -335,11 +335,14 @@ textarea.ui-input{height:auto;min-height:88px;padding:10px var(--input-padding-x
 /* Confirm modal (25/11): short yes / no questions – no navy header, no ×; centred tone icon, title, one message, Cancel + one action */
 .ui-modal.ui-confirm{max-width:var(--modal-w-sm);text-align:center}
 .ui-confirm-body{display:flex;flex-direction:column;align-items:center;gap:var(--space-8);padding:var(--space-24) var(--space-24) var(--space-20)}
-.ui-confirm-icon{width:56px;height:56px;margin-bottom:var(--space-8);border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--color-primary-50);color:var(--color-primary-600)}
+.ui-confirm-icon{width:80px;height:80px;margin-bottom:var(--space-8);border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--color-primary-50);color:var(--color-primary-600)}
+.ui-confirm-icon svg{width:40px;height:40px}
 .ui-confirm-icon.is-success{background:var(--color-success-bg);color:var(--color-success)}
+.ui-confirm-icon.is-warning{background:var(--color-warning-bg);color:var(--color-warning)}
 .ui-confirm-icon.is-danger{background:var(--color-error-bg);color:var(--color-error)}
 .ui-confirm-body h4{margin:0;font-size:var(--font-size-h5);line-height:var(--line-height-h5);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
 .ui-confirm-body p{margin:0;max-width:340px;font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--color-text-secondary)}
+.ui-confirm-foot.is-single{grid-template-columns:1fr}
 .ui-confirm-foot{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12);padding:0 var(--space-24) var(--space-24)}
 .ui-modal-body{padding:20px;overflow:auto;flex:1;color:var(--color-text-body);font-size:var(--font-size-body);line-height:var(--line-height-body)}
 .ui-modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;background:var(--modal-footer-bg);border-top:1px solid var(--modal-border);flex-shrink:0}

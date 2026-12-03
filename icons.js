@@ -134,6 +134,9 @@ window.USK_ICONS = {
   "f": "<g fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M6 2h8l6 6v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm6 9a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4zM8 19h8a4 4 0 00-8 0z\"/></g>",
   "o": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z\"/><path d=\"M14 3v6h6\"/><circle cx=\"12\" cy=\"13\" r=\"2\"/><path d=\"M8.5 18a3.5 3.5 0 017 0\"/></g>"
  },
+ "rupee": {
+  "f": "<g fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M12 2a10 10 0 100 20 10 10 0 000-20zM8 6.5h8.5v1.5h-2.3c.4.4.7.9.8 1.5h1.5V11H15c-.3 2-1.8 3.2-4 3.2h-.4l4.3 3.3h-2.3L8 14.1v-1.5h2.7c1 0 1.7-.5 1.9-1.6H8V9.5h4.4c-.3-.6-.9-1-1.8-1H8z\"/></g>"
+ },
  "search": {
   "l": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-4-4\"/></g>"
  },

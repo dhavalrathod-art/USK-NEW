@@ -354,6 +354,12 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .un-bud b{display:block;margin-top:2px;font-size:var(--font-size-h5);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
 .un-decls{display:grid;gap:var(--space-12)}
 .un-acts-cell{display:flex;align-items:center;gap:var(--space-8)}
+.md-list{display:flex;flex-direction:column}
+.md-item{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16) var(--space-20)}
+.md-item + .md-item{border-top:1px solid var(--color-border-default)}
+.md-item-tx{flex:1;min-width:0}
+.md-item-tx b{display:block;color:var(--color-text-heading)}
+.md-item-tx small{display:block;color:var(--color-text-secondary)}
 .un-head-btns{display:flex;gap:var(--space-8);flex-wrap:wrap}
 .un-info2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
 .un-info-card{padding:var(--space-20)}
@@ -376,7 +382,8 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .un-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-16) var(--space-20)}
 .un-row3 .ui-field{min-width:0}
 .un-row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16) var(--space-20)}
-.un-row2 .ui-field{min-width:0}
+.un-row2 .ui-field,.un-row2 .sf-doc{min-width:0}
+.un-strong{font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
 @media (max-width:575.98px){.un-row2{grid-template-columns:1fr}}
 @media (max-width:767.98px){.un-row3{grid-template-columns:1fr}}
 @media (max-width:991.98px){.un-bud{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -417,6 +424,17 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .sf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-16) var(--space-20)}
 .sf-grid .ui-field{min-width:0}
 .sf-full{grid-column:1/-1}
+.ksy-half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16) var(--space-20)}
+.ksy-half .ui-field{min-width:0}
+@media (max-width:575.98px){.ksy-half{grid-template-columns:1fr}}
+.ksy-doc-acts{margin-left:auto;display:flex;align-items:center;gap:var(--space-8)}
+.ksy-note{display:flex;align-items:flex-start;gap:var(--space-12);padding:var(--space-12) var(--space-16);border-radius:var(--space-12);border:1px solid var(--color-border-default);background:var(--color-bg-page);font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--color-text-heading)}
+.ksy-note svg{flex:none;margin-top:2px}
+.ksy-note b{font-weight:var(--font-weight-bold)}
+.ksy-note.is-success{background:var(--color-success-bg);border-color:var(--color-success-border);color:var(--color-success-text);font-size:var(--font-size-body-lg)}
+.ksy-note.is-success svg{color:var(--color-success)}
+.ksy-note.is-info{background:var(--color-info-bg);border-color:var(--color-info-border);color:var(--color-info-text)}
+.ksy-note.is-error{background:var(--color-error-bg);border-color:var(--color-error-border);color:var(--color-error-text)}
 .sf-sec .ui-help[hidden]{display:none}
 .sf-src{display:inline-flex;align-items:center;gap:4px;margin-left:var(--space-8);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:0;text-transform:none;color:var(--color-success-text)}
 .sf-src svg{width:12px;height:12px}
@@ -1167,6 +1185,36 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .app.is-att .qsm{display:block}
 .app.is-att .h-home{display:inline-flex}
 @media (max-width:400px){.app.is-att .qsm,.app.is-att .h-home{display:none}}
+/* Student Admin (02/12): header = college + ADMIN caption, role switcher, Home icon, avatar (bell / settings / Log out hidden) */
+.app.is-sa .h-sa-off,.app.is-sa .h-logout,.app.is-sa .qsm,.app.is-sa .h-ai{display:none!important}
+.app.is-sa .h-title{min-width:0;flex:1}
+.app.is-sa .h-title h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app.is-sa .h-title p{display:block;font-size:var(--font-size-caption);font-weight:600;letter-spacing:.08em;color:var(--color-text-secondary)}
+.nav a .nav-chev{margin-left:auto;opacity:.7;display:inline-flex}
+.app.collapsed .nav a .nav-chev{display:none}
+.sa-who{width:100%;box-sizing:border-box;margin:var(--space-12) 0 0;padding:var(--space-12) var(--space-16);background:var(--color-bg-page);border:1px solid var(--color-border-default);border-radius:8px;text-align:left;display:grid;gap:var(--space-4)}
+.sa-who div{display:grid;grid-template-columns:120px 1fr;gap:var(--space-8);font-size:var(--font-size-body)}
+.sa-who span{color:var(--color-text-secondary);min-width:96px}
+.sa-who b{color:var(--color-text-heading);font-weight:600;word-break:break-word}
+.sa-top{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);border:1px solid var(--color-border-default);border-radius:10px;background:var(--color-primary-50);margin-bottom:var(--space-16)}
+.sa-ph{width:72px;height:72px;border-radius:12px;background:var(--color-primary-600);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:600;flex-shrink:0;border-bottom:3px solid var(--color-accent-500)}
+.sa-top-tx{min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
+.sa-top-tx h5{font-size:var(--font-size-h5);color:var(--color-text-heading);margin:0}
+.sa-top-tx span{font-size:var(--font-size-body);color:var(--color-text-secondary);word-break:break-word}
+.sa-sec{border:1px solid var(--color-border-default);border-radius:10px;padding:var(--space-20);margin-bottom:var(--space-16)}
+.sa-sec:last-child{margin-bottom:0}
+.sa-sec .pf-sec-head{margin-bottom:var(--space-16);padding-bottom:var(--space-12);border-bottom:1px solid var(--color-divider)}
+.sa-sec .pf-sec-title h5{margin:0}
+.sa-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-16)}
+@media (max-width:991.98px){.sa-kv{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:575.98px){.sa-top{flex-direction:column;align-items:flex-start}}
+.sa-kv div{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.sa-kv span{font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.sa-kv b{font-size:var(--font-size-body);font-weight:600;color:var(--color-text-heading);word-break:break-word}
+.sa-prog b{display:block;font-weight:600}
+.sa-prog small{display:block;color:var(--color-text-secondary);font-size:var(--font-size-caption)}
+@media (max-width:575.98px){.sa-kv{grid-template-columns:1fr}}
+.sa-sec .sa-kv .is-full{grid-column:1/-1}
 .app.is-att .h-title{min-width:0;flex:1}
 .app.is-att .h-title h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .att-head{align-items:center;gap:var(--space-12);flex-wrap:wrap}
@@ -1547,8 +1595,9 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .m2-qa button{display:flex;flex-direction:column;align-items:center;gap:var(--space-4);padding:var(--space-8) 0;border:0;background:none;font:inherit;font-size:var(--font-size-badge);font-weight:var(--font-weight-semibold);color:var(--color-text-inverse);cursor:pointer}
 .m2-qa i{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--space-12);background:rgba(255,255,255,.12)}
 .m2-qa button.is-gold i{background:var(--color-accent-500)}
-.m2-body{display:flex;flex-direction:column;gap:var(--space-24);padding:var(--space-20) 0 var(--space-32)}
-.m2-sec{display:flex;flex-direction:column;gap:var(--space-12)}
+.m2-body{display:flex;flex-direction:column;gap:var(--space-12);padding:var(--space-12) 0 var(--space-32)}
+/* 03/12: every section = a pure white card on the #eef2f7 screen */
+.m2-sec{display:flex;flex-direction:column;gap:var(--space-12);margin:0 var(--space-12);padding:var(--space-16) 0;border-radius:var(--space-16);background:var(--color-bg-surface)}
 .m2-sec-h{display:flex;align-items:center;gap:var(--space-8);padding:0 var(--space-16)}
 .m2-sec-h h5{flex:1;display:flex;align-items:center;gap:var(--space-8);margin:0;font-size:var(--font-size-body-lg);font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
 .m2-sec-h a,.m2-sec-h button{display:inline-flex;align-items:center;gap:var(--space-4);min-height:40px;padding:0 var(--space-8);border:0;background:none;font:inherit;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-primary-600);cursor:pointer}
@@ -1562,7 +1611,15 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .m2-dots i{width:6px;height:6px;border-radius:999px;background:var(--color-gray-200)}
 .m2-dots i.on{width:18px;background:var(--color-primary-600)}
 .m2-stat{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-12);border-radius:var(--space-16);background:var(--color-bg-surface);border:1px solid var(--color-border-default)}
-.m2-stat .ui-icon-box{width:32px;height:32px}
+.m2-stat .ui-icon-box{width:32px;height:32px;background:var(--sb);color:var(--sc)}
+.m2-stat.is-purple{--sc:var(--color-cat-purple);--sb:var(--color-cat-purple-bg);--sbd:var(--color-cat-purple-border)}
+.m2-stat.is-green{--sc:var(--color-cat-green);--sb:var(--color-cat-green-bg);--sbd:var(--color-cat-green-border)}
+.m2-stat.is-blue{--sc:var(--color-cat-blue);--sb:var(--color-cat-blue-bg);--sbd:var(--color-cat-blue-border)}
+.m2-stat.is-orange{--sc:var(--color-cat-orange);--sb:var(--color-cat-orange-bg);--sbd:var(--color-cat-orange-border)}
+.m2-stat.is-teal{--sc:var(--color-cat-teal);--sb:var(--color-cat-teal-bg);--sbd:var(--color-cat-teal-border)}
+.m2-stat.is-red{--sc:var(--color-error);--sb:var(--color-error-bg);--sbd:var(--color-error-border)}
+.m2-stat.is-gold{--sc:var(--color-accent-700);--sb:var(--color-accent-50);--sbd:var(--color-accent-200)}
+.m2-stat.is-navy{--sc:var(--color-primary-600);--sb:var(--color-primary-50);--sbd:var(--color-primary-100)}
 .m2-stat b{font-size:var(--font-size-h3);line-height:1;font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
 .m2-stat span:last-child{font-size:var(--font-size-caption);color:var(--color-text-secondary)}
 .m2-tile{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-16);border-radius:var(--space-16);background:var(--color-bg-surface);border:1px solid var(--color-border-default);overflow:hidden}
@@ -2613,7 +2670,15 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <a href="#un-inst" data-view="un-inst" data-tip="Unnati Applications" data-role="principal" hidden><span data-icon="award:f:18"></span><span class="nav-label">Unnati Applications</span></a>
       <a href="#un-kcg" data-view="un-kcg" data-tip="Unnati Yojana" data-role="kcg" hidden><span data-icon="award:f:18"></span><span class="nav-label">Unnati Yojana</span></a>
       <a href="#ksy-nep" data-view="ksy-nep" data-tip="KSY Applications" data-role="nep" hidden><span data-icon="document:f:18"></span><span class="nav-label">KSY Applications</span></a>
-      <a href="#ksy-nep-pay" data-view="ksy-nep-pay" data-tip="Ready for Payment" data-role="nep" hidden><span data-icon="award:f:18"></span><span class="nav-label">Ready for Payment</span></a>
+      <a href="#ksy-nep-pay" data-view="ksy-nep-pay" data-tip="Ready for Payment" data-role="nep" hidden><span data-icon="rupee:f:18"></span><span class="nav-label">Ready for Payment</span></a>
+      <!-- Student Admin (02/12): only Student Records is built; the other menus show a toast for now -->
+      <a href="#sa-records" data-view="sa-records" data-tip="Student Records" data-role="sadmin" hidden><span data-icon="user:f:18"></span><span class="nav-label">Student Records</span></a>
+      <a href="#" data-sa-soon="Division Management" data-tip="Division Management" data-role="sadmin" hidden><span data-icon="document:f:18"></span><span class="nav-label">Division Management</span><span class="nav-chev" data-icon="chevron-down:l:14"></span></a>
+      <a href="#" data-sa-soon="Student Management" data-tip="Student Management" data-role="sadmin" hidden><span data-icon="graduation:f:18"></span><span class="nav-label">Student Management</span><span class="nav-chev" data-icon="chevron-down:l:14"></span></a>
+      <a href="#" data-sa-soon="Government Announcement" data-tip="Government Announcement" data-role="sadmin" hidden><span data-icon="bell:f:18"></span><span class="nav-label">Government Announcement</span></a>
+      <a href="#" data-sa-soon="Education Dashboard Analytics" data-tip="Education Dashboard Analytics" data-role="sadmin" hidden><span data-icon="star:f:18"></span><span class="nav-label">Education Dashboard Analytics</span></a>
+      <a href="#" data-sa-soon="Student Promotion / Detention" data-tip="Student Promotion / Detention" data-role="sadmin" hidden><span data-icon="award:f:18"></span><span class="nav-label">Student Promotion / Detention</span></a>
+      <a href="#" data-sa-soon="Detained Students" data-tip="Detained Students" data-role="sadmin" hidden><span data-icon="warning:f:18"></span><span class="nav-label">Detained Students</span></a>
       <a href="#my-apps" data-view="my-apps" data-tip="My Applications" data-role="student">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h8v3H8z"/><path fill-rule="evenodd" d="M6 4h1v2h10V4h1a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2zm2 7v2h8v-2H8zm0 4v2h5v-2H8z"/></svg>
         <span class="nav-label">My Applications</span>
@@ -2625,7 +2690,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       </a>
       <!-- Unnati Yojana (25/11): course-fee reimbursement – a separate module like KSY -->
       <a href="#unnati" data-view="unnati" data-tip="Unnati Yojana" data-role="student"><span data-icon="award:f:18"></span><span class="nav-label">Unnati Yojana</span></a>
-      <a href="#company-job" data-view="company-job" data-tip="Company Job Post" data-role-hide="hc co kcg nep">
+      <a href="#company-job" data-view="company-job" data-tip="Company Job Post" data-role-hide="hc co kcg nep sadmin">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm8 1.5V8h4.5L14 3.5zM11 11v3H8v2h3v3h2v-3h3v-2h-3v-3h-2z"/></svg>
         <span class="nav-label">Company Job Post</span>
       </a>
@@ -2641,6 +2706,10 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <a href="#mobile-app" data-view="mobile-app" data-tip="Mobile App" data-role="student" class="nav-off">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
         <span class="nav-label">Mobile App</span>
+      </a>
+      <a href="#modals" data-view="modals" data-tip="Modals" data-role="student">
+        <span data-icon="document:f:18"></span>
+        <span class="nav-label">Modals</span>
       </a>
       <a href="#responsive" data-view="responsive" data-tip="Responsive" data-role="student">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="11" rx="1.5"/><path d="M6 19h6M9 15v4"/><rect x="17" y="9" width="5" height="11" rx="1.2"/></svg>
@@ -2694,12 +2763,12 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           </div>
         </div>
       </div>
-        <div class="ui-select role-sel" id="roleSel" data-options="Student|Help Center|Commissioner Office|Nodal Officer|Principal|NEP Cell, KCG|KCG|Cogent|Company" data-value="Student" title="Switch role (demo)" aria-label="Role"></div>
-        <button class="icon-btn" title="Notifications">
+        <div class="ui-select role-sel" id="roleSel" data-options="Student|Help Center|Commissioner Office|Nodal Officer|Principal|NEP Cell, KCG|KCG|Cogent|Company|Student Admin" data-value="Student" title="Switch role (demo)" aria-label="Role"></div>
+        <button class="icon-btn h-sa-off" title="Notifications">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="#1f2937"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6V11a6 6 0 00-5-5.9V4a1 1 0 00-2 0v1.1A6 6 0 006 11v5l-2 2v1h16v-1z"/></svg>
           <span class="badge-count">10</span>
         </button>
-        <button class="icon-btn" title="Settings">
+        <button class="icon-btn h-sa-off" title="Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="#1f2937"><path d="M19.4 13a7.6 7.6 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 000 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 001.7 1L11 21h4l.4-2.9a7.4 7.4 0 001.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1116.5 12 3.5 3.5 0 0113 15.5z" transform="translate(-1 0)"/></svg>
         </button>
         <!-- Account dropdown (19/11, user: Profile / Settings / Logout under the avatar, chevron beside it) -->
@@ -5209,6 +5278,14 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     </main>
 
 
+    <!-- ===== VIEW: Modals (02/12) – student sidebar menu: one button per modal, so every modal can be opened and checked ===== -->
+    <main class="content" id="view-modals" hidden>
+      <div class="page-head"><div><h3>Modals</h3><p>Every modal of the portal in one place. Click a button to open that modal.</p></div></div>
+      <section class="card md-list">
+        <div class="md-item"><span class="ui-icon-box is-warning"><span data-icon="warning:f:20"></span></span><div class="md-item-tx"><b>Profile Under Review</b><small>Shown after the profile is updated, until it is approved.</small></div><button class="ui-btn ui-btn-outline" type="button" data-modal-open="mdProfReview">Open</button></div>
+      </section>
+    </main>
+
     <!-- ===== VIEW: Unnati Yojana – applicant landing page (27/11: UNNATI_Functional_Specifications (1).xlsx – UNN-03 Student / UNN-04 Faculty, Officer, Employee) ===== -->
     <main class="content" id="view-unnati" hidden>
       <div class="page-head">
@@ -5315,6 +5392,21 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           <tbody id="unInstBody"></tbody>
         </table></div>
       </section>
+    </main>
+
+    <!-- ===== VIEW: Student Admin – Student Records (02/12): review of the students who registered without a listed school ===== -->
+    <main class="content" id="view-sa-records" hidden>
+      <div class="ver-stats" id="saStats"></div>
+      <div class="page-head"><div><h3>Student Profile Review</h3><p>Review student details and manage verification and approval decisions.</p></div></div>
+      <div id="saFlt"></div>
+      <section class="card table-card">
+        <div class="ma-toolbar"><span id="saCount"></span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Sr No.</th><th><span class="th">Enrollment No. <button class="ui-th-btn" type="button" data-sacol="enrol" title="Search Enrollment No." aria-label="Search Enrollment No."><span data-icon="filter:f:14"></span></button><button class="ui-th-sort" type="button" data-sasort="enrol" title="Sort Enrollment No." aria-label="Sort Enrollment No."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th><span class="th">Student Name <button class="ui-th-btn" type="button" data-sacol="name" title="Search Student Name" aria-label="Search Student Name"><span data-icon="filter:f:14"></span></button><button class="ui-th-sort" type="button" data-sasort="name" title="Sort Student Name" aria-label="Sort Student Name"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th><span class="th">APAAR / ABC ID <button class="ui-th-btn" type="button" data-sacol="apaar" title="Search APAAR / ABC ID" aria-label="Search APAAR / ABC ID"><span data-icon="filter:f:14"></span></button></span></th><th>Degree / Programme &amp; Branch</th><th><span class="th">Academic Year<button class="ui-th-sort" type="button" data-sasort="year" title="Sort Academic Year" aria-label="Sort Academic Year"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th>Registration Method</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="saBody"></tbody>
+        </table></div>
+      </section>
+      <div class="ui-menu" id="saMenu" role="menu"></div>
     </main>
 
     <!-- ===== VIEW: Unnati Yojana – KCG (one KCG role): UNN-KCG-01 applications + UNN-KCG-02 claims ===== -->
@@ -6164,6 +6256,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 <div class="pop" id="tbPop"></div>
 <!-- My Applications – table head filter popover -->
 <div class="pop" id="maPop"></div>
+<div class="pop" id="saPop"></div>
 
 <!-- ===== Design System – Drawer examples (right side panel) ===== -->
 <div class="ui-drawer-backdrop" id="drBackdrop"></div>
@@ -6509,6 +6602,43 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
   </div>
 </div>
 <!-- ===== Kaushalya Sahaay Yojana – Approve / Reject (Phase 3, 18/11): one modal for Nodal Officer, Principal, NEP Cell, single or bulk ===== -->
+<!-- ===== Student Admin (02/12): View (placeholder – design to come) + Approve / Reject / Block confirm ===== -->
+<div class="ui-modal-backdrop" id="mdSaView">
+  <div class="ui-modal ui-modal-xl" role="dialog" aria-modal="true" aria-labelledby="mdSaViewTitle">
+    <div class="ui-modal-head">
+      <span class="ui-modal-icon"><span data-icon="user:f:20"></span></span>
+      <div class="ui-modal-title"><h4 id="mdSaViewTitle">Student Profile</h4><p id="mdSaViewSub"></p></div>
+      <button class="ui-modal-close" data-modal-close title="Close"><span data-icon="close:l:20"></span></button>
+    </div>
+    <div class="ui-modal-body"><div id="saViewBody"></div></div>
+    <div class="ui-modal-foot"><button class="ui-btn ui-btn-outline" data-modal-close>Close</button></div>
+  </div>
+</div>
+<div class="ui-modal-backdrop" id="mdSaAct" data-static>
+  <div class="ui-modal ui-confirm" role="alertdialog" aria-modal="true" aria-labelledby="mdSaActTitle" aria-describedby="mdSaActSub">
+    <div class="ui-confirm-body">
+      <span class="ui-confirm-icon" id="mdSaActIcon"><span data-icon="check:l:24"></span></span>
+      <h4 id="mdSaActTitle">Approve student?</h4>
+      <p id="mdSaActSub"></p>
+      <div class="sa-who"><div><span>Student Name</span><b id="saActName"></b></div><div><span>APAAR / ABC ID</span><b id="saActApaar"></b></div></div>
+    </div>
+    <div class="ui-confirm-foot">
+      <button class="ui-btn ui-btn-outline" data-modal-close>Cancel</button>
+      <button class="ui-btn ui-btn-primary" id="saActYes">Ok</button>
+    </div>
+  </div>
+</div>
+<!-- ===== Profile Under Review (02/12): alert-style confirm modal, one button ===== -->
+<div class="ui-modal-backdrop" id="mdProfReview" data-static>
+  <div class="ui-modal ui-confirm" role="alertdialog" aria-modal="true" aria-labelledby="mdProfReviewTitle" aria-describedby="mdProfReviewSub">
+    <div class="ui-confirm-body">
+      <span class="ui-confirm-icon is-warning"><span data-icon="warning:o:24"></span></span>
+      <h4 id="mdProfReviewTitle">Profile Under Review</h4>
+      <p id="mdProfReviewSub">Your profile has been updated and is currently under review. You'll be able to access the portal once it has been approved.</p>
+    </div>
+    <div class="ui-confirm-foot is-single"><button class="ui-btn ui-btn-primary" type="button" data-modal-close>Ok</button></div>
+  </div>
+</div>
 <!-- ===== Unnati Yojana – Sign and Forward / Certify / Forward list / Approve / Approve Payment (27/11: one confirm modal, no reject anywhere) ===== -->
 <div class="ui-modal-backdrop" id="mdUnAct" data-static>
   <div class="ui-modal ui-confirm" role="alertdialog" aria-modal="true" aria-labelledby="mdUnActTitle" aria-describedby="mdUnActSub">
@@ -9450,12 +9580,12 @@ function msp2Render() {
   const head = (title, n, link) => `<div class="m2-sec-h"><h5>${esc(title)}${n != null ? `<span class="ms-cnt">${n}</span>` : ""}</h5>${link ? `<button type="button">${esc(link)}${ic("arrow-right:l", 14)}</button>` : ""}</div>`;
   const slider = (items, cls) => `<div class="m2-slider${cls ? " " + cls : ""}" data-m2-slider>${items.join("")}</div>${items.length > 1 && !cls ? `<div class="m2-dots">${items.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>` : ""}`;
   const chips = a => `<div class="ms-chips">${a.map(k => `<span class="ms-chip">${esc(k)}</span>`).join("")}</div>`;
-  const stats = [["star:f", "error", MSP.skills.length, "Skills"], ["award:f", "success", MSP.certs.length, "Certificates"], ["briefcase:f", "info", MSP.interns.length, "Internships"], ["trophy:f", "success", MSP.special.length, "Achievements"], ["book:f", "primary", MSP.diss.length, "Dissertation"], ["research:f", "warning", MSP.research.length, "Research"], ["code:f", "primary", MSP.projects.length, "Projects"], ["graduation:f", "primary", MSP.sems.length, "Semesters"]];
+  const stats = [["star:f", "purple", MSP.skills.length, "Skills"], ["award:f", "green", MSP.certs.length, "Certificates"], ["briefcase:f", "blue", MSP.interns.length, "Internships"], ["trophy:f", "orange", MSP.special.length, "Achievements"], ["book:f", "teal", MSP.diss.length, "Dissertation"], ["research:f", "red", MSP.research.length, "Research"], ["code:f", "gold", MSP.projects.length, "Projects"], ["graduation:f", "navy", MSP.sems.length, "Semesters"]];   // 8 different colours (03/12)
   const tabList = MSP2.tab === "diss"
     ? MSP.diss.map(x => `<div><span class="ui-icon-box is-primary">${ic("book:f", 16)}</span><div class="m2-row-tx"><h6>${esc(x[0])}</h6><small>Guide ${esc(x[2])} · Submitted ${esc(x[3])}</small><div class="ms-meta">${badge(x[1])}<span>Grade <b>${esc(x[4])}</b></span></div></div></div>`)
     : MSP.research.map(x => `<div><span class="ui-icon-box is-warning">${ic("research:f", 16)}</span><div class="m2-row-tx"><h6>${esc(x[0])}</h6><small>${esc(x[2])}</small><div class="ms-meta">${badge(x[1])}<span>${esc(x[3])}</span><span>Role <b>${esc(x[4])}</b></span></div></div></div>`);
   box.innerHTML = `
-    <div class="m2-sec">${head("Overview", null, "")}${slider(stats.map(([i, t, n, l]) => `<div class="m2-stat"><span class="ui-icon-box is-${t}">${ic(i, 16)}</span><b>${n}</b><span>${l}</span></div>`), "is-small")}</div>
+    <div class="m2-sec">${head("Overview", null, "")}${slider(stats.map(([i, t, n, l]) => `<div class="m2-stat is-${t}"><span class="ui-icon-box">${ic(i, 16)}</span><b>${n}</b><span>${l}</span></div>`), "is-small")}</div>
     <div class="m2-sec">${head("Job Oriented Skill", MSP.skills.length, "Edit")}<div class="m2-pad m2-skills">${MSP.skills.map((k, n) => `<span class="m2-skill${n < 3 ? " is-top" : ""}">${n < 3 ? ic("star:f", 14) : ""}${esc(k)}</span>`).join("")}</div></div>
     <div class="m2-sec">${head("Certifications", MSP.certs.length, "Add")}${slider(MSP.certs.map(c => `<div class="m2-tile"><div class="m2-tile-band is-green"><b>${esc(c[4])}</b>${ic("award:f", 18)}</div><h6>${esc(c[0])}</h6><small>${esc(c[1])}</small><div class="ms-meta"><span class="ms-chip is-dark">${esc(c[2])}</span><span>ID <b>${esc(c[3])}</b></span></div></div>`))}</div>
     <div class="m2-sec">${head("Internship", MSP.interns.length, "Add")}${slider(MSP.interns.map(x => `<div class="m2-tile"><div class="m2-tile-band"><b>${esc(x[3])}</b>${ic("briefcase:f", 18)}</div><h6>${esc(x[0])}</h6><small>${esc(x[1])} · ${esc(x[2])}</small>${chips(x[4])}<span class="ms-link">${ic("document:o", 14)}${esc(x[5])}</span></div>`))}</div>
@@ -10637,14 +10767,15 @@ function sfRenewElig() {
    Phase 4b (next): student Update / Resubmit (COM-04), updated items (HC-05), 15-day timeline / reminders / expiry (HC-07),
    notifications (COM-05), progress tracker (COM-03). */
 let ROLE = "student";
-const ROLE_NAME = { student: "Student", hc: "Help Center", co: "Commissioner Office", nodal: "Nodal Officer", principal: "Principal", nep: "NEP Cell, KCG", kcg: "KCG", cogent: "Cogent", company: "Company" };
-const ROLE_HOME = { student: "dashboard", hc: "hc", co: "co", nodal: "ksy-nodal", principal: "ksy-principal", nep: "ksy-nep", kcg: "kcg-lots", cogent: "cogent", company: "company-job" };
+const ROLE_NAME = { student: "Student", hc: "Help Center", co: "Commissioner Office", nodal: "Nodal Officer", principal: "Principal", nep: "NEP Cell, KCG", kcg: "KCG", cogent: "Cogent", company: "Company", sadmin: "Student Admin" };
+const ROLE_HOME = { student: "dashboard", hc: "hc", co: "co", nodal: "ksy-nodal", principal: "ksy-principal", nep: "ksy-nep", kcg: "kcg-lots", cogent: "cogent", company: "company-job", sadmin: "sa-records" };
 function roleSet(r, go) {
   ROLE = ROLE_NAME[r] ? r : "student";
   try { sessionStorage.setItem("usk-role", ROLE); } catch (e) {}
   $$(".nav a[data-role]").forEach(a => a.hidden = a.dataset.role !== ROLE);
   $$(".nav a[data-role-hide]").forEach(a => a.hidden = a.dataset.roleHide.split(" ").includes(ROLE));   // hidden only for the listed roles
   $$("#hUserPanel [data-role]").forEach(a => a.hidden = a.dataset.role !== ROLE);   // 30/11: Profile in the account menu only for the student
+  $("#app").classList.toggle("is-sa", ROLE === "sadmin");           // Student Admin: own header (college + ADMIN, Home, avatar only)
   notiBadge();                                                      // the bell shows the student's unread notifications
   const sel = $("#roleSel"); if (cjpVal(sel) !== ROLE_NAME[ROLE]) cjpSel(sel, Object.values(ROLE_NAME), ROLE_NAME[ROLE]);
   if (go) location.hash === "#" + ROLE_HOME[ROLE] ? showView(ROLE_HOME[ROLE]) : (location.hash = ROLE_HOME[ROLE]);
@@ -11685,16 +11816,16 @@ function kfStepHtml(i) {
     const days = ksyDays(s.intern.from, s.intern.to);
     const f = KF.file;
     const fileRow = f
-      ? `<div class="sf-doc"><div class="sf-doc-name"><b>Internship Report<span class="ui-req">*</span></b><small>PDF · max 5 MB</small></div><span class="sf-doc-file">${iconSvg("check", "l", 16)}<b title="${esc(f.name)}">${esc(f.name)}</b><small>${fmtSize(f.size)}</small></span><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" id="kfFileRm">${iconSvg("delete", "f", 14)}Remove</button></div>`
-      : `<div class="ui-field sf-full"><span class="ui-label">Internship Report<span class="ui-req">*</span></span><div class="ui-drop" id="kfDrop" tabindex="0" role="button" aria-label="Upload internship report"><span class="ui-drop-ic"><span data-icon="upload:l:24"></span></span><b>Drag and drop your file here, or <u>click to browse</u></b><small>PDF · max 5 MB</small></div></div>`;
+      ? `<div class="sf-doc sf-full"><div class="sf-doc-name"><b>Internship Report<span class="ui-req">*</span></b><small>PDF · max 5 MB</small></div><span class="sf-doc-file">${iconSvg("check", "l", 16)}<b title="${esc(f.name)}">${esc(f.name)}</b><small>${fmtSize(f.size)}</small></span><div class="ksy-doc-acts"><button class="ui-act ui-act-view" type="button" id="kfFileView" title="View" aria-label="View internship report">${iconSvg("view", "f", 18)}</button><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" id="kfFileRm">${iconSvg("delete", "f", 14)}Remove</button></div></div>`
+      : `<div class="ui-field sf-full"><span class="ui-label">Internship Report<span class="ui-req">*</span></span><div class="ui-drop" id="kfDrop" tabindex="0" role="button" aria-label="Upload internship report"><span class="ui-drop-ic">${iconSvg("upload", "l", 24)}</span><b>Drag and drop your file here, or <u>click to browse</u></b><small>PDF · max 5 MB</small></div></div>`;
     return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Internship Details</h5><p>One internship on your Skill Passport is at least 20 days, so no selection is needed.</p></div><div class="sf-grid">
       ${kfRoField("Company Name", s.intern.company)}${kfRoField("Work Sector", s.intern.sector)}
       ${kfRoField("Start Date", s.intern.from)}${kfRoField("End Date", s.intern.to)}
       ${kfRoField("Total Days", days + " days")}${kfRoField("Certificate", s.certFile)}
       ${kfRoField("Internship Project", s.intern.project, true)}${kfRoField("Project Deliverable", s.intern.deliverable, true)}
       <div class="ui-field sf-full"><span class="ui-label">Skills</span><div style="display:flex;flex-wrap:wrap;gap:8px">${s.intern.skills.map(k => `<span class="ui-badge ui-badge-neutral">${esc(k)}</span>`).join("")}</div></div>
-      <div class="ui-field"><label class="ui-label" for="kfManager">Reporting Manager<span class="ui-req">*</span></label><input class="ui-input" id="kfManager" value="${esc(KF.manager)}" placeholder="Name of your reporting manager" autocomplete="off"></div>
-      <div class="ui-field"><label class="ui-label" for="kfManagerPhone">Reporting Manager Contact Details<span class="ui-req">*</span></label><input class="ui-input" id="kfManagerPhone" value="${esc(KF.managerPhone)}" placeholder="Mobile number or email" autocomplete="off"></div>
+      <div class="ksy-half sf-full"><div class="ui-field"><label class="ui-label" for="kfManager">Reporting Manager<span class="ui-req">*</span></label><input class="ui-input" id="kfManager" value="${esc(KF.manager)}" placeholder="Name of your reporting manager" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="kfManagerPhone">Reporting Manager Contact Details<span class="ui-req">*</span></label><input class="ui-input" id="kfManagerPhone" value="${esc(KF.managerPhone)}" placeholder="Mobile number or email" autocomplete="off"></div></div>
       ${fileRow}
       <input type="file" id="kfFile" accept=".pdf" hidden>
     </div></section>`;
@@ -11703,6 +11834,7 @@ function kfStepHtml(i) {
       <div class="ui-field" data-field="aadhaar"><label class="ui-label" for="kfAadhaar">Aadhaar Card Number<span class="ui-req">*</span></label>
         <div class="sf-inline"><input class="ui-input" id="kfAadhaar" value="${esc(KF.aadhaar)}" placeholder="12 digits" inputmode="numeric" maxlength="12" ${KF.aadOk ? "readonly" : ""}><button class="ui-btn ui-btn-primary" type="button" id="kfAadVerify" ${KF.aadOk || !KF.aadConsent ? "disabled" : ""} title="${KF.aadOk || KF.aadConsent ? "" : "Tick the consent below to verify"}">${KF.aadOk ? "Verified" : "Verify with DigiLocker"}</button></div>
         ${KF.aadOk ? `<span class="ui-help is-success">${iconSvg("check", "l", 14)}Aadhaar verified with DigiLocker.</span>` : ""}</div>
+      <div class="ui-field" data-field="aadLast4"><span class="ui-label">Last 4 digits of Aadhaar<span class="sf-src">${iconSvg("lock", "o", 12)}DigiLocker</span></span><input class="ui-input" readonly value="${KF.aadOk ? "XXXX XXXX " + SF_AADHAAR_LAST4 : ""}" placeholder="Fetched from DigiLocker after verification"><span class="ui-help">The last 4 digits of the Aadhaar you type must match the Aadhaar linked with your DigiLocker.</span></div>
       <label class="sf-decl sf-consent sf-full${KF.aadConsent ? " is-on" : ""}"><input class="ui-cb" type="checkbox" id="kfAadConsent" ${KF.aadConsent ? "checked" : ""} ${KF.aadOk && KF.aadConsent ? "disabled" : ""}><span><b>Consent for Aadhaar use<span class="ui-req">*</span></b>${esc(KSY_AAD_CONSENT)}</span></label>
     </div></section>`;
   // i === 4 Review
@@ -11756,6 +11888,7 @@ $("#kfBody").addEventListener("click", e => {
   const go = e.target.closest("[data-kf-go]"); if (go) return kfGo(+go.dataset.kfGo);
   if (e.target.closest("#kfDrop")) return $("#kfFile").click();
   if (e.target.closest("#kfFileRm")) { KF.file = null; kfRender(); }
+  if (e.target.closest("#kfFileView") && KF.file) return verDocView("Internship Report – " + KF.file.name, { name: KSY.student.name, id: "(not submitted yet)", date: new Date() });
   const aad = e.target.closest("#kfAadVerify");                       // DigiLocker: same sample rule as the scholarship form (last 4 digits)
   if (aad && !aad.disabled) {
     const box = aad.closest(".ui-field"), n = KF.aadhaar;
@@ -12010,14 +12143,14 @@ function krOpen() {
     ${stu ? ksyStatusHtml(r.id).replace(' style="margin-top:var(--space-16)"', "") : ""}
     ${rmk}
     ${secs.map(([t, list]) => `<section class="card sf-sec"><div class="sf-rv-head"><h5>${esc(t)}</h5></div><div class="sf-kv">${list.map(([l, v]) => `<div><span>${esc(l)}</span><b>${esc(v || "–")}</b></div>`).join("")}</div></section>`).join("")}
-    <section class="card sf-sec"><div class="sf-rv-head"><h5>Uploaded Document</h5></div><div class="sf-docs"><div class="sf-doc"><div class="sf-doc-name"><b>${esc(reportName)}</b><small>PDF</small></div><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-kr-doc>${iconSvg("view", "f", 14)}View</button></div></div></section>
+    <section class="card sf-sec"><div class="sf-rv-head"><h5>Uploaded Document</h5></div><div class="sf-docs"><div class="sf-doc"><div class="sf-doc-name"><b>${esc(reportName)}</b><small>PDF</small></div><div class="ksy-doc-acts"><button class="ui-act ui-act-view" type="button" data-kr-doc="${esc(reportName)}" title="View" aria-label="View uploaded document">${iconSvg("view", "f", 18)}</button></div></div></div></section>
     ${budget}
     ${canAct ? `<section class="card ver-bar"><span class="ui-help">${esc(info.title)}: approve to send it to ${info.next ? esc(KSY_ROLE[info.next].title) : "final payment"}, or reject with a reason.</span>
       <div class="ver-bar-btns"><button class="ui-btn ui-btn-danger-soft" type="button" data-kr-act="reject">Reject</button><button class="ui-btn ui-btn-primary" type="button" data-kr-act="approve">Approve</button></div></section>` : ""}`;
   scrollTo(0, 0);
 }
 $("#krBody").addEventListener("click", e => {
-  if (e.target.closest("[data-kr-doc]")) return toast("Opening the internship report");
+  const kd = e.target.closest("[data-kr-doc]"); if (kd) { const r = KSY_APPS.find(a => a.id === KSY.reviewId) || {}; return verDocView(kd.dataset.krDoc, { name: r.name, id: r.id, date: r.date }); }
   const a = e.target.closest("[data-kr-act]"); if (!a) return;
   ksyOpenAct(KSY.reviewRole, a.dataset.krAct, [KSY.reviewId]);
 });
@@ -12036,13 +12169,13 @@ function ksyStatusHtml(id = KSY.appId) {
   const rejIdx = r.stage === "rejected" ? stages.indexOf(r.rejectedAt) : -1;
   const rejReason = rejIdx > -1 ? (r.remarks.slice().reverse().find(m => m.act === "Rejected") || {}).text : "";
   const msg = r.status === "Rejected" ? `Rejected by ${esc(names[rejIdx])}${rejReason ? ": " + esc(rejReason) : "."}`
-    : r.paid ? `Paid. ₹2,000 credited via DBT (${esc(r.utr)}) on ${fmt(r.paidDate)}.`
+    : r.paid ? `<b>Paid.</b> <b>₹2,000</b> credited via DBT (UTR <b>${esc(r.utr)}</b>) on <b>${fmt(r.paidDate)}</b>.`
     : r.status === "Approved for Payment" ? "Approved. Payment (DBT) of ₹2,000 is being processed by the NEP Cell, KCG."
     : `Waiting for review by ${esc(names[cur])}.`;
   return `<section class="card sf-sec" style="margin-top:var(--space-16)">
     <div class="sf-rv-head"><h5>Application ${esc(r.id)}</h5><span class="ui-badge ${ksyBadgeCls(r.status)}">${esc(r.status)}</span></div>
     <ol class="ui-steps" style="margin:var(--space-12) 0 0">${names.map((t, i) => `<li class="ui-step${i === rejIdx ? " is-failed" : i < cur ? " is-done" : i === cur ? " is-current" : ""}"><span class="ui-step-dot">${i < cur && i !== rejIdx ? iconSvg("check", "l", 16) : i + 1}</span><div class="ui-step-body"><span class="ui-step-title">${esc(t)}</span></div></li>`).join("")}</ol>
-    <p class="ui-help${r.status === "Rejected" ? " is-error" : ""}" style="margin-top:var(--space-12)">${msg}</p>
+    <div class="ksy-note is-${r.status === "Rejected" ? "error" : r.paid ? "success" : r.status === "Approved for Payment" ? "info" : "neutral"}" style="margin-top:var(--space-12)">${iconSvg(r.status === "Rejected" ? "warning" : r.paid ? "check" : "info", r.paid ? "l" : "o", 20)}<span>${msg}</span></div>
   </section>`;
 }
 
@@ -12268,7 +12401,7 @@ function unStepHtml() {
   return sec("Personal Details", unPersonalRows(r), idx("basic")) + sec(st ? "Current Academic Details" : "Employment Details", unAcadRows(r), st ? idx("acad") : idx("basic")) + sec("Course Details", unCourseRows(r), idx("course"))
     + `<section class="card sf-sec"><div class="sf-rv-head"><h5>Aadhaar Verification</h5><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-un-go="${idx("aad")}">${iconSvg("edit", "f", 14)}Edit</button></div><div class="sf-kv"><div><span>Aadhaar Number</span><b>XXXX XXXX ${SF_AADHAAR_LAST4} <span class="ui-badge ui-badge-approved">Verified</span></b></div><div><span>Consent for Aadhaar use</span><b>${f.aadConsent ? "Given" : "Not given"}</b></div></div></section>`
     + sec("Uploaded Documents", (st ? [["Colour Photograph", f.photo && f.photo.name]] : []).concat([["Catalog Of Course", f.catalog && f.catalog.name]]), idx("docs"))
-    + `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Declaration</h5><p>Tick both to submit. Your application then goes to the ${esc(unSigner(st ? f.college : f.inst))} of ${esc(st ? f.college : f.inst || "your institution")}.</p></div><div class="un-decls">
+    + `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Declaration</h5><p>Tick both to submit. Your application then goes to the <b class="un-strong">${esc(unSigner(st ? f.college : f.inst))} of ${esc(st ? f.college : f.inst || "your institution")}</b>.</p></div><div class="un-decls">
       <label class="sf-decl"><input class="ui-cb" type="checkbox" data-un-decl="decl1" ${f.decl1 ? "checked" : ""}><span>${esc(UN_DECL1)}</span></label>
       <label class="sf-decl"><input class="ui-cb" type="checkbox" data-un-decl="decl2" ${f.decl2 ? "checked" : ""}><span>${esc(UN_DECL2)}</span></label></div></section>`;
 }
@@ -12287,13 +12420,18 @@ function unPendingOf(key) {
     const s = cjpDate(f.start), e = cjpDate(f.end);
     if (!s) out.push("Course Start Date"); else if (s < UN_TODAY) out.push("Course Start Date (today or a later date)");
     if (!e) out.push("Course End Date"); else if (s && e <= s) out.push("Course End Date (after the start date)");
-    if (!String(f.perDay || "").trim()) out.push("Course Per Day Duration"); if (!(+f.fee > 0)) out.push("Course Examination Fees"); need("category", "Course Category");
+    if (!String(f.perDay || "").trim() || unPerDayHours(f.perDay) == null) out.push("Course Per Day Duration"); else if (unPerDayBad(f.perDay)) out.push("Course Per Day Duration (up to 24 hours)"); if (!(+f.fee > 0)) out.push("Course Examination Fees"); need("category", "Course Category");
   }
   if (key === "aad") { if (!f.aadConsent) out.push("Consent for Aadhaar use"); if (!f.aadOk) out.push("Aadhaar verification via DigiLocker"); }
   if (key === "docs") { if (st && !f.photo) out.push("Colour Photograph"); if (!f.catalog) out.push("Catalog Of Course"); }
   if (key === "decl") { UN_STEPS[UN.kind].slice(0, -1).forEach(([k]) => { if (unPendingOf(k).length) out.push("Complete the earlier steps"); }); if (!f.decl1 || !f.decl2) out.push("Both declarations"); }
   return [...new Set(out)];
 }
+function unPerDayHours(v) {                                   // "2 hours", "1.5 hr", "90 minutes" -> hours (null when there is no number)
+  const m = String(v || "").match(/([0-9]+(?:[.][0-9]+)?) *([a-z]*)/i); if (!m) return null;
+  return /^m/i.test(m[2]) ? +m[1] / 60 : +m[1];
+}
+function unPerDayBad(v) { const hrs = unPerDayHours(v); return hrs != null && hrs > 24 ? "Course Per Day Duration cannot be more than 24 hours." : ""; }
 function unRender() {
   const i = UN.step, steps = UN_STEPS[UN.kind], last = steps.length - 1;
   $("#unFormTitle").textContent = UN.kind === "student" ? "Unnati Yojana – Student Application" : "Unnati Yojana – Faculty / Officer / Employee Application";
@@ -12328,8 +12466,16 @@ $("#unBody").addEventListener("input", e => {
   if (k && t.type !== "radio") {
     let v = t.value; if (k === "mobile" || k === "fee") { v = v.replace(/\D/g, ""); if (v !== t.value) t.value = v; }
     UN.f[k] = v; unSync();
+    if (k === "perDay") { const hp = t.closest(".ui-field").querySelector(".ui-help"), bad = unPerDayBad(v); t.classList.toggle("is-error", !!bad); if (hp) { hp.hidden = !bad; hp.className = "ui-help" + (bad ? " is-error" : ""); hp.innerHTML = bad ? (HELP_ICON["is-error"] || "") + esc(bad) : ""; } }
   }
-  if (d) { UN.f[d] = cjpIsoToDmy(t.value); const y = scrollY; unRender(); scrollTo(0, y); const el = $("#un-" + d); if (el) el.focus(); }
+  if (d) {                                                      // 03/12: no full re-render here – it closed the calendar when the month arrows were clicked
+    UN.f[d] = cjpIsoToDmy(t.value);
+    const s = cjpDate(UN.f.start), e = cjpDate(UN.f.end);
+    const sErr = s && s < UN_TODAY ? "Course Start Date must be today or a later date." : "", eErr = s && e && e <= s ? "Course End Date must be after the Course Start Date." : "";
+    [["start", sErr], ["end", eErr]].forEach(([n, m]) => { const inp = $("#un-" + n), fld = inp && inp.closest(".ui-field"), hp = fld && fld.querySelector(".ui-help"); if (!inp) return; inp.classList.toggle("is-error", !!m); if (hp) { hp.hidden = !m; hp.className = "ui-help" + (m ? " is-error" : ""); hp.innerHTML = m ? (HELP_ICON["is-error"] || "") + esc(m) : ""; } });
+    const n = unDays(UN.f.start, UN.f.end); if ($("#unDur")) $("#unDur").value = n ? n + " days" : "Calculated from the dates";
+    unSync();
+  }
 });
 $("#unBody").addEventListener("change", e => {
   const t = e.target;
@@ -12416,7 +12562,7 @@ function unCmpOpen() {
     <section class="card sf-sec"><div class="sf-rv-head"><h5>Approved Application</h5>${unBadge(r)}</div><div class="sf-kv">
       <div><span>Application ID</span><b>${esc(r.id)}</b></div><div><span>Course Name</span><b>${esc(f.course)}</b></div><div><span>Course Start Date and End Date</span><b>${esc(f.start)} – ${esc(f.end)}</b></div>
       <div><span>Course amount</span><b>${unRs(f.fee)}</b></div><div><span>Approval Order</span><b><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-uc-order>${iconSvg("view", "f", 14)}${esc(r.appr.order)}</button></b></div><div><span>Payment</span><b>DBT to the Aadhaar-seeded bank account</b></div></div></section>
-    <section class="card sf-sec"><div class="ui-form-sec-head"><h5>Upload Documents</h5><p>Your institution checks these against the course dates and certifies the claim before it goes to KCG.</p></div><div class="sf-docs">${up("cert", "Completion Certificate")}${up("receipt", "Fee Receipt")}</div></section>
+    <section class="card sf-sec"><div class="ui-form-sec-head"><h5>Upload Documents</h5><p>Your institution checks these against the course dates and certifies the claim before it goes to KCG.</p></div><div class="un-row2">${up("cert", "Completion Certificate")}${up("receipt", "Fee Receipt")}</div></section>
     <section class="card sf-sec"><label class="sf-decl"><input class="ui-cb" type="checkbox" id="ucDecl" ${c.decl ? "checked" : ""} ${early ? "disabled" : ""}><span>${esc(UN_DECL1)}</span></label></section>
     <section class="card sf-foot"><div class="sf-foot-row"><span class="ui-help sf-pending${ok ? "" : " is-error"}">${ok ? "" : HELP_ICON["is-error"] || ""}${esc(hint)}</span><div class="sf-foot-btns"><a class="ui-btn ui-btn-outline" href="#unnati-my">Cancel</a><button class="ui-btn ui-btn-primary" type="button" id="ucSubmit" ${ok ? "" : "disabled"}>Submit</button></div></div></section>`;
 }
@@ -12468,6 +12614,7 @@ const unListBadge = (r, key) => { const l = unListStatus(r, key); return `<span 
 const unType = r => r.kind === "student" ? "Student" : r.f.type;
 const unFltOf = key => UN.flt[key] || (UN.flt[key] = { search: "" });
 function unMatch(r, v, key) {
+  if (key === "sa") return saMatch(r, v);
   const q = (v.search || "").trim().toLowerCase();
   if (q && !(r.id.toLowerCase().includes(q) || (r.f.name || "").toLowerCase().includes(q) || String(r.f.enrol || "").includes(q))) return false;
   if (v.prog && v.prog !== "All" && unProg(r) !== v.prog) return false;
@@ -12484,7 +12631,7 @@ function unFltHtml(key, wrap) {
       <button class="ui-btn ui-btn-accent ui-filter-btn" type="button" data-unf-toggle aria-expanded="false" aria-controls="${p}Adv">${iconSvg("filter", "f", 16)}Filter<span class="ui-filter-cnt" data-unf-cnt hidden>0</span>${iconSvg("chevron-down", "l", 14)}</button></div>
     <div class="ui-filter-panel" id="${p}Adv" hidden>
       <div class="ui-filter-grid">
-        <div class="ui-field"><label class="ui-label" for="${p}Search">Search</label><input class="ui-input" id="${p}Search" data-unf="search" placeholder="Application ID, student name or enrollment number" autocomplete="off" value="${esc(v.search || "")}"></div>
+        <div class="ui-field"><label class="ui-label" for="${p}Search">Search</label><input class="ui-input" id="${p}Search" data-unf="search" placeholder="${L.ph || "Application ID, student name or enrollment number"}" autocomplete="off" value="${esc(v.search || "")}"></div>
         ${L.fields.map(([k, l, o]) => `<div class="ui-field"><span class="ui-label">${l}</span><div class="ui-select" data-unf="${k}" data-options="All|${o.map(esc).join("|")}" data-value="${esc(v[k] || "All")}"${o.length > 6 ? " data-search" : ""} aria-label="${l}"></div></div>`).join("")}
       </div>
       <div class="ui-filter-acts"><span class="ui-filter-count" data-unf-preview></span><div class="ui-filter-btns">
@@ -12506,7 +12653,7 @@ function unFltChips(key, box) {
 }
 function unFltPreview(key, box) {
   const n = UN_LISTS[key].rows().filter(r => unMatch(r, unFltRead(box), key)).length;
-  box.querySelector("[data-unf-preview]").innerHTML = `<b>${n}</b> ${key.endsWith("claim") ? "claim" : "application"}${n === 1 ? " matches" : "s match"} these filters`;
+  box.querySelector("[data-unf-preview]").innerHTML = `<b>${n}</b> ${UN_LISTS[key].noun || (key.endsWith("claim") ? "claim" : "application")}${n === 1 ? " matches" : "s match"} these filters`;
 }
 function unFltMount(key, wrap, render) {
   const box = $(wrap); box.innerHTML = unFltHtml(key, wrap); box.dataset.key = key;
@@ -12594,14 +12741,38 @@ function unTracker(r) {
     <ol class="ui-steps" style="margin-top:var(--space-12)">${T.map((t, i) => `<li class="ui-step${i < cur ? " is-done" : i === cur ? " is-current" : ""}"><span class="ui-step-dot">${i < cur ? iconSvg("check", "l", 16) : i + 1}</span><div class="ui-step-body"><span class="ui-step-title">${esc(t)}</span></div></li>`).join("")}</ol>
     <p class="ui-help${r.stage === "paid" ? " is-success" : ""}" style="margin-top:var(--space-12)">${esc(msg)}</p></section>`;
 }
-function unOrderPdf(r) {                                   // UNN-04.1: Download Approval Order
+function unOrderPdf(r) {                                   // UNN-04.1: Download Approval Order (same look as the scholarship Application PDF, 03/12)
   try {
-    const { jsPDF } = window.jspdf, d = new jsPDF(); let y = 22;
-    d.setFontSize(16); d.text("UNNATI Yojana - Approval Order", 14, y); y += 12; d.setFontSize(11);
-    [["Order No.", r.appr.order], ["Application ID", r.id], ["Student Name", r.f.name], ["College / University", unInst(r)], ["Course Name", r.f.course], ["Training Provider / Platform", r.f.provider || "-"],
-      ["Course Start Date - End Date", r.f.start + " - " + r.f.end], ["Course Examination Fees", "Rs. " + Math.round(+r.f.fee).toLocaleString("en-IN")], ["Approval Date", fmt(r.appr.d)], ["Approved by", "CEO, KCG"]]
-      .forEach(([l, v]) => { d.text(l + ": " + v, 14, y); y += 9; });
-    d.save(r.appr.order.replace(/\//g, "_") + ".pdf"); toast("Approval Order downloaded");
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "pt", format: "a4" }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 48;
+    let y = M;
+    const need = n => { if (y + n > H - M) { doc.addPage(); y = M; } };
+    const text = (size, bold, color = [31, 41, 55]) => { doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size); doc.setTextColor(...color); };
+    // Header band
+    doc.setFillColor(35, 60, 90); doc.rect(0, 0, W, 72, "F");
+    text(18, true, [255, 255, 255]); doc.text("UNNATI Yojana - Approval Order", M, 34);
+    text(9, false, [214, 223, 234]); doc.text("Uccha-Shiksha Samiksha Kendra, Higher Education Department, Gujarat", M, 52);
+    y = 100;
+    const section = (title, rows) => {
+      need(40); text(12, true, [35, 60, 90]); doc.text(title, M, y); y += 6;
+      doc.setDrawColor(228, 233, 240); doc.line(M, y, W - M, y); y += 16;
+      rows.forEach(([k, v]) => {
+        const lines = doc.splitTextToSize(String(v), W - M * 2 - 170);
+        need(lines.length * 13 + 6);
+        text(9, false, [107, 114, 128]); doc.text(k, M, y);
+        text(10, true); doc.text(lines, M + 170, y);
+        y += lines.length * 13 + 6;
+      });
+      y += 10;
+    };
+    const sg = r.fwd;
+    section("Approval Details", [["Order No.", r.appr.order], ["Application ID", r.id], ["Status", "Approved"], ["Approval Date", fmt(r.appr.d)], ["Approved by", "CEO, KCG"]]);
+    section("Student Details", [["Student Name", r.f.name], ["College / University", unInst(r)]]);
+    section("Course Details", [["Course Name", r.f.course], ["Training Provider / Platform", r.f.provider || "-"], ["Course Start Date - End Date", r.f.start + " - " + r.f.end], ["Course Examination Fees", "Rs. " + Math.round(+r.f.fee).toLocaleString("en-IN")]]);
+    if (sg) section("Recommended and Verified by", [["Name", UN_SIGNERS[sg.by] || "-"], ["Designation", sg.by], ["College / University", unInst(r)], ["Date and time", unDT(sg.d)]]);
+    const pages = doc.getNumberOfPages();
+    for (let p = 1; p <= pages; p++) { doc.setPage(p); text(8, false, [154, 168, 184]); doc.text("Order No. " + r.appr.order + "  |  Downloaded on " + fmt(new Date()) + "  |  Page " + p + " of " + pages, M, H - 24); }
+    doc.save(r.appr.order.replace(/[/]/g, "_") + ".pdf"); toast("Approval Order downloaded");
   } catch (e) { toast("Approval Order is not available. Please try again."); }
 }
 function unReviewRender(keep) {
@@ -12680,6 +12851,142 @@ $("#unActYes").addEventListener("click", () => {
   if (A.kind === "approve" || A.kind === "pay") UN.tab.kcg = A.kind === "pay" ? "claim" : "app";
   location.hash = ROLE === "principal" ? "un-inst" : "un-kcg";
 });
+
+/* ================= STUDENT ADMIN (02/12) – Student Records: review of the students of one college =================
+   Status flow (user): every record starts "Updated"; only an Updated record has View / Approve / Reject / Block, every other status has View only.
+   Approve -> Verified, Reject -> Rejected, Block -> Blocked (always after an "Are you sure" confirm that shows the name + APAAR ID). */
+const SA_COLLEGE = "L.D. College OF Engineering, Ahmedabad";
+const SA = { rows: [
+  ["230280107001", "Aarav Patel", "AP2023-0142-8801", "BE/B-Tech", "Computer Engineering", "2025-26", "DIGILOCKER"],
+  ["230280107014", "Riya Shah", "AP2023-0142-8814", "BE/B-Tech", "Information Technology", "2025-26", "DIGILOCKER"],
+  ["230280109022", "Jigar Thakkar", "AP2023-0150-2207", "BE/B-Tech", "Mechanical Engineering", "2025-26", "THROUGH LINK"],
+  ["230280111031", "Foram Desai", "AP2023-0153-3118", "BE/B-Tech", "Civil Engineering", "2024-25", "DIGILOCKER"],
+  ["230280106045", "Karan Joshi", "–", "BE/B-Tech", "Electrical Engineering", "2024-25", "THROUGH LINK"],
+  ["230280107058", "Meera Solanki", "AP2023-0142-8858", "BE/B-Tech", "Computer Engineering", "2025-26", "DIGILOCKER"],
+  ["240280108063", "Devansh Raval", "AP2024-0161-6309", "ME/M-Tech", "Structural Engineering", "2025-26", "THROUGH LINK"],
+  ["240280107071", "Nisha Parmar", "AP2024-0161-7122", "ME/M-Tech", "Computer Engineering", "2024-25", "DIGILOCKER"],
+  ["230280112084", "Harsh Vyas", "–", "BE/B-Tech", "Chemical Engineering", "2025-26", "THROUGH LINK"],
+  ["230280107096", "Priya Mehta", "AP2023-0142-8896", "BE/B-Tech", "Information Technology", "2024-25", "DIGILOCKER"]
+].map((a, i) => ({ id: "sa" + (i + 1), enrol: a[0], name: a[1], apaar: a[2], prog: a[3], branch: a[4], year: a[5], method: a[6], status: ["Verified", "Verified", "Updated", "Updated", "Blocked", "Updated", "Rejected", "Verified", "Blocked", "Updated"][i] })), menuFor: null, act: null, col: { enrol: "", name: "", apaar: "" }, sort: null };
+const SA_BADGE = { Unverified: "review", Verified: "approved", Updated: "warning", Rejected: "rejected", Blocked: "neutral" };
+const SA_ACT = {
+  approve: { title: "Approve student?", sub: "Are you sure you want to approve this student? The status will change to Verified.", status: "Verified", icon: ["check", "l"], tone: "is-success", btn: "ui-btn-primary", toast: "Student approved – status is Verified" },
+  reject: { title: "Reject student?", sub: "Are you sure you want to reject this student? The status will change to Rejected.", status: "Rejected", icon: ["close", "l"], tone: "is-danger", btn: "ui-btn-danger", toast: "Student rejected – status is Rejected" },
+  block: { title: "Block student?", sub: "Are you sure you want to block this student? The status will change to Blocked.", status: "Blocked", icon: ["warning", "o"], tone: "is-danger", btn: "ui-btn-danger", toast: "Student blocked – status is Blocked" }
+};
+const saList = k => [...new Set(SA.rows.map(r => r[k]))].filter(x => x && x !== "–");
+UN_LISTS.sa = { rows: () => SA.rows, empty: "No students found.", noun: "student", ph: "Student name, enrollment number or APAAR / ABC ID",
+  get fields() { return [["year", "Academic Year", saList("year").sort().reverse()], ["prog", "Degree / Program Name", saList("prog")], ["branch", "Branch / Subject Name", saList("branch")], ["method", "Registration Method", ["THROUGH LINK", "DIGILOCKER"]], ["status", "Status", ["Unverified", "Verified", "Updated", "Rejected", "Blocked"]]]; } };
+function saMatch(r, v) {
+  const q = (v.search || "").trim().toLowerCase();
+  if (q && !(r.name.toLowerCase().includes(q) || r.enrol.includes(q) || r.apaar.toLowerCase().includes(q))) return false;
+  return ["year", "prog", "branch", "method", "status"].every(k => !v[k] || v[k] === "All" || r[k] === v[k]);
+}
+function saRender() {
+  const all = SA.rows;
+  $("#saStats").innerHTML = verStat(all.length, "Registered Students", "user:f", "primary") + verStat(all.filter(r => r.method === "DIGILOCKER").length, "DigiLocker Verified", "check:l", "success") + verStat(all.filter(r => r.apaar !== "–").length, "APAAR / ABC ID Verified", "document:f", "info");
+  unFltMount("sa", "#saFlt", saRender);
+  saTable();
+}
+const SA_COLS = { enrol: "Enrollment No.", name: "Student Name", apaar: "APAAR / ABC ID" };
+function saTable() {
+  const all = SA.rows, c = SA.col;
+  let list = all.filter(r => saMatch(r, unFltOf("sa"))).filter(r => Object.keys(c).every(k => !c[k] || String(r[k]).toLowerCase().includes(c[k].trim().toLowerCase())));
+  if (SA.sort) { const { k, dir } = SA.sort; list = [...list].sort((a, b) => (a[k] < b[k] ? -dir : a[k] > b[k] ? dir : 0)); }
+  $$("#view-sa-records .ui-th-btn").forEach(b => b.classList.toggle("is-active", !!c[b.dataset.sacol]));
+  $$("#view-sa-records .ui-th-sort").forEach(b => b.classList.toggle("is-active", SA.sort?.k === b.dataset.sasort));
+  $("#saCount").innerHTML = `<b>${list.length}</b> student${list.length === 1 ? "" : "s"}`;
+  $("#saBody").innerHTML = list.map((r, i) => {
+    const acts = r.status === "Updated"
+      ? `<button class="ui-act ui-act-more" type="button" data-sa-more="${r.id}" title="More actions" aria-label="More actions for ${esc(r.name)}" aria-haspopup="true">${iconSvg("more", "f", 18)}</button>`
+      : `<button class="ui-act ui-act-view" type="button" data-sa-view="${r.id}" title="View" aria-label="View ${esc(r.name)}">${iconSvg("view", "f", 18)}</button>`;
+    return `<tr><td>${i + 1}</td><td>${esc(r.enrol)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.apaar)}</td><td><span class="sa-prog"><b>${esc(r.prog)}</b><small>${esc(r.branch)}</small></span></td><td>${esc(r.year)}</td><td>${esc(r.method)}</td><td><span class="ui-badge ui-badge-${SA_BADGE[r.status]}">${esc(r.status)}</span></td><td><div class="ui-acts">${acts}</div></td></tr>`;
+  }).join("") || `<tr class="ver-empty"><td colspan="9">No students found.</td></tr>`;
+}
+const saPop = $("#saPop"); let saPopCol = null;
+function saClosePop() { saPop.classList.remove("show"); $$("#view-sa-records .ui-th-btn").forEach(b => b.classList.remove("is-open")); saPopCol = null; }
+function saOpenPop(btn) {
+  const col = btn.dataset.sacol, title = SA_COLS[col];
+  if (saPopCol === col) return saClosePop();
+  saClosePop(); saPopCol = col; btn.classList.add("is-open");
+  saPop.innerHTML = `<h4>Search ${esc(title)} <button data-pclose>&times;</button></h4><div class="pin"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Type ${esc(title.toLowerCase())}..."></div><div class="meta"></div>
+    <div class="pf"><button class="ui-btn ui-btn-outline ui-btn-sm" data-pclear>Clear</button><button class="ui-btn ui-btn-primary ui-btn-sm" data-pclose>Done</button></div>`;
+  const inp = saPop.querySelector("input"), meta = () => saPop.querySelector(".meta").textContent = `${$$("#saBody tr:not(.ver-empty)").length} matching record(s)`;
+  inp.value = SA.col[col];
+  inp.addEventListener("input", () => { SA.col[col] = inp.value; saTable(); meta(); });
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") saClosePop(); });
+  saPop.querySelectorAll("[data-pclose]").forEach(b => b.addEventListener("click", saClosePop));
+  saPop.querySelector("[data-pclear]").addEventListener("click", () => { SA.col[col] = ""; saTable(); saClosePop(); });
+  meta(); saPop.classList.add("show");
+  const r = btn.getBoundingClientRect();
+  saPop.style.left = Math.max(8, Math.min(r.left + scrollX - 10, scrollX + innerWidth - saPop.offsetWidth - 12)) + "px";
+  saPop.style.top = (r.bottom + scrollY + 8) + "px";
+  inp.focus();
+}
+$("#view-sa-records thead").addEventListener("click", e => {
+  const f = e.target.closest(".ui-th-btn"); if (f) { e.stopPropagation(); return saOpenPop(f); }
+  const s = e.target.closest(".ui-th-sort"); if (!s) return;
+  const k = s.dataset.sasort;
+  SA.sort = SA.sort?.k !== k ? { k, dir: 1 } : SA.sort.dir === 1 ? { k, dir: -1 } : null;
+  saTable();
+});
+document.addEventListener("click", e => { if (saPopCol && !saPop.contains(e.target)) saClosePop(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") saClosePop(); });
+addEventListener("resize", saClosePop);
+function saCloseMenu() { $("#saMenu").classList.remove("is-open"); $$("#saBody .ui-act-more.is-open").forEach(b => b.classList.remove("is-open")); SA.menuFor = null; }
+const SA_PEOPLE = { sa1: ["Male", "05/03/2004"], sa2: ["Female", "01/01/2002"], sa3: ["Male", "17/08/2003"], sa4: ["Female", "22/11/2003"], sa5: ["Male", "09/06/2002"], sa6: ["Female", "30/01/2004"], sa7: ["Male", "14/04/2001"], sa8: ["Female", "02/12/2000"], sa9: ["Male", "25/07/2003"], sa10: ["Female", "11/09/2003"] };
+function saView(id) {
+  const r = SA.rows.find(x => x.id === id); if (!r) return;
+  const [gender, dob] = SA_PEOPLE[r.id] || ["-", "-"], first = r.name.toLowerCase().split(" "), y = 2000 + (+r.enrol.slice(0, 2));
+  const kv = rows => `<div class="sa-kv">${rows.map(([l, v]) => `<div><span>${l}</span><b>${esc(v || "-")}</b></div>`).join("")}</div>`;
+  const sec = (t, ic, sub, rows) => `<section class="sa-sec"><div class="pf-sec-head"><div class="pf-sec-title"><span class="ui-icon-box is-primary">${iconSvg(ic, "f", 18)}</span><div><h5>${t}</h5><p>${sub}</p></div></div></div>${kv(rows)}</section>`;
+  $("#mdSaViewSub").textContent = r.name;
+  $("#saViewBody").innerHTML = `<div class="sa-top"><span class="sa-ph" aria-hidden="true">${esc(r.name.split(" ").map(w => w[0]).slice(0, 2).join(""))}</span>
+      <div class="sa-top-tx"><h5>${esc(r.name)}</h5><span>APAAR / ABC ID: <b>${esc(r.apaar === "–" ? "-" : r.apaar)}</b></span><span><span class="ui-badge ui-badge-${SA_BADGE[r.status]}">${esc(r.status)}</span></span></div></div>
+    ${sec("Personal Information", "user", "Date of birth, gender and other basic details.", [["Date Of Birth", dob], ["Gender", gender], ["Nationality", "Indian"], ["Email Address", first.join(".") + "@gmail.com"], ["Mobile No.", "98XXXXXX" + r.enrol.slice(-2)], ["Category", r.id === "sa5" ? "-" : ["General", "SEBC", "SC", "ST"][+r.id.slice(2) % 4]], ["Religion", "-"]])}
+    ${sec("Academic Information", "graduation", "University, programme, branch and admission details.", [["University", SA_COLLEGE], ["Degree/Program", r.prog], ["Program Level", r.prog.startsWith("ME") ? "Post Graduate" : "Under Graduate"], ["Enrollment No.", r.enrol], ["Branch/Subject", r.branch], ["Admission Year", y + "-" + String(y + 1).slice(2)], ["Admission Type", "Regular"], ["Admission System", "Semester"], ["Admitted Semester/Year", "Semester 1"], ["Current Semester", r.year === "2025-26" ? "Semester " + (2 * (2025 - y) + 1) : "Semester " + (2 * (2024 - y) + 1)], ["Agency", "-"], ["Admission Category", r.id === "sa5" ? "-" : "ACPC"]])}
+    ${sec("Family Details", "home", "Parents or guardian and the family income.", [["Father's Name", "Hitesh " + r.name.split(" ").pop()], ["Father's Occupation", "Business"], ["Mother's Name", "Nita " + r.name.split(" ").pop()], ["Mother's Occupation", "Homemaker"], ["Parent / Guardian Contact No.", "98XXXXXX" + r.enrol.slice(-2)], ["Annual Family Income", "₹4,20,000"], ["Number of Family Members", "4"], ["Are you an orphan?", "No"]])}
+    ${sec("Address Information", "building", "Where the student lives.", [["Address", "12, Shivam Society, Navrangpura"], ["State", "Gujarat"], ["District", "Ahmedabad"], ["Taluka", "Ahmedabad City"], ["City / Village", "Ahmedabad"], ["Pincode", "380009"]])}`;
+  openModal("mdSaView");
+}
+function saAsk(k, id) {
+  const r = SA.rows.find(x => x.id === id), a = SA_ACT[k]; if (!r || !a) return;
+  SA.act = { k, id };
+  $("#mdSaActTitle").textContent = a.title; $("#mdSaActSub").textContent = a.sub;
+  $("#saActName").textContent = r.name; $("#saActApaar").textContent = r.apaar;
+  $("#mdSaActIcon").className = "ui-confirm-icon " + a.tone; $("#mdSaActIcon").innerHTML = iconSvg(a.icon[0], a.icon[1], 24);
+  $("#saActYes").className = "ui-btn " + a.btn;
+  openModal("mdSaAct");
+}
+$("#saBody").addEventListener("click", e => {
+  const v = e.target.closest("[data-sa-view]"); if (v) return saView(v.dataset.saView);
+  const b = e.target.closest("[data-sa-more]"); if (!b) return;
+  const id = b.dataset.saMore;
+  if (SA.menuFor === id) return saCloseMenu();
+  saCloseMenu(); SA.menuFor = id; b.classList.add("is-open");
+  const m = $("#saMenu");
+  m.innerHTML = `<button class="ui-menu-item" type="button" role="menuitem" data-sa-menu="view">${iconSvg("view", "f", 18)}View</button>
+    <button class="ui-menu-item" type="button" role="menuitem" data-sa-menu="approve">${iconSvg("check", "l", 18)}Approve</button>
+    <button class="ui-menu-item" type="button" role="menuitem" data-sa-menu="reject">${iconSvg("close", "l", 18)}Reject</button>
+    <button class="ui-menu-item is-danger" type="button" role="menuitem" data-sa-menu="block">${iconSvg("warning", "f", 18)}Block</button>`;
+  m.classList.add("is-open");
+  const r = b.getBoundingClientRect(), below = r.bottom + 6 + m.offsetHeight < innerHeight;
+  m.style.top = (below ? r.bottom + 6 : r.top - 6 - m.offsetHeight) + "px";
+  m.style.left = Math.max(8, r.right - m.offsetWidth) + "px";
+  m.querySelector(".ui-menu-item").focus();
+});
+$("#saMenu").addEventListener("click", e => {
+  const it = e.target.closest("[data-sa-menu]"); if (!it) return;
+  const id = SA.menuFor, k = it.dataset.saMenu; saCloseMenu();
+  k === "view" ? saView(id) : saAsk(k, id);
+});
+document.addEventListener("click", e => { if (SA.menuFor !== null && !e.target.closest("#saMenu, #saBody .ui-act-more")) saCloseMenu(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && SA.menuFor !== null) saCloseMenu(); });
+$("#saActYes").addEventListener("click", () => {
+  const { k, id } = SA.act || {}, r = SA.rows.find(x => x.id === id), a = SA_ACT[k]; if (!r || !a) return;
+  r.status = a.status; closeModal($("#mdSaAct")); saRender(); toast(a.toast);
+});
+document.addEventListener("click", e => { const a = e.target.closest("[data-sa-soon]"); if (a) { e.preventDefault(); toast(a.dataset.saSoon + " will be added soon"); } });
 
 /* ================= ATTENDANCE (20/11) – content of the live student-attendance.gyandiksha.in (Dashboard + Attendance History), Design System look =================
    Sample data only (no backend): Sundays = Week Off, a few holidays, some absent days; "today" 20/11/2026 is punched in, not yet out. */
@@ -13011,7 +13318,9 @@ $("#famSave").addEventListener("click", () => {
 });
 famRender();
 function showView(name) {
+  const SV = window.SV || (window.SV = { prev: "", prevSide: false, prevAtt: false, pfSide: false, pfAtt: false });   // where the student came from (for the Profile sidebar, 02/12)
   if (!document.getElementById("view-" + name)) name = "dashboard";
+  if (ROLE === "sadmin" && !/^sa-/.test(name)) name = "sa-records";   // Student Admin only has its own pages
   if (/^profile(-edit)?$/.test(name) && ROLE !== "student") name = ROLE_HOME[ROLE];   // the Student Profile is only for the student
   if (name === "dashboard" && ROLE !== "student") name = ROLE_HOME[ROLE];   // Help Center / Commissioner Office have no student dashboard
   $$(".content[id^='view-']").forEach(v => v.hidden = v.id !== "view-" + name);
@@ -13021,17 +13330,24 @@ function showView(name) {
   const schMod = ROLE === "student" ? modOf(name) : "";
   const schFull = !!schMod; // student scholarship / KSY / Unnati pages: full width (17/11, 26/11)
   if (schMod) hSchNavSet(schMod);
-  const pfFull = ROLE === "student" && /^(profile|profile-edit|app-flows|app-login|app-home|app-passport)$/.test(name); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
+  // 02/12 (user): the Student Profile keeps the sidebar of the page the student came from (Attendance, Career & Placement, …); from the Home page or a full-width page, or by a direct link, it has none (as before)
+  const isPf = /^profile(-edit)?$/.test(name);
+  if (isPf && !/^profile(-edit)?$/.test(SV.prev)) { SV.pfSide = SV.prevSide; SV.pfAtt = SV.prevAtt; }
+  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
   $("#app").classList.toggle("is-dash", name === "dashboard" || schFull || pfFull); // Dashboard + student scholarship pages + Profile have no sidebar
   $("#app").classList.toggle("is-sch", schFull);
   $("#app").classList.toggle("is-pf", pfFull);
-  $("#app").classList.toggle("is-att", /^att-/.test(name));            // Attendance module: own 2-link sidebar + Home / Quick Services in the header (20/11)
+  $("#app").classList.toggle("is-att", /^att-/.test(name) || (isPf && ROLE === "student" && SV.pfSide && SV.pfAtt));            // Attendance module: own 2-link sidebar + Home / Quick Services in the header (20/11)
+  SV.prev = name; SV.prevSide = !$("#app").classList.contains("is-dash"); SV.prevAtt = $("#app").classList.contains("is-att") && /^att-/.test(name);
   const schTab = schMod === "ksy" ? (/^(ksy-my|ksy-review)$/.test(name) ? "ksy-my" : "ksy") : schMod === "un" ? (/^(unnati-my|un-review|unnati-complete)$/.test(name) ? "unnati-my" : "unnati") : /^(my-apps|my-apps-view|ma-update)$/.test(name) ? "my-apps" : "scholarships";
   $$("[data-schnav]").forEach(a => { const on = schFull && a.dataset.schnav === schTab; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
   $$(".nav a").forEach(a => a.classList.toggle("active", a.dataset.view === navName));
-  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
+  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
   if (/^(unnati|un-)/.test(name)) $(".h-title h2").textContent = "Unnati Yojana";
+  if (ROLE === "sadmin") $(".h-title h2").textContent = SA_COLLEGE;
+  $(".h-title p").textContent = ROLE === "sadmin" ? "ADMIN" : "Academic Year  ||  2023 - 2024";
+  if (name === "sa-records") saRender();
   if (name === "unnati-my") unMyRender();
   if (name === "ksy-my") ksyMyRender();
   if (name === "unnati") unNoteRender();

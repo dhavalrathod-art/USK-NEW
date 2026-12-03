@@ -373,7 +373,17 @@ button.sp-skill.is-more:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color
 .sp-icon-btn:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .sp-badge{position:absolute;top:0;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--color-accent-500);color:#fff;font-size:9.5px;font-weight:700;line-height:14px;text-align:center;border:2px solid #fff}
 .sp-avatar-h{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#8b5e3c,#3d2a1d);color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px;border:2px solid #fff;box-shadow:0 0 0 1px var(--color-border-default)}
-@media (max-width:575.98px){.sp-avatar-h{display:none}.sp-logout{width:32px;padding:0;justify-content:center}.sp-logout-t{display:none}}
+.h-user{position:relative}
+.h-user-btn{display:flex;align-items:center;gap:4px;background:none;border:0;cursor:pointer;padding:2px}
+.h-user-chev{color:var(--color-text-secondary);transition:transform .15s}
+.h-user-btn[aria-expanded="true"] .h-user-chev{transform:rotate(180deg)}
+.h-user-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:200px;background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:10px;box-shadow:0 10px 28px rgba(15,31,49,.14);padding:6px}
+.h-user-panel[hidden]{display:none}
+.h-user-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:6px;border:0;background:none;font:inherit;font-size:var(--font-size-body-sm);color:var(--color-text-heading);text-align:left;cursor:pointer;text-decoration:none}
+.h-user-item:hover{background:var(--color-bg-page)}
+.h-user-item.is-danger{color:var(--color-error)}
+.h-user-sep{height:1px;background:var(--color-border-default);margin:6px 2px}
+@media (max-width:575.98px){.sp-logout{width:32px;padding:0;justify-content:center}.sp-logout-t{display:none}}
 @media (max-width:400px){.sp-home{display:none}}
 
 /* Quick Services menu (18/11): the dots button in the header of pages without a sidebar (Skill Passport, student Scholarship pages) – opens the 4 Quick Services of the Dashboard */
@@ -508,7 +518,19 @@ textarea.ui-input.sp-cf-desc{min-height:96px;padding-top:var(--space-8);resize:v
       </div>
       <button class="sp-icon-btn" type="button" title="Notifications" aria-label="Notifications, 10 new"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1f2937"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6V11a6 6 0 00-5-5.9V4a1 1 0 00-2 0v1.1A6 6 0 006 11v5l-2 2v1h16v-1z"/></svg><span class="sp-badge">10</span></button>
       <button class="sp-icon-btn" type="button" title="Settings" aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1f2937"><path d="M19.4 13a7.6 7.6 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 000 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 001.7 1L11 21h4l.4-2.9a7.4 7.4 0 001.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1116.5 12 3.5 3.5 0 0113 15.5z" transform="translate(-1 0)"/></svg></button>
-      <div class="sp-avatar-h" aria-hidden="true">JS</div>
+      <!-- Account dropdown (02/12, user: Profile must be reachable here too) – same as the header of index.html -->
+      <div class="h-user" id="hUser">
+        <button class="h-user-btn" type="button" id="hUserBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+          <div class="sp-avatar-h">JS</div>
+          <span class="h-user-chev" data-icon="chevron-down:l:14"></span>
+        </button>
+        <div class="h-user-panel" id="hUserPanel" role="menu" aria-label="Account menu" hidden>
+          <a class="h-user-item" href="index.html#profile" role="menuitem"><span data-icon="user:o:18"></span>Profile</a>
+          <button class="h-user-item" type="button" role="menuitem" data-hsoon="Settings"><span data-icon="settings:o:18"></span>Settings</button>
+          <div class="h-user-sep"></div>
+          <button class="h-user-item is-danger h-user-logout" type="button" role="menuitem"><span data-icon="logout:l:18"></span>Logout</button>
+        </div>
+      </div>
       <button class="ui-btn ui-btn-outline ui-btn-sm sp-logout" type="button" id="spLogout" title="Log out"><span data-icon="logout:l:16"></span><span class="sp-logout-t">Log out</span></button>
     </div>
   </div>
@@ -1563,6 +1585,18 @@ $("#spShare").addEventListener("click", () => toast("Share link will be added so
   document.addEventListener("click", e => { if (!panel.hidden && !e.target.closest("#qsm")) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { close(); btn.focus(); } });
   addEventListener("hashchange", close);
+})();
+(function () {
+  const btn = document.getElementById("hUserBtn"), panel = document.getElementById("hUserPanel");
+  const close = () => { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  btn.addEventListener("click", e => { e.stopPropagation(); const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+  panel.addEventListener("click", e => {
+    if (e.target.closest(".h-user-logout")) { close(); return document.getElementById("spLogout").click(); }
+    const s = e.target.closest("[data-hsoon]"); if (s) toast(s.dataset.hsoon + " will be added soon");
+    close();
+  });
+  document.addEventListener("click", e => { if (!panel.hidden && !e.target.closest("#hUser")) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { close(); btn.focus(); } });
 })();
 $("#spLogout").addEventListener("click", () => { try { sessionStorage.removeItem("usk-student"); } catch (e) {} location.href = "index.html"; });
 $("#spResume").addEventListener("click", () => toast("Resume download will be added soon"));
