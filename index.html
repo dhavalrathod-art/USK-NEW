@@ -344,11 +344,17 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2-foot-btns,.k2-head-btns{display:flex;align-items:center;gap:var(--space-8);flex-wrap:wrap}
 .k2-pay-head{margin-top:var(--space-32)}
 @media (max-width:767.98px){.k2v-opts,.k2-two{grid-template-columns:1fr}}
-@media (max-width:575.98px){.k2-foot-btns{width:100%}.k2-foot-btns .ui-btn{flex:1}}
-.k2-track{margin:var(--space-12) 0 0}
-.k2-track-note{margin-top:var(--space-12)}
-.k2-done-ic{width:56px;height:56px;margin-bottom:var(--space-16)}
-.k2-legend{margin-bottom:var(--space-12)}
+.k2-head-btns{display:flex;align-items:center;gap:var(--space-8);flex-wrap:wrap}
+.k2-done-ic{display:inline-grid;margin-bottom:var(--space-12)}
+.k2-rep-flt{padding:var(--space-16);margin-bottom:var(--space-16)}
+.k2-rep-flt .ui-filter-grid{margin:0}
+.k2-rep tbody tr{cursor:pointer}
+.k2-rep tbody tr:hover,.k2-rep tbody tr.is-on{background:var(--color-primary-50)}
+.k2-rep tbody tr:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-focus-ring)}
+.k2-rep tfoot td{font-weight:var(--font-weight-semibold);color:var(--color-text-heading);background:var(--color-bg-page);border-top:1px solid var(--color-border-default)}
+.k2-rep-stu{margin-top:var(--space-16)}
+.k2-rep-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16);padding:var(--space-16);border-bottom:1px solid var(--color-border-default)}
+@media (max-width:575.98px){.k2-rep-tools{grid-template-columns:1fr}}
 /* ===== Kaushalya Sahaay Yojana (KSY, 18/11) – separate module, student side only (Phase 1a: info + eligibility) ===== */
 .ksy-info{padding:var(--space-20);margin-bottom:var(--space-16)}
 .ksy-elig{padding:var(--space-20)}
@@ -2770,10 +2776,13 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <a href="#un-kcg" data-view="un-kcg" data-tip="Unnati Yojana" data-role="kcg" hidden><span data-icon="award:f:18"></span><span class="nav-label">Unnati Yojana</span></a>
       <a href="#ksy-nep" data-view="ksy-nep" data-tip="KSY Applications" data-role="nep" data-kv="1" hidden><span data-icon="document:f:18"></span><span class="nav-label">KSY Applications</span></a>
       <a href="#ksy-nep-pay" data-view="ksy-nep-pay" data-tip="Ready for Payment" data-role="nep" data-kv="1" hidden><span data-icon="rupee:f:18"></span><span class="nav-label">Ready for Payment</span></a>
-      <!-- KSY Version 2 (03/12): own links, shown only when Version 2 is chosen -->
+      <!-- KSY Version 2 (07/12): own links, shown only when Version 2 is chosen -->
       <a href="#ksy2-nodal" data-view="ksy2-nodal" data-tip="KSY Applications (V2)" data-role="nodal" data-kv="2" hidden><span data-icon="document:f:18"></span><span class="nav-label">KSY Applications</span></a>
       <a href="#ksy2-principal" data-view="ksy2-principal" data-tip="KSY Applications (V2)" data-role="principal" data-kv="2" hidden><span data-icon="document:f:18"></span><span class="nav-label">KSY Applications</span></a>
       <a href="#ksy2-nep" data-view="ksy2-nep" data-tip="KSY Applications (V2)" data-role="nep" data-kv="2" hidden><span data-icon="document:f:18"></span><span class="nav-label">KSY Applications</span></a>
+      <a href="#ksy2-report" data-view="ksy2-report" data-tip="Reports (V2)" data-role="nodal" data-kv="2" hidden><span data-icon="research:f:18"></span><span class="nav-label">Reports</span></a>
+      <a href="#ksy2-report" data-view="ksy2-report" data-tip="Reports (V2)" data-role="principal" data-kv="2" hidden><span data-icon="research:f:18"></span><span class="nav-label">Reports</span></a>
+      <a href="#ksy2-report" data-view="ksy2-report" data-tip="Reports (V2)" data-role="nep" data-kv="2" hidden><span data-icon="research:f:18"></span><span class="nav-label">Reports</span></a>
       <!-- Student Admin (02/12): only Student Records is built; the other menus show a toast for now -->
       <a href="#sa-records" data-view="sa-records" data-tip="Student Records" data-role="sadmin" hidden><span data-icon="user:f:18"></span><span class="nav-label">Student Records</span></a>
       <a href="#" data-sa-soon="Division Management" data-tip="Division Management" data-role="sadmin" hidden><span data-icon="document:f:18"></span><span class="nav-label">Division Management</span><span class="nav-chev" data-icon="chevron-down:l:14"></span></a>
@@ -2791,7 +2800,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6a2 2 0 012 2v2h3a2 2 0 012 2v4H2V9a2 2 0 012-2h3V5a2 2 0 012-2zm0 4h6V5H9z"/><path d="M2 15h8v1a1 1 0 001 1h2a1 1 0 001-1v-1h8v4a2 2 0 01-2 2H4a2 2 0 01-2-2z"/></svg>
         <span class="nav-label">Kaushalya Sahaay Yojana</span>
       </a>
-      <a href="#ksy2" data-view="ksy2" data-tip="Kaushalya Sahaay Yojana (V2)" data-role="student" data-kv="2" hidden><span data-icon="briefcase:f:18"></span><span class="nav-label">Kaushalya Sahaay Yojana</span></a>
+      <a href="#ksy2" data-view="ksy2" data-tip="Kaushalya Sahay Yojana (V2)" data-role="student" data-kv="2" hidden><span data-icon="briefcase:f:18"></span><span class="nav-label">Kaushalya Sahay Yojana</span></a>
       <!-- Unnati Yojana (25/11): course-fee reimbursement – a separate module like KSY -->
       <a href="#unnati" data-view="unnati" data-tip="Unnati Yojana" data-role="student"><span data-icon="award:f:18"></span><span class="nav-label">Unnati Yojana</span></a>
       <a href="#company-job" data-view="company-job" data-tip="Company Job Post" data-role-hide="hc co kcg nep sadmin">
@@ -5224,12 +5233,12 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       </div>
     </main>
 
-    <!-- ===== KSY VERSION 2 (03/12) – views built from KSY_Functional_Specifications (7): KSY-01 … KSY-04.1 ===== -->
+    <!-- ===== KSY VERSION 2 (07/12) – views built from KSY_Functional_Specifications (12): KSY-01 … KSY-09 ===== -->
     <main class="content" id="view-ksy2" hidden>
       <div class="page-head">
         <div>
-          <h3>Kaushalya Sahaay Yojana <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3>
-          <p>A one-time assistance of <b>Rs. 2,000</b> for students who complete an internship of at least 20 days in Semester VI. See who can apply and what you get, then apply in a few simple steps.</p>
+          <h3>Kaushalya Sahay Yojana <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3>
+          <p>A one-time assistance of <b>Rs. 2,000</b> for Under Graduate students who complete an internship of at least 20 days. Register first, then add your internship details after you complete the internship.</p>
         </div>
       </div>
       <section class="card ksy-info">
@@ -5238,7 +5247,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
             <div class="ui-form-sec-head"><h5>Eligibility Criteria</h5><p>You can apply if all of these are true.</p></div>
             <ul class="k2-list">
               <li><span data-icon="check:l:16"></span>You study in a Government college or a Grant-in-Aid college.</li>
-              <li><span data-icon="check:l:16"></span>You are in Semester VI of an Arts, Commerce or Science Under Graduate programme.</li>
+              <li><span data-icon="check:l:16"></span>You are an Under Graduate student of the Arts, Commerce or Science stream, in Semester VI (semester based programme) or in Year 3 (year based programme).</li>
               <li><span data-icon="check:l:16"></span>You have completed an internship of at least 20 days, related to your subject.</li>
             </ul>
           </div>
@@ -5249,7 +5258,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </div>
       </section>
       <section class="card ksy-elig">
-        <div class="ui-form-sec-head"><h5>Your Eligibility</h5><p>Checked from your admission record and Skill Passport when this page opens.</p></div>
+        <div class="ui-form-sec-head"><h5>Your Eligibility</h5><p>Checked from your admission record when this page opens. The internship is checked after you register.</p></div>
         <ul class="ksy-checks" id="k2Checks"></ul>
         <div class="ksy-foot">
           <span class="ui-help" id="k2Msg"></span>
@@ -5263,8 +5272,8 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
     <main class="content" id="view-ksy2-form" hidden>
       <div class="page-head sch-head">
-        <div><h3>Kaushalya Sahaay Yojana – Application <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>Your details are saved when you click Next.</p></div>
-        <a class="ui-btn ui-btn-outline ui-btn-sm" href="#ksy2"><span data-icon="arrow-left:l:14"></span>Kaushalya Sahaay Yojana</a>
+        <div><h3 id="k2FormTitle">Kaushalya Sahay Yojana – Registration <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>Your details are saved when you click Next.</p></div>
+        <a class="ui-btn ui-btn-outline ui-btn-sm" href="#ksy2"><span data-icon="arrow-left:l:14"></span>Kaushalya Sahay Yojana</a>
       </div>
       <div class="sf-layout" id="k2Layout">
         <aside class="card sf-side" id="k2StepsCard">
@@ -5287,12 +5296,12 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
     <main class="content" id="view-ksy2-my" hidden>
       <div class="page-head">
-        <div><h3>My Application <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>Your Kaushalya Sahaay Yojana application and its status. One student can have only one application.</p></div>
+        <div><h3>My Application <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>Your Kaushalya Sahay Yojana application and its status. One student can have only one application.</p></div>
         <button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" id="k2Reset" title="Demo only: remove my application so Apply Now can be tried again">Reset demo</button>
       </div>
       <section class="card table-card">
         <div class="table-wrap"><table>
-          <thead><tr><th>Application ID</th><th>Company Name</th><th>Internship Start Date – End Date</th><th>Total Days</th><th>Applied On</th><th>Status</th><th>Action</th></tr></thead>
+          <thead><tr><th>Application Reference Number (ARN)</th><th>Company Name</th><th>Internship Start Date – End Date</th><th>Total Days</th><th>Registered On</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="k2MyBody"></tbody>
         </table></div>
       </section>
@@ -5310,45 +5319,60 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     </main>
 
     <main class="content" id="view-ksy2-nodal" hidden>
-      <div class="page-head"><div><h3>KSY – Applications <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>Nodal Officer: the submitted applications of the students of your college. Search, filter and click View to see an application, then approve or reject it.</p></div></div>
+      <div class="page-head"><div><h3>KSY – Applications <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>Nodal Officer: the applications of the students of your college whose internship details are submitted. Search, filter and click View to check an application, then approve or reject it.</p></div></div>
       <div id="k2NodalFlt"></div>
       <section class="card table-card">
         <div class="ma-toolbar"><span id="k2NodalCount"></span><span>Latest first</span></div>
         <div class="table-wrap"><table>
-          <thead><tr><th>Application ID</th><th>Student Name</th><th>Enrolment Number</th><th>Program</th><th>Branch</th><th>Company Name</th><th>Internship Start Date – End Date</th><th>Total Days</th><th>Submitted On</th><th>Status</th><th>Action</th></tr></thead>
+          <thead><tr><th>Application Reference Number (ARN)</th><th>Student Name</th><th>Enrolment Number</th><th>Program</th><th>Branch</th><th>Company Name</th><th>Internship Start Date – End Date</th><th>Total Days</th><th>Submitted On</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="k2NodalBody"></tbody>
         </table></div>
       </section>
     </main>
 
     <main class="content" id="view-ksy2-principal" hidden>
-      <div class="page-head"><div><h3>KSY – Principal Approval <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>Approve or reject the applications your Nodal Officer has approved. Open an application with View.</p></div></div>
+      <div class="page-head"><div><h3>KSY – Applications <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>Principal: the applications approved by the Nodal Officer. Open an application with View, then approve or reject it.</p></div></div>
       <div id="k2PrincipalFlt"></div>
       <section class="card table-card">
         <div class="ma-toolbar"><span id="k2PrincipalCount"></span><span>Latest first</span></div>
         <div class="table-wrap"><table>
-          <thead><tr><th>Application ID</th><th>Student Name</th><th>Enrolment Number</th><th>Program</th><th>Branch</th><th>Company Name</th><th>Internship Start Date – End Date</th><th>Total Days</th><th>Submitted On</th><th>Status</th><th>Action</th></tr></thead>
+          <thead><tr><th>Application Reference Number (ARN)</th><th>Student Name</th><th>Enrolment Number</th><th>Program</th><th>Branch</th><th>Company Name</th><th>Internship Start Date – End Date</th><th>Total Days</th><th>Submitted On</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="k2PrincipalBody"></tbody>
         </table></div>
       </section>
     </main>
 
     <main class="content" id="view-ksy2-nep" hidden>
-      <div class="page-head"><div><h3>KSY – NEP Cell, KCG Approval <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>Final approval for payment, within the approved budget. Open an application with View.</p></div></div>
+      <div class="page-head"><div><h3>KSY – Applications <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>KCG: the applications approved by the Principal, of all colleges. Open an application with View, then approve or reject it.</p></div></div>
       <div id="k2NepFlt"></div>
       <section class="card table-card">
         <div class="ma-toolbar"><span id="k2NepCount"></span><span>Latest first</span></div>
         <div class="table-wrap"><table>
-          <thead><tr><th>Application ID</th><th>Student Name</th><th>Enrolment Number</th><th>Program</th><th>Branch</th><th>Company Name</th><th>Internship Start Date – End Date</th><th>Total Days</th><th>Submitted On</th><th>Status</th><th>Action</th></tr></thead>
+          <thead><tr><th>Application Reference Number (ARN)</th><th>Student Name</th><th>Enrolment Number</th><th>College</th><th>Program</th><th>Branch</th><th>Company Name</th><th>Internship Start Date – End Date</th><th>Total Days</th><th>Submitted On</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="k2NepBody"></tbody>
         </table></div>
       </section>
-      <div class="page-head k2-pay-head"><div><h3>Ready for Payment</h3><p>Approved for the Direct Benefit Transfer (DBT) of Rs. 2,000. Marking paid here is a demo for the actual payment step, which the department has not finalised yet.</p></div></div>
+    </main>
+
+    <main class="content" id="view-ksy2-report" hidden>
+      <div class="page-head"><div><h3>KSY – Subject-wise Report <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p id="k2RepSub"></p></div></div>
+      <section class="card k2-rep-flt"><div class="ui-filter-grid" id="k2RepFlt"></div></section>
       <section class="card table-card">
-        <div class="ma-toolbar"><span id="k2PayCount"></span><span>Latest first</span></div>
+        <div class="ma-toolbar"><span>Click a subject to see its students</span></div>
+        <div class="table-wrap"><table class="k2-rep">
+          <thead><tr><th>Subject (Program)</th><th>Registered</th><th>Internship Submitted</th><th>Approved</th><th>Rejected</th></tr></thead>
+          <tbody id="k2RepBody"></tbody><tfoot id="k2RepFoot"></tfoot>
+        </table></div>
+      </section>
+      <section class="card table-card k2-rep-stu" id="k2RepStu" hidden>
+        <div class="ma-toolbar"><b id="k2RepSubj"></b><span id="k2RepStuCount"></span></div>
+        <div class="k2-rep-tools">
+          <div class="ui-field"><label class="ui-label" for="k2RepSearch">Search</label><input class="ui-input" id="k2RepSearch" placeholder="ARN, student name or enrolment number" autocomplete="off"></div>
+          <div class="ui-field"><span class="ui-label">Status</span><div class="ui-select" id="k2RepStatus" data-options="All|Registered|Submitted|Under Review|Approved|Rejected" data-value="All" aria-label="Status"></div></div>
+        </div>
         <div class="table-wrap"><table>
-          <thead><tr><th>Application ID</th><th>Student Name</th><th>College</th><th>NEP Approved On</th><th>Status</th><th>Action</th></tr></thead>
-          <tbody id="k2PayBody"></tbody>
+          <thead id="k2RepStuHead"></thead>
+          <tbody id="k2RepStuBody"></tbody>
         </table></div>
       </section>
     </main>
@@ -6836,7 +6860,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     <div class="ui-modal-foot"><button class="ui-btn ui-btn-outline" data-modal-close>Close</button></div>
   </div>
 </div>
-<!-- ===== Kaushalya Sahaay Yojana – choose Version 1 / Version 2 (03/12): opens from the Home "Sahay Yojana" card ===== -->
+<!-- ===== Kaushalya Sahay Yojana – choose Version 1 / Version 2 (opens from the Home "Sahay Yojana" card) ===== -->
 <div class="ui-modal-backdrop" id="mdKsyVer">
   <div class="ui-modal ui-modal-lg" role="dialog" aria-modal="true" aria-labelledby="mdKsyVerTitle">
     <div class="ui-modal-head">
@@ -6858,12 +6882,12 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </button>
         <button class="k2v-opt" type="button" data-ksyv="2">
           <span class="k2v-top"><span class="ui-icon-box is-accent"><span data-icon="briefcase:f:20"></span></span><b>Version 2</b><span class="ui-badge ui-badge-approved">New</span></span>
-          <small>Built from KSY Functional Specifications (7).</small>
+          <small>Built from KSY Functional Specifications (12).</small>
           <ul>
-            <li><span data-icon="check:l:14"></span>Student form with 6 steps: separate Upload Documents step, then Declaration and Submit</li>
-            <li><span data-icon="check:l:14"></span>Student picks the internship from Skill Passport (or Other); certificate comes from Skill Passport</li>
-            <li><span data-icon="check:l:14"></span>One application per student, saved as Draft on Next; duration (20 days) checked on Submit</li>
-            <li><span data-icon="check:l:14"></span>Nodal Officer list with filters, and a view that shows the source of each field</li>
+            <li><span data-icon="check:l:14"></span>Pre-registration in 4 steps gives an Application Reference Number (ARN)</li>
+            <li><span data-icon="check:l:14"></span>Internship details are added later in the post-registration (3 steps, 20-day check on Submit)</li>
+            <li><span data-icon="check:l:14"></span>Nodal Officer, Principal and KCG list, view, approve or reject</li>
+            <li><span data-icon="check:l:14"></span>Subject-wise reports for the Nodal Officer, Principal and KCG</li>
           </ul>
           <span class="k2v-go">Open Version 2<span data-icon="arrow-right:l:14"></span></span>
         </button>
@@ -6872,7 +6896,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     <div class="ui-modal-foot"><button class="ui-btn ui-btn-outline" data-modal-close>Cancel</button></div>
   </div>
 </div>
-<!-- ===== KSY Version 2 – Approve / Reject / Mark as Paid confirm (03/12) ===== -->
+<!-- ===== KSY Version 2 – Approve / Reject confirm ===== -->
 <div class="ui-modal-backdrop" id="mdK2Act" data-static>
   <div class="ui-modal ui-modal-sm" role="dialog" aria-modal="true" aria-labelledby="mdK2ActTitle">
     <div class="ui-modal-head">
@@ -6881,9 +6905,8 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <button class="ui-modal-close" data-modal-close title="Close"><span data-icon="close:l:20"></span></button>
     </div>
     <div class="ui-modal-body">
-      <p class="cjp-del-text" id="mdK2ActText" hidden></p>
       <div class="ui-field" id="k2ActField">
-        <label class="ui-label" for="k2ActReason">Remarks<span class="ui-req" id="k2ActReq" hidden>*</span></label>
+        <label class="ui-label" for="k2ActReason">Reason<span class="ui-req" id="k2ActReq" hidden>*</span></label>
         <textarea class="ui-input" id="k2ActReason" rows="4"></textarea>
         <span class="ui-help" id="k2ActHelp" hidden></span>
       </div>
@@ -10151,6 +10174,23 @@ function dbRender() {
     ? `<div class="db-soc-empty"><p>No social links added yet. Add your LinkedIn, GitHub, Instagram or Facebook from your profile.</p><button class="ui-btn ui-btn-outline ui-btn-sm" type="button" data-dbsoc>${iconSvg("plus", "l", 16)}Add Social Links</button></div>`
     : s.social.map(t => `<button class="db-soc-btn" type="button" data-dbext="your ${t} profile" title="${t}" aria-label="Open your ${t} profile">${iconSvg(t.toLowerCase(), "f", 20)}</button>`).join("")
       + (s.social.length < SOC_ALL.length ? `<button class="db-soc-btn is-add" type="button" data-dbsoc title="Add more social links from Profile" aria-label="Add more social links from Profile">${iconSvg("plus", "l", 20)}</button>` : "");
+  // Latest Update ticker (list repeated once so it loops without a gap; the copy is hidden from screen readers)
+  $("#dbTicker").innerHTML = dbPub.length ? `<div class="db-tick-track">${[...dbPub, ...dbPub].map((a, i) => { const copy = i >= dbPub.length;
+    return `<span class="db-tick-item"${copy ? ' aria-hidden="true"' : ""}>${dbTag("live", (dbIsNew(a) ? "NEW " : "") + "ANNOUNCEMENT")}${esc(a.title)}<a data-dbann="${a.id}" role="button" tabindex="${copy ? -1 : 0}" title="Opens the announcement details">Read details →</a></span>`; }).join("")}</div>` : `<span class="db-hint">No latest updates available.</span>`;
+  dbRenderLists();
+  $("#dbEvTag").innerHTML = dbMatchEv.length ? `${iconSvg("star", "f", 14)}Picked for your skills` : "Popular events across Gujarat";
+  const pct = Math.round(DB_ATT.present / DB_ATT.working * 100);
+  $("#dbAtt").innerHTML = `
+    <div class="db-att-p"><div class="db-att-row"><b>Today's Status</b><span class="ui-badge ui-badge-approved">${DB_ATT.today}</span></div>
+      <div class="db-att-vals"><div><small>Punch In</small><strong>${DB_ATT.punchIn}</strong></div><div><small>Punch Out</small><strong>${DB_ATT.punchOut}</strong></div></div>
+      <div class="db-hint">Updated at the time of your last punch · ${DB_ATT.last}</div></div>
+    <div class="db-att-p"><div class="db-att-row"><b>This Month Summary</b><span class="db-hint">${DB_ATT.month}</span></div>
+      <div class="db-att-vals"><div><small>Days Present</small><strong>${DB_ATT.present} / ${DB_ATT.working}</strong></div><div><small>Total Hours</small><strong>${DB_ATT.hours}</strong></div></div>
+      <div><div class="ui-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Attendance this month"><i style="width:${pct}%"></i></div><div class="db-hint">${pct}% attendance this month</div></div></div>`;
+}
+function dbRenderLists() {
+  // 26/11 (user screenshot): tinted department tag, title, 3-line description, solid View Details in the card's tone, soft rings bottom-right
+  $("#dbSchemes").innerHTML = dbSlice("sch", DB_SCHEMES).map(x => `<div class="db-scheme is-${DB_TONE[x.c] || "neutral"}"><span class="db-scheme-tag" title="${esc(x.dept)}">${esc(x.dept)}</span><b>${esc(x.name)}</b><p title="${esc(x.desc)}">${esc(x.desc)}</p><button class="ui-btn ui-btn-sm db-scheme-btn" type="button" data-dbscheme="${x.id}">View Details</button></div>`).join("");
   $("#dbSchol").innerHTML = dbSlice("schl", DB_SCHOL).map(x => `<button class="db-box db-click" type="button" data-dbext="${esc(x[2])}" title="Opens the official website in a new tab"><span class="db-box-top"><b>${esc(x[2])}</b>${dbTag(DB_TONE[x[1]], x[0])}</span><span class="db-box-foot is-nowrap"><span>${esc(x[3])}</span>${iconSvg("external", "l", 16)}</span></button>`).join("");
   const ann = dbSlice("ann", dbPub);
   $("#dbAnn").innerHTML = ann.length ? ann.map(a => `<div class="db-box db-click" role="button" tabindex="0" data-dbann="${a.id}" title="Open announcement details"><span class="db-box-top"><b>${esc(a.title)}${dbIsNew(a) ? ` ${dbTag("error", "NEW")}` : ""}</b>${dbTag(DB_ANN_CAT[a.cat], a.cat)}</span><p>${esc(a.summary)}</p>
@@ -11104,21 +11144,20 @@ function sfRenewElig() {
    Phase 4b (next): student Update / Resubmit (COM-04), updated items (HC-05), 15-day timeline / reminders / expiry (HC-07),
    notifications (COM-05), progress tracker (COM-03). */
 let ROLE = "student";
-let KV = "1";                                                              // KSY version chosen on the Home page (03/12): "1" or "2"
-try { KV = sessionStorage.getItem("usk-ksyv") === "2" ? "2" : "1"; } catch (e) {}
+let KV = "1";                                                              // KSY version chosen on the Home page: "1" or "2" (index.html always opens on Version 1)
 const K2_ROLES = { student: "Student (V2)", nodal: "Nodal Officer (V2)", principal: "Principal (V2)", nep: "NEP Cell, KCG (V2)" };   // Version 2: only these roles in the switcher
 const ROLE_NAME = { student: "Student", hc: "Help Center", co: "Commissioner Office", nodal: "Nodal Officer", principal: "Principal", nep: "NEP Cell, KCG", kcg: "KCG", cogent: "Cogent", company: "Company", sadmin: "Student Admin" };
 const ROLE_HOME = { student: "dashboard", hc: "hc", co: "co", get nodal() { return KV === "2" ? "ksy2-nodal" : "ksy-nodal"; }, get principal() { return KV === "2" ? "ksy2-principal" : "ksy-principal"; }, get nep() { return KV === "2" ? "ksy2-nep" : "ksy-nep"; }, kcg: "kcg-lots", cogent: "cogent", company: "company-job", sadmin: "sa-records" };
 const roleLabels = () => KV === "2" ? Object.values(K2_ROLES) : Object.values(ROLE_NAME);
 const roleLabel = r => KV === "2" && K2_ROLES[r] ? K2_ROLES[r] : ROLE_NAME[r];
-function ksyVersionSet(v) { KV = v === "2" ? "2" : "1"; try { sessionStorage.setItem("usk-ksyv", KV); } catch (e) {} roleSet("student", false); }
+function ksyVersionSet(v) { KV = v === "2" ? "2" : "1"; roleSet("student", false); }
 function roleSet(r, go) {
   if (KV === "2" && !K2_ROLES[r]) r = "student";
   ROLE = ROLE_NAME[r] ? r : "student";
   try { sessionStorage.setItem("usk-role", ROLE); } catch (e) {}
   $$(".nav a[data-role]").forEach(a => a.hidden = a.dataset.role !== ROLE);
-  $$(".nav a[data-role-hide]").forEach(a => a.hidden = a.dataset.roleHide.split(" ").includes(ROLE));   // hidden only for the listed roles
   $$(".nav a[data-kv]").forEach(a => { if (a.dataset.kv !== KV) a.hidden = true; });                    // KSY Version 1 / Version 2 links
+  $$(".nav a[data-role-hide]").forEach(a => a.hidden = a.dataset.roleHide.split(" ").includes(ROLE));   // hidden only for the listed roles
   $$("#hUserPanel [data-role]").forEach(a => a.hidden = a.dataset.role !== ROLE);   // 30/11: Profile in the account menu only for the student
   $("#app").classList.toggle("is-sa", ROLE === "sadmin");           // Student Admin: own header (college + ADMIN, Home, avatar only)
   notiBadge();                                                      // the bell shows the student's unread notifications
@@ -13526,227 +13565,214 @@ $("#attExport").addEventListener("click", () => {                         // Exc
   toast("Attendance exported");
 });
 
-/* ================= KSY VERSION 2 (03/12) – built from KSY_Functional_Specifications (7) (KSY-01 … KSY-04.1) =================
-   Version 1 (above) is not changed. The Home "Sahay Yojana" card asks Version 1 / Version 2 (#mdKsyVer); `KV` keeps the answer and the role
-   switcher then lists only the roles of that version (Student V2, Nodal Officer V2, Principal V2, NEP Cell, KCG V2 – same role ids, other views).
-   Student: landing (eligibility + benefits) -> 6-step form (Draft saved on Next, internship picked from Skill Passport or "Other", 20-day check on Submit)
-   -> My Application. Nodal Officer: list of the college's submitted applications + view with the source of every field (spec has no Approve / Reject yet).
-   Principal V2 / NEP Cell V2: not in the sheet – same behaviour as Version 1 (Approve / Reject on the review page, then Ready for Payment). Data is in memory. ================= */
+/* ================= KSY VERSION 2 (07/12) – built from KSY_Functional_Specifications (12) (KSY-01 … KSY-09) =================
+   Version 1 is not changed. The Home "Sahay Yojana" card asks Version 1 / Version 2 (#mdKsyVer); `KV` keeps the answer and the role switcher
+   then shows the roles with "(V2)" (same role ids, other views).
+   Student: landing (KSY-01) -> Pre-registration 4 steps (KSY-02, ARN + status Registered) -> My Application (KSY-03) -> Post-registration 3 steps
+   (KSY-05, internship details typed by the student, 20-day check on Submit) -> Submitted. Nodal Officer (KSY-04) -> Principal (KSY-06) -> KCG (KSY-07):
+   list + Approve / Reject (reason mandatory to reject, no resubmission). Reports (KSY-08 / 09): subject-wise counts. No payment step in this sheet. In memory only. ================= */
 const K2 = {
   student: { name: "Aarav Patel", apaar: "452819367781", gender: "Male", dob: "14/03/2005", mobile: "98XXXX3210", email: "a•••••l@gmail.com",
-    caste: "",                                                         // not in the source -> the student selects it (shows a field the student fills)
+    caste: "",                                                         // not in the source -> the student selects it
     university: "Gujarat Technological University, Ahmedabad", college: "L.D. College of Engineering, Ahmedabad", collegeType: "Government",
     enrolYear: "", programme: "B.Sc", branch: "Science", stream: "Science", semester: "Semester VI", enrol: "230280107014" },   // Enrolment Academic Year not in the source -> student selects
-  sp: [                                                                // = Skill Passport INTERNS (company, sector, dates, certificate file), copied by hand
-    { company: "Nexora Softech", sector: "Web Development", from: "01/05/2026", to: "30/06/2026", file: "Internship_Certificate.pdf" },
-    { company: "Sabar Fintech", sector: "Backend Engineering", from: "08/12/2025", to: "06/01/2026", file: "Completion_Letter.pdf" },
-    { company: "Technova Solutions", sector: "Information Technology", from: "10/06/2025", to: "09/07/2025", file: "Technova_Certificate.pdf" },
-    { company: "Gujarat Informatics Ltd", sector: "Government / Public Sector", from: "02/12/2024", to: "31/12/2024", file: "GIL_Internship_Letter.pdf" }
-  ],
   nodalCollege: "L.D. College of Engineering, Ahmedabad",
-  rv: { role: "student", id: "" }, cont: null
+  mode: "reg", rv: { role: "student", id: "" }, cont: null
 };
-const K2_CASTES = ["General", "SC", "ST", "SEBC", "EWS"], K2_YEARS = ["2021-2022", "2022-2023", "2023-2024", "2024-2025"];
-const K2_STEPS = ["Basic Details", "Academic Details", "Internship Details", "Aadhaar Verification", "Upload Documents", "Declaration and Submit"];
+const K2_CASTES = ["General", "SC", "ST", "SEBC", "EWS"], K2_YEARS = ["2021-2022", "2022-2023", "2023-2024", "2024-2025"], K2_AY = "2026-2027";
+const K2_STEPS = { reg: ["Basic Details", "Academic Details", "Aadhaar Verification", "Declaration and Submit"], post: ["Internship Details", "Upload Documents", "Declaration and Submit"] };
 const K2_DECL = "I declare that the above particulars of facts and information stated are correct to the best of my belief and knowledge.";
-const k2Sp = a => a.sel !== "" && a.sel !== "other" && a.sel != null;        // internship picked from Skill Passport
+const K2_REV = { nodal: { title: "Nodal Officer", next: "principal", nextT: "the Principal" }, principal: { title: "Principal", next: "nep", nextT: "the KCG" }, nep: { title: "KCG", next: "approved", nextT: "final approval" } };
+const K2_ORDER = ["nodal", "principal", "nep", "approved"], K2_BY = ["Nodal Officer", "Principal", "KCG"];
 const k2Mine = () => K2_APPS.filter(a => a.mine);
-const k2Badge = a => a.status === "Draft" ? "ui-badge-neutral" : ksyBadgeCls(a.status);
+const k2St = a => ({ draft: "Draft", registered: "Registered", nodal: "Submitted", principal: "Under Review", nep: "Under Review", approved: "Approved", rejected: "Rejected" })[a.stage];
+const k2BadgeOf = s => ({ Draft: "ui-badge-neutral", Registered: "ui-badge-shortlisted", Submitted: "ui-badge-review", "Under Review": "ui-badge-shortlisted", Approved: "ui-badge-approved", Rejected: "ui-badge-rejected", "To Review": "ui-badge-review" })[s] || "ui-badge-neutral";
+const k2Badge = a => k2BadgeOf(k2St(a));
+const k2RoleSt = (a, role) => a.stage === role ? "To Review" : a.stage === "rejected" && a.rejectedAt === role ? "Rejected" : "Approved";
 /* ---------- sample applications (dummy data so every table has rows) ---------- */
 function k2Seed(s, i) {
-  const days = ksyDays(s.from, s.to), d = new Date(Date.now() - s.daysAgo * 864e5), first = s.name.split(" ")[0];
+  const first = s.name.split(" ")[0], reg = new Date(Date.now() - (s.daysAgo + 6) * 864e5), sub = new Date(Date.now() - s.daysAgo * 864e5);
   const a = {
     id: "KSY" + String(200300400 + i * 137137).slice(0, 9), name: s.name, apaar: "45281936" + (7700 + i), gender: i % 2 ? "Male" : "Female", dob: "12/08/2005",
     mobile: "98XXXX32" + (10 + i), email: first.toLowerCase() + "•••••@gmail.com", caste: K2_CASTES[i % 5], casteSrc: i % 2 ? "" : "Agency data",
-    university: "Gujarat Technological University, Ahmedabad", college: s.college, enrolYear: "2023-2024", yearSrc: i % 3 ? "Agency data" : "",
-    enrol: "2302801" + String(10000 + i * 41).slice(-5), programme: s.programme, branch: s.branch, sem: "Semester VI",
-    sel: s.other ? "other" : "0", company: s.company, sector: s.sector || "Information Technology", from: s.from, to: s.to, days, manager: s.manager, phone: "98765" + (43210 + i),
-    certName: s.other ? "Internship_Certificate_" + first + ".pdf" : "Internship_Certificate.pdf", reportName: "Internship_Report_" + first + ".pdf",
-    aadLast4: String(4321 + i * 7), date: d, status: "Submitted", stage: s.stage, remarks: [], log: [{ d, t: "Submitted by the student" }]
+    university: s.university || "Gujarat Technological University, Ahmedabad", college: s.college, enrolYear: "2023-2024", yearSrc: i % 3 ? "Agency data" : "",
+    enrol: "2302801" + String(10000 + i * 41).slice(-5), programme: s.programme, branch: s.branch, sem: "Semester VI", aadLast4: String(4321 + i * 7),
+    regDate: reg, regYear: K2_AY, stage: s.stage, in: null, subDate: null, remarks: [], log: [{ d: reg, t: "Registered by the student" }]
   };
-  const order = ["nodal", "principal", "nep", "done"], by = ["Nodal Officer", "Principal", "NEP Cell, KCG"];
-  const t = s.stage === "rejected" ? 1 : order.indexOf(s.stage);
-  for (let n = 0; n < t; n++) { const dd = new Date(d.getTime() + (n + 1) * 864e5); a.remarks.push({ act: "Approved", by: by[n], text: "", d: dd }); a.log.push({ d: dd, t: "Approved by " + by[n] }); }
-  if (s.stage === "rejected") { const dd = new Date(d.getTime() + 2 * 864e5); a.remarks.push({ act: "Rejected", by: "Principal", text: s.reason || "Internship certificate is not clear.", d: dd }); a.rejectedAt = "principal"; }
-  a.status = s.stage === "nodal" ? "Submitted" : s.stage === "principal" ? "Nodal Approved" : s.stage === "nep" ? "Principal Approved" : s.stage === "done" ? "Approved for Payment" : "Rejected";
+  if (s.stage !== "registered") {
+    const days = ksyDays(s.from, s.to);
+    a.in = { company: s.company, sector: s.sector || "Information Technology", from: s.from, to: s.to, days, manager: s.manager, phone: "98765" + (43210 + i), certName: "Internship_Certificate_" + first + ".pdf", reportName: "Internship_Report_" + first + ".pdf" };
+    a.subDate = sub; a.log.push({ d: sub, t: "Internship details submitted by the student" });
+    const t = s.stage === "rejected" ? s.at : K2_ORDER.indexOf(s.stage);
+    for (let n = 0; n < t; n++) { const dd = new Date(sub.getTime() + (n + 1) * 864e5); a.remarks.push({ act: "Approved", by: K2_BY[n], text: "", d: dd }); a.log.push({ d: dd, t: "Approved by " + K2_BY[n] }); }
+    if (s.stage === "rejected") { const dd = new Date(sub.getTime() + (s.at + 1) * 864e5); a.rejectedAt = K2_ORDER[s.at]; a.remarks.push({ act: "Rejected", by: K2_BY[s.at], text: s.reason || "Internship certificate is not clear.", d: dd }); a.log.push({ d: dd, t: "Rejected by " + K2_BY[s.at] }); }
+  }
   return a;
 }
 const K2_LD = "L.D. College of Engineering, Ahmedabad", K2_VG = "Vishwakarma Government Engineering College, Chandkheda", K2_GE = "Government Engineering College, Gandhinagar";
 const K2_SEED = [
   { name: "Foram Desai", college: K2_LD, programme: "B.A", branch: "Arts", company: "Pixel Forge Studio", sector: "Design", from: "12/05/2026", to: "01/07/2026", manager: "Alpesh Patel", stage: "nodal", daysAgo: 2 },
-  { name: "Meera Solanki", college: K2_LD, programme: "B.Com", branch: "Commerce", company: "Civic Data Labs", sector: "Data Analytics", from: "01/05/2026", to: "28/06/2026", manager: "Devika Trivedi", stage: "nodal", daysAgo: 3, other: true },
+  { name: "Meera Solanki", college: K2_LD, programme: "B.Com", branch: "Commerce", company: "Civic Data Labs", sector: "Data Analytics", from: "01/05/2026", to: "28/06/2026", manager: "Devika Trivedi", stage: "nodal", daysAgo: 3 },
   { name: "Harsh Vyas", college: K2_LD, programme: "B.Sc", branch: "Science", company: "Cygnus Labs", sector: "Research", from: "04/05/2026", to: "30/06/2026", manager: "Mehul Joshi", stage: "nodal", daysAgo: 5 },
   { name: "Nisha Parmar", college: K2_LD, programme: "B.A", branch: "Arts", company: "Gujarat Informatics Ltd", sector: "Government / Public Sector", from: "06/05/2026", to: "04/07/2026", manager: "Sheetal Mehta", stage: "principal", daysAgo: 7 },
   { name: "Raj Soni", college: K2_LD, programme: "B.Com", branch: "Commerce", company: "Northline Systems", sector: "Accounting", from: "03/05/2026", to: "29/06/2026", manager: "Komal Iyer", stage: "nep", daysAgo: 9 },
-  { name: "Kavya Bhatt", college: K2_LD, programme: "B.Sc", branch: "Science", company: "BlueWave Technologies", from: "10/05/2026", to: "30/06/2026", manager: "Sunita Rao", stage: "done", daysAgo: 12 },
-  { name: "Tanvi Rana", college: K2_LD, programme: "B.Com", branch: "Commerce", company: "Orbit Analytics", sector: "Finance", from: "05/05/2026", to: "02/07/2026", manager: "Rohit Vyas", stage: "rejected", daysAgo: 11, reason: "Internship report is not attached properly." },
+  { name: "Kavya Bhatt", college: K2_LD, programme: "B.Sc", branch: "Science", company: "BlueWave Technologies", from: "10/05/2026", to: "30/06/2026", manager: "Sunita Rao", stage: "approved", daysAgo: 12 },
+  { name: "Tanvi Rana", college: K2_LD, programme: "B.Com", branch: "Commerce", company: "Orbit Analytics", sector: "Finance", from: "05/05/2026", to: "02/07/2026", manager: "Rohit Vyas", stage: "rejected", at: 1, daysAgo: 11, reason: "Internship report is not attached properly." },
+  { name: "Dhruv Shah", college: K2_LD, programme: "B.Sc", branch: "Science", stage: "registered", daysAgo: 4 },
+  { name: "Krina Modi", college: K2_LD, programme: "B.A", branch: "Arts", stage: "registered", daysAgo: 6 },
   { name: "Priya Mehta", college: K2_VG, programme: "B.A", branch: "Arts", company: "Sabar Fintech", from: "01/05/2026", to: "25/06/2026", manager: "Nidhi Shah", stage: "nodal", daysAgo: 2 },
   { name: "Jigar Thakkar", college: K2_GE, programme: "B.Com", branch: "Commerce", company: "Technova Solutions", from: "05/05/2026", to: "02/07/2026", manager: "Rohit Vyas", stage: "principal", daysAgo: 6 },
   { name: "Karan Joshi", college: K2_GE, programme: "B.Sc", branch: "Science", company: "Pixel Forge Studio", from: "10/05/2026", to: "30/06/2026", manager: "Alpesh Patel", stage: "nep", daysAgo: 8 },
-  { name: "Devansh Raval", college: K2_VG, programme: "B.Sc", branch: "Science", company: "Northline Systems", from: "03/05/2026", to: "29/06/2026", manager: "Komal Iyer", stage: "done", daysAgo: 13 }
+  { name: "Devansh Raval", college: K2_VG, programme: "B.Sc", branch: "Science", company: "Northline Systems", from: "03/05/2026", to: "29/06/2026", manager: "Komal Iyer", stage: "approved", daysAgo: 13 },
+  { name: "Sneha Patel", college: K2_VG, programme: "B.Com", branch: "Commerce", company: "Civic Data Labs", from: "02/05/2026", to: "27/06/2026", manager: "Devika Trivedi", stage: "rejected", at: 2, daysAgo: 10, reason: "Internship duration could not be verified." }
 ];
 const K2_APPS = K2_SEED.map((s, i) => k2Seed(s, i));
-(function k2SeedMine() {                                                // the logged-in student's own application: a Draft saved after step 2 (so Continue shows the form)
-  const s = K2.student;
-  K2_APPS.unshift({ mine: true, id: "", name: s.name, apaar: s.apaar, gender: s.gender, dob: s.dob, mobile: s.mobile, email: s.email, caste: "General", casteSrc: "", university: s.university, college: s.college,
-    enrolYear: "2023-2024", yearSrc: "", enrol: s.enrol, programme: s.programme, branch: s.branch, sem: s.semester, sel: "", company: "", sector: "", from: "", to: "", days: 0, manager: "", phone: "",
-    certName: "", reportName: "", aadLast4: "", date: null, status: "Draft", stage: "draft", step: 2, remarks: [], log: [],
-    f: { step: 2, maxStep: 2, caste: "General", enrolYear: "2023-2024", sel: "", company: "", sector: "", from: "", to: "", manager: "", phone: "", aadhaar: SF_AADHAAR_TEST, aadOk: false, cert: null, report: null, decl: false } });
-})();
-/* ---------- eligibility (KSY-01) ---------- */
+/* ---------- landing (KSY-01): only criteria a and b are checked from the admission record ---------- */
 function k2Checks() {
-  const s = K2.student, best = Math.max(0, ...K2.sp.map(x => ksyDays(x.from, x.to)));
+  const s = K2.student, semOk = s.semester === "Semester VI" && ["Arts", "Commerce", "Science"].includes(s.stream);
   return [
     { ok: s.collegeType === "Government" || s.collegeType === "Grant-in-Aid", l: "Government college or Grant-in-Aid college", d: `${s.college} (${s.collegeType})`, why: "your college is not a Government or Grant-in-Aid college" },
-    { ok: s.semester === "Semester VI" && ["Arts", "Commerce", "Science"].includes(s.stream), l: "Semester VI of an Arts, Commerce or Science UG programme", d: `${s.programme} (${s.stream}) · ${s.semester}`, why: "you are not in Semester VI of an Arts, Commerce or Science programme" },
-    { ok: best >= 20, l: "Internship of at least 20 days, related to the subject", d: best ? `Longest internship in Skill Passport: ${best} days` : "No internship in Skill Passport", why: "you have no internship of at least 20 days" }
+    { ok: semOk, l: "UG Arts, Commerce or Science – Semester VI (or Year 3)", d: `${s.programme} (${s.stream}) · ${s.semester}`, why: "you are not in Semester VI (or Year 3) of an Arts, Commerce or Science Under Graduate programme" }
   ];
 }
 function k2Render() {
-  const checks = k2Checks(), fail = checks.find(c => !c.ok), mine = k2Mine().length > 0;
+  const checks = k2Checks(), fail = checks.find(c => !c.ok), applied = k2Mine().length > 0;
   $("#k2Checks").innerHTML = checks.map(c => `<li class="${c.ok ? "is-ok" : "is-fail"}">${iconSvg(c.ok ? "check" : "close", "l", 16)}<div><b>${esc(c.l)}</b><small>${esc(c.d)}</small></div></li>`).join("");
   const btn = $("#k2Apply"), msg = $("#k2Msg");
-  btn.disabled = !!fail;
-  msg.className = "ui-help" + (fail ? " is-error" : "");
-  msg.innerHTML = fail ? `${HELP_ICON["is-error"] || ""}You are not eligible for Kaushalya Sahaay Yojana. Reason: ${esc(fail.why)}.`   : "You meet the eligibility criteria. You can apply now.";
+  btn.disabled = !!fail || applied;
+  msg.className = "ui-help" + (fail || applied ? " is-error" : "");
+  msg.innerHTML = fail ? `${HELP_ICON["is-error"] || ""}You are not eligible for Kaushalya Sahay Yojana. Reason: ${esc(fail.why)}.` : applied ? `${HELP_ICON["is-error"] || ""}You have already applied. Check My Application.` : "You meet the eligibility criteria. You can register now.";
 }
-$("#k2Apply").addEventListener("click", () => { if (!$("#k2Apply").disabled) { K2.cont = null; location.hash = "ksy2-form"; } });
-/* ---------- application form (KSY-02) ---------- */
-const k2Blank = () => ({ step: 0, maxStep: 0, caste: "", enrolYear: "", sel: "", company: "", sector: "", from: "", to: "", manager: "", phone: "", aadhaar: SF_AADHAAR_TEST, aadOk: false, cert: null, report: null, decl: false });
-let K2F = k2Blank(), K2A = null;                                       // K2A = the Draft record being filled (created when step 1 is completed)
-const k2Label = x => `${x.company} · ${x.from} – ${x.to}`;
-const k2DaysF = () => K2F.sel !== "" && K2F.sel !== "other" ? ksyDays(K2.sp[+K2F.sel].from, K2.sp[+K2F.sel].to) : ksyDays(K2F.from, K2F.to);
+$("#k2Apply").addEventListener("click", () => { if (!$("#k2Apply").disabled) { K2.mode = "reg"; K2.cont = null; location.hash = "ksy2-form"; } });
+/* ---------- forms: pre-registration (KSY-02, 4 steps) and post-registration (KSY-05, 3 steps) share one view ---------- */
+const k2Blank = () => ({ step: 0, maxStep: 0, caste: "", enrolYear: "", aadhaar: SF_AADHAAR_TEST, aadOk: false, decl: false, company: "", sector: "", from: "", to: "", manager: "", phone: "", cert: null, report: null });
+let K2F = k2Blank(), K2A = null;                                       // K2A = the application record being filled
+const k2Steps = () => K2_STEPS[K2.mode], k2Last = () => k2Steps().length - 1;
+const k2DaysF = () => ksyDays(K2F.from, K2F.to);
 const k2Lock = (label, v, src, full) => `<div class="ui-field${full ? " sf-full" : ""}"><span class="ui-label">${esc(label)}<span class="ui-req">*</span><span class="sf-src">${iconSvg("lock", "o", 12)}${esc(src)}</span></span><input class="ui-input" readonly value="${esc(v)}"></div>`;
 const k2Sel = (key, label, opts, val, full) => `<div class="ui-field${full ? " sf-full" : ""}" data-field="${key}"><span class="ui-label">${esc(label)}<span class="ui-req">*</span></span><div class="ui-select" data-k2sel="${key}" data-ph="Select" data-options="${opts.map(esc).join("|")}" data-value="${esc(val)}" aria-label="${esc(label)}"></div><span class="ui-help" hidden></span></div>`;
 const k2Inp = (id, label, val, ph, type) => `<div class="ui-field" data-field="${id}"><label class="ui-label" for="${id}">${esc(label)}<span class="ui-req">*</span></label><input class="ui-input" id="${id}" type="${type || "text"}" value="${esc(val)}" placeholder="${esc(ph || "")}" autocomplete="off"><span class="ui-help" hidden></span></div>`;
-function k2FileRow(key, label, hint, f, viewLabel) {
+function k2FileRow(key, label, hint, f) {
   return f
     ? `<div class="sf-doc sf-full"><div class="sf-doc-name"><b>${esc(label)}<span class="ui-req">*</span></b><small>${esc(hint)}</small></div><span class="sf-doc-file">${iconSvg("check", "l", 16)}<b title="${esc(f.name)}">${esc(f.name)}</b><small>${f.size ? fmtSize(f.size) : ""}</small></span><div class="ksy-doc-acts"><button class="ui-act ui-act-view" type="button" data-k2-view="${key}" title="View" aria-label="View ${esc(label)}">${iconSvg("view", "f", 18)}</button><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-k2-rm="${key}">${iconSvg("delete", "f", 14)}Remove</button></div></div>`
     : `<div class="ui-field sf-full" data-field="${key}"><span class="ui-label">${esc(label)}<span class="ui-req">*</span></span><div class="ui-drop" data-k2-drop="${key}" tabindex="0" role="button" aria-label="Upload ${esc(label)}"><span class="ui-drop-ic">${iconSvg("upload", "l", 24)}</span><b>Drag and drop your file here, or <u>click to browse</u></b><small>${esc(hint)}</small></div><span class="ui-help" hidden></span></div>`;
 }
+function k2Draft() {                                                    // the data as it would be saved now (also used for the summary)
+  const s = K2.student, d = { name: s.name, apaar: s.apaar, gender: s.gender, dob: s.dob, mobile: s.mobile, email: s.email, caste: s.caste || K2F.caste, casteSrc: s.caste ? "Agency data" : "",
+    university: s.university, college: s.college, enrolYear: s.enrolYear || K2F.enrolYear, yearSrc: s.enrolYear ? "Agency data" : "", enrol: s.enrol, programme: s.programme, branch: s.branch, sem: s.semester,
+    aadLast4: K2F.aadOk ? SF_AADHAAR_LAST4 : "" };
+  return d;
+}
+function k2InDraft() { return { company: K2F.company, sector: K2F.sector, from: K2F.from, to: K2F.to, days: k2DaysF(), manager: K2F.manager, phone: K2F.phone, certName: K2F.cert ? K2F.cert.name : "", reportName: K2F.report ? K2F.report.name : "" }; }
+function k2Sections(a, inn) {                                           // [title, [[label, value, source]]]; source "" = entered by the student
+  const out = [
+    ["Basic Details", [["Name Of Student", a.name, "DigiLocker"], ["APAAR ID", a.apaar, "DigiLocker"], ["Gender", a.gender, "DigiLocker"], ["Caste Category", a.caste, a.casteSrc || ""], ["Date of Birth", a.dob, "DigiLocker"], ["Mobile Number", a.mobile, "DigiLocker"], ["E-Mail ID", a.email, "DigiLocker"]]],
+    ["Academic Details", [["University Name", a.university, "Agency data"], ["College Name", a.college, "Agency data"], ["Enrolment Number", a.enrol, "Agency data"], ["Enrolment Academic Year", a.enrolYear, a.yearSrc || ""], ["Program", a.programme, "Agency data"], ["Branch", a.branch, "Agency data"], ["Semester", a.sem, "Agency data"]]],
+    ["Aadhaar Verification", [["Aadhaar Number", a.aadLast4 ? "XXXX XXXX " + a.aadLast4 : "–", a.aadLast4 ? "DigiLocker" : ""]]]
+  ];
+  if (inn) out.push(["Internship Details", [["Company Name", inn.company, ""], ["Work Sector", inn.sector, ""], ["Start Date", inn.from, ""], ["End Date", inn.to, ""], ["Total Days", inn.days ? inn.days + " days" : "–", ""], ["Reporting Manager Name", inn.manager, ""], ["Reporting Manager Contact", inn.phone, ""]]]);
+  return out;
+}
+const k2Tag = (src, tags) => !tags ? "" : src === "DigiLocker" || src === "Agency data" ? `<i class="is-ver">${iconSvg("check", "l", 12)}Verified by ${esc(src)}</i>` : "<i>Entered by student</i>";
+const k2Kv = (list, tags) => `<div class="sf-kv">${list.map(([l, v, s]) => `<div><span>${esc(l)}</span><b>${esc(v || "–")}</b>${k2Tag(s, tags)}</div>`).join("")}</div>`;
+function k2SummaryHtml() {
+  const edit = n => `<button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-k2-go="${n}">${iconSvg("edit", "f", 14)}Edit</button>`;
+  if (K2.mode === "reg") return k2Sections(k2Draft()).map(([t, list], n) => `<section class="card sf-sec"><div class="sf-rv-head"><h5>${esc(t)}</h5>${edit(n)}</div>${k2Kv(list, false)}</section>`).join("");
+  const sec = k2Sections(k2Draft(), k2InDraft()).pop();
+  return `<section class="card sf-sec"><div class="sf-rv-head"><h5>${esc(sec[0])}</h5>${edit(0)}</div>${k2Kv(sec[1], false)}</section>`
+    + `<section class="card sf-sec"><div class="sf-rv-head"><h5>Uploaded Documents</h5>${edit(1)}</div><div class="sf-kv"><div><span>Internship Certificate</span><b>${esc(K2F.cert ? K2F.cert.name : "–")}</b></div><div><span>Internship Report</span><b>${esc(K2F.report ? K2F.report.name : "–")}</b></div></div></section>`;
+}
 function k2StepHtml(i) {
   const s = K2.student;
-  if (i === 0) return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Basic Details</h5><p>Details that are available from DigiLocker are locked. Fill the blank fields.</p></div><div class="sf-grid">
-    ${k2Lock("Name Of Student", s.name, "DigiLocker")}${k2Lock("APAAR ID", s.apaar, "DigiLocker")}${k2Lock("Gender", s.gender, "DigiLocker")}
-    ${s.caste ? k2Lock("Caste Category", s.caste, "Agency data") : k2Sel("caste", "Caste Category", K2_CASTES, K2F.caste)}${k2Lock("Date of Birth", s.dob, "DigiLocker")}${k2Lock("Mobile Number", s.mobile, "DigiLocker")}${k2Lock("E-Mail ID", s.email, "DigiLocker", true)}
-  </div></section>`;
-  if (i === 1) return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Academic Details</h5><p>Details that are available from Agency data are locked. Fill the blank fields.</p></div><div class="sf-grid">
-    ${k2Lock("University Name", s.university, "Agency data", true)}${k2Lock("College Name", s.college, "Agency data", true)}
-    ${s.enrolYear ? k2Lock("Enrolment Academic Year", s.enrolYear, "Agency data") : k2Sel("enrolYear", "Enrolment Academic Year", K2_YEARS, K2F.enrolYear)}${k2Lock("Program", s.programme, "Agency data")}${k2Lock("Branch", s.branch, "Agency data")}${k2Lock("Semester", s.semester, "Agency data")}
-  </div></section>`;
-  if (i === 2) {
-    const has = K2.sp.length > 0, sp = K2F.sel !== "" && K2F.sel !== "other", it = sp ? K2.sp[+K2F.sel] : null, days = k2DaysF();
-    const opts = K2.sp.map(k2Label).concat("Other"), selVal = K2F.sel === "other" ? "Other" : sp ? k2Label(it) : "";
-    const show = !has || K2F.sel !== "";
-    const fields = !show ? `<div class="ui-help sf-full">Select your internship to see its details.</div>` : (sp
-      ? `${k2Lock("Company Name", it.company, "Skill Passport")}${k2Lock("Work Sector", it.sector, "Skill Passport")}${k2Lock("Start Date", it.from, "Skill Passport")}${k2Lock("End Date", it.to, "Skill Passport")}`
-      : `${k2Inp("k2Company", "Company Name", K2F.company, "Name of the company")}${k2Inp("k2Sector", "Work Sector", K2F.sector, "e.g. Information Technology")}${k2Inp("k2From", "Start Date", cjpDmyToIso(K2F.from), "", "date")}${k2Inp("k2To", "End Date", cjpDmyToIso(K2F.to), "", "date")}`)
-      + `<div class="ui-field"><span class="ui-label">Total Days<span class="sf-src">${iconSvg("lock", "o", 12)}Calculated</span></span><input class="ui-input" id="k2Days" readonly value="${days > 0 ? days + " days" : ""}" placeholder="Calculated from the dates"><span class="ui-help">Shown here so that you know the days before Submit.</span></div>`
-      + `<div class="ksy-half sf-full">${k2Inp("k2Manager", "Reporting Manager Name", K2F.manager, "Name of your reporting manager")}${k2Inp("k2Phone", "Reporting Manager Contact", K2F.phone, "10 digit mobile number")}</div>`;
-    return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Internship Details</h5><p>${has ? "Select your internship from Skill Passport, or Other." : "Fill your internship details."} The Reporting Manager details are always filled by you.</p></div><div class="sf-grid">
-      ${has ? k2Sel("sel", "Select Internship", opts, selVal, true) : ""}${fields}</div></section>`;
-  }
-  if (i === 3) return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Aadhaar Verification (DigiLocker)</h5><p>The Rs. 2,000 is paid by DBT to the bank account linked with your Aadhaar.</p></div><div class="sf-grid">
+  if (K2.mode === "reg") {
+    if (i === 0) return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Basic Details</h5><p>Details that are available from DigiLocker are locked. Fill the blank fields.</p></div><div class="sf-grid">
+      ${k2Lock("Name Of Student", s.name, "DigiLocker")}${k2Lock("APAAR ID", s.apaar, "DigiLocker")}${k2Lock("Gender", s.gender, "DigiLocker")}
+      ${s.caste ? k2Lock("Caste Category", s.caste, "Agency data") : k2Sel("caste", "Caste Category", K2_CASTES, K2F.caste)}${k2Lock("Date of Birth", s.dob, "DigiLocker")}${k2Lock("Mobile Number", s.mobile, "DigiLocker")}${k2Lock("E-Mail ID", s.email, "DigiLocker", true)}
+    </div></section>`;
+    if (i === 1) return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Academic Details</h5><p>Details that are available from Agency data are locked. Fill the blank fields.</p></div><div class="sf-grid">
+      ${k2Lock("University Name", s.university, "Agency data", true)}${k2Lock("College Name", s.college, "Agency data", true)}
+      ${s.enrolYear ? k2Lock("Enrolment Academic Year", s.enrolYear, "Agency data") : k2Sel("enrolYear", "Enrolment Academic Year", K2_YEARS, K2F.enrolYear)}${k2Lock("Program", s.programme, "Agency data")}${k2Lock("Branch", s.branch, "Agency data")}${k2Lock("Semester", s.semester, "Agency data")}
+    </div></section>`;
+    if (i === 2) return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Aadhaar Verification (DigiLocker)</h5><p>The Rs. 2,000 is paid by DBT to the bank account linked with your Aadhaar.</p></div><div class="sf-grid">
       <div class="ui-field" data-field="aadhaar"><label class="ui-label" for="k2Aadhaar">Aadhaar Card Number<span class="ui-req">*</span></label>
         <div class="sf-inline"><input class="ui-input" id="k2Aadhaar" value="${esc(K2F.aadhaar)}" placeholder="12 digits" inputmode="numeric" maxlength="12" ${K2F.aadOk ? "readonly" : ""}><button class="ui-btn ui-btn-primary" type="button" id="k2AadVerify" ${K2F.aadOk ? "disabled" : ""}>${K2F.aadOk ? "Verified" : "Verify with DigiLocker"}</button></div>
         ${K2F.aadOk ? `<span class="ui-help is-success">${iconSvg("check", "l", 14)}Aadhaar verified with DigiLocker.</span>` : `<span class="ui-help" hidden></span>`}</div>
-      <div class="ui-field" data-field="aadLast4"><span class="ui-label">Last 4 digits of Aadhaar<span class="sf-src">${iconSvg("lock", "o", 12)}DigiLocker</span></span><input class="ui-input" readonly value="${K2F.aadOk ? "XXXX XXXX " + SF_AADHAAR_LAST4 : ""}" placeholder="Fetched from DigiLocker after verification"><span class="ui-help">The last 4 digits of the Aadhaar you type must match the Aadhaar linked with your DigiLocker.</span></div>
+      <div class="ui-field" data-field="aadLast4"><span class="ui-label">Last 4 digits of Aadhaar<span class="sf-src">${iconSvg("lock", "o", 12)}DigiLocker</span></span><input class="ui-input" readonly value="${K2F.aadOk ? "XXXX XXXX " + SF_AADHAAR_LAST4 : ""}" placeholder="Fetched from DigiLocker after verification"></div>
     </div></section>`;
-  if (i === 4) {
-    const sp = K2F.sel !== "" && K2F.sel !== "other", it = sp ? K2.sp[+K2F.sel] : null;
-    const cert = sp
-      ? `<div class="sf-doc sf-full"><div class="sf-doc-name"><b>Internship Certificate<span class="ui-req">*</span></b><small>From Skill Passport · no need to upload again</small></div><span class="sf-doc-file">${iconSvg("check", "l", 16)}<b title="${esc(it.file)}">${esc(it.file)}</b></span><div class="ksy-doc-acts"><button class="ui-act ui-act-view" type="button" data-k2-view="spcert" title="View" aria-label="View internship certificate">${iconSvg("view", "f", 18)}</button></div></div>`
-      : k2FileRow("cert", "Internship Certificate", "PDF · max 2 MB", K2F.cert);
-    return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Upload Documents</h5><p>${sp ? "Your certificate is taken from Skill Passport. Upload the Internship Report." : "Upload the Internship Certificate and the Internship Report."}</p></div><div class="sf-grid">
-      ${cert}${k2FileRow("report", "Internship Report", "PDF · max 5 MB", K2F.report)}
+  } else {
+    if (i === 0) {
+      const days = k2DaysF();
+      return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Internship Details</h5><p>Fill your internship details and the Reporting Manager details. The internship must be of at least 20 days.</p></div><div class="sf-grid">
+        ${k2Inp("k2Company", "Company Name", K2F.company, "Name of the company")}${k2Inp("k2Sector", "Work Sector", K2F.sector, "e.g. Information Technology")}${k2Inp("k2From", "Start Date", cjpDmyToIso(K2F.from), "", "date")}${k2Inp("k2To", "End Date", cjpDmyToIso(K2F.to), "", "date")}
+        <div class="ui-field"><span class="ui-label">Total Days<span class="sf-src">${iconSvg("lock", "o", 12)}Calculated</span></span><input class="ui-input" id="k2Days" readonly value="${days > 0 ? days + " days" : ""}" placeholder="Calculated from the dates"><span class="ui-help">Shown here so that you know the days before Submit.</span></div>
+        <div class="ksy-half sf-full">${k2Inp("k2Manager", "Reporting Manager Name", K2F.manager, "Name of your reporting manager")}${k2Inp("k2Phone", "Reporting Manager Contact", K2F.phone, "10 digit mobile number")}</div></div></section>`;
+    }
+    if (i === 1) return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Upload Documents</h5><p>Upload the Internship Certificate and the Internship Report.</p></div><div class="sf-grid">
+      ${k2FileRow("cert", "Internship Certificate", "PDF · max 2 MB", K2F.cert)}${k2FileRow("report", "Internship Report", "PDF · max 5 MB", K2F.report)}
       <input type="file" id="k2FileCert" accept=".pdf" hidden><input type="file" id="k2FileReport" accept=".pdf" hidden></div></section>`;
   }
-  // i === 5 – summary + declaration
-  const a = k2Draft();
-  return k2SummaryHtml(a) + `<section class="card sf-sec"><label class="sf-decl"><input class="ui-cb" type="checkbox" id="k2Decl" ${K2F.decl ? "checked" : ""}><span><b>Declaration<span class="ui-req">*</span></b>${esc(K2_DECL)}</span></label><div class="ui-help is-error" id="k2SubErr" hidden></div></section>`;
-}
-function k2Draft() {                                                    // the application as it would be saved now (also used for the summary)
-  const s = K2.student, sp = K2F.sel !== "" && K2F.sel !== "other", it = sp ? K2.sp[+K2F.sel] : null;
-  const company = sp ? it.company : K2F.company, from = sp ? it.from : K2F.from, to = sp ? it.to : K2F.to;
-  return { name: s.name, apaar: s.apaar, gender: s.gender, dob: s.dob, mobile: s.mobile, email: s.email, caste: s.caste || K2F.caste, casteSrc: s.caste ? "Agency data" : "", university: s.university, college: s.college,
-    enrolYear: s.enrolYear || K2F.enrolYear, yearSrc: s.enrolYear ? "Agency data" : "", enrol: s.enrol, programme: s.programme, branch: s.branch, sem: s.semester, sel: K2F.sel,
-    company, sector: sp ? it.sector : K2F.sector, from, to, days: ksyDays(from, to), manager: K2F.manager, phone: K2F.phone,
-    certName: sp ? it.file : (K2F.cert ? K2F.cert.name : ""), reportName: K2F.report ? K2F.report.name : "", aadLast4: K2F.aadOk ? SF_AADHAAR_LAST4 : "" };
-}
-function k2Sections(a) {                                                // [title, [[label, value, source]]]; source "" = entered by the student
-  const sp = k2Sp(a);
-  return [
-    ["Basic Details", [["Name Of Student", a.name, "DigiLocker"], ["APAAR ID", a.apaar, "DigiLocker"], ["Gender", a.gender, "DigiLocker"], ["Caste Category", a.caste, a.casteSrc || ""], ["Date of Birth", a.dob, "DigiLocker"], ["Mobile Number", a.mobile, "DigiLocker"], ["E-Mail ID", a.email, "DigiLocker"]]],
-    ["Academic Details", [["University Name", a.university, "Agency data"], ["College Name", a.college, "Agency data"], ["Enrolment Number", a.enrol, "Agency data"], ["Enrolment Academic Year", a.enrolYear, a.yearSrc || ""], ["Program", a.programme, "Agency data"], ["Branch", a.branch, "Agency data"], ["Semester", a.sem, "Agency data"]]],
-    ["Internship Details", [["Select Internship", sp ? k2Label(a) : "Other", ""], ["Company Name", a.company, sp ? "Skill Passport" : ""], ["Work Sector", a.sector, sp ? "Skill Passport" : ""], ["Start Date", a.from, sp ? "Skill Passport" : ""], ["End Date", a.to, sp ? "Skill Passport" : ""], ["Total Days", a.days ? a.days + " days" : "–", ""], ["Reporting Manager Name", a.manager, ""], ["Reporting Manager Contact", a.phone, ""]]],
-    ["Aadhaar Verification", [["Aadhaar Number", a.aadLast4 ? "XXXX XXXX " + a.aadLast4 : "–", a.aadLast4 ? "DigiLocker" : ""]]]
-  ];
-}
-const k2Tag = (src, tags) => !tags ? "" : src === "DigiLocker" || src === "Agency data" ? `<i class="is-ver">${iconSvg("check", "l", 12)}Verified by ${esc(src)}</i>` : src === "Skill Passport" ? "<i>From Skill Passport</i>" : "<i>Entered by student</i>";
-const k2Kv = (list, tags) => `<div class="sf-kv">${list.map(([l, v, s]) => `<div><span>${esc(l)}</span><b>${esc(v || "–")}</b>${k2Tag(s, tags)}</div>`).join("")}</div>`;
-function k2SummaryHtml(a) {
-  return k2Sections(a).map(([t, list], n) => `<section class="card sf-sec"><div class="sf-rv-head"><h5>${esc(t)}</h5><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-k2-go="${n}">${iconSvg("edit", "f", 14)}Edit</button></div>${k2Kv(list, false)}</section>`).join("")
-    + `<section class="card sf-sec"><div class="sf-rv-head"><h5>Uploaded Documents</h5><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-k2-go="4">${iconSvg("edit", "f", 14)}Edit</button></div><div class="sf-kv"><div><span>Internship Certificate</span><b>${esc(a.certName || "–")}</b></div><div><span>Internship Report</span><b>${esc(a.reportName || "–")}</b></div></div></section>`;
+  return k2SummaryHtml() + `<section class="card sf-sec"><label class="sf-decl"><input class="ui-cb" type="checkbox" id="k2Decl" ${K2F.decl ? "checked" : ""}><span><b>Declaration<span class="ui-req">*</span></b>${esc(K2_DECL)}</span></label><div class="ui-help is-error" id="k2SubErr" hidden></div></section>`;
 }
 function k2Pending(step) {
-  const s = K2.student, out = [], sp = K2F.sel !== "" && K2F.sel !== "other";
-  if (step === 0) { if (!s.caste && !K2F.caste) out.push("Caste Category"); }
-  else if (step === 1) { if (!s.enrolYear && !K2F.enrolYear) out.push("Enrolment Academic Year"); }
-  else if (step === 2) {
-    if (K2.sp.length && K2F.sel === "") out.push("Select Internship");
-    else {
-      if (!sp) { if (!K2F.company.trim()) out.push("Company Name"); if (!K2F.sector.trim()) out.push("Work Sector"); if (!K2F.from) out.push("Start Date"); if (!K2F.to) out.push("End Date"); if (K2F.from && K2F.to && ksyDays(K2F.from, K2F.to) < 1) out.push("End Date (cannot be before Start Date)"); }
+  const s = K2.student, out = [];
+  if (K2.mode === "reg") {
+    if (step === 0) { if (!s.caste && !K2F.caste) out.push("Caste Category"); }
+    else if (step === 1) { if (!s.enrolYear && !K2F.enrolYear) out.push("Enrolment Academic Year"); }
+    else if (step === 2) { if (!K2F.aadOk) out.push("Aadhaar verification"); }
+    else if (!K2F.decl) out.push("Declaration");
+  } else {
+    if (step === 0) {
+      if (!K2F.company.trim()) out.push("Company Name"); if (!K2F.sector.trim()) out.push("Work Sector"); if (!K2F.from) out.push("Start Date"); if (!K2F.to) out.push("End Date");
+      if (K2F.from && K2F.to && k2DaysF() < 1) out.push("End Date (cannot be before Start Date)");
       if (!K2F.manager.trim()) out.push("Reporting Manager Name");
       if (!/^\d{10}$/.test(K2F.phone.trim())) out.push("Reporting Manager Contact (10 digit mobile number)");
     }
+    else if (step === 1) { if (!K2F.cert) out.push("Internship Certificate"); if (!K2F.report) out.push("Internship Report"); }
+    else if (!K2F.decl) out.push("Declaration");
   }
-  else if (step === 3) { if (!K2F.aadOk) out.push("Aadhaar verification"); }
-  else if (step === 4) { if (!sp && !K2F.cert) out.push("Internship Certificate"); if (!K2F.report) out.push("Internship Report"); }
-  else if (step === 5) { if (!K2F.decl) out.push("Declaration"); }
   return out;
 }
 function k2FormRender() {
-  const i = K2F.step;
-  $("#k2Steps").innerHTML = K2_STEPS.map((t, n) => `<li class="ui-step${n < i ? " is-done" : n === i ? " is-current" : ""}" ${n === i ? 'aria-current="step"' : ""} ${n <= K2F.maxStep && n !== i ? `data-k2-go="${n}" tabindex="0" role="button"` : ""}><span class="ui-step-dot">${n < i ? iconSvg("check", "l", 18) : n + 1}</span><div class="ui-step-body"><span class="ui-step-title">${esc(t)}</span></div></li>`).join("");
-  $("#k2MStep").innerHTML = `<span>Step ${i + 1} of ${K2_STEPS.length}</span><b>${esc(K2_STEPS[i])}</b><div class="ui-progress"><i style="width:${(i + 1) / K2_STEPS.length * 100}%"></i></div>`;
+  const i = K2F.step, steps = k2Steps();
+  $("#k2FormTitle").firstChild.textContent = K2.mode === "reg" ? "Kaushalya Sahay Yojana – Registration " : "Kaushalya Sahay Yojana – Internship Details ";
+  $("#k2Steps").innerHTML = steps.map((t, n) => `<li class="ui-step${n < i ? " is-done" : n === i ? " is-current" : ""}" ${n === i ? 'aria-current="step"' : ""} ${n <= K2F.maxStep && n !== i ? `data-k2-go="${n}" tabindex="0" role="button"` : ""}><span class="ui-step-dot">${n < i ? iconSvg("check", "l", 18) : n + 1}</span><div class="ui-step-body"><span class="ui-step-title">${esc(t)}</span></div></li>`).join("");
+  $("#k2MStep").innerHTML = `<span>Step ${i + 1} of ${steps.length}</span><b>${esc(steps[i])}</b><div class="ui-progress"><i style="width:${(i + 1) / steps.length * 100}%"></i></div>`;
   $("#k2Body").innerHTML = k2StepHtml(i);
   $$("#k2Body .ui-select[data-options]").forEach(initSelect);
   $("#k2Prev").disabled = i === 0;
-  $("#k2Next").innerHTML = i === 5 ? "Submit Application" : `Next${iconSvg("arrow-right", "l", 16)}`;
+  $("#k2Next").innerHTML = i === k2Last() ? (K2.mode === "reg" ? "Submit and Register" : "Submit Application") : `Next${iconSvg("arrow-right", "l", 16)}`;
   k2FormSync();
 }
 function k2FormSync() {
   const p = k2Pending(K2F.step);
   $("#k2Next").disabled = p.length > 0;
-  $("#k2Pending").innerHTML = p.length ? `${HELP_ICON["is-error"] || ""}Complete: ${esc(p.join(", "))}` : K2F.step === 5 ? "Ready to submit." : "All mandatory details of this step are filled.";
+  $("#k2Pending").innerHTML = p.length ? `${HELP_ICON["is-error"] || ""}Complete: ${esc(p.join(", "))}` : K2F.step === k2Last() ? "Ready to submit." : "All mandatory details of this step are filled.";
   $("#k2Pending").classList.toggle("is-error", p.length > 0);
 }
 function k2FormOpen() {
-  const mine = k2Mine()[0];
   $("#k2Done").hidden = true; $("#k2StepsCard").hidden = false; $("#k2Layout").classList.remove("is-done"); $("#k2Foot").hidden = false;
-  if (K2.cont && mine && mine.status === "Draft") { K2F = Object.assign(k2Blank(), JSON.parse(JSON.stringify(mine.f)), { step: mine.f.step }); K2A = mine; }   // Continue: first step not completed, saved data shown
-  else { K2F = k2Blank(); K2A = null; }                                  // Apply Now always opens a fresh form (demo, 04/12)
+  const mine = k2Mine()[0];
+  if (K2.mode === "reg") {
+    if (K2.cont && mine && mine.stage === "draft") { K2F = Object.assign(k2Blank(), JSON.parse(JSON.stringify(mine.f))); K2A = mine; }   // Continue: first step not completed, saved data shown
+    else { K2F = k2Blank(); K2A = null; }
+  } else {
+    if (!mine || mine.stage !== "registered") { location.hash = "ksy2-my"; return; }                                    // post-registration only for a Registered application
+    K2A = mine; K2F = Object.assign(k2Blank(), mine.p ? JSON.parse(JSON.stringify(mine.p)) : {}, { aadOk: true, aadhaar: SF_AADHAAR_TEST });
+  }
   K2.cont = null; k2FormRender();
 }
-function k2Save(nextStep) {                                              // a step is saved when the student clicks Next; the Draft is created after step 1 (KSY-02)
-  const d = k2Draft();
-  if (!K2A) { K2A = Object.assign({ mine: true, id: "", date: null, status: "Draft", stage: "draft", remarks: [], log: [] }, d); K2_APPS.unshift(K2A); }
-  Object.assign(K2A, d); K2A.step = nextStep;
-  K2A.f = JSON.parse(JSON.stringify(Object.assign({}, K2F, { step: nextStep, maxStep: Math.max(K2F.maxStep, nextStep) })));
+function k2Save(nextStep) {                                              // a step is saved when the student clicks Next
+  if (K2.mode === "reg") {
+    const d = k2Draft();                                                  // the Draft is created when the first step is completed (KSY-02)
+    if (!K2A) { K2A = Object.assign({ mine: true, id: "", regDate: null, regYear: K2_AY, stage: "draft", in: null, subDate: null, remarks: [], log: [] }, d); K2_APPS.unshift(K2A); }
+    Object.assign(K2A, d); K2A.f = JSON.parse(JSON.stringify(Object.assign({}, K2F, { step: nextStep, maxStep: Math.max(K2F.maxStep, nextStep) })));
+  } else { K2A.p = JSON.parse(JSON.stringify(Object.assign({}, K2F, { step: nextStep, maxStep: Math.max(K2F.maxStep, nextStep) }))); }
 }
 function k2Go(n) { K2F.step = n; K2F.maxStep = Math.max(K2F.maxStep, n); k2FormRender(); scrollTo(0, 0); }
-function k2SelChange(key, val) {
-  if (key === "caste") K2F.caste = val;
-  else if (key === "enrolYear") K2F.enrolYear = val;
-  else if (key === "sel") {                                              // changing the internship fills the new one and clears manager, report and certificate
-    const idx = K2.sp.findIndex(x => k2Label(x) === val), sp = idx > -1;
-    K2F.sel = val === "Other" ? "other" : sp ? String(idx) : "";
-    K2F.company = ""; K2F.sector = ""; K2F.from = ""; K2F.to = ""; K2F.manager = ""; K2F.phone = ""; K2F.cert = null; K2F.report = null;
-    return k2FormRender();
-  }
-  k2FormSync();
-}
-$("#k2Body").addEventListener("ui-select-change", e => { const el = e.target.closest("[data-k2sel]"); if (!el) return; const v = e.detail[0] || ""; const cur = el.dataset.k2sel === "caste" ? K2F.caste : el.dataset.k2sel === "enrolYear" ? K2F.enrolYear : null; if (cur !== null && cur === v) return; if (el.dataset.k2sel === "sel") { const now = K2F.sel === "other" ? "Other" : K2F.sel !== "" ? k2Label(K2.sp[+K2F.sel]) : ""; if (now === v) return; } k2SelChange(el.dataset.k2sel, v); });
+$("#k2Body").addEventListener("ui-select-change", e => {
+  const el = e.target.closest("[data-k2sel]"); if (!el) return; const v = e.detail[0] || "", k = el.dataset.k2sel;
+  if (K2F[k] === v) return; K2F[k] = v; k2FormSync();
+});
 $("#k2Body").addEventListener("input", e => {
   const id = e.target.id, f = e.target.closest(".ui-field");
   if (id === "k2Company") K2F.company = e.target.value; else if (id === "k2Sector") K2F.sector = e.target.value;
@@ -13760,13 +13786,21 @@ $("#k2Body").addEventListener("input", e => {
   } else return;
   k2FormSync();
 });
-$("#k2Body").addEventListener("change", e => { if (e.target.id === "k2Decl") { K2F.decl = e.target.checked; $("#k2SubErr").hidden = true; k2FormSync(); } });
+$("#k2Body").addEventListener("change", e => {
+  if (e.target.id === "k2Decl") { K2F.decl = e.target.checked; $("#k2SubErr").hidden = true; k2FormSync(); return; }
+  if (e.target.id !== "k2FileCert" && e.target.id !== "k2FileReport") return;
+  const cert = e.target.id === "k2FileCert", file = e.target.files[0], max = cert ? 2 : 5; e.target.value = ""; if (!file) return;
+  const box = $(`[data-k2-drop="${cert ? "cert" : "report"}"]`).closest(".ui-field");
+  if (!/\.pdf$/i.test(file.name)) return cjpErr(box, "Only PDF files are allowed.");
+  if (file.size > max * 1024 * 1024) return cjpErr(box, `File size must be up to ${max} MB.`);
+  K2F[cert ? "cert" : "report"] = { name: file.name, size: file.size }; k2FormRender();
+});
 $("#k2Body").addEventListener("click", e => {
   const go = e.target.closest("[data-k2-go]"); if (go) return k2Go(+go.dataset.k2Go);
   const drop = e.target.closest("[data-k2-drop]"); if (drop) return $(drop.dataset.k2Drop === "cert" ? "#k2FileCert" : "#k2FileReport").click();
   const rm = e.target.closest("[data-k2-rm]"); if (rm) { K2F[rm.dataset.k2Rm] = null; return k2FormRender(); }
   const v = e.target.closest("[data-k2-view]");
-  if (v) { const k = v.dataset.k2View, name = k === "spcert" ? K2.sp[+K2F.sel].file : (K2F[k] || {}).name; return verDocView((k === "report" ? "Internship Report – " : "Internship Certificate – ") + name, { name: K2.student.name, id: "(not submitted yet)", date: new Date() }); }
+  if (v) { const k = v.dataset.k2View, name = (K2F[k] || {}).name; return verDocView((k === "report" ? "Internship Report – " : "Internship Certificate – ") + name, { name: K2.student.name, id: "(not submitted yet)", date: new Date() }); }
   const aad = e.target.closest("#k2AadVerify");                           // DigiLocker sample rule: last 4 digits must be 4321
   if (aad && !aad.disabled) {
     const box = aad.closest(".ui-field"), n = K2F.aadhaar;
@@ -13779,140 +13813,154 @@ $("#k2Body").addEventListener("click", e => {
   }
 });
 $("#k2Body").addEventListener("keydown", e => { const d = e.target.closest("[data-k2-drop]"); if (d && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); $(d.dataset.k2Drop === "cert" ? "#k2FileCert" : "#k2FileReport").click(); } });
-$("#k2Body").addEventListener("change", e => {
-  if (e.target.id !== "k2FileCert" && e.target.id !== "k2FileReport") return;
-  const cert = e.target.id === "k2FileCert", file = e.target.files[0], max = cert ? 2 : 5; e.target.value = ""; if (!file) return;
-  const box = $(`[data-k2-drop="${cert ? "cert" : "report"}"]`).closest(".ui-field");
-  if (!/\.pdf$/i.test(file.name)) return cjpErr(box, "Only PDF files are allowed.");
-  if (file.size > max * 1024 * 1024) return cjpErr(box, `File size must be up to ${max} MB.`);
-  K2F[cert ? "cert" : "report"] = { name: file.name, size: file.size }; k2FormRender();
-});
 $("#k2Steps").addEventListener("click", e => { const go = e.target.closest("[data-k2-go]"); if (go) k2Go(+go.dataset.k2Go); });
 $("#k2Prev").addEventListener("click", () => { if (K2F.step > 0) k2Go(K2F.step - 1); });
 $("#k2Next").addEventListener("click", () => {
   if ($("#k2Next").disabled) return;
-  if (K2F.step < 5) { k2Save(K2F.step + 1); return k2Go(K2F.step + 1); }
+  if (K2F.step < k2Last()) { k2Save(K2F.step + 1); return k2Go(K2F.step + 1); }
   k2Submit();
 });
+function k2Done(html) {
+  $("#k2StepsCard").hidden = true; $("#k2Layout").classList.add("is-done"); $("#k2Foot").hidden = true; $("#k2Body").innerHTML = ""; $("#k2Done").hidden = false; $("#k2Done").innerHTML = html;
+}
 function k2Submit() {
-  const d = k2Draft();
-  if (d.days < 20) {                                                      // KSY-02.6: duration check on Submit
+  if (K2.mode === "reg") {                                                // KSY-02.4: registered, ARN generated
+    k2Save(3);
+    K2A.id = "KSY" + String(Date.now()).slice(-9); K2A.regDate = new Date(); K2A.stage = "registered"; K2A.log = [{ d: K2A.regDate, t: "Registered by the student" }];
+    const a = K2A; K2A = null;
+    k2Done(`<span class="ui-icon-box is-success k2-done-ic">${iconSvg("check", "l", 28)}</span>
+      <h4>Registered Successfully</h4><p>You are registered for Kaushalya Sahay Yojana. After you complete your internship, add the internship details from My Application.</p>
+      <p class="sf-full"><b>Application Reference Number (ARN)</b><br><span class="ma-id">${esc(a.id)}</span></p>
+      <p>You cannot edit the registration details now.</p>
+      <div class="k2-foot-btns"><button class="ui-btn ui-btn-outline" type="button" id="k2DlDone">${iconSvg("download", "l", 16)}Download Application</button><a class="ui-btn ui-btn-primary" href="#ksy2-my">My Application</a></div>`);
+    $("#k2DlDone").addEventListener("click", () => k2Pdf(a));
+    return toast("Registered. ARN " + a.id);
+  }
+  const inn = k2InDraft();                                                // KSY-05.3: duration check on Submit
+  if (inn.days < 20) {
     const msg = "You are not eligible. Reason: internship duration is below 20 days.";
     const h = $("#k2SubErr"); h.hidden = false; h.innerHTML = HELP_ICON["is-error"] + esc(msg); toast(msg); return;
   }
-  k2Save(5);
-  K2A.id = "KSY" + String(Date.now()).slice(-9); K2A.date = new Date(); K2A.status = "Submitted"; K2A.stage = "nodal"; K2A.days = d.days; K2A.step = 6;
-  K2A.log = [{ d: K2A.date, t: "Submitted by the student" }];
-  const a = K2A; K2A = null;
-  $("#k2StepsCard").hidden = true; $("#k2Layout").classList.add("is-done"); $("#k2Foot").hidden = true; $("#k2Body").innerHTML = ""; $("#k2Done").hidden = false;
-  $("#k2Done").innerHTML = `<span class="ui-icon-box is-success k2-done-ic">${iconSvg("check", "l", 28)}</span>
-    <h4>Application Submitted</h4><p>Your Kaushalya Sahaay Yojana application has been submitted for approval.</p>
-    <p class="sf-full"><b>Application ID</b><br><span class="ma-id">${esc(a.id)}</span></p>
-    <p>You cannot edit the application now. You can see it in My Application.</p>
-    <div class="k2-foot-btns"><button class="ui-btn ui-btn-outline" type="button" id="k2DlDone">${iconSvg("download", "l", 16)}Download Application</button><a class="ui-btn ui-btn-primary" href="#ksy2-my">My Application</a></div>`;
+  k2Save(2);
+  const a = K2A; K2A = null; a.in = inn; a.subDate = new Date(); a.stage = "nodal"; a.log.push({ d: a.subDate, t: "Internship details submitted by the student" });
+  k2Done(`<span class="ui-icon-box is-success k2-done-ic">${iconSvg("check", "l", 28)}</span>
+    <h4>Application Submitted</h4><p>Your internship details have been submitted to the Nodal Officer of your college for verification.</p>
+    <p class="sf-full"><b>Application Reference Number (ARN)</b><br><span class="ma-id">${esc(a.id)}</span></p>
+    <p>You cannot edit the application now. You can follow it in My Application.</p>
+    <div class="k2-foot-btns"><button class="ui-btn ui-btn-outline" type="button" id="k2DlDone">${iconSvg("download", "l", 16)}Download Application</button><a class="ui-btn ui-btn-primary" href="#ksy2-my">My Application</a></div>`);
   $("#k2DlDone").addEventListener("click", () => k2Pdf(a));
   toast("Application submitted");
 }
-/* ---------- My Application (KSY-03) + view (KSY-03.1 / KSY-04.1) ---------- */
+/* ---------- My Application (KSY-03) + view (KSY-03.1 / KSY-04.1 / 06.1 / 07.1) ---------- */
 function k2MyRender() {
   const list = k2Mine();
-  $("#k2MyBody").innerHTML = list.map((a, n) => {
-    const dr = a.status === "Draft";
-    return `<tr><td>${dr ? "–" : `<span class="ma-id">${esc(a.id)}</span>`}</td><td>${esc(a.company || "–")}</td><td>${a.from ? esc(a.from + " – " + a.to) : "–"}</td><td>${a.days ? a.days + " days" : "–"}</td><td>${a.date ? fmt(a.date) : "–"}</td><td><span class="ui-badge ${k2Badge(a)}">${esc(a.status)}</span></td>
-    <td><div class="ui-acts">${dr ? `<button class="ui-act ui-act-edit" type="button" data-k2-cont title="Continue" aria-label="Continue application">${iconSvg("edit", "f", 18)}</button>`
-      : `<button class="ui-act ui-act-view" type="button" data-k2-my="${esc(a.id)}" title="View" aria-label="View application ${esc(a.id)}">${iconSvg("view", "f", 18)}</button><button class="ui-act ui-act-download" type="button" data-k2-dl="${esc(a.id)}" title="Download Application" aria-label="Download application ${esc(a.id)}">${iconSvg("download", "f", 18)}</button>`}</div></td></tr>`;
+  $("#k2MyBody").innerHTML = list.map(a => {
+    const st = a.stage, i = a.in;
+    const acts = st === "draft" ? `<button class="ui-act ui-act-edit" type="button" data-k2-cont title="Continue" aria-label="Continue registration">${iconSvg("edit", "f", 18)}</button>`
+      : (st === "registered" ? `<button class="ui-btn ui-btn-primary ui-btn-sm" type="button" data-k2-post>${iconSvg("plus", "l", 14)}Add Internship Details</button>` : "")
+      + `<button class="ui-act ui-act-view" type="button" data-k2-my="${esc(a.id)}" title="View" aria-label="View application ${esc(a.id)}">${iconSvg("view", "f", 18)}</button><button class="ui-act ui-act-download" type="button" data-k2-dl="${esc(a.id)}" title="Download Application" aria-label="Download application ${esc(a.id)}">${iconSvg("download", "f", 18)}</button>`;
+    return `<tr><td>${st === "draft" ? "–" : `<span class="ma-id">${esc(a.id)}</span>`}</td><td>${esc(i ? i.company : "–")}</td><td>${i ? esc(i.from + " – " + i.to) : "–"}</td><td>${i ? i.days + " days" : "–"}</td><td>${a.regDate ? fmt(a.regDate) : "–"}</td><td><span class="ui-badge ${k2Badge(a)}">${esc(k2St(a))}</span></td><td><div class="ui-acts">${acts}</div></td></tr>`;
   }).join("") || `<tr class="ver-empty"><td colspan="7">You have not applied yet.</td></tr>`;
 }
 $("#k2MyBody").addEventListener("click", e => {
-  if (e.target.closest("[data-k2-cont]")) { K2.cont = true; location.hash = "ksy2-form"; return; }
+  if (e.target.closest("[data-k2-cont]")) { K2.mode = "reg"; K2.cont = true; location.hash = "ksy2-form"; return; }
+  if (e.target.closest("[data-k2-post]")) { K2.mode = "post"; location.hash = "ksy2-form"; return; }
   const v = e.target.closest("[data-k2-my]"); if (v) return k2OpenReview("student", v.dataset.k2My);
   const d = e.target.closest("[data-k2-dl]"); if (d) k2Pdf(K2_APPS.find(a => a.id === d.dataset.k2Dl));
 });
-$("#k2Reset").addEventListener("click", () => { for (let i = K2_APPS.length - 1; i >= 0; i--) if (K2_APPS[i].mine) K2_APPS.splice(i, 1); K2A = null; k2MyRender(); toast("Demo reset – you can apply again"); });
+$("#k2Reset").addEventListener("click", () => { for (let i = K2_APPS.length - 1; i >= 0; i--) if (K2_APPS[i].mine) K2_APPS.splice(i, 1); K2A = null; k2MyRender(); toast("Demo reset – you can register again"); });
 function k2OpenReview(role, id) { K2.rv = { role, id }; location.hash = "ksy2-review"; }
-function k2Tracker(a) {
-  const stages = ["nodal", "principal", "nep"], names = ["Nodal Officer", "Principal", "NEP Cell, KCG", "Payment (DBT)"];
-  const cur = a.stage === "rejected" ? -1 : a.stage !== "done" ? stages.indexOf(a.stage) : a.paid ? 4 : 3, rej = a.stage === "rejected" ? stages.indexOf(a.rejectedAt) : -1;
+function k2Tracker(a) {                                                   // Registered -> Submitted -> Nodal Officer -> Principal -> KCG -> Approved
+  const names = ["Registered", "Submitted", "Nodal Officer", "Principal", "KCG", "Approved"];
+  const cur = { draft: 0, registered: 1, nodal: 2, principal: 3, nep: 4, approved: 6, rejected: -1 }[a.stage], rej = a.stage === "rejected" ? 2 + K2_ORDER.indexOf(a.rejectedAt) : -1;
   const why = rej > -1 ? (a.remarks.slice().reverse().find(m => m.act === "Rejected") || {}).text : "";
-  const msg = a.status === "Rejected" ? `Rejected by ${esc(names[rej])}${why ? ": " + esc(why) : "."}` : a.paid ? `<b>Paid.</b> Rs. 2,000 credited via DBT (UTR <b>${esc(a.utr)}</b>) on <b>${fmt(a.paidDate)}</b>.` : a.status === "Approved for Payment" ? "Approved. Payment (DBT) of Rs. 2,000 is being processed." : `Waiting for review by ${esc(names[cur])}.`;
-  return `<section class="card sf-sec"><div class="sf-rv-head"><h5>Application ${esc(a.id)}</h5><span class="ui-badge ${k2Badge(a)}">${esc(a.status)}</span></div>
-    <ol class="ui-steps k2-track">${names.map((t, i) => `<li class="ui-step${i === rej ? " is-failed" : i < cur ? " is-done" : i === cur ? " is-current" : ""}"><span class="ui-step-dot">${i < cur && i !== rej ? iconSvg("check", "l", 16) : i + 1}</span><div class="ui-step-body"><span class="ui-step-title">${esc(t)}</span></div></li>`).join("")}</ol>
-    <div class="ksy-note is-${a.status === "Rejected" ? "error" : a.paid ? "success" : a.status === "Approved for Payment" ? "info" : "neutral"} k2-track-note">${iconSvg(a.status === "Rejected" ? "warning" : a.paid ? "check" : "info", a.paid ? "l" : "o", 20)}<span>${msg}</span></div></section>`;
+  const msg = a.stage === "rejected" ? `Rejected by ${esc(names[rej])}${why ? ": " + esc(why) : "."} The application cannot be resubmitted.`
+    : a.stage === "approved" ? "Approved at all levels. Rs. 2,000 will be paid by DBT to your Aadhaar-linked bank account."
+    : a.stage === "registered" ? "Registered. Add your internship details after you complete the internship."
+    : `Waiting for review by ${esc(names[cur])}.`;
+  const tone = a.stage === "rejected" ? "error" : a.stage === "approved" ? "success" : a.stage === "registered" ? "info" : "neutral";
+  return `<section class="card sf-sec"><div class="sf-rv-head"><h5>Application Tracking · ${esc(a.id)}</h5><span class="ui-badge ${k2Badge(a)}">${esc(k2St(a))}</span></div>
+    <ol class="ui-steps k2-track">${names.map((t, i) => `<li class="ui-step${i === rej ? " is-failed" : i < (rej > -1 ? rej : cur) ? " is-done" : i === cur ? " is-current" : ""}"><span class="ui-step-dot">${i < (rej > -1 ? rej : cur) ? iconSvg("check", "l", 16) : i + 1}</span><div class="ui-step-body"><span class="ui-step-title">${esc(t)}</span></div></li>`).join("")}</ol>
+    <div class="ksy-note is-${tone} k2-track-note">${iconSvg(a.stage === "rejected" ? "warning" : a.stage === "approved" ? "check" : "info", a.stage === "approved" ? "l" : "o", 20)}<span>${msg}</span></div></section>`;
 }
 function k2ReviewRender() {
-  const { role, id } = K2.rv, stu = role === "student", a = K2_APPS.find(x => x.id === id), info = stu ? null : K2_ROLE[role];
+  const { role, id } = K2.rv, stu = role === "student", a = K2_APPS.find(x => x.id === id), info = stu ? null : K2_REV[role];
   $("#k2rBack").href = "#" + (stu ? "ksy2-my" : "ksy2-" + role); $("#k2rBackT").textContent = stu ? "My Application" : "Back"; $("#k2rDl").hidden = true;
   if (!a) { $("#k2rTitle").textContent = "Application not found"; $("#k2rSub").textContent = ""; $("#k2rBody").innerHTML = ""; return; }
-  $("#k2rTitle").textContent = `Kaushalya Sahaay Yojana – ${a.id}`;
-  $("#k2rSub").innerHTML = (stu ? "" : `${esc(a.name)} · ${esc(a.college)} · `) + `Submitted on ${fmt(a.date)} · <span class="ui-badge ${k2Badge(a)}">${esc(a.status)}</span>`;
+  $("#k2rTitle").textContent = `Kaushalya Sahay Yojana – ${a.id}`;
+  $("#k2rSub").innerHTML = (stu ? "" : `${esc(a.name)} · ${esc(a.college)} · `) + `Registered on ${fmt(a.regDate)} · <span class="ui-badge ${stu ? k2Badge(a) : k2BadgeOf(k2RoleSt(a, role))}">${esc(stu ? k2St(a) : k2RoleSt(a, role))}</span>`;
   if (stu) $("#k2rDl").hidden = false;
-  const canAct = !stu && info && info.next !== undefined && a.stage === role;
-  const rmk = a.remarks.length ? `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Earlier remarks</h5><p>All stages, latest first.</p></div><div class="ver-remarks">${a.remarks.slice().reverse().map(m => `<div class="ver-rmk"><div class="ver-rmk-h"><b>${esc(m.act)} by ${esc(m.by)}</b><span>${fmt(m.d)}</span></div><div class="ver-rmk-b">${m.text ? esc(m.text) : "<i>No remarks</i>"}</div></div>`).join("")}</div></section>` : "";
-  const legend = stu ? "" : `<div class="ver-legend k2-legend"><span class="is-ver">${iconSvg("check", "l", 12)}Verified by DigiLocker / Agency data</span><span>From Skill Passport and Entered by student are not marked as verified</span></div>`;
+  const canAct = !stu && a.stage === role;
+  const rmk = a.remarks.length ? `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Earlier remarks</h5><p>All levels, latest first.</p></div><div class="ver-remarks">${a.remarks.slice().reverse().map(m => `<div class="ver-rmk"><div class="ver-rmk-h"><b>${esc(m.act)} by ${esc(m.by)}</b><span>${fmt(m.d)}</span></div>${m.text ? `<div>${esc(m.text)}</div>` : ""}</div>`).join("")}</div></section>` : "";
+  const legend = stu ? "" : `<div class="ver-legend k2-legend"><span class="is-ver">${iconSvg("check", "l", 12)}Verified by DigiLocker / Agency data</span><span>Entered by student is not marked as verified</span></div>`;
   const docs = (name, label) => `<div class="sf-doc"><div class="sf-doc-name"><b>${esc(label)}</b><small>${esc(name || "–")}</small></div><div class="ksy-doc-acts"><button class="ui-act ui-act-view" type="button" data-k2r-doc="${esc(label + " – " + name)}" title="View" aria-label="View ${esc(label)}">${iconSvg("view", "f", 18)}</button></div></div>`;
-  const budget = role === "nep" ? `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Budget Check</h5><p>Per the scheme's overall budget.</p></div><div class="sf-kv"><div><span>Total Budget</span><b>Rs. 42.51 crore</b></div><div><span>This Application</span><b>Rs. 2,000</b></div><div><span>Within Budget</span><b>Yes</b></div></div></section>` : "";
   $("#k2rBody").innerHTML = (stu ? k2Tracker(a) : "") + rmk + legend
-    + k2Sections(a).map(([t, list]) => `<section class="card sf-sec"><div class="sf-rv-head"><h5>${esc(t)}</h5></div>${k2Kv(list, !stu)}</section>`).join("")
-    + `<section class="card sf-sec"><div class="sf-rv-head"><h5>Uploaded Documents</h5></div><div class="sf-docs">${docs(a.certName, "Internship Certificate")}${docs(a.reportName, "Internship Report")}</div></section>`
-    + `<section class="card sf-sec"><div class="sf-rv-head"><h5>Declaration</h5></div><div class="sf-kv"><div class="sf-full"><span>Declaration accepted</span><b>Yes – ${esc(K2_DECL)}</b></div></div></section>` + budget
-    + (canAct ? `<section class="card ver-bar"><span class="ui-help">${esc(info.title)}: approve to send it to ${info.next ? esc(K2_ROLE[info.next].title) : "final payment"}, or reject with a reason.</span><div class="ver-bar-btns"><button class="ui-btn ui-btn-danger-soft" type="button" data-k2-act="reject">Reject</button><button class="ui-btn ui-btn-primary" type="button" data-k2-act="approve">Approve</button></div></section>` : "");
+    + k2Sections(a, a.in).map(([t, list]) => `<section class="card sf-sec"><div class="sf-rv-head"><h5>${esc(t)}</h5></div>${k2Kv(list, !stu)}</section>`).join("")
+    + (a.in ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Uploaded Documents</h5></div><div class="sf-docs">${docs(a.in.certName, "Internship Certificate")}${docs(a.in.reportName, "Internship Report")}</div></section>` : "")
+    + `<section class="card sf-sec"><div class="sf-rv-head"><h5>Declaration</h5></div><div class="sf-kv"><div class="sf-full"><span>Declaration accepted</span><b>Yes – ${esc(K2_DECL)}</b></div></div></section>`
+    + (canAct ? `<section class="card ver-bar"><span class="ui-help">${esc(info.title)}: approve to send it to ${esc(info.nextT)}, or reject with a reason.</span><div class="ver-bar-btns"><button class="ui-btn ui-btn-danger-soft" type="button" data-k2-act="reject">Reject</button><button class="ui-btn ui-btn-primary" type="button" data-k2-act="approve">Approve</button></div></section>` : "");
   scrollTo(0, 0);
 }
 $("#k2rBody").addEventListener("click", e => {
-  const d = e.target.closest("[data-k2r-doc]"); if (d) { const a = K2_APPS.find(x => x.id === K2.rv.id) || {}; return verDocView(d.dataset.k2rDoc, { name: a.name, id: a.id, date: a.date }); }
+  const d = e.target.closest("[data-k2r-doc]"); if (d) { const a = K2_APPS.find(x => x.id === K2.rv.id) || {}; return verDocView(d.dataset.k2rDoc, { name: a.name, id: a.id, date: a.subDate || a.regDate }); }
   const b = e.target.closest("[data-k2-act]"); if (b) k2OpenAct(K2.rv.role, b.dataset.k2Act, K2.rv.id);
 });
 $("#k2rDl").addEventListener("click", () => k2Pdf(K2_APPS.find(x => x.id === K2.rv.id)));
-function k2Pdf(a) {                                                        // Download Application (KSY-02.6 / 03): PDF with every detail the student submitted
-  if (!a || a.status === "Draft") return;
+function k2Pdf(a) {                                                        // Download Application: PDF with every detail the student submitted (not for a Draft)
+  if (!a || a.stage === "draft") return;
   try {
     const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: "pt", format: "a4" }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 48;
     let y = M; const need = h => { if (y + h > H - M) { doc.addPage(); y = M; } };
     const tx = (size, bold, c = [31, 41, 55]) => { doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size); doc.setTextColor(...c); };
-    doc.setFillColor(35, 60, 90); doc.rect(0, 0, W, 72, "F"); tx(18, true, [255, 255, 255]); doc.text("Kaushalya Sahaay Yojana Application", M, 34);
+    doc.setFillColor(35, 60, 90); doc.rect(0, 0, W, 72, "F"); tx(18, true, [255, 255, 255]); doc.text("Kaushalya Sahay Yojana Application", M, 34);
     tx(9, false, [214, 223, 234]); doc.text("Rs. 2,000 per student by DBT  |  Uccha-Shiksha Samiksha Kendra, Higher Education Department, Gujarat", M, 52); y = 100;
     const section = (title, rows) => {
       need(40); tx(12, true, [35, 60, 90]); doc.text(title, M, y); y += 6; doc.setDrawColor(228, 233, 240); doc.line(M, y, W - M, y); y += 16;
       rows.forEach(([k, v]) => { const lines = doc.splitTextToSize(String(v || "-"), W - M * 2 - 170); need(lines.length * 13 + 6); tx(9, false, [107, 114, 128]); doc.text(k, M, y); tx(10, true); doc.text(lines, M + 170, y); y += lines.length * 13 + 6; });
       y += 10;
     };
-    section("Submission Details", [["Application ID", a.id], ["Submitted On", fmt(a.date)], ["Status", a.status]]);
-    k2Sections(a).forEach(([t, list]) => section(t, list.map(([l, v, s]) => [l, v + (s === "DigiLocker" || s === "Agency data" ? "  (Verified)" : "")])));
-    section("Uploaded Documents", [["Internship Certificate", a.certName], ["Internship Report", a.reportName]]);
+    section("Submission Details", [["Application Reference Number", a.id], ["Registered On", fmt(a.regDate)], ["Status", k2St(a)]].concat(a.subDate ? [["Internship Submitted On", fmt(a.subDate)]] : []));
+    k2Sections(a, a.in).forEach(([t, list]) => section(t, list.map(([l, v, s]) => [l, v + (s === "DigiLocker" || s === "Agency data" ? "  (Verified)" : "")])));
+    if (a.in) section("Uploaded Documents", [["Internship Certificate", a.in.certName], ["Internship Report", a.in.reportName]]);
     section("Declaration", [["Declaration accepted", "Yes"]]);
-    const n = doc.getNumberOfPages(); for (let p = 1; p <= n; p++) { doc.setPage(p); tx(8, false, [154, 168, 184]); doc.text(`Application ID ${a.id}  |  Downloaded on ${fmt(new Date())}  |  Page ${p} of ${n}`, M, H - 24); }
+    const n = doc.getNumberOfPages(); for (let p = 1; p <= n; p++) { doc.setPage(p); tx(8, false, [154, 168, 184]); doc.text(`ARN ${a.id}  |  Downloaded on ${fmt(new Date())}  |  Page ${p} of ${n}`, M, H - 24); }
     doc.save(`KSY_${a.id}.pdf`); toast(`Downloaded KSY_${a.id}.pdf`);
   } catch (err) { toast("Unable to download. Please try again."); }
 }
-/* ---------- Nodal Officer (KSY-04), Principal V2, NEP Cell V2 lists ---------- */
-const K2_ROLE = { nodal: { title: "Nodal Officer", next: "principal" }, principal: { title: "Principal", next: "nep" }, nep: { title: "NEP Cell, KCG", next: null } };
+/* ---------- Nodal Officer (KSY-04), Principal (KSY-06), KCG (KSY-07): list with search + filters ---------- */
 const K2_ID = { nodal: "k2Nodal", principal: "k2Principal", nep: "k2Nep" };
-const K2_FLT = { nodal: {}, principal: {}, nep: {} }, K2_FLT_LAB = { search: "Search", status: "Status", programme: "Program", branch: "Branch" };
+const K2_FLT = { nodal: {}, principal: {}, nep: {} };
+const K2_FLT_LAB = { search: "Search", status: "Status", programme: "Program", branch: "Branch", university: "University", college: "College" };
+const K2_FLT_KEYS = { nodal: ["status", "programme", "branch"], principal: ["status", "programme", "branch"], nep: ["status", "university", "college", "programme", "branch"] };
 function k2Rows(role) {
-  const all = K2_APPS.filter(a => a.status !== "Draft");
-  return (role === "nodal" ? all.filter(a => a.college === K2.nodalCollege) : all.filter(a => a.stage === role)).sort((a, b) => b.date - a.date);
+  const all = K2_APPS.filter(a => a.in), own = a => a.college === K2.nodalCollege;
+  const rows = role === "nodal" ? all.filter(own)
+    : role === "principal" ? all.filter(a => own(a) && (["principal", "nep", "approved"].includes(a.stage) || (a.stage === "rejected" && ["principal", "nep"].includes(a.rejectedAt))))
+    : all.filter(a => a.stage === "nep" || a.stage === "approved" || (a.stage === "rejected" && a.rejectedAt === "nep"));
+  return rows.sort((a, b) => b.subDate - a.subDate);
 }
-function k2Match(a, v) {
+function k2Match(a, v, role) {
   const q = (v.search || "").trim().toLowerCase();
   if (q && !(a.id.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || String(a.enrol).includes(q))) return false;
-  return ["status", "programme", "branch"].every(k => !v[k] || v[k] === "All" || a[k] === v[k]);
+  if (v.status && v.status !== "All" && k2RoleSt(a, role) !== v.status) return false;
+  return ["programme", "branch", "university", "college"].every(k => !v[k] || v[k] === "All" || a[k] === v[k]);
 }
-const k2Shown = role => k2Rows(role).filter(a => k2Match(a, K2_FLT[role]));
+const k2Shown = role => k2Rows(role).filter(a => k2Match(a, K2_FLT[role], role));
 function k2FltRead(box) { const v = { search: box.querySelector('[data-k2f="search"]').value }; box.querySelectorAll(".ui-select[data-k2f]").forEach(x => { v[x.dataset.k2f] = cjpVal(x) || "All"; }); return v; }
 function k2FltChips(role) {
   const box = $("#" + K2_ID[role] + "Flt"), v = K2_FLT[role], keys = Object.keys(K2_FLT_LAB).filter(k => v[k] && v[k] !== "All" && String(v[k]).trim());
   box.querySelector("[data-k2f-chips]").innerHTML = keys.map(k => `<span class="ui-chip"><b>${K2_FLT_LAB[k]}:</b>${esc(v[k])}<button type="button" data-k2f-rm="${k}" title="Remove ${K2_FLT_LAB[k]} filter" aria-label="Remove ${K2_FLT_LAB[k]} filter">${iconSvg("close", "l", 14)}</button></span>`).join("") + (keys.length > 1 ? `<button class="ui-filter-clear" type="button" data-k2f-clear>Clear all</button>` : "");
   const c = box.querySelector("[data-k2f-cnt]"); c.hidden = !keys.length; c.textContent = keys.length;
 }
-function k2FltPreview(role) { const box = $("#" + K2_ID[role] + "Flt"), v = k2FltRead(box), n = k2Rows(role).filter(a => k2Match(a, v)).length; box.querySelector("[data-k2f-preview]").innerHTML = `<b>${n}</b> application${n === 1 ? " matches" : "s match"} these filters`; }
+function k2FltPreview(role) { const box = $("#" + K2_ID[role] + "Flt"), v = k2FltRead(box), n = k2Rows(role).filter(a => k2Match(a, v, role)).length; box.querySelector("[data-k2f-preview]").innerHTML = `<b>${n}</b> application${n === 1 ? " matches" : "s match"} these filters`; }
 function k2FltMount(role) {
   const p = K2_ID[role], box = $("#" + p + "Flt"), v = K2_FLT[role], opt = k => [...new Set(k2Rows(role).map(a => a[k]).filter(Boolean))].sort();
-  const sel = (k, l) => `<div class="ui-field"><span class="ui-label">${l}</span><div class="ui-select" data-k2f="${k}" data-options="All|${opt(k).map(esc).join("|")}" data-value="${esc(v[k] || "All")}" aria-label="${l}"></div></div>`;
+  const sel = (k, l) => `<div class="ui-field"><span class="ui-label">${l}</span><div class="ui-select" data-k2f="${k}" data-options="All|${(k === "status" ? ["To Review", "Approved", "Rejected"] : opt(k)).map(esc).join("|")}" data-value="${esc(v[k] || "All")}" aria-label="${l}"></div></div>`;
   box.innerHTML = `<section class="card ui-filter"><div class="ui-filter-top"><div class="ui-filter-title"><span class="ui-icon-box is-primary">${iconSvg("filter", "f", 18)}</span><h5>Advanced Filter</h5></div>
     <button class="ui-btn ui-btn-accent ui-filter-btn" type="button" data-k2f-toggle aria-expanded="false" aria-controls="${p}Adv">${iconSvg("filter", "f", 16)}Filter<span class="ui-filter-cnt" data-k2f-cnt hidden>0</span>${iconSvg("chevron-down", "l", 14)}</button></div>
     <div class="ui-filter-panel" id="${p}Adv" hidden><div class="ui-filter-grid">
-      <div class="ui-field"><label class="ui-label" for="${p}Search">Search</label><input class="ui-input" id="${p}Search" data-k2f="search" placeholder="Application ID, student name or enrolment number" autocomplete="off" value="${esc(v.search || "")}"></div>
-      ${sel("status", "Status")}${sel("programme", "Program")}${sel("branch", "Branch")}</div>
+      <div class="ui-field"><label class="ui-label" for="${p}Search">Search</label><input class="ui-input" id="${p}Search" data-k2f="search" placeholder="ARN, student name or enrolment number" autocomplete="off" value="${esc(v.search || "")}"></div>
+      ${K2_FLT_KEYS[role].map(k => sel(k, K2_FLT_LAB[k])).join("")}</div>
       <div class="ui-filter-acts"><span class="ui-filter-count" data-k2f-preview></span><div class="ui-filter-btns"><button class="ui-btn ui-btn-primary" type="button" data-k2f-apply>${iconSvg("check", "l", 16)}Apply</button><button class="ui-btn ui-btn-danger" type="button" data-k2f-cancel>${iconSvg("close", "l", 16)}Cancel</button></div></div></div>
     <div class="ui-filter-chips" data-k2f-chips></div></section>`;
   box.querySelectorAll(".ui-select[data-options]").forEach(initSelect); box.dataset.mounted = "1"; k2FltChips(role);
@@ -13934,40 +13982,73 @@ function k2ListRender(role) {
   const p = K2_ID[role], all = k2Rows(role), list = k2Shown(role);
   if (!$("#" + p + "Flt").dataset.mounted) k2FltMount(role);
   $(`#${p}Count`).textContent = `${list.length} application${list.length === 1 ? "" : "s"}`;
-  $(`#${p}Body`).innerHTML = list.map(r => `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td>${esc(r.name)}</td><td>${esc(r.enrol)}</td><td>${esc(r.programme)}</td><td>${esc(r.branch)}</td><td>${esc(r.company)}</td><td>${esc(r.from + " – " + r.to)}</td><td>${r.days} days</td><td>${fmt(r.date)}</td><td><span class="ui-badge ${k2Badge(r)}">${esc(r.status)}</span></td>
+  $(`#${p}Body`).innerHTML = list.map(r => `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td>${esc(r.name)}</td><td>${esc(r.enrol)}</td>${role === "nep" ? `<td>${esc(r.college)}</td>` : ""}<td>${esc(r.programme)}</td><td>${esc(r.branch)}</td><td>${esc(r.in.company)}</td><td>${esc(r.in.from + " – " + r.in.to)}</td><td>${r.in.days} days</td><td>${fmt(r.subDate)}</td><td><span class="ui-badge ${k2BadgeOf(k2RoleSt(r, role))}">${esc(k2RoleSt(r, role))}</span></td>
     <td><div class="ui-acts"><button class="ui-act ui-act-view" type="button" data-k2-rv="${esc(r.id)}" title="View" aria-label="View application ${esc(r.id)}">${iconSvg("view", "f", 18)}</button></div></td></tr>`).join("")
-    || `<tr class="ver-empty"><td colspan="11">${all.length ? "No application found." : role === "nodal" ? "No application found." : "No applications yet. Nothing has reached this stage yet."}</td></tr>`;
-  if (role === "nep") k2PayRender();
+    || `<tr class="ver-empty"><td colspan="${role === "nep" ? 12 : 11}">No application found.</td></tr>`;
 }
-function k2PayRender() {
-  const list = K2_APPS.filter(a => a.stage === "done" && !a.paid);
-  $("#k2PayCount").textContent = `${list.length} application${list.length === 1 ? "" : "s"}`;
-  $("#k2PayBody").innerHTML = list.map(r => { const m = r.remarks.find(x => x.act === "Approved" && x.by === "NEP Cell, KCG"); return `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td>${esc(r.name)}</td><td>${esc(r.college)}</td><td>${m ? fmt(m.d) : "–"}</td><td><span class="ui-badge ${k2Badge(r)}">${esc(r.status)}</span></td><td><button class="ui-btn ui-btn-primary ui-btn-sm" type="button" data-k2-pay="${esc(r.id)}">Mark as Paid</button></td></tr>`; }).join("")
-    || `<tr class="ver-empty"><td colspan="6">No applications ready for payment yet.</td></tr>`;
-}
-$("#k2PayBody").addEventListener("click", e => { const b = e.target.closest("[data-k2-pay]"); if (b) k2OpenAct("nep", "pay", b.dataset.k2Pay); });
-/* ---------- Approve / Reject (Principal V2, NEP V2) + Mark as Paid: same rules as Version 1 ---------- */
+/* ---------- Approve / Reject (KSY-04.1, 06.1, 07.1): reason mandatory to reject; a rejected application cannot be resubmitted ---------- */
 let K2_ACT = null;
 function k2OpenAct(role, act, id) {
   K2_ACT = { role, act, id };
-  const pay = act === "pay", ok = act !== "reject", next = K2_ROLE[role].next;
-  $("#mdK2ActTitle").textContent = pay ? "Mark as Paid" : (ok ? "Approve" : "Reject") + " Application";
-  $("#mdK2ActSub").textContent = pay ? id : ok ? `This application moves to ${next ? K2_ROLE[next].title : "final payment"}.` : "The application is rejected and the student is notified. This cannot be undone.";
-  $("#mdK2ActText").hidden = !pay; $("#mdK2ActText").textContent = pay ? "Has the DBT of Rs. 2,000 been credited to the student's bank account?" : "";
-  $("#k2ActField").hidden = pay; $("#k2ActReq").hidden = act !== "reject"; $("#k2ActReason").value = ""; $("#k2ActHelp").hidden = true;
-  $("#k2ActYes").textContent = pay ? "Mark as Paid" : ok ? "Approve" : "Reject"; $("#k2ActYes").className = "ui-btn " + (act === "reject" ? "ui-btn-danger" : "ui-btn-primary");
-  openModal("mdK2Act"); if (!pay) setTimeout(() => $("#k2ActReason").focus(), 60);
+  const ok = act === "approve", next = K2_REV[role].nextT;
+  $("#mdK2ActTitle").textContent = (ok ? "Approve" : "Reject") + " Application";
+  $("#mdK2ActSub").textContent = ok ? `This application moves to ${next}.` : "The application is rejected and the student is notified. This cannot be undone.";
+  $("#k2ActReq").hidden = ok; $("#k2ActReason").value = ""; $("#k2ActHelp").hidden = true;
+  $("#k2ActYes").textContent = ok ? "Approve" : "Reject"; $("#k2ActYes").className = "ui-btn " + (ok ? "ui-btn-primary" : "ui-btn-danger");
+  openModal("mdK2Act"); setTimeout(() => $("#k2ActReason").focus(), 60);
 }
 $("#k2ActYes").addEventListener("click", () => {
   if (!K2_ACT) return; const { role, act, id } = K2_ACT, a = K2_APPS.find(x => x.id === id), text = $("#k2ActReason").value.trim(), now = new Date();
-  if (act === "reject" && !text) { const h = $("#k2ActHelp"); h.hidden = false; h.className = "ui-help is-error"; h.innerHTML = HELP_ICON["is-error"] + "Add a reason for rejecting."; return; }
+  if (act === "reject" && !text) { const h = $("#k2ActHelp"); h.hidden = false; h.className = "ui-help is-error"; h.innerHTML = HELP_ICON["is-error"] + "Enter the reason."; return; }
   if (!a) return closeModal($("#mdK2Act"));
-  if (act === "pay") { a.paid = true; a.paidDate = now; a.utr = "UTR" + String(Date.now()).slice(-6) + Math.floor(100 + Math.random() * 900); a.status = "Paid"; a.log.push({ d: now, t: `Marked as paid (UTR ${a.utr})` }); toast("Marked as paid"); closeModal($("#mdK2Act")); K2_ACT = null; return k2PayRender(); }
-  const by = K2_ROLE[role].title;
+  const by = K2_REV[role].title;
   a.remarks.push({ act: act === "approve" ? "Approved" : "Rejected", by, text, d: now }); a.log.push({ d: now, t: `${act === "approve" ? "Approved" : "Rejected"} by ${by}${text ? ": " + text : ""}` });
-  if (act === "approve") { const n = K2_ROLE[role].next; if (n) { a.stage = n; a.status = KSY_STAGE_STATUS[n]; } else { a.stage = "done"; a.status = "Approved for Payment"; } } else { a.stage = "rejected"; a.rejectedAt = role; a.status = "Rejected"; }
+  if (act === "approve") a.stage = K2_REV[role].next; else { a.stage = "rejected"; a.rejectedAt = role; }
   closeModal($("#mdK2Act")); toast(`Application ${act === "approve" ? "approved" : "rejected"}`); K2_ACT = null; location.hash = "ksy2-" + role;
 });
+/* ---------- Reports (KSY-08 Nodal Officer + Principal, KSY-09 KCG): subject-wise counts, click a subject to see its students ---------- */
+const K2R = { subj: "", year: "All", university: "All", college: "All", search: "", status: "All" };
+const k2RepRole = () => ROLE === "nep" ? "nep" : ROLE;
+function k2RepScope() {
+  const nep = ROLE === "nep";
+  return K2_APPS.filter(a => a.stage !== "draft" && (nep || a.college === K2.nodalCollege) && (K2R.year === "All" || a.regYear === K2R.year)
+    && (!nep || ((K2R.university === "All" || a.university === K2R.university) && (K2R.college === "All" || a.college === K2R.college))));
+}
+function k2RepRender() {
+  const nep = ROLE === "nep", all = K2_APPS.filter(a => a.stage !== "draft" && (nep || a.college === K2.nodalCollege)), rows = k2RepScope();
+  const fl = (id, label, opts, val, show) => `<div class="ui-field"${show ? "" : " hidden"}><span class="ui-label">${label}</span><div class="ui-select" id="${id}" data-r="${id}" data-options="All|${opts.map(esc).join("|")}" data-value="${esc(val)}" aria-label="${label}"></div></div>`;
+  const uniq = k => [...new Set(all.map(a => a[k]).filter(Boolean))].sort();
+  $("#k2RepFlt").innerHTML = fl("k2RepYear", "Academic Year", [...new Set(all.map(a => a.regYear))].sort(), K2R.year, true) + fl("k2RepUni", "University", uniq("university"), K2R.university, nep) + fl("k2RepCol", "College", uniq("college"), K2R.college, nep);
+  $$("#k2RepFlt .ui-select").forEach(initSelect);
+  const progs = [...new Set(rows.map(a => a.programme))].sort(), cnt = (list, f) => list.filter(f).length;
+  const line = list => [list.length, cnt(list, a => a.in), cnt(list, a => a.stage === "approved"), cnt(list, a => a.stage === "rejected")];
+  $("#k2RepBody").innerHTML = progs.map(p => { const l = rows.filter(a => a.programme === p), c = line(l); return `<tr class="k2-rep-row${K2R.subj === p ? " is-on" : ""}" data-k2-subj="${esc(p)}" tabindex="0" role="button" aria-label="Show students of ${esc(p)}"><td><b>${esc(p)}</b></td><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`; }).join("") || `<tr class="ver-empty"><td colspan="5">No student found.</td></tr>`;
+  const t = line(rows); $("#k2RepFoot").innerHTML = progs.length ? `<tr><td>Total</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td></tr>` : "";
+  k2RepStudents();
+}
+function k2RepStudents() {
+  const nep = ROLE === "nep", card = $("#k2RepStu"); card.hidden = !K2R.subj;
+  if (!K2R.subj) return;
+  const q = K2R.search.trim().toLowerCase(), list = k2RepScope().filter(a => a.programme === K2R.subj && (K2R.status === "All" || k2St(a) === K2R.status) && (!q || a.id.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || String(a.enrol).includes(q)))
+    .sort((a, b) => b.regDate - a.regDate);
+  $("#k2RepSubj").textContent = `Students of ${K2R.subj}`; $("#k2RepStuCount").textContent = `${list.length} student${list.length === 1 ? "" : "s"}`;
+  $("#k2RepStuHead").innerHTML = `<tr><th>ARN</th><th>Student Name</th><th>Enrolment Number</th>${nep ? "<th>College</th>" : ""}<th>Registered On</th><th>Status</th></tr>`;
+  $("#k2RepStuBody").innerHTML = list.map(a => `<tr><td><span class="ma-id">${esc(a.id)}</span></td><td>${esc(a.name)}</td><td>${esc(a.enrol)}</td>${nep ? `<td>${esc(a.college)}</td>` : ""}<td>${fmt(a.regDate)}</td><td><span class="ui-badge ${k2Badge(a)}">${esc(k2St(a))}</span></td></tr>`).join("") || `<tr class="ver-empty"><td colspan="${nep ? 6 : 5}">No student found.</td></tr>`;
+}
+function k2RepOpen() {
+  Object.assign(K2R, { subj: "", year: "All", university: "All", college: "All", search: "", status: "All" });
+  $("#k2RepSearch").value = ""; cjpSel($("#k2RepStatus"), ["All", "Registered", "Submitted", "Under Review", "Approved", "Rejected"], "All");
+  $("#k2RepSub").textContent = ROLE === "nep" ? "KCG: registered students of all colleges, subject-wise." : "Registered students of your college, subject-wise.";
+  k2RepRender();
+}
+$("#k2RepFlt").addEventListener("ui-select-change", e => {
+  const m = { k2RepYear: "year", k2RepUni: "university", k2RepCol: "college" }[e.target.closest(".ui-select").id], v = e.detail[0] || "All";
+  if (!m || K2R[m] === v) return; K2R[m] = v; K2R.subj = ""; k2RepRender();
+});
+$("#k2RepBody").addEventListener("click", e => { const r = e.target.closest("[data-k2-subj]"); if (r) { K2R.subj = r.dataset.k2Subj; K2R.search = ""; K2R.status = "All"; $("#k2RepSearch").value = ""; cjpSel($("#k2RepStatus"), ["All", "Registered", "Submitted", "Under Review", "Approved", "Rejected"], "All"); k2RepRender(); $("#k2RepStu").scrollIntoView({ block: "nearest" }); } });
+$("#k2RepBody").addEventListener("keydown", e => { const r = e.target.closest("[data-k2-subj]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); } });
+$("#k2RepSearch").addEventListener("input", e => { K2R.search = e.target.value; k2RepStudents(); });
+$("#k2RepStatus").addEventListener("ui-select-change", e => { const v = e.detail[0] || "All"; if (K2R.status === v) return; K2R.status = v; k2RepStudents(); });
 /* ---------- Home: Version 1 / Version 2 choice ---------- */
 $("#dbKsyCard").addEventListener("click", () => openModal("mdKsyVer"));
 $("#mdKsyVer").addEventListener("click", e => {
@@ -13980,7 +14061,7 @@ $("#mdKsyVer").addEventListener("click", e => {
 const H_SCH_NAV = {
   sch: ["Scholarships", [["scholarships", "graduation:f:16", "Scholarship"], ["my-apps", "user:o:16", "My Applications"]]],
   ksy: ["Kaushalya Sahaay Yojana", [["ksy", "briefcase:f:16", "Kaushalya Sahaay Yojana"], ["ksy-my", "user:o:16", "My Applications"]]],
-  ksy2: ["Kaushalya Sahaay Yojana", [["ksy2", "briefcase:f:16", "Kaushalya Sahaay Yojana"], ["ksy2-my", "user:o:16", "My Application"]]],
+  ksy2: ["Kaushalya Sahay Yojana", [["ksy2", "briefcase:f:16", "Kaushalya Sahay Yojana"], ["ksy2-my", "user:o:16", "My Application"]]],
   un: ["Unnati Yojana", [["unnati", "award:f:16", "Unnati Yojana"], ["unnati-my", "user:o:16", "My Applications"]]]
 };
 function hSchNavSet(mod) {                                             // the header's 2 module buttons, same markup / look for every module
@@ -14183,11 +14264,11 @@ function showView(name) {
   SV.prev = name; SV.prevSide = !$("#app").classList.contains("is-dash"); SV.prevAtt = $("#app").classList.contains("is-att") && /^att-/.test(name);
   const schTab = schMod === "ksy2" ? (/^(ksy2-my|ksy2-review)$/.test(name) ? "ksy2-my" : "ksy2") : schMod === "ksy" ? (/^(ksy-my|ksy-review)$/.test(name) ? "ksy-my" : "ksy") : schMod === "un" ? (/^(unnati-my|un-review|unnati-complete)$/.test(name) ? "unnati-my" : "unnati") : /^(my-apps|my-apps-view|ma-update)$/.test(name) ? "my-apps" : "scholarships";
   $$("[data-schnav]").forEach(a => { const on = schFull && a.dataset.schnav === schTab; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? "ksy2-" + K2.rv.role : name === "ksy2-form" ? "ksy2" : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
+  const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? "ksy2-" + K2.rv.role : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
   $$(".nav a").forEach(a => a.classList.toggle("active", a.dataset.view === navName));
   $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
-  if (/^(unnati|un-)/.test(name)) $(".h-title h2").textContent = "Unnati Yojana";
   if (/^ksy2/.test(name)) $(".h-title h2").textContent = "KSY – Version 2";
+  if (/^(unnati|un-)/.test(name)) $(".h-title h2").textContent = "Unnati Yojana";
   if (ROLE === "sadmin") $(".h-title h2").textContent = SA_COLLEGE;
   $(".h-title p").textContent = ROLE === "sadmin" ? "ADMIN" : "Academic Year  ||  2023 - 2024";
   if (name === "sa-records") saRender();
@@ -14223,6 +14304,7 @@ function showView(name) {
   if (name === "ksy2-my") k2MyRender();
   if (name === "ksy2-review") k2ReviewRender();
   if (/^ksy2-(nodal|principal|nep)$/.test(name)) k2ListRender(name.slice(5));
+  if (name === "ksy2-report") k2RepOpen();
   if (name === "my-apps-view") { maOpenView(); const a = MA_APPS.find(x => x.id === MA.current); if (a && !$("#maDetail").hidden) $("#maDetail").insertAdjacentHTML("afterbegin", stTracker(a)); } // View Application + status tracker (COM-03)
   if (name === "company-job-form") cjpOpenForm(); // Create / Edit Job Posting (CJP.editId = the job being edited, or null)
   if (name === "company-job") cjpRender();
