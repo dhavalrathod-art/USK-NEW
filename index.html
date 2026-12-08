@@ -6957,6 +6957,17 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
   </div>
 </div>
 <!-- ===== Record Not Found (08/12): alert-style confirm modal, one button ===== -->
+<div class="ui-modal-backdrop" id="mdK2NotElig" data-static>
+  <div class="ui-modal ui-confirm" role="alertdialog" aria-modal="true" aria-labelledby="mdK2NotEligTitle" aria-describedby="mdK2NotEligSub">
+    <div class="ui-confirm-body">
+      <span class="ui-confirm-icon is-warning"><span data-icon="warning:o:24"></span></span>
+      <h4 id="mdK2NotEligTitle">You are not eligible</h4>
+      <p id="mdK2NotEligSub">Reason: internship duration is below 20 days.</p>
+    </div>
+    <div class="ui-confirm-foot is-single"><button class="ui-btn ui-btn-primary" type="button" data-modal-close>Ok</button></div>
+  </div>
+</div>
+
 <div class="ui-modal-backdrop" id="mdRecNotFound" data-static>
   <div class="ui-modal ui-confirm" role="alertdialog" aria-modal="true" aria-labelledby="mdRecNotFoundTitle" aria-describedby="mdRecNotFoundSub">
     <div class="ui-confirm-body">
@@ -13878,7 +13889,7 @@ function k2Submit() {
   const inn = k2InDraft();                                                // KSY-05.3: duration check on Submit
   if (inn.days < 20) {
     const msg = "You are not eligible. Reason: internship duration is below 20 days.";
-    const h = $("#k2SubErr"); h.hidden = false; h.innerHTML = HELP_ICON["is-error"] + esc(msg); toast(msg); return;
+    const h = $("#k2SubErr"); h.hidden = false; h.innerHTML = HELP_ICON["is-error"] + esc(msg); openModal("mdK2NotElig"); return;
   }
   k2Save(2);
   const a = K2A; K2A = null; a.in = inn; a.subDate = new Date(); a.stage = "nodal"; a.log.push({ d: a.subDate, t: "Internship details submitted by the student" });
