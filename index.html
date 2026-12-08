@@ -337,21 +337,26 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2-list{display:flex;flex-direction:column;gap:var(--space-12);margin:0;padding:0;list-style:none}
 .k2-list li{display:flex;align-items:flex-start;gap:var(--space-8);font-size:var(--font-size-body);color:var(--color-text-body)}
 .k2-list li svg{flex:none;margin-top:2px;color:var(--color-success)}
-.k2-benefit{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-16);border:1px solid var(--color-accent-200);border-radius:var(--space-12);background:var(--color-accent-50)}
-.k2-benefit small{font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-text-secondary);text-transform:uppercase}
+.k2-benefit{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-20);border:1px solid var(--color-cat-green-border);border-left:4px solid var(--color-cat-green);border-radius:var(--space-12);background:radial-gradient(circle at 100% 0,var(--color-cat-green-bg) 0,transparent 55%),var(--color-bg-surface);background-color:var(--color-cat-green-bg)}
+.k2-benefit .ui-icon-box.k2-benefit-ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--color-cat-green);color:var(--color-text-inverse)}
+.k2-benefit-tx{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.k2-benefit small{font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-cat-green);text-transform:uppercase;letter-spacing:.06em}
 .k2-benefit b{font-size:var(--font-size-display);line-height:1.1;color:var(--color-text-heading)}
-.k2-benefit span{font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
+.k2-benefit-tx > span{font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
 .k2-foot-btns,.k2-head-btns{display:flex;align-items:center;gap:var(--space-8);flex-wrap:wrap}
 .k2-pay-head{margin-top:var(--space-32)}
 @media (max-width:767.98px){.k2v-opts,.k2-two{grid-template-columns:1fr}}
 .k2-head-btns{display:flex;align-items:center;gap:var(--space-8);flex-wrap:wrap}
 .k2-done-ic{display:inline-grid;margin-bottom:var(--space-12)}
-.k2-rep-flt{padding:var(--space-16);margin-bottom:var(--space-16)}
-.k2-rep-flt .ui-filter-grid{margin:0}
-.k2-rep-clr{align-self:end}
+#k2RepFlt{margin-bottom:var(--space-16)}
+.k2-rep-hint{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16) var(--space-20);margin-top:var(--space-16)}
+.k2-rep-hint[hidden]{display:none}
+.k2-rep-hint p{margin:0;color:var(--color-text-secondary)}
+.k2-rep-hint p b{color:var(--color-text-heading)}
 .k2-rep tbody tr:hover,.k2-rep tbody tr.is-on{background:var(--color-primary-50)}
 .k2-rep tbody tr:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-focus-ring)}
-.k2-rep tfoot td{font-weight:var(--font-weight-semibold);color:var(--color-text-heading);background:var(--color-bg-page);border-top:1px solid var(--color-border-default)}
+.k2-rep tfoot td{font-weight:var(--font-weight-semibold);color:var(--color-text-heading);background:var(--color-bg-page);border-top:1px solid var(--color-border-default);padding:13px 12px;vertical-align:middle}
+.k2-rep tfoot td:first-child{padding-left:var(--space-16)}
 .k2-rep-stu{margin-top:var(--space-16)}
 .k2-rep-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16);padding:var(--space-16);border-bottom:1px solid var(--color-border-default)}
 @media (max-width:575.98px){.k2-rep-tools{grid-template-columns:1fr}}
@@ -479,7 +484,10 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .sf-inline .ui-btn{flex:none}
 .sf-grid > .ui-field[data-field="aadhaar"]{grid-column:1/-1}
 .ui-field[data-field="aadhaar"] .sf-inline{max-width:560px}
-@media (max-width:575.98px){.ui-field[data-field="aadhaar"] .sf-inline{flex-wrap:wrap}.ui-field[data-field="aadhaar"] .sf-inline .ui-input{flex-basis:100%}.ui-field[data-field="aadhaar"] .sf-inline .ui-btn{width:100%;justify-content:center}}
+.k2-aadgrid{display:grid;grid-template-columns:240px 176px 240px;grid-template-areas:"l1 . l2" "in btn l4";column-gap:var(--space-8);align-items:center}
+.k2-g-l1{grid-area:l1}.k2-g-l2{grid-area:l2}.k2-g-in{grid-area:in;font-variant-numeric:tabular-nums;letter-spacing:.08em}.k2-g-btn{grid-area:btn;justify-content:center;justify-self:stretch}.k2-g-l4{grid-area:l4}
+.k2-aadgrid .ui-label{margin-bottom:var(--space-4)}
+@media (max-width:575.98px){.ui-field[data-field="aadhaar"] .sf-inline{flex-wrap:wrap}.ui-field[data-field="aadhaar"] .sf-inline .ui-input{flex-basis:100%}.k2-aadgrid{grid-template-columns:1fr;grid-template-areas:"l1" "in" "btn" "l2" "l4";row-gap:var(--space-8)}.k2-g-btn{width:100%;justify-self:stretch}.ui-field[data-field="aadhaar"] .sf-inline .ui-btn{width:100%;justify-content:center}}
 .sf-note{display:flex;align-items:flex-start;gap:var(--space-8);padding:var(--space-12);border-radius:8px;border:1px solid var(--color-info-border);background:var(--color-info-bg);font-size:var(--font-size-body-sm);color:var(--color-info-text)}
 .sf-note svg{flex:none;margin-top:1px}
 .sf-note.is-ok{border-color:var(--color-success-border);background:var(--color-success-bg);color:var(--color-success-text)}
@@ -488,6 +496,8 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .sf-sub:first-child{margin-top:0}
 /* documents */
 .sf-docs{display:grid;gap:var(--space-8)}
+.sf-docs.k2-docs2{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
+@media (max-width:575.98px){.sf-docs.k2-docs2{grid-template-columns:1fr}}
 .sf-doc{display:flex;align-items:center;gap:var(--space-12);flex-wrap:wrap;padding:var(--space-12) var(--space-16);border:1px solid var(--color-border-default);border-radius:8px}
 .sf-doc.is-error{border-color:var(--color-border-error)}
 .sf-doc-name{flex:1;min-width:180px}
@@ -5253,7 +5263,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           </div>
           <div>
             <div class="ui-form-sec-head"><h5>Benefits</h5><p>What you get after approval.</p></div>
-            <div class="k2-benefit"><small>You get</small><b>Rs. 2,000</b><span>per student, paid by DBT (Direct Benefit Transfer) to your Aadhaar-linked bank account.</span></div>
+            <div class="k2-benefit"><span class="k2-benefit-ic ui-icon-box is-success"><span data-icon="rupee:f:24"></span></span><div class="k2-benefit-tx"><small>You get</small><b>Rs. 2,000</b><span>per student, paid by DBT (Direct Benefit Transfer) to your Aadhaar-linked bank account.</span></div></div>
           </div>
         </div>
       </section>
@@ -5356,14 +5366,15 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
     <main class="content" id="view-ksy2-report" hidden>
       <div class="page-head"><div><h3>KSY – Program and Branch-wise Report <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p id="k2RepSub"></p></div></div>
-      <section class="card k2-rep-flt"><div class="ui-filter-grid" id="k2RepFlt"></div></section>
+      <div id="k2RepFlt"></div>
       <section class="card table-card">
-        <div class="ma-toolbar"><span>Click View students of a row to see its students</span></div>
+        <div class="ma-toolbar"><b>Registered students by Program and Branch</b><span id="k2RepCount"></span></div>
         <div class="table-wrap"><table class="k2-rep">
           <thead><tr><th>Program</th><th>Branch</th><th>Registered Students</th><th>Action</th></tr></thead>
           <tbody id="k2RepBody"></tbody><tfoot id="k2RepFoot"></tfoot>
         </table></div>
       </section>
+      <section class="card k2-rep-hint" id="k2RepHint"><span class="ui-icon-box is-primary"><span data-icon="view:f:18"></span></span><p>Click <b>View students</b> on a row above to see the students of that Program and Branch here.</p></section>
       <section class="card table-card k2-rep-stu" id="k2RepStu" hidden>
         <div class="ma-toolbar"><b id="k2RepSubj"></b><span id="k2RepStuCount"></span></div>
         <div class="k2-rep-tools">
@@ -13692,7 +13703,7 @@ function k2Render() {
 }
 $("#k2Apply").addEventListener("click", () => { if (!$("#k2Apply").disabled) { K2.mode = "reg"; K2.cont = null; location.hash = "ksy2-form"; } });
 /* ---------- forms: pre-registration (KSY-02, 4 steps) and post-registration (KSY-05, 3 steps) share one view ---------- */
-const k2Blank = () => ({ step: 0, maxStep: 0, caste: "", enrolYear: "", aadhaar: SF_AADHAAR_TEST, aadConsent: false, aadOk: false, decl: false, company: "", sector: "", from: "", to: "", manager: "", phone: "", cert: null, report: null });
+const k2Blank = () => ({ step: 0, maxStep: 0, caste: "", enrolYear: "", aadhaar: "", aadConsent: false, aadOk: false, decl: false, company: "", sector: "", from: "", to: "", manager: "", phone: "", cert: null, report: null });
 let K2F = k2Blank(), K2A = null;                                       // K2A = the application record being filled
 const k2Steps = () => K2_STEPS[K2.mode], k2Last = () => k2Steps().length - 1;
 const k2DaysF = () => ksyDays(K2F.from, K2F.to);
@@ -13742,11 +13753,15 @@ function k2StepHtml(i) {
       ${s.enrolYear ? k2Lock("Enrolment Academic Year", s.enrolYear, "Agency data") : k2Sel("enrolYear", "Enrolment Academic Year", K2_YEARS, K2F.enrolYear)}${k2Lock("Program", s.programme, "Agency data")}${k2Lock("Branch", s.branch, "Agency data")}${k2Lock("Semester", s.semester, "Agency data")}
     </div></section>`;
     if (i === 2) return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Aadhaar Verification (DigiLocker)</h5><p>The Rs. 2,000 is paid by DBT to the bank account linked with your Aadhaar.</p></div><div class="sf-grid">
-      <div class="ui-field" data-field="aadhaar"><label class="ui-label" for="k2Aadhaar">Aadhaar Card Number<span class="ui-req">*</span></label>
-        <div class="sf-inline"><input class="ui-input" id="k2Aadhaar" value="${esc(K2F.aadhaar)}" placeholder="12 digits" inputmode="numeric" maxlength="12" ${K2F.aadOk ? "readonly" : ""}><button class="ui-btn ui-btn-primary" type="button" id="k2AadVerify" ${K2F.aadOk || !K2F.aadConsent ? "disabled" : ""}>${K2F.aadOk ? "Verified" : "Verify with DigiLocker"}</button></div>
+      <div class="ui-field" data-field="aadhaar">
+        <div class="k2-aadgrid"><label class="ui-label k2-g-l1" for="k2Aadhaar">Aadhaar Card Number<span class="ui-req">*</span></label>
+          <div class="ui-input-wrap has-right k2-g-in"><input class="ui-input" id="k2Aadhaar" type="password" value="${esc((K2F.aadhaar || "").replace(/(\d{4})(?=\d)/g, "$1 "))}" placeholder="XXXX XXXX XXXX" inputmode="numeric" maxlength="14" autocomplete="off" ${K2F.aadOk ? "readonly" : ""}>
+            <button class="ui-input-end" type="button" id="k2AadEye" title="Show Aadhaar number" aria-label="Show Aadhaar number">${iconSvg("eye-off", "o", 16)}</button></div>
+          <button class="ui-btn ui-btn-primary k2-g-btn" type="button" id="k2AadVerify" ${K2F.aadOk || !K2F.aadConsent ? "disabled" : ""}>${K2F.aadOk ? "Verified" : "Verify with DigiLocker"}</button>
+          <span class="ui-label k2-g-l2">Last 4 digits of Aadhaar<span class="sf-src">${iconSvg("lock", "o", 12)}DigiLocker</span></span>
+          <input class="ui-input k2-g-l4" readonly value="${K2F.aadOk ? "XXXX XXXX " + SF_AADHAAR_LAST4 : ""}" placeholder="Fetched from DigiLocker"></div>
         ${K2F.aadOk ? `<span class="ui-help is-success">${iconSvg("check", "l", 14)}Aadhaar verified with DigiLocker.</span>` : `<span class="ui-help" hidden></span>`}</div>
       <label class="sf-decl sf-consent sf-full${K2F.aadConsent ? " is-on" : ""}"><input class="ui-cb" type="checkbox" id="k2AadConsent" ${K2F.aadConsent ? "checked" : ""} ${K2F.aadOk && K2F.aadConsent ? "disabled" : ""}><span><b>Consent for Aadhaar use<span class="ui-req">*</span></b>${esc(KSY_AAD_CONSENT)}</span></label>
-      <div class="ui-field" data-field="aadLast4"><span class="ui-label">Last 4 digits of Aadhaar<span class="sf-src">${iconSvg("lock", "o", 12)}DigiLocker</span></span><input class="ui-input" readonly value="${K2F.aadOk ? "XXXX XXXX " + SF_AADHAAR_LAST4 : ""}" placeholder="Fetched from DigiLocker after verification"></div>
     </div></section>`;
   } else {
     if (i === 0) {
@@ -13827,7 +13842,13 @@ $("#k2Body").addEventListener("input", e => {
   if (id === "k2Company") K2F.company = e.target.value; else if (false) { }
   else if (id === "k2Manager") K2F.manager = e.target.value;
   else if (id === "k2Phone") { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); K2F.phone = e.target.value; if (K2F.phone && !/^\d{10}$/.test(K2F.phone)) cjpErr(f, "Enter a valid 10 digit mobile number."); else cjpErr(f, ""); }
-  else if (id === "k2Aadhaar") { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 12); K2F.aadhaar = e.target.value; cjpErr(f, ""); }
+  else if (id === "k2Aadhaar") {   // shown as 4-4-4, stored as 12 digits
+    const el = e.target, pos = el.selectionStart, before = el.value.slice(0, pos).replace(/\D/g, "").length, d = el.value.replace(/\D/g, "").slice(0, 12);
+    K2F.aadhaar = d; el.value = d.replace(/(\d{4})(?=\d)/g, "$1 ");
+    let np = 0, c = 0; while (np < el.value.length && c < before) { if (/\d/.test(el.value[np])) c++; np++; }
+    try { el.setSelectionRange(np, np); } catch (x) {}
+    cjpErr(f, "");
+  }
   else if (id === "k2From" || id === "k2To") {
     K2F[id === "k2From" ? "from" : "to"] = cjpIsoToDmy(e.target.value);
     const d = k2DaysF(), bad = K2F.from && K2F.to && d < 1;
@@ -13851,6 +13872,14 @@ $("#k2Body").addEventListener("click", e => {
   const rm = e.target.closest("[data-k2-rm]"); if (rm) { K2F[rm.dataset.k2Rm] = null; return k2FormRender(); }
   const v = e.target.closest("[data-k2-view]");
   if (v) { const k = v.dataset.k2View, name = (K2F[k] || {}).name; return verDocView((k === "report" ? "Internship Report – " : "Internship Certificate – ") + name, { name: K2.student.name, id: "(not submitted yet)", date: new Date() }); }
+  const eye = e.target.closest("#k2AadEye");                              // show / hide the Aadhaar number (masked by default)
+  if (eye) {
+    const inp = $("#k2Aadhaar"), show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    eye.innerHTML = iconSvg(show ? "view" : "eye-off", show ? "f" : "o", 16);
+    eye.title = show ? "Hide Aadhaar number" : "Show Aadhaar number"; eye.setAttribute("aria-label", eye.title);
+    return;
+  }
   const aad = e.target.closest("#k2AadVerify");                           // DigiLocker sample rule: last 4 digits must be 4321
   if (aad && !aad.disabled) {
     const box = aad.closest(".ui-field"), n = K2F.aadhaar;
@@ -13946,7 +13975,7 @@ function k2ReviewRender() {
   const docs = (name, label) => `<div class="sf-doc"><div class="sf-doc-name"><b>${esc(label)}</b><small>${esc(name || "–")}</small></div><div class="ksy-doc-acts"><button class="ui-act ui-act-view" type="button" data-k2r-doc="${esc(label + " – " + name)}" title="View" aria-label="View ${esc(label)}">${iconSvg("view", "f", 18)}</button></div></div>`;
   $("#k2rBody").innerHTML = (stu ? k2Tracker(a) : "") + rmk + legend
     + k2Sections(a, a.in).map(([t, list]) => `<section class="card sf-sec"><div class="sf-rv-head"><h5>${esc(t)}</h5></div>${k2Kv(list, !stu)}</section>`).join("")
-    + (a.in ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Uploaded Documents</h5></div><div class="sf-docs">${docs(a.in.certName, "Internship Certificate")}${docs(a.in.reportName, "Internship Report")}</div></section>` : "")
+    + (a.in ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Uploaded Documents</h5></div><div class="sf-docs k2-docs2">${docs(a.in.certName, "Internship Certificate")}${docs(a.in.reportName, "Internship Report")}</div></section>` : "")
     + `<section class="card sf-sec"><div class="sf-rv-head"><h5>Declaration</h5></div><div class="sf-kv"><div class="sf-full"><span>Declaration accepted</span><b>Yes – ${esc(K2_DECL)}</b></div></div></section>`
     + (canAct ? `<section class="card ver-bar"><span class="ui-help">${esc(info.title)}: approve to send it to ${esc(info.nextT)}, or reject with a reason.</span><div class="ver-bar-btns"><button class="ui-btn ui-btn-danger-soft" type="button" data-k2-act="reject">Reject</button><button class="ui-btn ui-btn-primary" type="button" data-k2-act="approve">Approve</button></div></section>` : "");
   scrollTo(0, 0);
@@ -14066,19 +14095,39 @@ function k2RepScope() {
 }
 function k2RepRender() {
   const nep = ROLE === "nep", all = K2_APPS.filter(a => a.stage !== "draft" && (nep || a.college === K2.nodalCollege)), rows = k2RepScope();
-  const fl = (id, label, opts, val, show) => `<div class="ui-field"${show ? "" : " hidden"}><span class="ui-label">${label}</span><div class="ui-select" id="${id}" data-options="All|${opts.map(esc).join("|")}" data-value="${esc(val)}" aria-label="${label}"></div></div>`;
-  const uniq = k => [...new Set(all.map(a => a[k]).filter(Boolean))].sort();
-  $("#k2RepFlt").innerHTML = fl("k2RepUni", "University", uniq("university"), K2R.university, nep) + fl("k2RepCol", "College", uniq("college"), K2R.college, nep) + fl("k2RepProg", "Program", uniq("programme"), K2R.fProg, true) + fl("k2RepBranch", "Branch", uniq("branch"), K2R.fBranch, true)
-    + `<div class="ui-field k2-rep-clr"><button class="ui-btn ui-btn-outline" type="button" id="k2RepClear">Clear filters</button></div>`;
-  $$("#k2RepFlt .ui-select").forEach(initSelect);
   const keys = [...new Set(rows.map(a => a.programme + "||" + a.branch))].sort();
   $("#k2RepBody").innerHTML = keys.map(k => { const [p, b] = k.split("||"), n = rows.filter(a => a.programme === p && a.branch === b).length, on = K2R.prog === p && K2R.branch === b;
     return `<tr class="${on ? "is-on" : ""}"><td><b>${esc(p)}</b></td><td>${esc(b)}</td><td>${n}</td><td><button class="ui-btn ui-btn-outline ui-btn-sm" type="button" data-k2-pb="${esc(k)}">View students</button></td></tr>`; }).join("") || `<tr class="ver-empty"><td colspan="4">No student found.</td></tr>`;
-  $("#k2RepFoot").innerHTML = keys.length ? `<tr><td>Total</td><td></td><td>${rows.length}</td><td></td></tr>` : "";
+  $("#k2RepFoot").innerHTML = keys.length ? `<tr><td colspan="2">Total</td><td>${rows.length}</td><td></td></tr>` : "";
+  $("#k2RepCount").textContent = `${keys.length} row${keys.length === 1 ? "" : "s"} · ${rows.length} student${rows.length === 1 ? "" : "s"}`;
   k2RepStudents();
 }
+/* Advanced Filter of the report (same pattern as the application lists): Apply / Cancel (clears all), chips */
+const K2R_LAB = { university: "University", college: "College", fProg: "Program", fBranch: "Branch" };
+function k2RepFltRead(box) { const v = {}; box.querySelectorAll(".ui-select[data-k2r]").forEach(x => { v[x.dataset.k2r] = cjpVal(x) || "All"; }); return v; }
+function k2RepFltPreview() {
+  const box = $("#k2RepFlt"), v = Object.assign({}, K2R, k2RepFltRead(box)), cur = Object.assign({}, K2R); Object.assign(K2R, v);
+  const n = k2RepScope().length; Object.assign(K2R, cur);
+  box.querySelector("[data-k2r-preview]").innerHTML = `<b>${n}</b> student${n === 1 ? " matches" : "s match"} these filters`;
+}
+function k2RepFltChips() {
+  const box = $("#k2RepFlt"), keys = Object.keys(K2R_LAB).filter(k => K2R[k] && K2R[k] !== "All" && (ROLE === "nep" || (k !== "university" && k !== "college")));
+  box.querySelector("[data-k2r-chips]").innerHTML = keys.map(k => `<span class="ui-chip"><b>${K2R_LAB[k]}:</b>${esc(K2R[k])}<button type="button" data-k2r-rm="${k}" title="Remove ${K2R_LAB[k]} filter" aria-label="Remove ${K2R_LAB[k]} filter">${iconSvg("close", "l", 14)}</button></span>`).join("") + (keys.length > 1 ? `<button class="ui-filter-clear" type="button" data-k2r-clear>Clear all</button>` : "");
+  const c = box.querySelector("[data-k2r-cnt]"); c.textContent = keys.length; c.hidden = !keys.length;
+}
+function k2RepFltMount() {
+  const nep = ROLE === "nep", all = K2_APPS.filter(a => a.stage !== "draft" && (nep || a.college === K2.nodalCollege)), box = $("#k2RepFlt");
+  const uniq = k => [...new Set(all.map(a => a[k]).filter(Boolean))].sort();
+  const sel = (k, l, opts) => `<div class="ui-field"><span class="ui-label">${l}</span><div class="ui-select" data-k2r="${k}" data-options="All|${opts.map(esc).join("|")}" data-value="${esc(K2R[k])}" aria-label="${l}"></div></div>`;
+  box.innerHTML = `<section class="card ui-filter"><div class="ui-filter-top"><div class="ui-filter-title"><span class="ui-icon-box is-primary">${iconSvg("filter", "f", 18)}</span><h5>Advanced Filter</h5></div>
+    <button class="ui-btn ui-btn-accent ui-filter-btn" type="button" data-k2r-toggle aria-expanded="false" aria-controls="k2RepAdv">${iconSvg("filter", "f", 16)}Filter<span class="ui-filter-cnt" data-k2r-cnt hidden>0</span>${iconSvg("chevron-down", "l", 14)}</button></div>
+    <div class="ui-filter-panel" id="k2RepAdv" hidden><div class="ui-filter-grid">${nep ? sel("university", "University", uniq("university")) + sel("college", "College", uniq("college")) : ""}${sel("fProg", "Program", uniq("programme"))}${sel("fBranch", "Branch", uniq("branch"))}</div>
+      <div class="ui-filter-acts"><span class="ui-filter-count" data-k2r-preview></span><div class="ui-filter-btns"><button class="ui-btn ui-btn-primary" type="button" data-k2r-apply>${iconSvg("check", "l", 16)}Apply</button><button class="ui-btn ui-btn-danger" type="button" data-k2r-cancel>${iconSvg("close", "l", 16)}Cancel</button></div></div></div>
+    <div class="ui-filter-chips" data-k2r-chips></div></section>`;
+  box.querySelectorAll(".ui-select[data-options]").forEach(initSelect); k2RepFltChips();
+}
 function k2RepStudents() {
-  const nep = ROLE === "nep", card = $("#k2RepStu"); card.hidden = !K2R.prog;
+  const nep = ROLE === "nep", card = $("#k2RepStu"); card.hidden = !K2R.prog; $("#k2RepHint").hidden = !!K2R.prog;
   if (!K2R.prog) return;
   const q = K2R.search.trim().toLowerCase(), list = k2RepScope().filter(a => a.programme === K2R.prog && a.branch === K2R.branch && (!q || a.id.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || String(a.enrol).includes(q)))
     .sort((a, b) => b.regDate - a.regDate);
@@ -14090,13 +14139,17 @@ function k2RepOpen() {
   Object.assign(K2R, { prog: "", branch: "", university: "All", college: "All", fProg: "All", fBranch: "All", search: "" });
   $("#k2RepSearch").value = "";
   $("#k2RepSub").textContent = ROLE === "nep" ? "KCG: registered students of all colleges, Program and Branch-wise." : "Registered students of your college, Program and Branch-wise.";
-  k2RepRender();
+  k2RepFltMount(); k2RepRender();
 }
-$("#k2RepFlt").addEventListener("ui-select-change", e => {
-  const m = { k2RepUni: "university", k2RepCol: "college", k2RepProg: "fProg", k2RepBranch: "fBranch" }[e.target.closest(".ui-select").id], v = e.detail[0] || "All";
-  if (!m || K2R[m] === v) return; K2R[m] = v; K2R.prog = ""; K2R.branch = ""; k2RepRender();
+$("#k2RepFlt").addEventListener("ui-select-change", () => { if ($("#k2RepFlt [data-k2r-preview]")) k2RepFltPreview(); });
+$("#k2RepFlt").addEventListener("click", e => {
+  const box = $("#k2RepFlt"), panel = box.querySelector(".ui-filter-panel"), tg = box.querySelector("[data-k2r-toggle]");
+  const reset = () => { Object.assign(K2R, { prog: "", branch: "", university: "All", college: "All", fProg: "All", fBranch: "All" }); k2RepFltMount(); k2RepRender(); };
+  if (e.target.closest("[data-k2r-toggle]")) { const open = panel.hidden; panel.hidden = !open; tg.setAttribute("aria-expanded", open); if (open) k2RepFltPreview(); return; }
+  if (e.target.closest("[data-k2r-apply]")) { Object.assign(K2R, k2RepFltRead(box), { prog: "", branch: "" }); panel.hidden = true; tg.setAttribute("aria-expanded", false); k2RepFltChips(); return k2RepRender(); }
+  if (e.target.closest("[data-k2r-cancel]") || e.target.closest("[data-k2r-clear]")) return reset();
+  const rm = e.target.closest("[data-k2r-rm]"); if (rm) { K2R[rm.dataset.k2rRm] = "All"; K2R.prog = ""; K2R.branch = ""; k2RepFltMount(); k2RepRender(); }
 });
-$("#k2RepFlt").addEventListener("click", e => { if (e.target.closest("#k2RepClear")) { Object.assign(K2R, { prog: "", branch: "", university: "All", college: "All", fProg: "All", fBranch: "All" }); k2RepRender(); } });
 $("#k2RepBody").addEventListener("click", e => { const r = e.target.closest("[data-k2-pb]"); if (r) { const [p, b] = r.dataset.k2Pb.split("||"); K2R.prog = p; K2R.branch = b; K2R.search = ""; $("#k2RepSearch").value = ""; k2RepRender(); $("#k2RepStu").scrollIntoView({ block: "nearest" }); } });
 $("#k2RepSearch").addEventListener("input", e => { K2R.search = e.target.value; k2RepStudents(); });
 /* ---------- Home: Version 1 / Version 2 choice ---------- */
