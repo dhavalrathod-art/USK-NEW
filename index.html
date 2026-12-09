@@ -359,8 +359,11 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2-rep tbody tr:hover td,.k2-rep tbody tr.is-on td{background:var(--color-primary-50)}
 .k2-rep tfoot td{font-size:11.5px;font-weight:var(--font-weight-semibold);color:var(--color-text-heading);background:var(--table-head-bg);border-top:1px solid var(--table-head-border);padding:14px 12px;vertical-align:middle}
 .k2-rep-stu{margin-top:var(--space-16)}
-.k2-rep-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16);padding:var(--space-16);border-bottom:1px solid var(--color-border-default)}
-@media (max-width:575.98px){.k2-rep-tools{grid-template-columns:1fr}}
+.k2-rep-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);flex-wrap:wrap}
+.k2-rep-ttl{display:flex;align-items:center;gap:var(--space-12);flex-wrap:wrap}
+.k2-rep-ttl span{color:var(--color-text-secondary)}
+.k2-rep-search{width:340px;max-width:100%}
+@media (max-width:575.98px){.k2-rep-search{width:100%}}
 /* ===== Kaushalya Sahaay Yojana (KSY, 18/11) – separate module, student side only (Phase 1a: info + eligibility) ===== */
 .ksy-info{padding:var(--space-20);margin-bottom:var(--space-16)}
 .ksy-elig{padding:var(--space-20)}
@@ -5249,9 +5252,14 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <div class="page-head">
         <div>
           <h3>Kaushalya Sahay Yojana <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3>
-          <p>A one-time assistance of <b>Rs. 2,000</b> for Under Graduate students who complete an internship of at least 20 days. Register first, then add your internship details after you complete the internship.</p>
+          <p>One-time <b>Rs. 2,000</b> assistance for UG students who complete a 20-day internship.</p>
+        </div>
+        <div class="un-head-btns">
+          <a class="ui-btn ui-btn-outline" href="#ksy2-my"><span data-icon="user:o:16"></span>My Application</a>
+          <button class="ui-btn ui-btn-primary" type="button" id="k2Apply"><span data-icon="plus:l:16"></span>Apply Now</button>
         </div>
       </div>
+      <section class="card un-elig" id="k2Elig" hidden role="alert"><span class="ui-icon-box is-error"><span data-icon="warning:f:20"></span></span><p id="k2Msg"></p></section>
       <section class="card ksy-info">
         <div class="k2-two">
           <div>
@@ -5265,17 +5273,6 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           <div>
             <div class="ui-form-sec-head"><h5>Benefits</h5><p>What you get after approval.</p></div>
             <div class="k2-benefit"><span class="k2-benefit-ic ui-icon-box is-success"><span data-icon="rupee:f:24"></span></span><div class="k2-benefit-tx"><small>You get</small><b>Rs. 2,000</b><span>per student, paid by DBT (Direct Benefit Transfer) to your Aadhaar-linked bank account.</span></div></div>
-          </div>
-        </div>
-      </section>
-      <section class="card ksy-elig">
-        <div class="ui-form-sec-head"><h5>Your Eligibility</h5><p>Checked from your admission record when this page opens. The internship is checked after you register.</p></div>
-        <ul class="ksy-checks" id="k2Checks"></ul>
-        <div class="ksy-foot">
-          <span class="ui-help" id="k2Msg"></span>
-          <div class="k2-foot-btns">
-            <a class="ui-btn ui-btn-outline" href="#ksy2-my">My Application</a>
-            <button class="ui-btn ui-btn-primary" type="button" id="k2Apply">Apply Now<span data-icon="arrow-right:l:16"></span></button>
           </div>
         </div>
       </section>
@@ -5377,10 +5374,8 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       </section>
       <section class="card k2-rep-hint" id="k2RepHint"><span class="ui-icon-box is-primary"><span data-icon="view:f:18"></span></span><p>Click <b>View students</b> on a row above to see the students of that Program and Branch here.</p></section>
       <section class="card table-card k2-rep-stu" id="k2RepStu" hidden>
-        <div class="ma-toolbar"><b id="k2RepSubj"></b><span id="k2RepStuCount"></span></div>
-        <div class="k2-rep-tools">
-          <div class="ui-field"><label class="ui-label" for="k2RepSearch">Search</label><input class="ui-input" id="k2RepSearch" placeholder="ARN, student name or enrolment number" autocomplete="off"></div>
-          
+        <div class="ma-toolbar k2-rep-bar"><div class="k2-rep-ttl"><b id="k2RepSubj"></b><span id="k2RepStuCount"></span></div>
+          <div class="ui-input-wrap has-left k2-rep-search"><span data-icon="search:o:16"></span><input class="ui-input" id="k2RepSearch" placeholder="Search ARN, name or enrolment number" aria-label="Search students" autocomplete="off"></div>
         </div>
         <div class="table-wrap"><table>
           <thead id="k2RepStuHead"></thead>
@@ -13696,11 +13691,10 @@ function k2Checks() {
 }
 function k2Render() {
   const checks = k2Checks(), fail = checks.find(c => !c.ok), applied = k2Mine().length > 0;
-  $("#k2Checks").innerHTML = checks.map(c => `<li class="${c.ok ? "is-ok" : "is-fail"}">${iconSvg(c.ok ? "check" : "close", "l", 16)}<div><b>${esc(c.l)}</b><small>${esc(c.d)}</small></div></li>`).join("");
-  const btn = $("#k2Apply"), msg = $("#k2Msg");
+  const btn = $("#k2Apply"), msg = $("#k2Msg"), box = $("#k2Elig");
   btn.disabled = !!fail || applied;
-  msg.className = "ui-help" + (fail || applied ? " is-error" : "");
-  msg.innerHTML = fail ? `${HELP_ICON["is-error"] || ""}You are not eligible for Kaushalya Sahay Yojana. Reason: ${esc(fail.why)}.` : applied ? `${HELP_ICON["is-error"] || ""}You have already applied. Check My Application.` : "You meet the eligibility criteria. You can register now.";
+  box.hidden = !(fail || applied);                       // red note only when the student cannot apply
+  msg.textContent = fail ? `You are not eligible for Kaushalya Sahay Yojana. Reason: ${fail.why}.` : applied ? "You have already applied. Check My Application." : "";
 }
 $("#k2Apply").addEventListener("click", () => { if (!$("#k2Apply").disabled) { K2.mode = "reg"; K2.cont = null; location.hash = "ksy2-form"; } });
 /* ---------- forms: pre-registration (KSY-02, 4 steps) and post-registration (KSY-05, 3 steps) share one view ---------- */
@@ -14154,7 +14148,7 @@ $("#k2RepFlt").addEventListener("click", e => {
 $("#k2RepBody").addEventListener("click", e => { const r = e.target.closest("[data-k2-pb]"); if (r) { const [p, b] = r.dataset.k2Pb.split("||"); K2R.prog = p; K2R.branch = b; K2R.search = ""; $("#k2RepSearch").value = ""; k2RepRender(); $("#k2RepStu").scrollIntoView({ block: "nearest" }); } });
 $("#k2RepSearch").addEventListener("input", e => { K2R.search = e.target.value; k2RepStudents(); });
 /* ---------- Home: Version 1 / Version 2 choice ---------- */
-$("#dbKsyCard").addEventListener("click", () => openModal("mdKsyVer"));
+$("#dbKsyCard").addEventListener("click", () => { ksyVersionSet("2"); location.hash = "ksy2"; });   // 09/12: Version 1 / 2 chooser removed, goes straight to Version 2
 $("#mdKsyVer").addEventListener("click", e => {
   const b = e.target.closest("[data-ksyv]"); if (!b) return;
   ksyVersionSet(b.dataset.ksyv); closeModal($("#mdKsyVer")); location.hash = b.dataset.ksyv === "2" ? "ksy2" : "ksy";
