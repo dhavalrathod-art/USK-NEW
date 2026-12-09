@@ -807,6 +807,7 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 /* Right: top bar + form + footer links */
 .lg-right{display:flex;flex-direction:column;min-height:100vh;padding:0 var(--space-24)}
 .lg-bar{display:flex;align-items:center;gap:var(--space-12);height:64px;border-bottom:1px solid var(--color-border-default)}
+.app.is-rec #roleSel,.app.is-rec .h-logout,.app.is-rec .header .icon-btn[title="Notifications"]{display:none!important}   /* TEMP 09/12: remove this line to show them again */
 .lg-brand{display:flex;align-items:center;gap:10px;min-width:0}
 .lg-brand img{height:var(--logo-size-sidebar);width:auto}
 .lg-brand b{display:block;font-size:var(--logo-title-size);font-weight:var(--font-weight-bold);letter-spacing:.2px;color:var(--color-logo-title);line-height:1.3}
@@ -886,7 +887,7 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 @media (max-width:575.98px){
   .lg-left{min-height:240px}
   .lg-right{padding:0 var(--space-16)}
-  .lg-brand b{font-size:8.5px}
+  .lg-brand b{font-size:10px}
   .lg-brand small{display:none}
 }
 
@@ -1389,7 +1390,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .ml-splash{background:var(--color-bg-surface) url("img/mobile-app/app-doodle.png") center top/430px auto repeat-y;color:var(--color-text-heading)}
 .ml-splash-c{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-4);padding:0 var(--space-24) 160px;text-align:center}
 .ml-splash-c::before{content:"";position:absolute;left:50%;top:42%;width:380px;max-width:100%;height:360px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--color-bg-surface) 60%,transparent);pointer-events:none}
-.ml-splash-logo{position:relative;width:218px;max-width:60%;height:auto;margin-bottom:var(--space-12)}
+.ml-splash-logo{position:relative;width:140px;max-width:40%;height:auto;margin-bottom:var(--space-12)}
 .ml-splash h3{position:relative;margin:0;font-size:var(--font-size-h4);line-height:var(--line-height-h4);font-weight:var(--font-weight-bold);letter-spacing:.04em;text-transform:uppercase}
 .ml-splash-sub{position:relative;margin:0;font-size:var(--font-size-body-lg);color:var(--color-text-secondary)}
 .ml-wave{position:absolute;left:0;right:0;bottom:0;height:222px;color:var(--color-text-inverse)}
@@ -2627,7 +2628,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
   <section class="lg-right">
     <div class="lg-bar">
-      <div class="lg-brand"><img src="img/logo/LOGO-USK-sm.png" alt="Uccha-Shiksha Samiksha Kendra logo"><span><b>UCCHA-SHIKSHA SAMIKSHA KENDRA</b><small>Higher Education Department - Gujarat</small></span></div>
+      <div class="lg-brand"><img class="brand-emblem" src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem"><span><b>EDUCATION DEPARTMENT</b><small>GOVERNMENT OF GUJARAT</small></span></div>
       <div class="lg-tools">
         <div class="lg-tools-fs" role="group" aria-label="Text size">
           <button class="lg-fs" type="button" data-lgfs="0.9" title="Smaller text" aria-label="Smaller text">A-</button>
@@ -2697,7 +2698,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
   <section class="lg-right">
     <div class="lg-bar">
-      <div class="lg-brand"><img src="img/logo/LOGO-USK-sm.png" alt="Uccha-Shiksha Samiksha Kendra logo"><span><b>UCCHA-SHIKSHA SAMIKSHA KENDRA</b><small>Higher Education Department - Gujarat</small></span></div>
+      <div class="lg-brand"><img class="brand-emblem" src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem"><span><b>EDUCATION DEPARTMENT</b><small>GOVERNMENT OF GUJARAT</small></span></div>
       <div class="lg-tools">
         <div class="lg-tools-fs" role="group" aria-label="Text size">
           <button class="lg-fs" type="button" data-ssofs="0.9" title="Smaller text" aria-label="Smaller text">A-</button>
@@ -2752,10 +2753,10 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
   <!-- ============ SIDEBAR ============ -->
   <aside class="sidebar">
     <div class="brand">
-      <img class="brand-logo" src="img/logo/LOGO-USK-sm.png" alt="Uccha-Shiksha Samiksha Kendra logo">
+      <img class="brand-logo" src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem">
       <div class="brand-text">
-        <h1>UCCHA-SHIKSHA SAMIKSHA KENDRA</h1>
-        <p>Higher Education Department - Gujarat</p>
+        <h1>EDUCATION DEPARTMENT</h1>
+        <p>GOVERNMENT OF GUJARAT</p>
       </div>
     </div>
     <nav class="nav">
@@ -2863,7 +2864,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M6 9l-3 3 3 3"/></svg>
       </button>
       <!-- Dashboard only (no sidebar there): logo in the header -->
-      <div class="lg-brand h-brand"><img src="img/logo/LOGO-USK-sm.png" alt="Uccha-Shiksha Samiksha Kendra logo"><span><b>UCCHA-SHIKSHA SAMIKSHA KENDRA</b><small>Higher Education Department - Gujarat</small></span></div>
+      <div class="lg-brand h-brand"><img class="brand-emblem" src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem"><span><b>EDUCATION DEPARTMENT</b><small>GOVERNMENT OF GUJARAT</small></span></div>
       <!-- Student scholarship pages only (full width, like Skill Passport): Scholarship / My Applications + Home -->
       <nav class="h-schnav" id="hSchNav" aria-label="Scholarships">
         <a class="ui-btn ui-btn-ghost ui-btn-sm" href="#scholarships" data-schnav="scholarships"><span data-icon="graduation:f:16"></span>Scholarship</a>
@@ -3070,10 +3071,10 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <div class="lg-lockup">
           <div class="lg-stage">
             <div class="lg-mark">
-              <img src="img/logo/LOGO-USK-sm.png" alt="USK logo" class="lg-img">
+              <img src="img/logo/header-logo-1.png" alt="USK logo" class="lg-img">
               <div>
-                <div class="lg-title">UCCHA-SHIKSHA SAMIKSHA KENDRA</div>
-                <div class="lg-sub">Higher Education Department - Gujarat</div>
+                <div class="lg-title">EDUCATION DEPARTMENT</div>
+                <div class="lg-sub">GOVERNMENT OF GUJARAT</div>
               </div>
             </div>
             <span class="lg-note">Shown at 2× size for clarity</span>
@@ -3081,19 +3082,18 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           <div class="lg-spec">
             <div class="lg-spec-block">
               <h5>Organization name</h5>
-              <p class="lg-txt">"UCCHA-SHIKSHA SAMIKSHA KENDRA"</p>
+              <p class="lg-txt">"EDUCATION DEPARTMENT"</p>
               <div class="bt-spec" id="lgTitleSpec"></div>
             </div>
             <div class="lg-spec-block">
               <h5>Department line</h5>
-              <p class="lg-txt">"Higher Education Department - Gujarat"</p>
+              <p class="lg-txt">"GOVERNMENT OF GUJARAT"</p>
               <div class="bt-spec" id="lgSubSpec"></div>
             </div>
             <div class="lg-spec-block">
               <h5>Logo files</h5>
               <div class="bt-spec">
-                <div><span>Web</span><b>img/logo/LOGO-USK-sm.png</b><em>240 × 218 · 65 KB</em></div>
-                <div><span>Original</span><b>img/logo/LOGO-USK.png</b><em>1080 × 981 · 860 KB</em></div>
+                <div><span>Web</span><b>img/logo/header-logo-1.png</b><em>202 × 310 · 37 KB</em></div>
                 <div><span>Gap</span><b>10px</b><em>between logo and text</em></div>
               </div>
             </div>
@@ -3107,19 +3107,19 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <div class="lg-sizes">
           <div class="lg-size">
             <div class="lg-size-prev">
-              <div class="lg-mark lg-1x"><img src="img/logo/LOGO-USK-sm.png" alt="" style="height:var(--logo-size-sidebar)"><div><div class="lg-title">UCCHA-SHIKSHA SAMIKSHA KENDRA</div><div class="lg-sub">Higher Education Department - Gujarat</div></div></div>
+              <div class="lg-mark lg-1x"><img src="img/logo/header-logo-1.png" alt="" style="height:var(--logo-size-sidebar)"><div><div class="lg-title">EDUCATION DEPARTMENT</div><div class="lg-sub">GOVERNMENT OF GUJARAT</div></div></div>
             </div>
             <b>Sidebar · 44px</b><small>Logo + both text lines. <code>--logo-size-sidebar</code></small>
           </div>
           <div class="lg-size">
-            <div class="lg-size-prev"><img src="img/logo/LOGO-USK-sm.png" alt="" style="height:var(--logo-size-mini)"></div>
+            <div class="lg-size-prev"><img src="img/logo/header-logo-1.png" alt="" style="height:var(--logo-size-mini)"></div>
             <b>Mini sidebar · 40px</b><small>Logo only, when the sidebar is collapsed. <code>--logo-size-mini</code></small>
           </div>
           <div class="lg-size">
             <div class="lg-size-prev lg-col">
-              <img src="img/logo/LOGO-USK-sm.png" alt="" style="height:var(--logo-size-login)">
-              <div class="lg-title" style="font-size:13px;margin-top:10px">UCCHA-SHIKSHA SAMIKSHA KENDRA</div>
-              <div class="lg-sub" style="font-size:11px">Higher Education Department - Gujarat</div>
+              <img src="img/logo/header-logo-1.png" alt="" style="height:var(--logo-size-login)">
+              <div class="lg-title" style="font-size:13px;margin-top:10px">EDUCATION DEPARTMENT</div>
+              <div class="lg-sub" style="font-size:11px">GOVERNMENT OF GUJARAT</div>
             </div>
             <b>Login page · 96px</b><small>Centered, text below the logo. <code>--logo-size-login</code></small>
           </div>
@@ -3128,22 +3128,22 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
       <!-- 3. Backgrounds -->
       <section class="card ds-sec">
-        <div class="ds-head"><span class="ds-num">03</span><div><h4>Logo Backgrounds</h4><p>The logo has a navy body, so it needs a light background to stand out.</p></div></div>
+        <div class="ds-head"><span class="ds-num">03</span><div><h4>Logo Backgrounds</h4><p>The emblem is black, so it needs a light background to stand out.</p></div></div>
         <div class="lg-bgs">
           <div class="lg-bg do">
-            <div class="lg-bg-prev" style="background:#fff"><img src="img/logo/LOGO-USK-sm.png" alt=""></div>
+            <div class="lg-bg-prev" style="background:#fff"><img src="img/logo/header-logo-1.png" alt=""></div>
             <b>✓ White</b><small>Recommended: sidebar header, login, print</small>
           </div>
           <div class="lg-bg do">
-            <div class="lg-bg-prev" style="background:var(--color-bg-page)"><img src="img/logo/LOGO-USK-sm.png" alt=""></div>
+            <div class="lg-bg-prev" style="background:var(--color-bg-page)"><img src="img/logo/header-logo-1.png" alt=""></div>
             <b>✓ Page background</b><small>Allowed: light gray areas</small>
           </div>
           <div class="lg-bg dont">
-            <div class="lg-bg-prev" style="background:var(--color-primary-600)"><img src="img/logo/LOGO-USK-sm.png" alt=""></div>
+            <div class="lg-bg-prev" style="background:var(--color-primary-600)"><img src="img/logo/header-logo-1.png" alt=""></div>
             <b>✕ Navy</b><small>Not allowed: the logo blends into the background</small>
           </div>
           <div class="lg-bg dont">
-            <div class="lg-bg-prev" style="background:#fff"><img src="img/logo/LOGO-USK-sm.png" alt="" style="width:96px;height:56px"></div>
+            <div class="lg-bg-prev" style="background:#fff"><img src="img/logo/header-logo-1.png" alt="" style="width:96px;height:56px"></div>
             <b>✕ Stretched</b><small>Never change the width and height separately</small>
           </div>
         </div>
@@ -5894,9 +5894,9 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           <div class="ml-frame ml-splash">
             <div class="mob-status" data-ml-status></div>
             <div class="ml-splash-c">
-              <img class="ml-splash-logo" src="img/logo/LOGO-USK-sm.png" alt="USK logo">
-              <h3>Uccha-Shiksha Samiksha Kendra</h3>
-              <p class="ml-splash-sub">Higher Education Department - Gujarat</p>
+              <img class="ml-splash-logo" src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem">
+              <h3>Education Department</h3>
+              <p class="ml-splash-sub">Government of Gujarat</p>
             </div>
             <div class="ml-wave">
               <svg viewBox="0 0 430 222" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mlWaveG" x1="0" x2="1"><stop offset="0" style="stop-color:var(--color-primary-800)"/><stop offset="1" style="stop-color:var(--color-primary-600)"/></linearGradient></defs><path d="M0 40 C50 58 90 78 120 86 C230 92 330 60 430 26 V222 H0 Z" fill="url(#mlWaveG)"/><path d="M0 40 C120 95 200 124 430 126" fill="none" stroke-width="5" style="stroke:var(--color-accent-500)"/></svg>
@@ -14358,6 +14358,7 @@ function showView(name) {
   $("#app").classList.toggle("is-dash", name === "dashboard" || schFull || pfFull); // Dashboard + student scholarship pages + Profile have no sidebar
   $("#app").classList.toggle("is-sch", schFull);
   $("#app").classList.toggle("is-pf", pfFull);
+  $("#app").classList.toggle("is-rec", schMod === "un");   // TEMP (09/12, client screen recording): hide role switcher + Log out on Unnati student pages
   $("#app").classList.toggle("is-att", /^att-/.test(name) || (isPf && ROLE === "student" && SV.pfSide && SV.pfAtt));            // Attendance module: own 2-link sidebar + Home / Quick Services in the header (20/11)
   SV.prev = name; SV.prevSide = !$("#app").classList.contains("is-dash"); SV.prevAtt = $("#app").classList.contains("is-att") && /^att-/.test(name);
   const schTab = schMod === "ksy2" ? (/^(ksy2-my|ksy2-review)$/.test(name) ? "ksy2-my" : "ksy2") : schMod === "ksy" ? (/^(ksy-my|ksy-review)$/.test(name) ? "ksy-my" : "ksy") : schMod === "un" ? (/^(unnati-my|un-review|unnati-complete)$/.test(name) ? "unnati-my" : "unnati") : /^(my-apps|my-apps-view|ma-update)$/.test(name) ? "my-apps" : "scholarships";

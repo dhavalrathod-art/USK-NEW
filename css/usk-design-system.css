@@ -87,8 +87,8 @@
 :root{
   --color-logo-title:var(--color-primary-600);   /* UCCHA-SHIKSHA SAMIKSHA KENDRA */
   --color-logo-subtitle:var(--color-gray-500);   /* Higher Education Department - Gujarat */
-  --logo-title-size:9.5px; --logo-subtitle-size:8.5px;
-  --logo-size-sidebar:44px; --logo-size-mini:40px; --logo-size-login:96px;
+  --logo-title-size:12px; --logo-subtitle-size:10.5px;
+  --logo-size-sidebar:52px; --logo-size-mini:44px; --logo-size-login:96px;
 }
 
 /* =====================================================
