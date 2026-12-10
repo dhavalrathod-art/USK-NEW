@@ -1231,6 +1231,7 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 /* Mobile App – flow list page (20/11) */
 .af-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
 .af-item{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16) var(--space-20);border:1px solid var(--color-border-default)}
+.af-item[hidden]{display:none}
 .af-item .ui-icon-box{width:48px;height:48px;flex:none}
 .af-item b{font-size:var(--font-size-h6);line-height:var(--line-height-h6);font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
 @media (max-width:767.98px){.af-grid{grid-template-columns:1fr}}
@@ -1762,6 +1763,143 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .m4-sg b{color:var(--color-text-heading)}
 .m4-bar{position:sticky;bottom:0;display:flex;gap:var(--space-8);margin-top:auto;padding:var(--space-12) var(--space-12) var(--space-16);background:var(--color-bg-surface);border-top:1px solid var(--color-border-default)}
 .m4-bar .ui-btn{flex:1}
+/* Mobile App – Skill Passport Version 5 (03/12): bento counters + sticky jump chips + flat sections */
+.m5-frame{background:var(--color-bg-page)}
+.m5-hero{padding:0 var(--space-16) var(--space-24);background:linear-gradient(160deg,var(--color-primary-800),var(--color-primary-600));color:var(--color-text-inverse);border-radius:0 0 var(--space-24) var(--space-24)}
+.m5-hero .mob-status{color:var(--color-text-inverse)}
+.m5-bar-top{display:flex;align-items:center;gap:var(--space-12);padding-top:var(--space-8)}
+.m5-bar-top h4{flex:1;margin:0;font-size:var(--font-size-h5);color:var(--color-text-inverse)}
+.m5-id{display:flex;align-items:center;gap:var(--space-12);margin-top:var(--space-16)}
+.m5-ava{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:var(--space-16);background:var(--color-accent-500);color:var(--color-primary-900);font-size:var(--font-size-h4);font-weight:var(--font-weight-bold)}
+.m5-id h3{margin:0;font-size:var(--font-size-h4);line-height:var(--line-height-h4);color:var(--color-text-inverse)}
+.m5-id p{margin:var(--space-2) 0 0;font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--color-primary-100)}
+.m5-pills{display:flex;flex-wrap:wrap;gap:var(--space-8);margin-top:var(--space-12)}
+.m5-pills span{display:inline-flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-12);border-radius:999px;background:rgba(255,255,255,.14);font-size:var(--font-size-caption)}
+.m5-pills b{color:var(--color-accent-300)}
+.m5-bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8);padding:var(--space-16) var(--space-12) 0}
+.m5-tile{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4);padding:var(--space-12);border:1px solid var(--color-border-default);border-radius:var(--space-12);background:var(--color-bg-surface);text-align:left;cursor:pointer;font:inherit}
+.m5-tile b{font-size:var(--font-size-h3);line-height:1;color:var(--color-text-heading)}
+.m5-tile span.m5-l{font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.m5-tile.is-wide{grid-column:span 3;flex-direction:row;align-items:center;gap:var(--space-12)}
+.m5-tile.is-wide .m5-bw{flex:1}
+.m5-prog{height:8px;margin-top:var(--space-8);border-radius:999px;background:var(--color-primary-100);overflow:hidden}
+.m5-prog i{display:block;height:100%;border-radius:999px;background:var(--color-success)}
+.m5-jump{position:sticky;top:0;z-index:2;display:flex;gap:var(--space-8);overflow-x:auto;margin-top:var(--space-16);padding:var(--space-8) var(--space-12);background:var(--color-bg-page);border-bottom:1px solid var(--color-border-default);scrollbar-width:none}
+.m5-jump::-webkit-scrollbar{display:none}
+.m5-jump button{flex:none;height:32px;padding:0 var(--space-12);border:1px solid var(--color-border-default);border-radius:999px;background:var(--color-bg-surface);font:inherit;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-text-heading);cursor:pointer}
+.m5-body{display:flex;flex-direction:column;gap:var(--space-24);padding:var(--space-16) var(--space-12) var(--space-24)}
+.m5-sec{scroll-margin-top:56px}
+.m5-sh{display:flex;align-items:center;gap:var(--space-8);margin:0 0 var(--space-8);padding-left:var(--space-8);border-left:4px solid var(--rail,var(--color-primary-600))}
+.m5-sh h5{flex:1;margin:0;font-size:var(--font-size-h5);color:var(--color-text-heading)}
+.m5-sh em{font-style:normal;font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.m5-list{border:1px solid var(--color-border-default);border-radius:var(--space-12);background:var(--color-bg-surface);padding:0 var(--space-12)}
+.m5-row{display:flex;gap:var(--space-12);padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-default)}
+.m5-row:last-child{border-bottom:0}
+.m5-row>div{min-width:0;flex:1}
+.m5-row h6{margin:0;font-size:var(--font-size-body-sm);line-height:var(--line-height-body-sm);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.m5-row small{display:block;margin-top:var(--space-2);font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.m5-row .ms-chips{margin-top:var(--space-8)}
+.m5-chipbox{padding:var(--space-12);border:1px solid var(--color-border-default);border-radius:var(--space-12);background:var(--color-bg-surface)}
+.m5-cols{display:flex;align-items:flex-end;gap:var(--space-8);height:120px;padding:var(--space-12);border:1px solid var(--color-border-default);border-radius:var(--space-12);background:var(--color-bg-surface)}
+.m5-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:var(--space-4);height:100%;font-size:var(--font-size-badge);color:var(--color-text-secondary)}
+.m5-col i{display:block;width:100%;border-radius:var(--space-4) var(--space-4) 0 0;background:var(--color-primary-600)}
+.m5-col.is-top i{background:var(--color-accent-500)}
+.m5-col b{color:var(--color-text-heading)}
+.m5-bar{position:sticky;bottom:0;display:flex;gap:var(--space-8);margin-top:auto;padding:var(--space-12) var(--space-12) var(--space-16);background:var(--color-bg-surface);border-top:1px solid var(--color-border-default)}
+.m5-bar .ui-btn{flex:1}
+/* Mobile App – Skill Passport Version 6 (10/12): dark single screen, 4 tabs, no cards, no long scroll */
+.m6-frame{height:932px;background:var(--color-primary-900);color:var(--color-text-inverse)}
+.m6-frame .mob-status{color:var(--color-text-inverse)}
+.m6-top{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-8) var(--space-16) 0}
+.m6-top h4{flex:1;margin:0;font-size:var(--font-size-h5);color:var(--color-text-inverse)}
+.m6-ib{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:transparent;color:var(--color-text-inverse);cursor:pointer}
+.m6-id{display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--space-16) var(--space-24) 0}
+.m6-ava{width:84px;height:84px;display:grid;place-items:center;border-radius:50%;background:var(--color-primary-700);color:var(--color-accent-300);font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);box-shadow:0 0 0 3px var(--color-primary-900),0 0 0 5px var(--color-accent-500)}
+.m6-id h3{margin:var(--space-12) 0 0;font-size:var(--font-size-h3);color:var(--color-text-inverse)}
+.m6-id p{margin:var(--space-4) 0 0;font-size:var(--font-size-caption);color:var(--color-primary-100)}
+.m6-nums{display:grid;grid-template-columns:repeat(4,1fr);margin:var(--space-16) var(--space-16) 0;padding:var(--space-12) 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);text-align:center}
+.m6-nums b{display:block;font-size:var(--font-size-h3);color:var(--color-accent-300)}
+.m6-nums span{font-size:var(--font-size-badge);color:var(--color-primary-100);text-transform:uppercase;letter-spacing:.06em}
+.m6-tabs{display:flex;gap:var(--space-4);margin:var(--space-16) var(--space-16) 0;padding:var(--space-4);border-radius:999px;background:rgba(255,255,255,.08)}
+.m6-tabs button{flex:1;height:36px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-primary-100);cursor:pointer}
+.m6-tabs button.is-on{background:var(--color-accent-500);color:var(--color-primary-900)}
+.m6-main{flex:1;min-height:0;overflow-y:auto;padding:var(--space-8) var(--space-16)}
+.m6-h{margin:var(--space-16) 0 var(--space-4);font-size:var(--font-size-overline);letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-300)}
+.m6-chips{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.m6-chips span{padding:var(--space-4) var(--space-12);border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:var(--font-size-caption)}
+.m6-row{display:flex;gap:var(--space-12);padding:var(--space-12) 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.m6-row:last-child{border-bottom:0}
+.m6-row>i{width:8px;height:8px;margin-top:var(--space-8);flex:none;border-radius:50%;background:var(--color-accent-500)}
+.m6-row h6{margin:0;font-size:var(--font-size-body-sm);line-height:var(--line-height-body-sm);font-weight:var(--font-weight-semibold);color:var(--color-text-inverse)}
+.m6-row small{display:block;margin-top:var(--space-2);font-size:var(--font-size-caption);color:var(--color-primary-100)}
+.m6-row em{margin-left:auto;align-self:flex-start;font-style:normal;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-accent-300);white-space:nowrap}
+.m6-cols{display:flex;align-items:flex-end;gap:var(--space-8);height:140px;margin-top:var(--space-8)}
+.m6-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:var(--space-4);height:100%;font-size:var(--font-size-badge);color:var(--color-primary-100)}
+.m6-col i{display:block;width:100%;border-radius:var(--space-4) var(--space-4) 0 0;background:var(--color-primary-400)}
+.m6-col.is-top i{background:var(--color-accent-500)}
+.m6-col b{color:var(--color-text-inverse)}
+.m6-bar{display:flex;gap:var(--space-8);padding:var(--space-12) var(--space-16) var(--space-16);border-top:1px solid rgba(255,255,255,.12)}
+.m6-bar .ui-btn{flex:1}
+/* Mobile App – Skill Passport Version 7 (10/12): built from the user's Figma screenshot (header + Overview + Job Oriented Skill only) */
+.m7-frame{background:var(--color-bg-page)}
+.m7-head{padding:0 var(--space-16) var(--space-20);background:var(--color-primary-600);color:var(--color-text-inverse)}
+.m7-head .mob-status{color:var(--color-text-inverse)}
+.m7-top{display:flex;align-items:center;gap:var(--space-12);padding-top:var(--space-8)}
+.m7-top h4{flex:1;margin:0;font-size:var(--font-size-h5);color:var(--color-text-inverse)}
+.m7-ib{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:var(--color-text-inverse);cursor:pointer}
+.m7-id{display:flex;align-items:center;gap:var(--space-16);margin-top:var(--space-20)}
+.m7-ava{width:80px;height:80px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--color-primary-700);color:var(--color-accent-300);font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);box-shadow:0 0 0 3px var(--color-accent-500)}
+.m7-id h3{display:flex;align-items:center;gap:var(--space-8);margin:0;font-size:var(--font-size-h3);line-height:var(--line-height-h3);color:var(--color-text-inverse)}
+.m7-id h3 i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--color-accent-500);color:var(--color-primary-900)}
+.m7-id p{margin:var(--space-4) 0 var(--space-8);font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--color-primary-100)}
+.m7-pill{display:inline-block;padding:var(--space-2) var(--space-12);border-radius:999px;background:rgba(255,255,255,.14);font-size:var(--font-size-caption)}
+.m7-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-8);margin-top:var(--space-20);text-align:center}
+.m7-acts button{display:flex;flex-direction:column;align-items:center;gap:var(--space-4);border:0;background:none;color:var(--color-text-inverse);font:inherit;font-size:var(--font-size-caption);cursor:pointer}
+.m7-acts i{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--space-12);background:rgba(255,255,255,.16)}
+.m7-acts button.is-gold i{background:var(--color-accent-500);color:var(--color-text-inverse)}
+.m7-body{padding:var(--space-16)}
+.m7-body h5{margin:0 0 var(--space-8);font-size:var(--font-size-h5);color:var(--color-text-heading)}
+.m7-stats{display:flex;gap:var(--space-8);overflow-x:auto;margin:0 calc(var(--space-16) * -1);padding:0 var(--space-16) var(--space-4);scrollbar-width:none}
+.m7-stats::-webkit-scrollbar{display:none}
+.m7-stat{flex:none;width:92px;padding:var(--space-12);border:1px solid var(--color-border-default);border-radius:var(--space-12);background:var(--color-bg-surface)}
+.m7-stat span.m7-ic{width:32px;height:32px;display:grid;place-items:center;margin-bottom:var(--space-8);border-radius:var(--space-8);background:var(--sb);color:var(--sc)}
+.m7-stat b{display:block;font-size:var(--font-size-h4);line-height:var(--line-height-h4);color:var(--color-text-heading)}
+.m7-stat small{font-size:var(--font-size-badge);color:var(--color-text-secondary)}
+.m7-card{margin-top:var(--space-16);padding:var(--space-16);border:1px solid var(--color-border-default);border-radius:var(--space-16);background:var(--color-bg-surface)}
+.m7-card-h{display:flex;align-items:center;gap:var(--space-8);margin-bottom:var(--space-12)}
+.m7-card-h h5{margin:0}
+.m7-card-h em{font-style:normal;padding:var(--space-2) var(--space-8);border-radius:var(--space-8);background:var(--color-primary-50);font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-primary-600)}
+.m7-card-h button{margin-left:auto;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--color-border-default);border-radius:var(--space-8);background:var(--color-bg-surface);color:var(--color-primary-600);cursor:pointer}
+.m7-chips{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.m7-chips span{padding:var(--space-4) var(--space-12);border:1px solid var(--color-border-default);border-radius:var(--space-8);background:var(--color-bg-surface);font-size:var(--font-size-body-sm);color:var(--color-text-body)}
+.m7-chips span.is-more{border-color:var(--color-primary-600);background:var(--color-primary-600);color:var(--color-text-inverse);font-weight:var(--font-weight-semibold)}
+/* Version 7 – Certifications & Achievements: slider of certificate cards (level band on top) */
+.m7-slider{display:flex;gap:var(--space-12);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--space-16) * -1);padding:0 var(--space-16);scroll-padding:0 var(--space-16);scrollbar-width:none}
+.m7-slider::-webkit-scrollbar{display:none}
+.m7-cert{position:relative;flex:none;width:86%;scroll-snap-align:start;padding:var(--space-12);border:1px solid var(--color-border-default);border-radius:var(--space-12);background:var(--color-bg-surface)}
+.m7-cert-t{flex:1;min-width:0}
+.m7-cert-t h6{margin:0;font-size:var(--font-size-body);line-height:var(--line-height-body);font-weight:var(--font-weight-medium,500);color:var(--color-text-heading)}
+.m7-cert-t small{display:block;margin-top:var(--space-2);font-size:var(--font-size-body-sm);font-weight:var(--font-weight-semibold);color:var(--color-primary-600)}
+.m7-r{display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:var(--space-8);min-height:28px;margin-top:var(--space-4);font-size:var(--font-size-caption)}
+.m7-cert-h + .m7-r{margin-top:var(--space-12)}
+.m7-r span{color:var(--color-text-secondary)}
+.m7-r b{font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.m7-r b.is-lv{color:var(--lc)}
+.m7-cert-h{display:flex;align-items:flex-start;gap:var(--space-12)}
+.m7-cert-h .ui-icon-box{flex:none;width:40px;height:40px;background:var(--color-info-bg);color:var(--color-info)}
+.m7-dotbtn{flex:none;width:32px;height:32px;margin:calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0 0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--color-text-secondary);cursor:pointer}
+.m7-dotbtn:hover,.m7-dotbtn[aria-expanded="true"]{background:var(--color-primary-50);color:var(--color-primary-600)}
+.m7-eye{display:inline-flex;align-items:center;gap:var(--space-4);height:32px;padding:0 var(--space-12);border:1px solid var(--color-border-default);border-radius:999px;background:var(--color-bg-surface);font:inherit;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-primary-600);cursor:pointer}
+.m7-menu{position:fixed;z-index:30;min-width:148px;padding:var(--space-4);border:1px solid var(--color-border-default);border-radius:var(--space-12);background:var(--color-bg-surface);box-shadow:0 8px 24px rgba(15,31,49,.18)}
+.m7-menu[hidden]{display:none}
+.m7-menu button{width:100%;display:flex;align-items:center;gap:var(--space-8);height:40px;padding:0 var(--space-12);border:0;border-radius:var(--space-8);background:none;font:inherit;font-size:var(--font-size-body-sm);color:var(--color-text-heading);cursor:pointer}
+.m7-menu button:hover{background:var(--color-primary-50)}
+.m7-menu button.is-del{color:var(--color-error)}
+.m7-menu button.is-del:hover{background:var(--color-error-bg)}
+.m7-dots{display:flex;justify-content:center;gap:var(--space-4);margin-top:var(--space-12)}
+.m7-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--color-primary-100);cursor:pointer;transition:width .2s}
+.m7-dots button.is-on{width:24px;background:var(--color-accent-500)}
+.m6-bar .ui-btn-outline{background:transparent;color:var(--color-text-inverse);border-color:rgba(255,255,255,.3)}
 .m3-frame{background:var(--color-bg-page)}
 .m3-frame .mob-status{color:var(--color-text-heading)}
 .m3-top{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16) var(--space-16) 0}
@@ -5871,11 +6009,11 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </div>
       </div>
       <div class="af-grid">
-        <a class="card af-item" href="#app-login"><span class="ui-icon-box is-primary"><span data-icon="lock:f:20"></span></span><b>LOGIN FLOW<small>4 screens</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
-        <a class="card af-item" href="#app-home"><span class="ui-icon-box is-primary"><span data-icon="home:f:20"></span></span><b>HOME FLOW<small>1 screen · 2 versions</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
-        <div class="card af-item"><span class="ui-icon-box is-primary"><span data-icon="document:f:20"></span></span><b>COMMON SCREEN &amp; MODAL</b></div>
-        <div class="card af-item"><span class="ui-icon-box is-primary"><span data-icon="calendar:f:20"></span></span><b>EVENTS &amp; GOVERNMENT SCHEMES &amp; ANNOUNCEMENT FLOW</b></div>
-        <a class="card af-item" href="#app-passport"><span class="ui-icon-box is-primary"><span data-icon="award:f:20"></span></span><b>SKILL PASSPORT FLOW<small>1 screen · 4 versions</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <a class="card af-item" href="#app-login" hidden><span class="ui-icon-box is-primary"><span data-icon="lock:f:20"></span></span><b>LOGIN FLOW<small>4 screens</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <a class="card af-item" href="#app-home" hidden><span class="ui-icon-box is-primary"><span data-icon="home:f:20"></span></span><b>HOME FLOW<small>1 screen · 2 versions</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <div class="card af-item" hidden><span class="ui-icon-box is-primary"><span data-icon="document:f:20"></span></span><b>COMMON SCREEN &amp; MODAL</b></div>
+        <div class="card af-item" hidden><span class="ui-icon-box is-primary"><span data-icon="calendar:f:20"></span></span><b>EVENTS &amp; GOVERNMENT SCHEMES &amp; ANNOUNCEMENT FLOW</b></div>
+        <a class="card af-item" href="#app-passport"><span class="ui-icon-box is-primary"><span data-icon="award:f:20"></span></span><b>SKILL PASSPORT FLOW<small>1 screen · 7 versions</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
       </div>
     </main>
 
@@ -6116,7 +6254,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     <main class="content" id="view-app-passport" hidden>
       <div class="card pf-head-card">
         <div class="page-head af-head">
-          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="award:f:18"></span></span><div><h3>Skill Passport Flow</h3><p>Student Skill Passport · 4 versions · 430 px wide, long screens</p></div></div>
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="award:f:18"></span></span><div><h3>Skill Passport Flow</h3><p>Student Skill Passport · 7 versions · 430 px wide, long screens</p></div></div>
           <a class="ui-btn ui-btn-outline ui-btn-sm" href="#app-flows"><span data-icon="arrow-left:l:14"></span>Back</a>
         </div>
       </div>
@@ -6160,6 +6298,18 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <div class="mob-screen">
           <div class="mob-label"><b>Skill Passport 01 – Version 4</b><span>Profile strength ring, one-line counters and every section as a collapsible row (tap to open), so the student sees the whole passport at a glance. A fixed Generate Passport bar sits at the bottom.</span></div>
           <div class="ml-frame ms-frame m4-frame" id="msFrame4"></div>
+        </div>
+        <div class="mob-screen">
+          <div class="mob-label"><b>Skill Passport 01 – Version 5</b><span>Navy hero with a bento of counters (tap a tile to jump), sticky jump chips under it, flat sections with a coloured rail, a semester bar chart and a fixed Generate Passport bar.</span></div>
+          <div class="ml-frame ms-frame m5-frame" id="msFrame5"></div>
+        </div>
+        <div class="mob-screen">
+          <div class="mob-label"><b>Skill Passport 01 – Version 6</b><span>Dark, one fixed screen with no cards: profile on top, four tabs (Overview, Experience, Learning, Academics) and flat lists inside. The page itself does not scroll.</span></div>
+          <div class="ml-frame ms-frame m6-frame" id="msFrame6"></div>
+        </div>
+        <div class="mob-screen">
+          <div class="mob-label"><b>Skill Passport 01 – Version 7</b><span>Built from the Figma screenshot: header with actions, Overview counters and Job Oriented Skill. More sections will be added below, step by step.</span></div>
+          <div class="ml-frame ms-frame m7-frame" id="msFrame7"></div>
         </div>
       </div>
     </main>
@@ -10073,6 +10223,111 @@ function msp4Render() {
     <div class="m4-acc">${secs.map((s, k) => `<details class="m4-sec"${k === 0 ? " open" : ""}><summary><span class="ui-icon-box is-${s[1]}">${ic(s[0], 18)}</span><h5>${esc(s[2])}</h5><em>${s[3]}</em><span class="m4-chev">${ic("chevron-down:l", 18)}</span></summary><div class="m4-in">${s[4]}</div></details>`).join("")}</div>
     <div class="m4-bar"><button class="ui-btn ui-btn-accent" type="button">${ic("resume:f", 16)}Generate Passport</button><button class="ui-btn ui-btn-outline" type="button">${ic("download:l", 16)}Resume</button></div>`;
 }
+/* Version 5 (03/12): bento counters + sticky jump chips + flat sections */
+function msp5Render() {
+  const fr = $("#msFrame5"); if (!fr) return;
+  const ic = (t, sz) => { const [n, st] = t.split(":"); return iconSvg(n, st, sz); };
+  const badge = st => `<span class="ui-badge ${st === "Approved" || st === "Published" ? "ui-badge-approved" : "ui-badge-review"}">${esc(st)}</span>`;
+  const chips = a => `<div class="ms-chips">${a.map(k => `<span class="ms-chip">${esc(k)}</span>`).join("")}</div>`;
+  const ib = (icon, tone) => `<span class="ui-icon-box is-${tone}">${ic(icon, 16)}</span>`;
+  const row = (icon, tone, title, sub, extra) => `<div class="m5-row">${ib(icon, tone)}<div><h6>${esc(title)}</h6><small>${esc(sub)}</small>${extra || ""}</div></div>`;
+  const secs = [
+    ["skills", "Skills", "star:f", "error", "var(--color-error)", MSP.skills.length, `<div class="m5-chipbox">${chips(MSP.skills)}</div>`],
+    ["certs", "Certificates", "award:f", "success", "var(--color-success)", MSP.certs.length, `<div class="m5-list">${MSP.certs.map(c => row("award:f", "success", c[0], c[1], `<small>${esc(c[2])} · ID ${esc(c[3])} · ${esc(c[4])}</small>`)).join("")}</div>`],
+    ["interns", "Internships", "briefcase:f", "info", "var(--color-info)", MSP.interns.length, `<div class="m5-list">${MSP.interns.map(x => row("briefcase:f", "info", `${x[0]} · ${x[1]}`, `${x[2]} (${x[3]})`, chips(x[4]))).join("")}</div>`],
+    ["awards", "Achievements", "trophy:f", "warning", "var(--color-warning)", MSP.special.length, `<div class="m5-list">${MSP.special.map(x => row("trophy:f", "warning", x[0], `${x[2]} · ${x[1]}`)).join("")}</div>`],
+    ["research", "Dissertation & Research", "research:f", "primary", "var(--color-primary-600)", MSP.diss.length + MSP.research.length, `<div class="m5-list">${MSP.diss.map(x => row("book:f", "primary", x[0], `Guide ${x[2]} · Grade ${x[4]}`, `<small>${badge(x[1])}</small>`)).join("")}${MSP.research.map(x => row("research:f", "warning", x[0], x[2], `<small>${badge(x[1])}</small>`)).join("")}</div>`],
+    ["projects", "Projects", "code:f", "info", "var(--color-info)", MSP.projects.length, `<div class="m5-list">${MSP.projects.map(x => row("code:f", "info", x[0], `${x[1]} · ${x[4]}`, chips(x[3]))).join("")}</div>`],
+    ["academic", "Academics", "graduation:f", "primary", "var(--color-accent-500)", MSP.sems.length, `<div class="m5-cols">${MSP.sems.map(m => `<div class="m5-col${m[4] === "9.75" ? " is-top" : ""}"><b>${m[4]}</b><i style="height:${Math.round(parseFloat(m[4]) * 8)}%"></i>Sem ${m[0]}</div>`).join("")}</div><div class="m5-list">${MSP.current.slice(0, 4).map(c => `<div class="m5-row"><div><small>${esc(c[0])}</small><h6>${esc(c[1])}</h6></div></div>`).join("")}</div>`]
+  ];
+  const done = secs.filter(s => s[5] > 0).length, pct = Math.round(done / secs.length * 100);
+  const tile = s => `<button class="m5-tile" type="button" data-m5-go="m5-${s[0]}">${ib(s[2], s[3])}<b>${s[5]}</b><span class="m5-l">${esc(s[1].split(" ")[0])}</span></button>`;
+  fr.innerHTML = `
+    <div class="m5-hero">
+      <div class="mob-status">${$(".mob-status:not([data-ml-status])").innerHTML}</div>
+      <div class="m5-bar-top"><button class="m3-ib" type="button" aria-label="Back">${ic("arrow-left:l", 20)}</button><h4>Skill Passport</h4><button class="m3-ib" type="button" aria-label="Share passport">${ic("share:f", 18)}</button></div>
+      <div class="m5-id"><span class="m5-ava">AP</span><div><h3>Aarav Patel</h3><p>BE/B-Tech · Computer Engineering<br>L.D. College of Engineering, Ahmedabad</p></div></div>
+      <div class="m5-pills"><span>APAAR <b>45XXXX7781</b></span><span>CGPA <b>9.42</b></span><span>${ic("check:l", 14)}Verified</span></div>
+    </div>
+    <div class="m5-bento">
+      <div class="m5-tile is-wide">${ib("star:f", "success")}<div class="m5-bw"><b>${pct}%</b> <span class="m5-l">Profile strength · ${done} of ${secs.length} sections complete</span><div class="m5-prog"><i style="width:${pct}%"></i></div></div></div>
+      ${secs.slice(0, 6).map(tile).join("")}
+    </div>
+    <nav class="m5-jump" aria-label="Jump to section">${secs.map(s => `<button type="button" data-m5-go="m5-${s[0]}">${esc(s[1])}</button>`).join("")}</nav>
+    <div class="m5-body">${secs.map(s => `<section class="m5-sec" id="m5-${s[0]}" style="--rail:${s[4]}"><div class="m5-sh"><h5>${esc(s[1])}</h5><em>${s[5]}</em></div>${s[6]}</section>`).join("")}</div>
+    <div class="m5-bar"><button class="ui-btn ui-btn-accent" type="button">${ic("resume:f", 16)}Generate Passport</button><button class="ui-btn ui-btn-outline" type="button">${ic("download:l", 16)}Resume</button></div>`;
+}
+/* Version 6 (10/12): dark single screen with 4 tabs */
+const MSP6 = { tab: "Overview" };
+function msp6Render() {
+  const fr = $("#msFrame6"); if (!fr) return;
+  const ic = (t, sz) => { const [n, st] = t.split(":"); return iconSvg(n, st, sz); };
+  const row = (t, s, r) => `<div class="m6-row"><i></i><div><h6>${esc(t)}</h6><small>${esc(s)}</small></div>${r ? `<em>${esc(r)}</em>` : ""}</div>`;
+  const tabs = {
+    Overview: `<p class="m6-h">Skills</p><div class="m6-chips">${MSP.skills.map(k => `<span>${esc(k)}</span>`).join("")}</div><p class="m6-h">Journey</p>${MSP.journey.map(j => row(j[1], j[2], j[0])).join("")}`,
+    Experience: `<p class="m6-h">Internships</p>${MSP.interns.map(x => row(`${x[0]} · ${x[1]}`, x[4].join(", "), x[3])).join("")}<p class="m6-h">Projects</p>${MSP.projects.map(x => row(x[0], x[1], "")).join("")}<p class="m6-h">Achievements</p>${MSP.special.map(x => row(x[0], x[2], x[1])).join("")}`,
+    Learning: `<p class="m6-h">Certificates</p>${MSP.certs.map(c => row(c[0], c[1], c[4])).join("")}<p class="m6-h">Dissertation</p>${MSP.diss.map(x => row(x[0], `Guide ${x[2]}`, x[1])).join("")}<p class="m6-h">Research</p>${MSP.research.map(x => row(x[0], x[2], x[1])).join("")}`,
+    Academics: `<p class="m6-h">SGPA by semester · CGPA 9.42</p><div class="m6-cols">${MSP.sems.map(m => `<div class="m6-col${m[4] === "9.75" ? " is-top" : ""}"><b>${m[4]}</b><i style="height:${Math.round(parseFloat(m[4]) * 8)}%"></i>Sem ${m[0]}</div>`).join("")}</div><p class="m6-h">Current record</p>${MSP.current.map(c => row(c[1], c[0], "")).join("")}`
+  };
+  fr.innerHTML = `
+    <div class="mob-status">${$(".mob-status:not([data-ml-status])").innerHTML}</div>
+    <div class="m6-top"><button class="m6-ib" type="button" aria-label="Back">${ic("arrow-left:l", 20)}</button><h4>Skill Passport</h4><button class="m6-ib" type="button" aria-label="Share passport">${ic("share:f", 18)}</button></div>
+    <div class="m6-id"><span class="m6-ava">AP</span><h3>Aarav Patel</h3><p>BE/B-Tech · Computer Engineering<br>L.D. College of Engineering, Ahmedabad · APAAR 45XXXX7781</p></div>
+    <div class="m6-nums"><div><b>${MSP.skills.length}</b><span>Skills</span></div><div><b>${MSP.certs.length}</b><span>Certs</span></div><div><b>${MSP.interns.length}</b><span>Interns</span></div><div><b>9.42</b><span>CGPA</span></div></div>
+    <div class="m6-tabs" role="tablist">${Object.keys(tabs).map(t => `<button type="button" role="tab" data-m6-tab="${t}" class="${t === MSP6.tab ? "is-on" : ""}" aria-selected="${t === MSP6.tab}">${t}</button>`).join("")}</div>
+    <div class="m6-main">${tabs[MSP6.tab]}</div>
+    <div class="m6-bar"><button class="ui-btn ui-btn-accent" type="button">${ic("resume:f", 16)}Generate Passport</button><button class="ui-btn ui-btn-outline" type="button">${ic("download:l", 16)}Resume</button></div>`;
+}
+/* Version 7 (10/12): from the user's Figma screenshot – counts and skill chips follow the screenshot */
+function msp7Render() {
+  const fr = $("#msFrame7"); if (!fr) return;
+  const ic = (t, sz) => { const [n, st] = t.split(":"); return iconSvg(n, st, sz); };
+  const tone = (c, b) => `--sc:var(--color-cat-${c});--sb:var(--color-cat-${c}-bg)`;
+  const stats = [["star:f", "purple", 8, "Skills"], ["award:f", "green", 10, "Certificates"], ["briefcase:f", "blue", 2, "Internships"], ["trophy:f", "orange", 12, "Achievements"], ["book:f", "teal", MSP.diss.length, "Dissertation"], ["research:f", "blue", MSP.research.length, "Research"], ["code:f", "purple", MSP.projects.length, "Projects"], ["graduation:f", "green", MSP.sems.length, "Semesters"]];
+  const skills = ["Java", "Python", "CSS3", "HTML5", "AWS-Certificate", "Adobe Photoshop", "Adobe XD", "GitHub"];
+  const lv = { International: "info", National: "success", State: "warning", University: "primary", College: "neutral" };
+  const certs = [
+    { skill: "Cloud Computing", name: "AWS Certified Cloud Practitioner", id: "AWS-CCP-58H2K9", level: "International", issued: "18/06/2026", exp: "18/06/2029", doc: true },
+    { skill: "Java", name: "Java Programming Fundamentals", id: "NPTEL26CS41S3", level: "National", issued: "12/04/2026", exp: "", doc: true },
+    { skill: "Problem Solving", name: "Smart Gujarat Hackathon Winner", id: "SGH-2025-0412", level: "State", issued: "15/02/2026", exp: "", doc: false },
+    { skill: "Data Analytics", name: "GTU Innovation Fest Award", id: "GTU-IF-2026-77", level: "University", issued: "20/03/2026", exp: "", doc: true }
+  ];
+  fr.innerHTML = `
+    <div class="m7-head">
+      <div class="mob-status">${$(".mob-status:not([data-ml-status])").innerHTML}</div>
+      <div class="m7-top"><button class="m7-ib" type="button" aria-label="Back">${ic("arrow-left:l", 20)}</button><h4>Skill Passport</h4><button class="m7-ib" type="button" aria-label="Settings">${ic("settings:f", 20)}</button></div>
+      <div class="m7-id"><span class="m7-ava">AP</span><div><h3>Aarav Patel<i>${ic("check:l", 14)}</i></h3><p>BE/B-Tech · Computer Engineering<br>L.D. College of Engineering, Ahmedabad</p><span class="m7-pill">APAAR ID : 45XXXX7781</span></div></div>
+      <div class="m7-acts"><button class="is-gold" type="button"><i>${ic("resume:f", 22)}</i>Passport</button><button type="button"><i>${ic("download:l", 22)}</i>Resume</button><button type="button"><i>${ic("share:f", 22)}</i>Share</button><button type="button"><i>${ic("user:f", 22)}</i>Profile</button></div>
+    </div>
+    <div class="m7-body">
+      <h5>Overview</h5>
+      <div class="m7-stats">${stats.map(s => `<div class="m7-stat"><span class="m7-ic" style="${tone(s[1])}">${ic(s[0], 18)}</span><b>${s[2]}</b><small>${esc(s[3])}</small></div>`).join("")}</div>
+      <section class="m7-card"><div class="m7-card-h"><h5>Job Oriented Skill</h5><em>${stats[0][2]}</em><button type="button" aria-label="Edit Job Oriented Skill">${ic("edit:f", 18)}</button></div>
+        <div class="m7-chips">${skills.map(k => `<span>${esc(k)}</span>`).join("")}<span class="is-more">+5 more</span></div></section>
+      <section class="m7-card"><div class="m7-card-h"><h5>Certifications &amp; Achievements</h5><em>${certs.length}</em><button type="button" aria-label="Add certificate">${ic("plus:l", 18)}</button></div>
+        <div class="m7-slider" id="m7Slider">${certs.map((c, i) => `<article class="m7-cert" style="--lb:var(--color-${lv[c.level]}-bg,var(--color-primary-50));--lc:var(--color-${lv[c.level]},var(--color-primary-600))"><div class="m7-cert-h"><span class="ui-icon-box">${ic("award:f", 18)}</span><div class="m7-cert-t"><h6>${esc(c.name)}</h6><small>${esc(c.skill)}</small></div><button class="m7-dotbtn" type="button" data-m7-menu="${i}" aria-haspopup="menu" aria-expanded="false" aria-label="Options for ${esc(c.name)}">${ic("more:f", 18)}</button></div>
+          <div class="m7-r"><span>Certification ID :</span><b>${esc(c.id)}</b></div>
+                    <div class="m7-r"><span>${c.exp ? "Expiry Date" : "Issued Date"} :</span><b>${esc(c.exp || c.issued)}</b>${c.doc ? `<button class="m7-eye" type="button" aria-label="View document of ${esc(c.name)}">${ic("view:o", 16)}View</button>` : ""}</div></article>`).join("")}</div>
+        <div class="m7-menu" id="m7Menu" role="menu" hidden><button type="button" role="menuitem" data-m7-act="edit">${ic("edit:f", 16)}Edit</button><button type="button" role="menuitem" class="is-del" data-m7-act="delete">${ic("delete:f", 16)}Delete</button></div>
+        <div class="m7-dots" id="m7Dots">${certs.map((c, i) => `<button type="button" class="${i ? "" : "is-on"}" data-m7-dot="${i}" aria-label="Certificate ${i + 1}"></button>`).join("")}</div></section>
+    </div>`;
+}
+function m7MenuClose() { const m = $("#m7Menu"); if (m) m.hidden = true; $$("[data-m7-menu]").forEach(b => b.setAttribute("aria-expanded", "false")); }
+document.addEventListener("click", e => {
+  const mb = e.target.closest("[data-m7-menu]"), m = $("#m7Menu");
+  if (mb && m) { const open = m.hidden || m.dataset.for !== mb.dataset.m7Menu; m7MenuClose(); if (open) { const r = mb.getBoundingClientRect(); m.hidden = false; m.dataset.for = mb.dataset.m7Menu; m.style.top = (r.bottom + 4) + "px"; m.style.left = Math.max(8, r.right - m.offsetWidth) + "px"; mb.setAttribute("aria-expanded", "true"); } return; }
+  const act = e.target.closest("[data-m7-act]"); if (act) { toast("Design only – " + act.dataset.m7Act + " will be added in the next step"); m7MenuClose(); return; }
+  if (!e.target.closest("#m7Menu")) m7MenuClose();
+});
+window.addEventListener("scroll", m7MenuClose, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape") m7MenuClose(); });
+document.addEventListener("click", e => { const d = e.target.closest("[data-m7-dot]"); if (!d) return; const s = $("#m7Slider"), k = s.children[+d.dataset.m7Dot]; s.scrollTo({ left: k.offsetLeft - s.firstElementChild.offsetLeft, behavior: "smooth" }); });
+document.addEventListener("scroll", e => { const s = e.target; if (!s || s.id !== "m7Slider") return; const w = s.firstElementChild.offsetWidth + 12, i = Math.min(s.children.length - 1, Math.round(s.scrollLeft / w)); $$("#m7Dots button").forEach((b, k) => b.classList.toggle("is-on", k === i)); }, true);
+msp7Render();
+msp6Render();
+document.addEventListener("click", e => { const t = e.target.closest("[data-m6-tab]"); if (t) { MSP6.tab = t.dataset.m6Tab; msp6Render(); } });
+msp5Render();
+document.addEventListener("click", e => { const g = e.target.closest("[data-m5-go]"); if (g) { const t = document.getElementById(g.dataset.m5Go); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); } });
 msp4Render();
 msp3Render();
 document.addEventListener("click", e => { const t = e.target.closest("[data-m3-tab]"); if (t) { MSP3.tab = t.dataset.m3Tab; msp3Render(); } });
