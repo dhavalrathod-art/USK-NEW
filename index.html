@@ -1471,6 +1471,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 /* list */
 .pl-tools{display:flex;gap:var(--space-12)}
 .pl-search{flex:1;display:flex;align-items:center;gap:var(--space-12);height:56px;padding:0 var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-16);background:var(--color-bg-surface);color:var(--color-text-secondary)}
+.pl-body > .pl-search{flex:none}
 .pl-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:var(--font-size-body-lg);color:var(--color-text-heading)}
 .pl-filter{width:56px;height:56px;border:0;border-radius:var(--space-16);display:grid;place-items:center;background:var(--color-primary-600);color:var(--color-text-inverse)}
 .pl-chips{display:flex;flex-wrap:wrap;gap:var(--space-12)}
@@ -1569,6 +1570,107 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .pl-st{padding:var(--space-8) var(--space-20);border-radius:var(--space-12);font-size:var(--font-size-body-lg);font-weight:var(--font-weight-medium)}
 .pl-st.is-orange{background:var(--color-warning-bg);color:var(--color-warning-text)}.pl-st.is-red{background:var(--color-error-bg);color:var(--color-error-text)}.pl-st.is-green{background:var(--color-success-bg);color:var(--color-success-text)}.pl-st.is-blue{background:var(--color-info-bg);color:var(--color-info-text)}
 .pl-app-meta{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-20);font-size:var(--font-size-body);color:var(--color-text-heading)}.pl-app-meta span{display:inline-flex;align-items:center;gap:var(--space-8)}.pl-app-meta em{font-style:normal;color:var(--color-primary-600)}
+/* ===== iPad App – Profile flow (14/12): prefix pr-, reuses pl- (header, body, cards) – built from the Figma text + structure ===== */
+.pr-hero{position:relative;display:flex;align-items:center;gap:var(--space-24);padding:84px var(--space-40) var(--space-40);background:linear-gradient(135deg,var(--color-primary-700),var(--color-primary-900));color:var(--color-text-inverse);overflow:hidden}
+.pr-av{position:relative;width:104px;height:104px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--color-bg-surface);color:var(--color-primary-600);font-size:36px;font-weight:var(--font-weight-bold);box-shadow:0 0 0 4px var(--color-primary-600),0 0 0 6px rgba(255,255,255,.7)}
+.pr-hero h2{position:relative;margin:0;font-size:36px;line-height:1.2;font-weight:var(--font-weight-bold);color:var(--color-text-inverse)}
+.pr-hero p{position:relative;margin:var(--space-4) 0 0;font-size:var(--font-size-body-lg);opacity:.9}
+.is-land .pr-hero{padding:72px 56px var(--space-32)}
+.pr-menu{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16)}
+.is-land .pr-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pr-mi{display:flex;align-items:center;gap:var(--space-20);padding:var(--space-20) var(--space-24);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface);text-decoration:none;color:inherit}
+.pr-mi .pl-hic{width:56px;height:56px}
+.pr-mi > span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:var(--space-2)}
+.pr-mi b{font-size:var(--font-size-h5);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.pr-mi small{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.pr-mi > svg:last-child,.pr-mi > span:last-child:not(:nth-child(2)){color:var(--color-text-secondary)}
+.pr-mi.is-danger{border-color:var(--color-error-border);background:var(--color-error-bg)}
+.pr-mi.is-danger .pl-hic{background:var(--color-bg-surface);color:var(--color-error)}
+.pr-mi.is-danger b{color:var(--color-error-text)}
+.pr-rows{display:flex;flex-direction:column}
+.pr-row{display:flex;align-items:flex-start;gap:var(--space-16);padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-default);font-size:var(--font-size-body-lg)}
+.pr-row:last-child{border-bottom:0}
+.pr-row > span:first-child{flex:none;width:200px;color:var(--color-text-secondary)}
+.pr-row > b{flex:1;min-width:0;font-weight:var(--font-weight-medium);color:var(--color-text-heading)}
+.pr-sub{margin:0 0 var(--space-4);font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
+.pr-lead{margin:0;font-size:var(--font-size-body-lg);color:var(--color-text-secondary)}
+.pr-tabs{display:grid;grid-template-columns:repeat(2,1fr);border-radius:var(--space-12);background:var(--color-bg-surface);border:1px solid var(--color-border-default);overflow:hidden}
+.pr-tabs button{padding:var(--space-16);border:0;background:none;font:inherit;font-size:var(--font-size-body-lg);font-weight:var(--font-weight-medium);color:var(--color-text-secondary)}
+.pr-tabs button.is-on{background:var(--color-primary-600);color:var(--color-text-inverse)}
+.pr-docs{display:flex;flex-direction:column;gap:var(--space-12)}
+.pr-doc{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);border:1px solid var(--color-border-default);border-radius:var(--space-16);background:var(--color-bg-surface)}
+.pr-doc b{flex:1;font-size:var(--font-size-body-lg);font-weight:var(--font-weight-medium);color:var(--color-text-heading)}
+.pr-doc button{width:48px;height:48px;border:1px solid var(--color-border-default);border-radius:50%;display:grid;place-items:center;background:var(--color-bg-surface);color:var(--color-primary-600)}
+.pr-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-12);padding:var(--space-48) var(--space-40);text-align:center}
+.pr-empty-ic{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:var(--color-primary-50);color:var(--color-primary-600)}
+.pr-empty h3{margin:var(--space-8) 0 0;font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
+.pr-empty p{margin:0;max-width:460px;font-size:var(--font-size-body-lg);line-height:1.5;color:var(--color-text-secondary)}
+.pr-empty .ui-btn{margin-top:var(--space-16);height:52px;padding:0 var(--space-32);font-size:var(--font-size-body-lg)}
+.pl-head .pr-add{position:relative;margin-left:auto;display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-20);border:0;border-radius:999px;background:var(--color-accent-500);color:var(--color-text-inverse);font:inherit;font-size:var(--font-size-body);font-weight:var(--font-weight-semibold)}
+.pr-links{display:flex;flex-direction:column;gap:var(--space-12)}
+.pr-link{position:relative;display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16) var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-16);background:var(--color-bg-surface)}
+.pr-link .pl-hic{width:52px;height:52px}
+.pr-link > span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-2)}
+.pr-link b{font-size:var(--font-size-h5);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.pr-link small{font-size:var(--font-size-body);color:var(--color-text-link);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr-dots{width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--color-text-secondary)}
+.pr-pop{position:absolute;right:var(--space-16);top:calc(100% - var(--space-8));z-index:3;min-width:190px;padding:var(--space-8);border:1px solid var(--color-border-default);border-radius:var(--space-12);background:var(--color-bg-surface);box-shadow:0 8px 24px rgba(15,31,49,.18)}
+.pr-pop a{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);border-radius:var(--space-8);font-size:var(--font-size-body-lg);color:var(--color-text-heading);text-decoration:none}
+.pr-pop a.is-red{color:var(--color-error)}
+.pr-dim{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:var(--space-32);background:rgba(15,31,49,.55)}
+.pr-modal{width:100%;max-width:560px;padding:var(--space-32);border-radius:var(--space-24);background:var(--color-bg-surface);box-shadow:0 16px 40px rgba(15,31,49,.3)}
+.pr-modal h3{margin:0 0 var(--space-24);font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
+.pr-fld{display:flex;flex-direction:column;gap:var(--space-8);margin-bottom:var(--space-20)}
+.pr-fld label{font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}.pr-fld label i{font-style:normal;color:var(--color-error)}
+.pr-in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);height:52px;padding:0 var(--space-16);border:1px solid var(--color-border-strong);border-radius:6px;background:var(--color-bg-input);font-size:var(--font-size-body-lg);color:var(--color-text-heading)}
+.pr-in.is-ph{color:var(--color-text-placeholder)}
+.pr-fld small{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.pr-modal .pl-btns{margin-top:var(--space-8)}
+.pr-sw{display:inline-flex;padding:var(--space-2);border:1px solid var(--color-border-strong);border-radius:999px;background:var(--color-bg-page)}
+.pr-sw span{padding:var(--space-8) var(--space-20);border-radius:999px;font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-text-secondary)}
+.pr-sw span.is-on{background:var(--color-primary-600);color:var(--color-text-inverse)}
+.pr-nav{margin-top:auto}
+/* ===== iPad App – Events / Schemes / Announcement (14/12): prefix ev-, reuses pl- / pr- / ih- parts ===== */
+.ev-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16)}
+.is-land .ev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ev-sch{display:flex;gap:var(--space-20);padding:var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface)}
+.ev-sch .ih-scheme-ic{margin:0;flex:none}
+.ev-sch > div{display:flex;flex-direction:column;gap:var(--space-8)}
+.ev-sch b{font-size:var(--font-size-h5);line-height:1.35;font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.ev-sch p{margin:0;font-size:var(--font-size-body);line-height:1.5;color:var(--color-text-secondary)}
+.ev-an{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);padding:var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface)}
+.ev-an > b{font-size:var(--font-size-h5);line-height:1.35;font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.ev-an p{margin:0;font-size:var(--font-size-body);line-height:1.5;color:var(--color-text-secondary)}
+.ev-an-f{align-self:stretch;display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-8);padding-top:var(--space-12);border-top:1px solid var(--color-border-default);font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.ev-an-f em{font-style:normal;font-weight:var(--font-weight-semibold);color:var(--color-primary-700)}
+.ev-an-f .ip-link{font-size:var(--font-size-body)}
+.ev-modal{max-width:640px}
+.ev-mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-16)}
+.ev-mh h3{margin:0}
+.ev-mt{margin:0 0 var(--space-12);font-size:var(--font-size-h4);line-height:1.3;font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
+.ev-dates{display:flex;gap:var(--space-32);margin-bottom:var(--space-16)}
+.ev-dates span{display:flex;flex-direction:column}.ev-dates small,.ev-sec small{font-size:var(--font-size-body);color:var(--color-text-secondary)}.ev-dates b{font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.ev-sec{margin:var(--space-20) 0}.ev-sec small{font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}.ev-sec p{margin:var(--space-4) 0 0;font-size:var(--font-size-body-lg);line-height:1.55;color:var(--color-text-secondary)}
+.ev-paper{padding:var(--space-32);border:1px solid var(--color-border-default);border-radius:var(--space-8);background:var(--color-bg-surface);box-shadow:0 2px 10px rgba(15,31,49,.1)}
+.ev-paper-h{display:flex;align-items:center;gap:var(--space-12);padding-bottom:var(--space-16);margin-bottom:var(--space-16);border-bottom:2px solid var(--color-accent-500)}
+.ev-paper-h img{width:36px;height:auto}.ev-paper-h span{display:flex;flex-direction:column}.ev-paper-h b{font-size:var(--font-size-body);letter-spacing:.06em;color:var(--color-text-heading)}.ev-paper-h small{font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.ev-paper h4{margin:0 0 var(--space-16);font-size:var(--font-size-h4);text-align:center;color:var(--color-primary-600)}
+.ev-paper i{display:block;height:10px;margin-bottom:var(--space-12);border-radius:999px;background:var(--color-gray-100,var(--color-border-default))}.ev-paper i.s{width:60%}
+/* ===== iPad App – Common screens & modals (14/12): prefix cm-, reuses pl- / pr- / ev- parts ===== */
+.pl-body.cm-fit{flex:none;padding-bottom:0}
+.cm-note{display:flex;align-items:flex-start;gap:var(--space-16);padding:var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface)}
+.cm-note .pl-hic{flex:none}
+.cm-note > div{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.cm-note b{font-size:var(--font-size-h5);line-height:1.3;font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.cm-note p{margin:0;font-size:var(--font-size-body);line-height:1.5;color:var(--color-text-secondary)}
+.cm-md{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:var(--space-12);padding:var(--space-40) var(--space-32) var(--space-32);border-radius:var(--space-24);background:var(--color-bg-surface);box-shadow:0 16px 40px rgba(15,31,49,.3);text-align:center}
+.cm-md h3{margin:var(--space-8) 0 0;font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
+.cm-md p{margin:0;max-width:440px;font-size:var(--font-size-body-lg);line-height:1.55;color:var(--color-text-secondary)}
+.cm-ic{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--color-primary-50);color:var(--color-primary-600)}
+.cm-ic.is-warn{background:var(--color-warning-bg);color:var(--color-warning)}.cm-ic.is-green{background:var(--color-success-bg);color:var(--color-success)}.cm-ic.is-red{background:var(--color-error-bg);color:var(--color-error)}
+.cm-btns{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);margin-top:var(--space-20)}
+.cm-btns.is-one{grid-template-columns:1fr}
+.cm-btns .ui-btn{height:52px;font-size:var(--font-size-body-lg)}
 /* ===== iPad App – Home (14/12): prefix ih-, tokens only; one markup, portrait / landscape by .is-land; full scroll shown (height grows) ===== */
 .ip-frame.ih,.is-land .ip-frame.ih{height:auto;overflow:hidden;background:var(--color-bg-surface)}
 .ip-frame.ih{min-height:1180px}
@@ -6530,6 +6632,9 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <a class="card af-item" href="#ipad-login"><span class="ui-icon-box is-primary"><span data-icon="lock:f:20"></span></span><b>LOGIN FLOW<small>10 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
         <a class="card af-item" href="#ipad-home"><span class="ui-icon-box is-primary"><span data-icon="home:f:20"></span></span><b>HOME PAGE<small>1 screen · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
         <a class="card af-item" href="#ipad-placement"><span class="ui-icon-box is-primary"><span data-icon="briefcase:f:20"></span></span><b>PLACEMENT FLOW<small>5 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <a class="card af-item" href="#ipad-profile"><span class="ui-icon-box is-primary"><span data-icon="user:f:20"></span></span><b>PROFILE FLOW<small>13 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <a class="card af-item" href="#ipad-events"><span class="ui-icon-box is-primary"><span data-icon="star:f:20"></span></span><b>EVENTS, SCHEMES &amp; ANNOUNCEMENT<small>5 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <a class="card af-item" href="#ipad-common"><span class="ui-icon-box is-primary"><span data-icon="info:f:20"></span></span><b>COMMON SCREENS &amp; MODALS<small>8 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
       </div>
     </main>
 
@@ -6969,6 +7074,308 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+
+    <!-- ===== VIEW: iPad App – Profile flow (14/12): Figma section "PROFILE FLOW" (13 screens, built from its text + structure), layout made for the iPad ===== -->
+    <main class="content" id="view-ipad-profile" hidden>
+      <div class="card pf-head-card">
+        <div class="page-head af-head">
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="user:f:18"></span></span><div><h3>Profile Flow – iPad</h3><p>13 screens · <span data-ipdim>Landscape · 1180 × 820</span>. Figma section "PROFILE FLOW". Built from the Figma text and structure (the Figma screenshots could not be read); the look follows the iPad Home and Placement screens.</p></div></div>
+          <div class="ip-tools"><a class="ui-btn ui-btn-outline ui-btn-sm" href="#ipad-flows"><span data-icon="arrow-left:l:14"></span>Back</a></div>
+        </div>
+      </div>
+      <div class="ip-float" role="toolbar" aria-label="iPad view options">
+        <div class="ip-float-grp"><span class="ip-float-lbl">Mode</span>
+          <div class="ip-seg" role="group" aria-label="Orientation"><button type="button" data-ipo="port">Portrait</button><button type="button" data-ipo="land" class="is-on">Landscape</button></div></div>
+        <div class="ip-float-grp ip-zoom"><span class="ip-float-lbl">Size</span>
+          <div class="ip-seg" role="group" aria-label="Screen size"><button type="button" data-ipz=".5">50%</button><button type="button" data-ipz=".75" class="is-on">75%</button><button type="button" data-ipz="1">100%</button></div></div>
+      </div>
+      <div class="ip-screens is-land" id="ipProfileScreens">
+        <div class="ip-screen">
+          <div class="mob-label"><b>Student Profile 01</b><span>Profile hub: name and APAAR ID, then Profile Information, Security & Privacy, App Settings, Logout. Bottom navigation with Profile selected.</span></div>
+          <div class="ip-frame pl pl-hub"><div class="ip-status" data-ip-status></div>
+            <div class="pr-hero"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><span class="pr-av">RD</span><div><h2>Rathod Dhaval</h2><p>Appar ID : 1234*****- 6789</p></div></div>
+            <div class="pl-body"><div class="pr-menu">
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="user:f:24"></span></span><span><b>Profile Information</b><small>Personal Details · Academic Records · Documents · Social Media</small></span><span data-icon="arrow-right:l:20"></span></a>
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="lock:f:24"></span></span><span><b>Security &amp; Privacy</b><small>Two-Factor Authentication · Privacy Policy · Terms &amp; Conditions</small></span><span data-icon="arrow-right:l:20"></span></a>
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="settings:f:24"></span></span><span><b>App Settings</b><small>Language · Notifications · About App</small></span><span data-icon="arrow-right:l:20"></span></a>
+              <a class="pr-mi is-danger" href="#" onclick="return false"><span class="pl-hic"><span data-icon="logout:l:24"></span></span><span><b>Logout</b><small>Sign out from your account</small></span><span data-icon="arrow-right:l:20"></span></a>
+            </div></div>
+            <nav class="ih-nav pr-nav" aria-label="Bottom navigation"><svg class="ih-nav-bg" viewBox="0 0 820 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 H340 C362 28 372 0 410 0 C448 0 458 28 480 28 H820 V112 H0 Z"/></svg><a class="ih-nv" href="#" onclick="return false"><span data-icon="home:f:28"></span>Home</a><a class="ih-nv" href="#" onclick="return false"><span data-icon="graduation:f:28"></span>Scholarship</a><span class="ih-nv-gap" aria-hidden="true"></span><a class="ih-nv" href="#" onclick="return false"><span data-icon="resume:f:28"></span>Skill Passport</a><a class="ih-nv is-on" href="#" onclick="return false" aria-current="page"><span data-icon="user:f:28"></span>Profile</a><button class="ih-nv-fab" type="button" aria-label="Face attendance"><span data-icon="user:f:32"></span></button></nav>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Profile Information 02</b><span>Six entries of the profile; each opens its own screen.</span></div>
+          <div class="ip-frame pl pl-hub"><div class="ip-status" data-ip-status></div>
+            <div class="pr-hero"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><span class="pr-av">RD</span><div><h2>Rathod Dhaval</h2><p>Appar ID : 1234*****- 6789</p></div></div>
+            <div class="pl-body"><div class="pr-menu">
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="user:f:24"></span></span><span><b>Personal Details</b><small>Name, date of birth, address, social and guardian details</small></span><span data-icon="arrow-right:l:20"></span></a>
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="graduation:f:24"></span></span><span><b>Past Academic Record</b><small>Standard 10th and 12th</small></span><span data-icon="arrow-right:l:20"></span></a>
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="building:f:24"></span></span><span><b>Current Academic Info</b><small>University, college, course, semester</small></span><span data-icon="arrow-right:l:20"></span></a>
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="document:f:24"></span></span><span><b>Documents</b><small>Marksheets and ID proof</small></span><span data-icon="arrow-right:l:20"></span></a>
+            </div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Personal Details 03</b><span>Student Details: personal, address, social and guardian details as read-only cards.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Student Details</h2></header>
+            <div class="pl-body">
+              <div class="pr-lead-wrap"><h3 class="pr-sub">Personal Details</h3></div>
+              <div class="pl-det">
+                <div class="pl-col">
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="user:f:20"></span></span>Personal Details</h4><div class="pr-rows"><div class="pr-row"><span>Full Name :</span><b>Rathod Dhaval Maheshbhai</b></div><div class="pr-row"><span>Date Of Birth :</span><b>11/06/1999</b></div><div class="pr-row"><span>Gender :</span><b>Male</b></div><div class="pr-row"><span>Email ID :</span><b>rathoddhaval12@gmail.com</b></div><div class="pr-row"><span>Mo Number :</span><b>+91 90909 90900</b></div><div class="pr-row"><span>Appar ID :</span><b>1234RAT- 6789</b></div><div class="pr-row"><span>ABC ID :</span><b>dmjhgjhfj- 6789</b></div></div></section>
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="building:f:20"></span></span>Address Details</h4><div class="pr-rows"><div class="pr-row"><span>Current Address :</span><b>1108, Shivalik shilp II, opp. Itc Narmada, I I M, Satellite, Ahmedabad, Gujarat 380015</b></div><div class="pr-row"><span>Permanent Address :</span><b>1108, Shivalik shilp II, opp. Itc Narmada, I I M, Satellite, Ahmedabad, Gujarat 380015</b></div><div class="pr-row"><span>Domicile State :</span><b>Gujarat</b></div></div></section>
+                </div>
+                <div class="pl-col">
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="star:f:20"></span></span>Social Details</h4><div class="pr-rows"><div class="pr-row"><span>Category :</span><b>General - EWS</b></div><div class="pr-row"><span>Sub-category:</span><b>-</b></div><div class="pr-row"><span>Family Income :</span><b>1,20,000 /-</b></div></div></section>
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="user:f:20"></span></span>Guardian Details</h4><div class="pr-rows"><div class="pr-row"><span>Father Name :</span><b>Rathod Maheshbhai</b></div><div class="pr-row"><span>Mother Name :</span><b>Rathod Manishaben</b></div><div class="pr-row"><span>Contact Number :</span><b>+91 90909 90900</b></div></div></section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Past Academic Details 04</b><span>Your Academic Journey: Standard 10th / 12th tabs with board, school, passing year and percentage.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Student Details</h2></header>
+            <div class="pl-body">
+              <h3 class="pr-sub">Your Academic Journey</h3>
+              <div class="pr-tabs"><button class="is-on" type="button">Standard 10th</button><button type="button">Standard 12th</button></div>
+              <section class="pl-card"><h4><span class="pl-hic"><span data-icon="graduation:f:20"></span></span>Standard 10th</h4><div class="pr-rows"><div class="pr-row"><span>Board Name :</span><b>CBSE (Central Board of Secondary Education)</b></div><div class="pr-row"><span>School Name :</span><b>Delhi Public School, Rohini</b></div><div class="pr-row"><span>Passing Year :</span><b>2020</b></div><div class="pr-row"><span>Percentage / Grade :</span><b>89.6% | A+</b></div></div></section>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Current Academic Information 05</b><span>University, college, enrollment, course, department, admission and status details.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Student Details</h2></header>
+            <div class="pl-body">
+              <h3 class="pr-sub">Current Academic Information</h3>
+              <section class="pl-card"><div class="pr-rows"><div class="pr-row"><span>University Name :</span><b>Gujarat Technological University</b></div><div class="pr-row"><span>College Name :</span><b>L.D. College of Engineering</b></div><div class="pr-row"><span>Enrollment Number :</span><b>ENR2022CS101245</b></div><div class="pr-row"><span>Course :</span><b>B.E Computer Engineering</b></div><div class="pr-row"><span>Department :</span><b>Computer Engineering</b></div><div class="pr-row"><span>Admission Year :</span><b>2022</b></div><div class="pr-row"><span>Current Semester :</span><b>Semester 5</b></div><div class="pr-row"><span>Admission Mode :</span><b>ACPC</b></div><div class="pr-row"><span>Seat Type :</span><b>Merit</b></div><div class="pr-row"><span>Academic Status :</span><b>Enrolled</b></div></div></section>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Documents 06</b><span>Student Documents: uploaded PDF files with a view button.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Student Details</h2></header>
+            <div class="pl-body">
+              <h3 class="pr-sub">Student Documents</h3>
+              <div class="pr-docs"><div class="pr-doc"><span class="pl-pdf">PDF</span><b>10th Marksheet.pdf</b><button type="button" aria-label="View"><span data-icon="view:f:20"></span></button></div><div class="pr-doc"><span class="pl-pdf">PDF</span><b>12th Marksheet.pdf</b><button type="button" aria-label="View"><span data-icon="view:f:20"></span></button></div><div class="pr-doc"><span class="pl-pdf">PDF</span><b>Student-adharcard.pdf</b><button type="button" aria-label="View"><span data-icon="view:f:20"></span></button></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Documents – empty 07</b><span>Empty state shown when no academic details or documents are available yet.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Student Details</h2></header>
+            <div class="pr-empty"><span class="pr-empty-ic"><span data-icon="document:f:24"></span></span><h3>No Academic Details Found</h3><p>Your academic information is not available yet. It will appear here once it has been added or updated.</p></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Social Media – empty 08</b><span>No links yet: message and a + Add Social Link button.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Social Media</h2></header>
+            <div class="pr-empty"><span class="pr-empty-ic"><span data-icon="share:f:24"></span></span><h3>No Social Media Links</h3><p>Add your social media profiles to complete your profile.</p><button class="ui-btn ui-btn-primary" type="button"><span data-icon="plus:l:18"></span>Add Social Link</button></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Add Social Media Link 09</b><span>Modal over the empty Social Media screen: platform select, profile URL, Cancel / Add Link.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Social Media</h2></header>
+            <div class="pr-empty"><span class="pr-empty-ic"><span data-icon="share:f:24"></span></span><h3>No Social Media Links</h3><p>Add your social media profiles to complete your profile.</p><button class="ui-btn ui-btn-primary" type="button"><span data-icon="plus:l:18"></span>Add Social Link</button></div>
+            <div class="pr-dim"><div class="pr-modal"><h3>Add Social Media Link</h3>
+              <div class="pr-fld"><label>Select Platform <i>*</i></label><div class="pr-in"><span>LinkedIn</span><span data-icon="chevron-down:l:18"></span></div></div>
+              <div class="pr-fld"><label>Profile URL <i>*</i></label><div class="pr-in is-ph"><span>Enter your profile URL</span></div><small>e.g. https://www.linkedin.com/in/username</small></div>
+              <div class="pl-btns"><button class="ui-btn ui-btn-lg pl-cancel" type="button">Cancel</button><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Add Link</button></div></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Link Added 10</b><span>Links list (LinkedIn, Instagram, Facebook); the 3-dots menu of a row shows Edit and Delete.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Social Media</h2><button class="pr-add" type="button"><span data-icon="plus:l:16"></span>Add</button></header>
+            <div class="pl-body"><div class="pr-links"><div class="pr-link"><span class="pl-hic"><span data-icon="linkedin:f:24"></span></span><span><b>LinkedIn</b><small>https://www.linkedin.com/in/username</small></span><button class="pr-dots" type="button" aria-label="More"><span data-icon="more:f:20"></span></button></div><div class="pr-link"><span class="pl-hic"><span data-icon="instagram:f:24"></span></span><span><b>Instagram</b><small>https://www.linkedin.com/in/username</small></span><button class="pr-dots" type="button" aria-label="More"><span data-icon="more:f:20"></span></button></div><div class="pr-link"><span class="pl-hic"><span data-icon="facebook:f:24"></span></span><span><b>Facebook</b><small>https://www.linkedin.com/in/username</small></span><button class="pr-dots" type="button" aria-label="More"><span data-icon="more:f:20"></span></button><div class="pr-pop"><a href="#" onclick="return false"><span data-icon="edit:f:18"></span>Edit</a><a class="is-red" href="#" onclick="return false"><span data-icon="delete:f:18"></span>Delete</a></div></div></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Edit Social Media Link 11</b><span>Edit modal opened from the row menu: same fields filled, Cancel / Save Change.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Social Media</h2><button class="pr-add" type="button"><span data-icon="plus:l:16"></span>Add</button></header>
+            <div class="pl-body"><div class="pr-links"><div class="pr-link"><span class="pl-hic"><span data-icon="linkedin:f:24"></span></span><span><b>LinkedIn</b><small>https://www.linkedin.com/in/username</small></span><button class="pr-dots" type="button" aria-label="More"><span data-icon="more:f:20"></span></button></div><div class="pr-link"><span class="pl-hic"><span data-icon="instagram:f:24"></span></span><span><b>Instagram</b><small>https://www.linkedin.com/in/username</small></span><button class="pr-dots" type="button" aria-label="More"><span data-icon="more:f:20"></span></button></div><div class="pr-link"><span class="pl-hic"><span data-icon="facebook:f:24"></span></span><span><b>Facebook</b><small>https://www.linkedin.com/in/username</small></span><button class="pr-dots" type="button" aria-label="More"><span data-icon="more:f:20"></span></button></div></div></div>
+            <div class="pr-dim"><div class="pr-modal"><h3>Edit Social Media Link</h3>
+              <div class="pr-fld"><label>Select Platform <i>*</i></label><div class="pr-in"><span>LinkedIn</span><span data-icon="chevron-down:l:18"></span></div></div>
+              <div class="pr-fld"><label>Profile URL <i>*</i></label><div class="pr-in"><span>https://www.linkedin.com/in/username</span></div><small>e.g. https://www.linkedin.com/in/username</small></div>
+              <div class="pl-btns"><button class="ui-btn ui-btn-lg pl-cancel" type="button">Cancel</button><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Save Change</button></div></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Security & Privacy 12</b><span>Three entries: Terms & Condition, Privacy Policy, Two Factor Authentication.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Security &amp; Privacy</h2></header>
+            <div class="pl-body"><div class="pr-menu">
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="document:f:24"></span></span><span><b>Terms &amp; Condition</b><small>Rules for using the app</small></span><span data-icon="arrow-right:l:20"></span></a>
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="lock:f:24"></span></span><span><b>Privacy Policy</b><small>How your data is used and protected</small></span><span data-icon="arrow-right:l:20"></span></a>
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="lock:f:24"></span></span><span><b>Two Factor Authentication</b><small>Extra sign-in check with a one-time code</small></span><span data-icon="arrow-right:l:20"></span></a>
+            </div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>App Settings 13</b><span>Language switch (EN / ગુજ) and About App.</span></div>
+          <div class="ip-frame pl "><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>App Setting</h2></header>
+            <div class="pl-body"><div class="pr-menu">
+              <div class="pr-mi"><span class="pl-hic"><span data-icon="settings:f:24"></span></span><span><b>Language</b><small>Choose the app language</small></span><span class="pr-sw"><span class="is-on">EN</span><span>ગુજ</span></span></div>
+              <a class="pr-mi " href="#" onclick="return false"><span class="pl-hic"><span data-icon="info:f:24"></span></span><span><b>About App</b><small>Version and information</small></span><span data-icon="arrow-right:l:20"></span></a>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+
+    <!-- ===== VIEW: iPad App – Events, Government Schemes & Announcement flow (14/12): Figma section "EVENTS & GOVERMENT SCHEMES & ANNOUNCEMENT FLOW" (5 screens, built from its text + structure) ===== -->
+    <main class="content" id="view-ipad-events" hidden>
+      <div class="card pf-head-card">
+        <div class="page-head af-head">
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="star:f:18"></span></span><div><h3>Events, Government Schemes &amp; Announcement – iPad</h3><p>5 screens · <span data-ipdim>Landscape · 1180 × 820</span>. Built from the Figma text and structure (the Figma screenshots could not be read); the look follows the iPad Home and Placement screens.</p></div></div>
+          <div class="ip-tools"><a class="ui-btn ui-btn-outline ui-btn-sm" href="#ipad-flows"><span data-icon="arrow-left:l:14"></span>Back</a></div>
+        </div>
+      </div>
+      <div class="ip-float" role="toolbar" aria-label="iPad view options">
+        <div class="ip-float-grp"><span class="ip-float-lbl">Mode</span>
+          <div class="ip-seg" role="group" aria-label="Orientation"><button type="button" data-ipo="port">Portrait</button><button type="button" data-ipo="land" class="is-on">Landscape</button></div></div>
+        <div class="ip-float-grp ip-zoom"><span class="ip-float-lbl">Size</span>
+          <div class="ip-seg" role="group" aria-label="Screen size"><button type="button" data-ipz=".5">50%</button><button type="button" data-ipz=".75" class="is-on">75%</button><button type="button" data-ipz="1">100%</button></div></div>
+      </div>
+      <div class="ip-screens is-land" id="ipEventsScreens">
+        <div class="ip-screen">
+          <div class="mob-label"><b>Events 01</b><span>Search, event count with sort, list of event cards with a date tile.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Events</h2></header>
+            <div class="pl-body"><label class="pl-search"><span data-icon="search:l:22"></span><input type="text" placeholder="Search Event Name" aria-label="Search Event Name"></label>
+              <div class="pl-count"><span class="ih-pill is-gold">10 Events</span><span class="pl-sort">Sort by : <b>Latest</b><span data-icon="chevron-down:l:16"></span></span></div>
+              <div class="ev-grid"><article class="ih-evc"><span class="ih-evc-date"><b>27</b>SEP<small>2026</small></span><div><span class="ih-evc-tag">Academic Special Initiatives</span><b>National Environment Youth Parliament</b><small>AURO University</small></div></article><article class="ih-evc"><span class="ih-evc-date"><b>27</b>SEP<small>2026</small></span><div><span class="ih-evc-tag">Academic Special Initiatives</span><b>National Environment Youth Parliament</b><small>AURO University</small></div></article><article class="ih-evc"><span class="ih-evc-date"><b>27</b>SEP<small>2026</small></span><div><span class="ih-evc-tag">Academic Special Initiatives</span><b>National Environment Youth Parliament</b><small>AURO University</small></div></article><article class="ih-evc"><span class="ih-evc-date"><b>27</b>SEP<small>2026</small></span><div><span class="ih-evc-tag">Academic Special Initiatives</span><b>National Environment Youth Parliament</b><small>AURO University</small></div></article><article class="ih-evc"><span class="ih-evc-date"><b>27</b>SEP<small>2026</small></span><div><span class="ih-evc-tag">Academic Special Initiatives</span><b>National Environment Youth Parliament</b><small>AURO University</small></div></article></div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Government Schemes 02</b><span>Search and the list of schemes: icon tile, name, short description, View Details.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Government Schemes</h2></header>
+            <div class="pl-body"><label class="pl-search"><span data-icon="search:l:22"></span><input type="text" placeholder="Search Government Schems" aria-label="Search Government Schems"></label>
+              <div class="ev-grid">
+                <article class="ev-sch"><span class="ih-scheme-ic"><span data-icon="building:f:24"></span></span><div><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><p>Financial support for eligible students pursuing higher education. Helps students continue their studies with financial assistance.</p><a class="ih-more" href="#" onclick="return false">View Details<span data-icon="arrow-right:l:14"></span></a></div></article>
+                <article class="ev-sch"><span class="ih-scheme-ic"><span data-icon="building:f:24"></span></span><div><b>Chief Minister Scholarship Scheme (CMSS)</b><p>Financial assistance for eligible students pursuing higher education. Supports students in meeting their educational expenses.</p><a class="ih-more" href="#" onclick="return false">View Details<span data-icon="arrow-right:l:14"></span></a></div></article>
+                <article class="ev-sch"><span class="ih-scheme-ic"><span data-icon="building:f:24"></span></span><div><b>Interest Subsidy Scheme on Education Loan</b><p>Financial support for eligible students pursuing higher education. Helps students continue their studies with financial assistance.</p><a class="ih-more" href="#" onclick="return false">View Details<span data-icon="arrow-right:l:14"></span></a></div></article>
+                <article class="ev-sch"><span class="ih-scheme-ic"><span data-icon="building:f:24"></span></span><div><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><p>Interest subsidy support for eligible students pursuing higher education. Helps reduce the financial burden of education loans.</p><a class="ih-more" href="#" onclick="return false">View Details<span data-icon="arrow-right:l:14"></span></a></div></article>
+                <article class="ev-sch"><span class="ih-scheme-ic"><span data-icon="building:f:24"></span></span><div><b>Scholarship for Students with Disabilities</b><p>Financial scholarship support for eligible students with disabilities. Helps students pursue education and professional courses.</p><a class="ih-more" href="#" onclick="return false">View Details<span data-icon="arrow-right:l:14"></span></a></div></article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Announcement 03</b><span>Search and announcement cards: category tag (Event, Notice, Academic), title, summary, published date, View More.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Announcement</h2></header><div class="pl-body"><label class="pl-search"><span data-icon="search:l:22"></span><input type="text" placeholder="Search announcement" aria-label="Search announcement"></label><div class="ev-grid"><article class="ev-an"><span class="ih-pill is-gold">Event</span><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p><div class="ev-an-f"><span>Published on : <em>25/11/2026</em></span><a class="ip-link" href="#" onclick="return false">View More</a></div></article><article class="ev-an"><span class="ih-pill is-gold">Notice</span><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p><div class="ev-an-f"><span>Published on : <em>25/11/2026</em></span><a class="ip-link" href="#" onclick="return false">View More</a></div></article><article class="ev-an"><span class="ih-pill is-gold">Academic</span><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p><div class="ev-an-f"><span>Published on : <em>25/11/2026</em></span><a class="ip-link" href="#" onclick="return false">View More</a></div></article></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Announcement Details 04</b><span>Details modal over the list: dates, category, summary, description and the official portal link.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Announcement</h2></header><div class="pl-body"><label class="pl-search"><span data-icon="search:l:22"></span><input type="text" placeholder="Search announcement" aria-label="Search announcement"></label><div class="ev-grid"><article class="ev-an"><span class="ih-pill is-gold">Event</span><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p><div class="ev-an-f"><span>Published on : <em>25/11/2026</em></span><a class="ip-link" href="#" onclick="return false">View More</a></div></article><article class="ev-an"><span class="ih-pill is-gold">Notice</span><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p><div class="ev-an-f"><span>Published on : <em>25/11/2026</em></span><a class="ip-link" href="#" onclick="return false">View More</a></div></article><article class="ev-an"><span class="ih-pill is-gold">Academic</span><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p><div class="ev-an-f"><span>Published on : <em>25/11/2026</em></span><a class="ip-link" href="#" onclick="return false">View More</a></div></article></div></div>
+            <div class="pr-dim"><div class="pr-modal ev-modal"><div class="ev-mh"><h3>Announcement Details</h3><button class="pr-dots" type="button" aria-label="Close"><span data-icon="close:l:20"></span></button></div>
+              <h4 class="ev-mt">National Innovation Challenge 2026</h4>
+              <div class="ev-dates"><span><small>Published On :</small><b>26/11/2026</b></span><span><small>Expired On :</small><b>26/12/2026</b></span></div>
+              <span class="ih-pill is-gold">Event</span>
+              <div class="ev-sec"><small>Summary :</small><p>Participate in the national-level innovation competition and showcase your ideas.</p></div>
+              <div class="ev-sec"><small>Description :</small><p>Learn the fundamentals of Python programming from scratch. Participate in the national-level innovation competition, present your project to experts and win recognition from the Government of Gujarat.</p></div>
+              <button class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" type="button">Open official Portal Link<span data-icon="external:l:16"></span></button>
+            </div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Announcement Document 05</b><span>Document viewer opened from an announcement: a white paper preview over the dimmed list.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Announcement</h2></header><div class="pl-body"><label class="pl-search"><span data-icon="search:l:22"></span><input type="text" placeholder="Search announcement" aria-label="Search announcement"></label><div class="ev-grid"><article class="ev-an"><span class="ih-pill is-gold">Event</span><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p><div class="ev-an-f"><span>Published on : <em>25/11/2026</em></span><a class="ip-link" href="#" onclick="return false">View More</a></div></article><article class="ev-an"><span class="ih-pill is-gold">Notice</span><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p><div class="ev-an-f"><span>Published on : <em>25/11/2026</em></span><a class="ip-link" href="#" onclick="return false">View More</a></div></article><article class="ev-an"><span class="ih-pill is-gold">Academic</span><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p><div class="ev-an-f"><span>Published on : <em>25/11/2026</em></span><a class="ip-link" href="#" onclick="return false">View More</a></div></article></div></div>
+            <div class="pr-dim"><div class="pr-modal ev-modal"><div class="ev-mh"><h3>Document</h3><button class="pr-dots" type="button" aria-label="Close"><span data-icon="close:l:20"></span></button></div>
+              <div class="ev-paper"><div class="ev-paper-h"><img src="img/logo/header-logo-1.png" alt=""><span><b>EDUCATION DEPARTMENT</b><small>Government of Gujarat</small></span></div><h4>National Innovation Challenge 2026</h4><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+
+    <!-- ===== VIEW: iPad App – Common screens & modals (14/12): Figma section "COMMON SCREEN & MODAL" (3 screens + 5 modals, built from its text + structure) ===== -->
+    <main class="content" id="view-ipad-common" hidden>
+      <div class="card pf-head-card">
+        <div class="page-head af-head">
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="info:f:18"></span></span><div><h3>Common Screens &amp; Modals – iPad</h3><p>8 screens · <span data-ipdim>Landscape · 1180 × 820</span>. Figma section "COMMON SCREEN &amp; MODAL" (Coming Soon, Notifications, My Achievements, 5 modals). Built from the Figma text and structure (the Figma screenshots could not be read).</p></div></div>
+          <div class="ip-tools"><a class="ui-btn ui-btn-outline ui-btn-sm" href="#ipad-flows"><span data-icon="arrow-left:l:14"></span>Back</a></div>
+        </div>
+      </div>
+      <div class="ip-float" role="toolbar" aria-label="iPad view options">
+        <div class="ip-float-grp"><span class="ip-float-lbl">Mode</span>
+          <div class="ip-seg" role="group" aria-label="Orientation"><button type="button" data-ipo="port">Portrait</button><button type="button" data-ipo="land" class="is-on">Landscape</button></div></div>
+        <div class="ip-float-grp ip-zoom"><span class="ip-float-lbl">Size</span>
+          <div class="ip-seg" role="group" aria-label="Screen size"><button type="button" data-ipz=".5">50%</button><button type="button" data-ipz=".75" class="is-on">75%</button><button type="button" data-ipz="1">100%</button></div></div>
+      </div>
+      <div class="ip-screens is-land" id="ipCommonScreens">
+        <div class="ip-screen">
+          <div class="mob-label"><b>Coming Soon 01</b><span>Placeholder for a feature that is not ready: title, text and a Notify Me button.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>My Achievements</h2></header>
+            <div class="pr-empty"><span class="pr-empty-ic"><span data-icon="clock:f:24"></span></span><h3>Coming Soon!</h3><p>We are working hard to bring you something amazing. Stay tuned..!</p><button class="ui-btn ui-btn-primary" type="button"><span data-icon="bell:f:18"></span>Notify Me</button></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Notifications 02</b><span>List of notifications: bell icon, title and message.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Notifications</h2></header>
+            <div class="pl-body"><div class="ev-grid"><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>My Achievements – empty 03</b><span>Skill Passport / My Achievements tabs and an empty state with + Add First Achievement.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>My Achievements</h2><button class="pr-add" type="button"><span data-icon="plus:l:16"></span>Add</button></header>
+            <div class="pl-body cm-fit"><div class="pr-tabs"><button type="button">Skill Passport</button><button class="is-on" type="button">My Achievements</button></div></div>
+            <div class="pr-empty"><span class="pr-empty-ic"><span data-icon="trophy:f:24"></span></span><h3>No Achievements Found</h3><p>Add your achievements to showcase your skills and accomplishments.</p><button class="ui-btn ui-btn-primary" type="button"><span data-icon="plus:l:18"></span>Add First Achievement</button></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Error modal 04</b><span>"Something Went Wrong": warning icon, message, Retry and Cancel.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Notifications</h2></header><div class="pl-body"><div class="ev-grid"><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article></div></div><div class="pr-dim"><div class="cm-md"><span class="cm-ic is-warn"><span data-icon="warning:f:40"></span></span><h3>Something Went Wrong</h3><p>We couldn’t process your request right now. Please try again in a moment.</p><div class="cm-btns"><button class="ui-btn ui-btn-outline ui-btn-lg" type="button">Cancel</button><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Retry</button></div></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Confirm modal 05</b><span>"Save Changes?": confirms a save; Cancel and Save Changes.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Notifications</h2></header><div class="pl-body"><div class="ev-grid"><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article></div></div><div class="pr-dim"><div class="cm-md"><span class="cm-ic is-navy"><span data-icon="edit:f:40"></span></span><h3>Save Changes?</h3><p>Your updated information will be saved and applied immediately to your account.</p><div class="cm-btns"><button class="ui-btn ui-btn-outline ui-btn-lg" type="button">Cancel</button><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Save Changes</button></div></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Success modal 06</b><span>"Success": green check, message and one Ok button.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Notifications</h2></header><div class="pl-body"><div class="ev-grid"><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article></div></div><div class="pr-dim"><div class="cm-md"><span class="cm-ic is-green"><span data-icon="check:f:40"></span></span><h3>Success</h3><p>Your request has been completed successfully.</p><div class="cm-btns is-one"><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Ok</button></div></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Delete modal 07</b><span>"Delete Certificate": red icon, warning text, Cancel and the red Delete Certificate button.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Notifications</h2></header><div class="pl-body"><div class="ev-grid"><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article></div></div><div class="pr-dim"><div class="cm-md"><span class="cm-ic is-red"><span data-icon="delete:f:40"></span></span><h3>Delete Certificate</h3><p>You are about to permanently delete this certificate. Once deleted, it cannot be recovered.</p><div class="cm-btns"><button class="ui-btn ui-btn-outline ui-btn-lg" type="button">Cancel</button><button class="ui-btn ui-btn-danger ui-btn-lg" type="button">Delete Certificate</button></div></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Password Reset modal 08</b><span>"Password Reset Successful": green lock, message and Back to Login.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Notifications</h2></header><div class="pl-body"><div class="ev-grid"><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article></div></div><div class="pr-dim"><div class="cm-md"><span class="cm-ic is-green"><span data-icon="lock:f:40"></span></span><h3>Password Reset Successful</h3><p>Your new Password has been set. You can now log in using your updated credentials.</p><div class="cm-btns is-one"><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Back to Login</button></div></div></div>
           </div>
         </div>
       </div>
@@ -15596,7 +16003,7 @@ function showView(name) {
   // 02/12 (user): the Student Profile keeps the sidebar of the page the student came from (Attendance, Career & Placement, …); from the Home page or a full-width page, or by a direct link, it has none (as before)
   const isPf = /^profile(-edit)?$/.test(name);
   if (isPf && !/^profile(-edit)?$/.test(SV.prev)) { SV.pfSide = SV.prevSide; SV.pfAtt = SV.prevAtt; }
-  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport|ipad-flows|ipad-login|ipad-home|ipad-placement)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
+  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport|ipad-flows|ipad-login|ipad-home|ipad-placement|ipad-profile|ipad-events|ipad-common)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
   $("#app").classList.toggle("is-dash", name === "dashboard" || schFull || pfFull); // Dashboard + student scholarship pages + Profile have no sidebar
   $("#app").classList.toggle("is-sch", schFull);
   $("#app").classList.toggle("is-pf", pfFull);
@@ -15607,7 +16014,7 @@ function showView(name) {
   $$("[data-schnav]").forEach(a => { const on = schFull && a.dataset.schnav === schTab; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? "ksy2-" + K2.rv.role : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
   $$(".nav a").forEach(a => a.classList.toggle("active", a.dataset.view === navName));
-  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "ipad-home": "iPad App", "ipad-placement": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
+  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "ipad-home": "iPad App", "ipad-placement": "iPad App", "ipad-profile": "iPad App", "ipad-events": "iPad App", "ipad-common": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
   if (/^ksy2/.test(name)) $(".h-title h2").textContent = "KSY – Version 2";
   if (/^(unnati|un-)/.test(name)) $(".h-title h2").textContent = "Unnati Yojana";
   if (ROLE === "sadmin") $(".h-title h2").textContent = SA_COLLEGE;
