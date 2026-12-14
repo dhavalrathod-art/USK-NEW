@@ -1435,6 +1435,265 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .ip-seg{display:inline-flex;border:1px solid var(--color-border-default);border-radius:999px;padding:2px;background:var(--color-bg-surface)}
 .ip-seg button{border:0;background:none;font:inherit;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-text-secondary);padding:var(--space-4) var(--space-12);border-radius:999px;cursor:pointer}
 .ip-seg button.is-on{background:var(--color-primary-600);color:var(--color-text-inverse)}
+/* 14/12: floating view switch – fixed right, vertically centred; the frames keep room for it on the right */
+.ip-float{position:fixed;right:var(--space-16);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:var(--space-12);padding:var(--space-12);background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-lg,12px);box-shadow:0 8px 24px rgba(15,31,49,.16)}
+.ip-float-grp{display:flex;flex-direction:column;gap:var(--space-4)}
+.ip-float-lbl{font-size:var(--font-size-overline);font-weight:var(--font-weight-semibold);letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-secondary);padding-left:var(--space-4)}
+.ip-float .ip-seg{flex-direction:column;border-radius:var(--space-8)}
+.ip-float .ip-seg button{border-radius:6px;padding:var(--space-8) var(--space-12);text-align:left;min-height:32px}
+.ip-float + .ip-screens{padding-right:120px}
+@media (max-width:575.98px){ /* phone: too narrow for a side panel – same switch as a bar at the bottom centre */
+  .ip-float{top:auto;bottom:var(--space-16);right:50%;transform:translateX(50%);flex-direction:row;padding:var(--space-8)}
+  .ip-float-lbl{display:none}
+  .ip-float .ip-seg{flex-direction:row;border-radius:999px}
+  .ip-float .ip-seg button{border-radius:999px}
+  .ip-float + .ip-screens{padding-right:0;padding-bottom:72px}
+}
+/* ===== iPad App – Placement flow (14/12): prefix pl-, tokens only; auto-height frames, portrait + landscape (.is-land) ===== */
+.ip-frame.pl,.is-land .ip-frame.pl{height:auto;background:var(--color-bg-page)}
+.ip-frame.pl{min-height:1180px}.is-land .ip-frame.pl{min-height:820px}
+.pl .ip-status{color:var(--color-text-inverse)}
+.pl-head{position:relative;display:flex;align-items:center;gap:var(--space-20);padding:84px var(--space-40) var(--space-32);background:linear-gradient(135deg,var(--color-primary-700),var(--color-primary-900));color:var(--color-text-inverse);overflow:hidden}
+.pl-head h2{position:relative;margin:0;font-size:34px;line-height:1.2;font-weight:var(--font-weight-medium);color:var(--color-text-inverse)}
+.pl-back{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--color-text-inverse)}
+.pl-body{flex:1;display:flex;flex-direction:column;gap:var(--space-20);padding:var(--space-32) var(--space-40) var(--space-40)}
+.is-land .pl-head{padding:72px 56px var(--space-24)}.is-land .pl-body{padding:var(--space-24) 56px var(--space-40)}
+.pl-card{padding:var(--space-24);border:1px solid var(--color-border-default);border-radius:var(--space-24);background:var(--color-bg-surface)}
+.pl-card h4{display:flex;align-items:center;gap:var(--space-12);margin:0 0 var(--space-20);font-size:var(--font-size-h5);font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
+.pl-hic{width:44px;height:44px;flex:none;border-radius:var(--space-12);display:grid;place-items:center;background:var(--color-primary-50);color:var(--color-primary-600)}
+.pl-hic.is-gold{background:var(--color-accent-50);color:var(--color-accent-700);width:52px;height:52px}
+.pl-logo{width:64px;height:64px;flex:none;border-radius:var(--space-12);border:1px solid var(--color-border-default);background:var(--color-bg-surface);display:grid;place-items:center;overflow:hidden}
+.pl-logo img{width:100%;height:100%;object-fit:contain}.pl-logo.is-lg{width:76px;height:76px}
+.pl-tag{display:inline-flex;align-self:flex-start;padding:var(--space-2) var(--space-12);border-radius:999px;background:var(--color-primary-50);color:var(--color-primary-700);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium)}
+.pl-tag.is-green{background:var(--color-success-bg);color:var(--color-success-text)}.pl-tag.is-red{background:var(--color-error-bg);color:var(--color-error-text)}
+.pl-cb{width:26px;height:26px;flex:none;border-radius:6px;border:1.5px solid var(--color-border-strong);display:grid;place-items:center;color:var(--color-text-inverse);background:var(--color-bg-surface)}
+.pl-cb.is-on{background:var(--color-primary-600);border-color:var(--color-primary-600)}
+/* list */
+.pl-tools{display:flex;gap:var(--space-12)}
+.pl-search{flex:1;display:flex;align-items:center;gap:var(--space-12);height:56px;padding:0 var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-16);background:var(--color-bg-surface);color:var(--color-text-secondary)}
+.pl-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:var(--font-size-body-lg);color:var(--color-text-heading)}
+.pl-filter{width:56px;height:56px;border:0;border-radius:var(--space-16);display:grid;place-items:center;background:var(--color-primary-600);color:var(--color-text-inverse)}
+.pl-chips{display:flex;flex-wrap:wrap;gap:var(--space-12)}
+.pl-chips button{padding:var(--space-8) var(--space-20);border:1px solid var(--color-border-default);border-radius:999px;background:var(--color-bg-surface);font:inherit;font-size:var(--font-size-body);font-weight:var(--font-weight-medium);color:var(--color-text-secondary)}
+.pl-chips button.is-on{background:var(--color-primary-600);border-color:var(--color-primary-600);color:var(--color-text-inverse)}
+.pl-count{display:flex;align-items:center;justify-content:space-between}
+.pl-count .ih-pill{font-size:var(--font-size-body-lg);padding:var(--space-8) var(--space-20)}
+.pl-sort{display:inline-flex;align-items:center;gap:var(--space-4);font-size:var(--font-size-body-lg);color:var(--color-text-secondary)}.pl-sort b{color:var(--color-text-heading);font-weight:var(--font-weight-semibold)}
+.pl-jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-20)}
+.is-land .pl-jobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-job{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface)}
+.pl-job-top{display:flex;align-items:flex-start;gap:var(--space-16)}
+.pl-job-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
+.pl-job-info b{font-size:var(--font-size-h5);line-height:1.3;font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.pl-job-info > span:last-child{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.pl-job-meta{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-20);padding-top:var(--space-16);border-top:1px solid var(--color-border-default);font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.pl-job-meta span{display:inline-flex;align-items:center;gap:var(--space-8)}
+.pl-job-bot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);flex-wrap:wrap}
+.pl-by{display:flex;align-items:center;gap:var(--space-12)}
+.pl-by-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--color-accent-50);color:var(--color-accent-700)}
+.pl-by > span:last-child{display:flex;flex-direction:column}.pl-by small{font-size:var(--font-size-caption);color:var(--color-text-secondary)}.pl-by b{font-size:var(--font-size-body-lg);font-weight:var(--font-weight-bold);color:var(--color-accent-700)}
+.pl-acts{display:flex;gap:var(--space-8)}.pl-acts .ui-btn{height:44px;padding:0 var(--space-16);font-size:var(--font-size-body)}
+.pl-bulk{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);margin:0 var(--space-40) var(--space-32);padding:var(--space-20) var(--space-24);border-radius:var(--space-24);background:var(--color-bg-surface);box-shadow:0 -4px 20px rgba(15,31,49,.12)}
+.is-land .pl-bulk{margin:0 56px var(--space-32)}
+.pl-bulk > div{display:flex;flex-direction:column;gap:var(--space-2)}.pl-bulk b{font-size:var(--font-size-h5);color:var(--color-primary-600)}.pl-bulk a{font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-error);text-decoration:none}
+.pl-fab{position:absolute;right:var(--space-32);bottom:140px;width:72px;height:72px;border:6px solid var(--color-accent-50);border-radius:50%;display:grid;place-items:center;background:var(--color-accent-500);color:var(--color-text-inverse);box-shadow:0 6px 16px rgba(15,31,49,.25);cursor:pointer}
+.pl-list .pl-body{padding-bottom:var(--space-24)}
+/* details */
+.pl-sum-top{display:flex;align-items:center;gap:var(--space-20)}
+.pl-sum h3{margin:0;font-size:var(--font-size-h2);line-height:1.2;font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
+.pl-sum p{margin:var(--space-4) 0 var(--space-8);font-size:var(--font-size-body-lg);color:var(--color-text-secondary)}
+.pl-tags{display:flex;gap:var(--space-8)}
+.pl-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:var(--space-20);padding:var(--space-16) 0;border-radius:var(--space-16);background:var(--color-bg-page)}
+.pl-stats span{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.pl-stats span + span{border-left:1px solid var(--color-border-strong)}
+.pl-stats b{font-size:28px;line-height:1.1;font-weight:var(--font-weight-bold);color:var(--color-primary-600)}.pl-stats b.is-gold{color:var(--color-accent-600)}
+.pl-det{display:flex;flex-direction:column;gap:var(--space-20)}.pl-col{display:flex;flex-direction:column;gap:var(--space-20);min-width:0}
+.is-land .pl-det{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.pl-kv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-20) var(--space-16)}
+.pl-kv2 > div{display:flex;align-items:flex-start;gap:var(--space-12)}
+.pl-kic{width:48px;height:48px;flex:none;border-radius:var(--space-12);display:grid;place-items:center;background:var(--color-accent-50);color:var(--color-accent-700)}
+.pl-kv2 > div > span:last-child{display:flex;flex-direction:column;font-size:var(--font-size-body-lg);font-weight:var(--font-weight-medium);color:var(--color-text-heading)}
+.pl-kv2 small,.pl-kv small,.pl-info small{font-size:var(--font-size-body);font-weight:var(--font-weight-regular);color:var(--color-text-secondary)}
+.pl-kv2 a{color:var(--color-text-link)}
+.pl-text{margin:0 0 var(--space-12);font-size:var(--font-size-body-lg);line-height:1.6;color:var(--color-text-secondary)}
+.pl-ok{display:flex;align-items:center;gap:var(--space-8);margin:0 0 var(--space-20);padding:var(--space-12) var(--space-16);border-radius:var(--space-12);background:var(--color-success-bg);color:var(--color-success-text);font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold)}
+.pl-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}.pl-kv > div{display:flex;flex-direction:column;font-size:var(--font-size-body-lg);font-weight:var(--font-weight-medium);color:var(--color-text-heading)}
+.pl-skills{display:flex;flex-wrap:wrap;gap:var(--space-12)}
+.pl-skills span{display:inline-flex;align-items:center;gap:var(--space-4);padding:var(--space-8) var(--space-16);border:1px solid var(--color-border-default);border-radius:999px;font-size:var(--font-size-body);font-weight:var(--font-weight-medium);color:var(--color-text-heading)}
+.pl-skills span.is-on{background:var(--color-primary-600);border-color:var(--color-primary-600);color:var(--color-text-inverse)}
+.pl-note{display:flex;align-items:center;gap:var(--space-8);margin:var(--space-16) 0 0;font-size:var(--font-size-body);color:var(--color-text-secondary)}.pl-note i{width:10px;height:10px;border-radius:50%;background:var(--color-primary-600)}
+.pl-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pl-steps li{position:relative;display:flex;gap:var(--space-16);padding-bottom:var(--space-20)}
+.pl-steps li:last-child{padding-bottom:0}
+.pl-steps li:not(:last-child)::before{content:"";position:absolute;left:21px;top:46px;bottom:2px;width:2px;background:var(--color-accent-500)}
+.pl-steps i{width:44px;height:44px;flex:none;border:2px solid var(--color-accent-500);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:var(--font-size-body);font-weight:var(--font-weight-bold);color:var(--color-accent-700);background:var(--color-bg-surface)}
+.pl-steps div{display:flex;flex-direction:column;gap:var(--space-2)}.pl-steps b{font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}.pl-steps div span{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.pl-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
+.pl-dates > span{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16);border-radius:var(--space-16)}
+.pl-dates .is-green{background:var(--color-success-bg);color:var(--color-success)}.pl-dates .is-red{background:var(--color-error-bg);color:var(--color-error)}
+.pl-dates i{width:44px;height:44px;border-radius:var(--space-12);display:grid;place-items:center;background:var(--color-bg-surface)}
+.pl-dates > span > span{display:flex;flex-direction:column;color:var(--color-text-secondary);font-size:var(--font-size-body)}.pl-dates b{font-size:var(--font-size-h5);color:var(--color-text-heading)}
+.pl-apply{display:flex;align-items:center;justify-content:space-between;gap:var(--space-24);padding:var(--space-20) var(--space-40) var(--space-32);border-radius:var(--space-32) var(--space-32) 0 0;background:var(--color-bg-surface);box-shadow:0 -4px 20px rgba(15,31,49,.12)}
+.is-land .pl-apply{padding:var(--space-20) 56px var(--space-24)}
+.pl-apply > span{display:flex;flex-direction:column}.pl-apply small{font-size:var(--font-size-body);color:var(--color-text-secondary)}.pl-apply b{font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);color:var(--color-accent-600)}
+.pl-apply .ui-btn{min-width:260px;height:56px;font-size:var(--font-size-body-lg)}
+/* apply */
+.pl-intro h3{margin:0;font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);color:var(--color-primary-600)}.pl-intro p{margin:var(--space-4) 0 0;font-size:var(--font-size-body-lg);color:var(--color-text-secondary)}
+.pl-ch{display:flex;align-items:center;gap:var(--space-16);padding-bottom:var(--space-16);margin-bottom:var(--space-16);border-bottom:1px dashed var(--color-border-strong)}
+.pl-ch > div{flex:1;display:flex;flex-direction:column}.pl-ch b{font-size:var(--font-size-h5);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}.pl-ch > div > span{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.pl-jrow{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16) 0;border-bottom:1px solid var(--color-border-default)}.pl-jrow:last-child{border-bottom:0;padding-bottom:0}
+.pl-jrow > div{display:flex;flex-direction:column;gap:var(--space-4)}.pl-jrow b{font-size:var(--font-size-h5);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.pl-co{font-size:var(--font-size-body);font-weight:var(--font-weight-medium);color:var(--color-text-link)}
+.pl-jm{display:flex;align-items:center;gap:var(--space-8);font-size:var(--font-size-body);color:var(--color-text-secondary)}.pl-jm i{font-style:normal}.pl-jm em{font-style:normal;font-weight:var(--font-weight-semibold);color:var(--color-accent-600)}
+.pl-del{width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--color-error-bg);color:var(--color-error)}
+.pl-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}.pl-info > div{display:flex;flex-direction:column}.pl-info b{font-size:var(--font-size-body-lg);font-weight:var(--font-weight-medium);color:var(--color-text-heading)}
+.pl-sk-h{margin:0 calc(var(--space-24) * -1);padding:var(--space-8) var(--space-24);background:var(--color-bg-page);font-size:var(--font-size-body-lg);font-weight:var(--font-weight-medium);color:var(--color-text-heading)}
+.pl-chips2{display:flex;flex-wrap:wrap;gap:var(--space-12);padding:var(--space-16) 0}
+.pl-chips2 span{padding:var(--space-8) var(--space-16);border:1px solid var(--color-border-default);border-radius:999px;font-size:var(--font-size-body);font-weight:var(--font-weight-medium);color:var(--color-primary-600)}
+.pl-opt{display:flex;align-items:center;gap:var(--space-16);margin-bottom:var(--space-12);padding:var(--space-16);border:1px solid var(--color-border-strong);border-radius:var(--space-16);background:var(--color-bg-surface)}
+.pl-opt.is-on{border:2px solid var(--color-primary-600)}.pl-opt.is-dash{border-style:dashed;background:var(--color-bg-page);color:var(--color-text-secondary)}
+.pl-opt > span:not(.pl-pdf){display:flex;flex-direction:column}
+.pl-opt b{font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}.pl-opt small{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.pl-pdf{width:44px;height:44px;border-radius:var(--space-8);display:grid;place-items:center;background:var(--color-error);color:var(--color-text-inverse);font-size:12px;font-weight:var(--font-weight-bold)}
+.pl-radio{width:26px;height:26px;margin-left:auto;border:1.5px solid var(--color-border-strong);border-radius:50%;background:var(--color-bg-surface)}.pl-radio.is-on{border:7px solid var(--color-primary-600)}
+.pl-confirm{display:flex;gap:var(--space-12);margin:var(--space-20) 0;font-size:var(--font-size-body-lg);line-height:1.5;color:var(--color-text-secondary)}
+.pl-btns{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-16)}.pl-btns .ui-btn{height:56px;font-size:var(--font-size-body-lg)}.pl-cancel{background:var(--color-bg-page);border-color:transparent;color:var(--color-text-heading)}
+/* my applications */
+.pl-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--space-8);background:var(--color-bg-page);border:1px solid var(--color-border-default);overflow:hidden}
+.pl-tabs button{padding:var(--space-16);border:0;background:none;font:inherit;font-size:var(--font-size-body-lg);font-weight:var(--font-weight-medium);color:var(--color-text-secondary)}
+.pl-tabs button.is-on{background:var(--color-primary-600);color:var(--color-text-inverse)}
+.pl-applist{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-20)}
+.is-land .pl-applist{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-app{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--space-16);padding:var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface)}
+.pl-app-info{display:flex;flex-direction:column;gap:var(--space-2)}.pl-app-info b{font-size:var(--font-size-h5);line-height:1.3;font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}.pl-app-info span{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.pl-st{padding:var(--space-8) var(--space-20);border-radius:var(--space-12);font-size:var(--font-size-body-lg);font-weight:var(--font-weight-medium)}
+.pl-st.is-orange{background:var(--color-warning-bg);color:var(--color-warning-text)}.pl-st.is-red{background:var(--color-error-bg);color:var(--color-error-text)}.pl-st.is-green{background:var(--color-success-bg);color:var(--color-success-text)}.pl-st.is-blue{background:var(--color-info-bg);color:var(--color-info-text)}
+.pl-app-meta{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-20);font-size:var(--font-size-body);color:var(--color-text-heading)}.pl-app-meta span{display:inline-flex;align-items:center;gap:var(--space-8)}.pl-app-meta em{font-style:normal;color:var(--color-primary-600)}
+/* ===== iPad App – Home (14/12): prefix ih-, tokens only; one markup, portrait / landscape by .is-land; full scroll shown (height grows) ===== */
+.ip-frame.ih,.is-land .ip-frame.ih{height:auto;overflow:hidden;background:var(--color-bg-surface)}
+.ip-frame.ih{min-height:1180px}
+.is-land .ip-frame.ih{min-height:820px}
+.ih .ip-status{color:var(--color-text-inverse)}
+.ih-head{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:"me bell" "ct ct";align-items:center;gap:var(--space-24);padding:72px var(--space-48) 104px;background:linear-gradient(135deg,var(--color-primary-700),var(--color-primary-900));color:var(--color-text-inverse);overflow:hidden}
+.ih-me{grid-area:me;position:relative;display:flex;align-items:center;gap:var(--space-20)}
+.ih-av{width:96px;height:96px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--color-bg-surface);color:var(--color-primary-600);font-size:32px;font-weight:var(--font-weight-bold);box-shadow:0 0 0 4px var(--color-primary-600),0 0 0 6px rgba(255,255,255,.7)}
+.ih-me-tx{display:flex;flex-direction:column;gap:var(--space-2)}
+.ih-me-tx > span{font-size:var(--font-size-h5);opacity:.9}
+.ih-me-tx b{font-size:36px;line-height:1.2;font-weight:var(--font-weight-bold)}
+.ih-me-tx small{font-size:var(--font-size-body-lg);opacity:.9;letter-spacing:.02em}
+.ih-contact{grid-area:ct;position:relative;display:flex;flex-wrap:wrap;gap:var(--space-12)}
+.ih-ct{display:inline-flex;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-16);border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.08);font-size:var(--font-size-body-lg)}
+.ih-ct svg{color:var(--color-accent-500)}
+.ih-bell{grid-area:bell;position:relative;align-self:start;width:56px;height:56px;border:1px solid rgba(255,255,255,.25);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--color-accent-500);cursor:pointer}
+.ih-bell i{position:absolute;top:12px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--color-error);box-shadow:0 0 0 2px var(--color-primary-800)}
+.ih-sheet{position:relative;margin-top:-56px;border-radius:40px 40px 0 0;background:var(--color-bg-surface);padding:var(--space-40) var(--space-40) var(--space-48);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"qs" "help" "sahay" "sch" "ev" "int" "ann";gap:var(--space-32)}
+.ih-qs{grid-area:qs}.ih-help{grid-area:help}.ih-sahay{grid-area:sahay}.ih-sch{grid-area:sch}.ih-ev{grid-area:ev}.ih-int{grid-area:int}.ih-ann{grid-area:ann}
+.ih-pill{display:inline-flex;align-items:center;padding:var(--space-4) var(--space-16);border-radius:999px;background:var(--color-primary-600);color:var(--color-text-inverse);font-size:var(--font-size-body-sm);font-weight:var(--font-weight-semibold);letter-spacing:.06em;text-transform:uppercase}
+.ih-pill.is-gold{background:var(--color-accent-500);color:var(--color-text-inverse);letter-spacing:0;text-transform:none}
+/* bottom navigation (Figma "Bottom Navigation Bar - FInal"): navy bar, notch + gold centre button, at the bottom of the screen (fixed on the real iPad) */
+.ih-nav{position:relative;z-index:5;height:112px;margin-top:auto;display:grid;grid-template-columns:1fr 1fr 150px 1fr 1fr;align-items:end;padding:0 var(--space-24) var(--space-16)}
+.ih-nav-bg{position:absolute;inset:0;width:100%;height:100%;fill:var(--color-primary-700);filter:drop-shadow(0 -4px 12px rgba(15,31,49,.18))}
+.ih-nv{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--space-4);padding-bottom:var(--space-4);color:var(--color-text-inverse);text-decoration:none;font-size:var(--font-size-body);font-weight:var(--font-weight-medium)}
+.ih-nv.is-on{color:var(--color-accent-500)}
+.ih-nv-fab{position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:84px;height:84px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--color-accent-500);color:var(--color-text-inverse);box-shadow:0 6px 16px rgba(15,31,49,.25);cursor:pointer}
+.ih-nav-bg + .ih-nv{}
+.is-land .ih-nav{grid-template-columns:1fr 1fr 180px 1fr 1fr;padding:0 120px var(--space-16)}
+.is-land .ih-nav-bg{width:100%}
+/* quick services */
+.ih-qs{position:relative;padding:var(--space-40) var(--space-24) var(--space-24);border:1px solid var(--color-border-default);border-radius:var(--space-24);background:var(--color-bg-page)}
+.ih-qs > .ih-pill{position:absolute;top:0;left:50%;transform:translate(-50%,-50%)}
+.ih-qs-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-24) var(--space-12)}
+.ih-q{--q:var(--color-primary-600);display:flex;flex-direction:column;align-items:center;gap:var(--space-8);text-decoration:none;color:var(--color-text-heading);font-size:var(--font-size-body);font-weight:var(--font-weight-medium);text-align:center}
+.ih-q > span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--q);color:var(--color-text-inverse);box-shadow:0 6px 16px rgba(15,31,49,.15)}
+.ih-q.is-blue{--q:var(--color-cat-blue)}.ih-q.is-purple{--q:var(--color-cat-purple)}.ih-q.is-teal{--q:var(--color-cat-teal)}.ih-q.is-orange{--q:var(--color-cat-orange)}.ih-q.is-red{--q:var(--color-error)}.ih-q.is-sky{--q:var(--color-info)}.ih-q.is-gold{--q:var(--color-accent-600)}.ih-q.is-green{--q:var(--color-cat-green)}.ih-q.is-navy{--q:var(--color-primary-800)}
+/* helpline */
+.ih-help{display:flex;align-items:center;gap:var(--space-20);padding:var(--space-24) var(--space-32);border-radius:var(--space-24);background:linear-gradient(135deg,var(--color-primary-700),var(--color-primary-900));color:var(--color-text-inverse)}
+.ih-help-ic{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--color-accent-500)}
+.ih-help-tx{flex:1;display:flex;flex-direction:column;gap:var(--space-2)}
+.ih-help-tx b{font-size:var(--font-size-h5);font-weight:var(--font-weight-semibold)}
+.ih-help-tx > span{font-size:var(--font-size-body);font-style:italic;opacity:.8}
+.ih-help-tx strong{font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);color:var(--color-accent-400);letter-spacing:.02em}
+.ih-call{height:48px;padding:0 var(--space-24);border-radius:999px;font-size:var(--font-size-body-lg)}
+/* sahay yojana */
+.ih-sahay{position:relative;margin:0 calc(var(--space-40) * -1);padding:var(--space-40);background:linear-gradient(135deg,var(--color-primary-900),var(--color-primary-700));color:var(--color-text-inverse);overflow:hidden}
+.ih-sahay::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:40px solid rgba(255,255,255,.06);pointer-events:none}
+.ih-sahay-head{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);margin-bottom:var(--space-24)}
+.ih-sahay-head h2{margin:var(--space-8) 0 0;font-size:32px;line-height:1.25;font-weight:var(--font-weight-semibold);color:var(--color-text-inverse)}
+.ih-sahay-head p{margin:0;font-size:var(--font-size-body-lg);opacity:.85}
+.ih-yj-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-24)}
+.ih-yj{display:flex;flex-direction:column;padding:var(--space-24);border-radius:var(--space-24);background:var(--color-bg-surface);color:var(--color-text-body)}
+.ih-yj-tag{align-self:flex-start;padding:var(--space-8) var(--space-12);border-radius:var(--space-12);background:var(--color-primary-50);color:var(--color-primary-700);font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold)}
+.ih-yj small{margin-top:var(--space-20);font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);letter-spacing:.06em;color:var(--color-text-secondary)}
+.ih-yj > b{font-size:56px;line-height:1.1;font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
+.ih-yj em{font-style:normal;font-size:var(--font-size-body-lg);color:var(--color-text-secondary);padding-bottom:var(--space-16);border-bottom:1px dashed var(--color-border-strong)}
+.ih-yj ul{flex:1;margin:var(--space-16) 0 var(--space-24);padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-12)}
+.ih-yj li{position:relative;padding-left:var(--space-24);font-size:var(--font-size-body-lg);line-height:1.45;color:var(--color-text-body)}
+.ih-yj li::before{content:"";position:absolute;left:4px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--color-primary-600)}
+.ih-yj .ui-btn{height:52px;font-size:var(--font-size-body-lg)}
+/* shared section */
+.ih-sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-16)}
+.ih-sec-head h3{margin:0;font-size:var(--font-size-h2);line-height:var(--line-height-h2);font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
+.ih-sec-head .ip-link{font-size:var(--font-size-body-lg)}
+.ih-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-20)}
+.ih-row > .ih-land-only{display:none}
+.ih-dots{display:flex;justify-content:center;gap:var(--space-8);margin-top:var(--space-16)}
+.ih-dots i{width:8px;height:8px;border-radius:999px;border:1px solid var(--color-border-strong)}
+.ih-dots i.is-on{width:28px;border-color:var(--color-accent-500);background:var(--color-accent-500)}
+.ih-scheme,.ih-intc{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface)}
+.ih-scheme-ic{width:56px;height:56px;border-radius:var(--space-12);display:grid;place-items:center;background:var(--color-accent-500);color:var(--color-text-inverse);margin-bottom:var(--space-4)}
+.ih-scheme b,.ih-intc b{font-size:var(--font-size-h5);line-height:1.35;font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.ih-scheme p{margin:0;flex:1;font-size:var(--font-size-body);line-height:1.5;color:var(--color-text-secondary)}
+.ih-more{display:inline-flex;align-items:center;gap:var(--space-4);font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-primary-600);text-decoration:none}
+.ih-intc{background:linear-gradient(135deg,var(--color-accent-50),var(--color-bg-surface))}
+.ih-intc > span:not(.ih-scheme-ic){font-size:var(--font-size-body-lg);color:var(--color-text-secondary)}
+.ih-intc small{display:inline-flex;align-items:center;gap:var(--space-4);font-size:var(--font-size-body);color:var(--color-text-secondary)}
+/* events */
+.ih-ev-hero{display:flex;align-items:center;justify-content:space-between;gap:var(--space-24);margin-bottom:var(--space-20);padding:var(--space-24) var(--space-32);border:1px solid var(--color-border-default);border-radius:var(--space-24);background:linear-gradient(110deg,var(--color-accent-50),var(--color-primary-50))}
+.ih-ev-tx{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-12)}
+.ih-ev-tx > b{font-size:28px;line-height:1.25;font-weight:var(--font-weight-bold);color:var(--color-text-heading);max-width:380px}
+.ih-ev-date{display:inline-flex;align-items:center;gap:var(--space-8);font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold);color:var(--color-primary-700)}
+.ih-ev-hero img{width:200px;height:auto;flex:none}
+.ih-evc{display:flex;border:1px solid var(--color-border-default);border-radius:var(--space-20);overflow:hidden;background:var(--color-bg-surface)}
+.ih-evc-date{width:96px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);background:linear-gradient(180deg,var(--color-primary-600),var(--color-primary-900));color:var(--color-text-inverse);font-size:var(--font-size-h5);font-weight:var(--font-weight-medium)}
+.ih-evc-date b{font-size:32px;line-height:1;font-weight:var(--font-weight-bold)}
+.ih-evc-date small{font-size:var(--font-size-body)}
+.ih-evc .ih-evc-date b,.ih-evc .ih-evc-date small{color:inherit}
+.ih-evc > div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);padding:var(--space-16) var(--space-20)}
+.ih-evc-tag{padding:var(--space-4) var(--space-12);border-radius:999px;background:var(--color-accent-50);color:var(--color-accent-700);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium)}
+.ih-evc b{font-size:var(--font-size-h5);line-height:1.35;font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.ih-evc small{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+/* announcements */
+.ih-ann{padding:var(--space-24);border:1px solid var(--color-border-default);border-radius:var(--space-24);background:var(--color-bg-page)}
+.ih-ann-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-24) 0 var(--space-24) var(--space-24);margin-bottom:var(--space-16);border-radius:var(--space-20);background:linear-gradient(135deg,var(--color-primary-900),var(--color-primary-700));color:var(--color-text-inverse);overflow:hidden}
+.ih-ann-banner > div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8)}
+.ih-ann-banner b{font-size:var(--font-size-h4);line-height:1.3;font-weight:var(--font-weight-semibold)}
+.ih-ann-banner b em{display:block;font-style:normal;font-size:32px;font-weight:var(--font-weight-bold);color:var(--color-accent-500)}
+.ih-ann-banner p{margin:0;font-size:var(--font-size-body);line-height:1.5;opacity:.9;max-width:420px}
+.ih-ann-banner img{width:150px;height:auto;flex:none;align-self:flex-end;margin-bottom:calc(var(--space-24) * -1)}
+.ih-ann-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
+.ih-annc{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface)}
+.ih-annc-top{display:flex;align-items:center;justify-content:space-between}
+.ih-annc time{font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-primary-700)}
+.ih-annc b{font-size:var(--font-size-h5);line-height:1.35;font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.ih-annc p{margin:0;font-size:var(--font-size-body);line-height:1.5;color:var(--color-text-secondary)}
+/* landscape: 2 columns where it helps */
+.is-land .ih-head{grid-template-columns:auto 1fr auto;grid-template-areas:"me ct bell";padding:64px 56px 96px}
+.is-land .ih-contact{justify-content:flex-end}
+.is-land .ih-bell{align-self:center}
+/* 14/12 (user): landscape = every section full width, one column like portrait, wider rows inside */
+.is-land .ih-sheet{padding:var(--space-40) 56px var(--space-48)}
+.is-land .ih-qs-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.is-land .ih-sheet{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-areas:"qs help" "sahay sahay" "sch sch" "ev ev" "int int" "ann ann"}
+.is-land .ih-qs,.is-land .ih-help{align-self:stretch}
+.is-land .ih-help{flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-16);padding:var(--space-32)}
+.is-land .ih-call{align-self:stretch}
+.is-land .ih-ev .ih-row.is-2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.is-land .ih-sahay{margin:0 -56px;padding:var(--space-40) 56px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:var(--space-32);align-items:center}
+.is-land .ih-sahay-head{margin:0}
+.is-land .ih-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.is-land .ih-row > .ih-land-only{display:flex}
+.is-land .ih-ev-hero{padding:var(--space-24) var(--space-40)}
+.is-land .ih-ann-banner{padding-left:var(--space-32)}
 .ip-screens{--ipz:.75;display:flex;flex-wrap:wrap;gap:var(--space-32) var(--space-24);align-items:flex-start;overflow-x:auto}
 .ip-screen{zoom:var(--ipz)}
 .ip-screen .mob-label b{font-size:var(--font-size-h5)}
@@ -6269,19 +6528,26 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       </div>
       <div class="af-grid">
         <a class="card af-item" href="#ipad-login"><span class="ui-icon-box is-primary"><span data-icon="lock:f:20"></span></span><b>LOGIN FLOW<small>10 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <a class="card af-item" href="#ipad-home"><span class="ui-icon-box is-primary"><span data-icon="home:f:20"></span></span><b>HOME PAGE<small>1 screen · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <a class="card af-item" href="#ipad-placement"><span class="ui-icon-box is-primary"><span data-icon="briefcase:f:20"></span></span><b>PLACEMENT FLOW<small>5 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
       </div>
     </main>
 
     <main class="content" id="view-ipad-login" hidden>
       <div class="card pf-head-card">
         <div class="page-head af-head">
-          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="tablet:f:18"></span></span><div><h3>Login Flow – iPad</h3><p>10 screens · <span id="ipDim">Landscape · 1180 × 820</span>. Same flow and content as the mobile app, layout made for the iPad.</p></div></div>
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="tablet:f:18"></span></span><div><h3>Login Flow – iPad</h3><p>10 screens · <span id="ipDim" data-ipdim>Landscape · 1180 × 820</span>. Same flow and content as the mobile app, layout made for the iPad.</p></div></div>
           <div class="ip-tools">
-            <div class="ip-seg" role="group" aria-label="Orientation"><button type="button" data-ipo="port">Portrait</button><button type="button" data-ipo="land" class="is-on">Landscape</button></div>
-            <div class="ip-seg ip-zoom" role="group" aria-label="Screen size"><button type="button" data-ipz=".5">50%</button><button type="button" data-ipz=".75" class="is-on">75%</button><button type="button" data-ipz="1">100%</button></div>
             <a class="ui-btn ui-btn-outline ui-btn-sm" href="#ipad-flows"><span data-icon="arrow-left:l:14"></span>Back</a>
           </div>
         </div>
+      </div>
+      <!-- 14/12: view switch fixed on the right, vertically centred, so it can be used after scrolling -->
+      <div class="ip-float" role="toolbar" aria-label="iPad view options">
+        <div class="ip-float-grp"><span class="ip-float-lbl">Mode</span>
+          <div class="ip-seg" role="group" aria-label="Orientation"><button type="button" data-ipo="port">Portrait</button><button type="button" data-ipo="land" class="is-on">Landscape</button></div></div>
+        <div class="ip-float-grp ip-zoom"><span class="ip-float-lbl">Size</span>
+          <div class="ip-seg" role="group" aria-label="Screen size"><button type="button" data-ipz=".5">50%</button><button type="button" data-ipz=".75" class="is-on">75%</button><button type="button" data-ipz="1">100%</button></div></div>
       </div>
       <div class="ip-screens is-land" id="ipScreens">
         <div class="ip-screen">
@@ -6464,6 +6730,245 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
               </div></div>
               <p class="ip-copy ip-safe"><span data-icon="lock:f:14"></span><span><b>Your Privacy &amp; Security Matter</b>Your information is securely protected.</span></p>
             </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== VIEW: iPad App – Home (14/12): Figma "Home Screen-NEW-ok" content, layout made for the iPad (portrait + landscape) ===== -->
+    <main class="content" id="view-ipad-home" hidden>
+      <div class="card pf-head-card">
+        <div class="page-head af-head">
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="home:f:18"></span></span><div><h3>Home – iPad</h3><p>1 screen · <span data-ipdim>Landscape · 1180 × 820</span>. Content of the mobile app home (Figma "Home Screen-NEW-ok"), layout made for the iPad. The full scroll is shown.</p></div></div>
+          <div class="ip-tools">
+            <a class="ui-btn ui-btn-outline ui-btn-sm" href="#ipad-flows"><span data-icon="arrow-left:l:14"></span>Back</a>
+          </div>
+        </div>
+      </div>
+      <div class="ip-float" role="toolbar" aria-label="iPad view options">
+        <div class="ip-float-grp"><span class="ip-float-lbl">Mode</span>
+          <div class="ip-seg" role="group" aria-label="Orientation"><button type="button" data-ipo="port">Portrait</button><button type="button" data-ipo="land" class="is-on">Landscape</button></div></div>
+        <div class="ip-float-grp ip-zoom"><span class="ip-float-lbl">Size</span>
+          <div class="ip-seg" role="group" aria-label="Screen size"><button type="button" data-ipz=".5">50%</button><button type="button" data-ipz=".75" class="is-on">75%</button><button type="button" data-ipz="1">100%</button></div></div>
+      </div>
+      <div class="ip-screens is-land" id="ipHomeScreens">
+        <div class="ip-screen">
+          <div class="mob-label"><b>Home 01</b><span>Portrait: one column. Landscape: Quick Services + Helpline side by side, Events + Announcements side by side.</span></div>
+          <div class="ip-frame ih"><div class="ip-status" data-ip-status></div>
+            <header class="ih-head">
+              <svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg>
+              <div class="ih-me">
+                <span class="ih-av">RD</span>
+                <div class="ih-me-tx"><span>Welcome,</span><b>Rathod Dhaval</b><small>APAAR ID : 12*********95</small></div>
+              </div>
+              <div class="ih-contact">
+                <span class="ih-ct"><span data-icon="mail:f:18"></span>ra************.com</span>
+                <span class="ih-ct"><span data-icon="phone:f:18"></span>+91 98********25</span>
+              </div>
+              <button class="ih-bell" type="button" aria-label="Notifications"><span data-icon="bell:f:24"></span><i></i></button>
+            </header>
+            <div class="ih-sheet">
+              <section class="ih-qs" aria-label="Quick Services">
+                <span class="ih-pill">Quick Services</span>
+                <div class="ih-qs-grid">
+                  <a class="ih-q is-blue" href="#" onclick="return false"><span><span data-icon="graduation:f:24"></span></span>Scholarship</a>
+                  <a class="ih-q is-purple" href="#" onclick="return false"><span><span data-icon="resume:f:24"></span></span>Skill Passport</a>
+                  <a class="ih-q is-teal" href="#" onclick="return false"><span><span data-icon="calendar:f:24"></span></span>Attendance</a>
+                  <a class="ih-q is-orange" href="#" onclick="return false"><span><span data-icon="document:f:24"></span></span>Internship</a>
+                  <a class="ih-q is-red" href="#" onclick="return false"><span><span data-icon="building:f:24"></span></span>Govt. Schemes</a>
+                  <a class="ih-q is-sky" href="#" onclick="return false"><span><span data-icon="star:f:24"></span></span>Events</a>
+                  <a class="ih-q is-gold" href="#" onclick="return false"><span><span data-icon="bell:f:24"></span></span>Announcement</a>
+                  <a class="ih-q is-green" href="#" onclick="return false"><span><span data-icon="briefcase:f:24"></span></span>Placement</a>
+                  <a class="ih-q is-navy" href="#" onclick="return false"><span><span data-icon="user:f:24"></span></span>AI Chatbot</a>
+                </div>
+              </section>
+              <section class="ih-help" aria-label="Student Helpline">
+                <span class="ih-help-ic"><span data-icon="phone:f:24"></span></span>
+                <div class="ih-help-tx"><b>Student Helpline</b><span>Need help? We're here for you.</span><strong>079 2320 3313</strong></div>
+                <button class="ui-btn ui-btn-accent ih-call" type="button"><span data-icon="phone:f:16"></span>Call Now</button>
+              </section>
+              <section class="ih-sahay" aria-label="Sahay Yojana">
+                <div class="ih-sahay-head"><span class="ih-pill is-gold">Sahay Yojana</span><h2>Money back for what you learn</h2><p>Two schemes, made for students. See what you get.</p></div>
+                <div class="ih-yj-grid">
+                  <article class="ih-yj"><span class="ih-yj-tag">Kaushalya Sahaay Yojana</span><small>YOU GET</small><b>₹2,000</b><em>one-time, by DBT</em>
+                    <ul><li>Third-year students</li><li>Complete a 20-day internship</li><li>Approved by Nodal Officer, Principal and NEP Cell</li></ul>
+                    <button class="ui-btn ui-btn-accent ui-btn-block" type="button">Check eligibility &amp; apply</button></article>
+                  <article class="ih-yj"><span class="ih-yj-tag">Unnati Yojana</span><small>YOU GET</small><b>100%</b><em>of the course fee back</em>
+                    <ul><li>Student, faculty, officer or employee</li><li>Claim the fee after the course ends</li><li>Certificate course in AI, Data, Cloud, Cybersecurity</li></ul>
+                    <button class="ui-btn ui-btn-accent ui-btn-block" type="button">Propose a course</button></article>
+                </div>
+              </section>
+              <section class="ih-sec ih-sch" aria-label="Government Schemes">
+                <div class="ih-sec-head"><h3>Government Schemes</h3><a class="ip-link" href="#" onclick="return false">View All</a></div>
+                <div class="ih-row">
+                  <article class="ih-scheme"><span class="ih-scheme-ic"><span data-icon="building:f:24"></span></span><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><p>Financial Assistance for Higher Education &amp; Student Development</p><a class="ih-more" href="#" onclick="return false">View Details<span data-icon="arrow-right:l:14"></span></a></article>
+                  <article class="ih-scheme"><span class="ih-scheme-ic"><span data-icon="building:f:24"></span></span><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><p>Financial Assistance for Higher Education &amp; Student Development</p><a class="ih-more" href="#" onclick="return false">View Details<span data-icon="arrow-right:l:14"></span></a></article>
+                  <article class="ih-scheme ih-land-only"><span class="ih-scheme-ic"><span data-icon="building:f:24"></span></span><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><p>Financial Assistance for Higher Education &amp; Student Development</p><a class="ih-more" href="#" onclick="return false">View Details<span data-icon="arrow-right:l:14"></span></a></article>
+                </div>
+                <div class="ih-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+              </section>
+              <section class="ih-sec ih-ev" aria-label="Recommended Events">
+                <div class="ih-sec-head"><h3>Recommended Events</h3><a class="ip-link" href="#" onclick="return false">View All</a></div>
+                <article class="ih-ev-hero"><div class="ih-ev-tx"><span class="ih-pill is-gold">Seminar</span><b>National Environment Youth Parliament</b><span class="ih-ev-date"><span data-icon="calendar:o:18"></span>27/08/2026</span></div><img src="img/ipad/home-event.png" alt=""></article>
+                <div class="ih-row is-2">
+                  <article class="ih-evc"><span class="ih-evc-date"><b>27</b>SEP<small>2026</small></span><div><span class="ih-evc-tag">Academic Special Initiatives</span><b>National Environment Youth Parliament</b><small>AURO University</small></div></article>
+                  <article class="ih-evc"><span class="ih-evc-date"><b>27</b>SEP<small>2026</small></span><div><span class="ih-evc-tag">Academic Special Initiatives</span><b>National Environment Youth Parliament</b><small>AURO University</small></div></article>
+                  <article class="ih-evc ih-land-only"><span class="ih-evc-date"><b>27</b>SEP<small>2026</small></span><div><span class="ih-evc-tag">Academic Special Initiatives</span><b>National Environment Youth Parliament</b><small>AURO University</small></div></article>
+                </div>
+              </section>
+              <section class="ih-sec ih-ann" aria-label="Announcements">
+                <div class="ih-sec-head"><h3>Announcements</h3><a class="ip-link" href="#" onclick="return false">View All</a></div>
+                <div class="ih-ann-banner"><div><span class="ih-pill is-gold">Stay Informed</span><b>Your Gateway to a <em>Brighter Future</em></b><p>Get the latest updates on admission, scholarships, events and government initiatives.</p></div><img src="img/ipad/home-megaphone.png" alt=""></div>
+                <div class="ih-ann-list">
+                  <article class="ih-annc"><div class="ih-annc-top"><span class="ih-pill is-gold">Event</span><time>28/08/2026</time></div><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p></article>
+                  <article class="ih-annc"><div class="ih-annc-top"><span class="ih-pill is-gold">Event</span><time>28/08/2026</time></div><b>National Innovation Challenge 2026</b><p>Participate in the national-level innovation competition and showcase your ideas.</p></article>
+                </div>
+              </section>
+              <section class="ih-sec ih-int" aria-label="Internship Opportunities">
+                <div class="ih-sec-head"><h3>Internship Opportunities</h3><a class="ip-link" href="#" onclick="return false">View All</a></div>
+                <div class="ih-row">
+                  <article class="ih-intc"><span class="ih-scheme-ic"><span data-icon="briefcase:f:24"></span></span><b>AICTE Internship Portal</b><span>Backend Developer Intern</span><small><span data-icon="building:f:14"></span>Ahmedabad, Gujarat</small></article>
+                  <article class="ih-intc"><span class="ih-scheme-ic"><span data-icon="briefcase:f:24"></span></span><b>AICTE Internship Portal</b><span>Backend Developer Intern</span><small><span data-icon="building:f:14"></span>Ahmedabad, Gujarat</small></article>
+                  <article class="ih-intc ih-land-only"><span class="ih-scheme-ic"><span data-icon="briefcase:f:24"></span></span><b>AICTE Internship Portal</b><span>Backend Developer Intern</span><small><span data-icon="building:f:14"></span>Ahmedabad, Gujarat</small></article>
+                </div>
+                <div class="ih-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+              </section>
+            </div>
+            <nav class="ih-nav" aria-label="Bottom navigation">
+              <svg class="ih-nav-bg" viewBox="0 0 820 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 H340 C362 28 372 0 410 0 C448 0 458 28 480 28 H820 V112 H0 Z"/></svg>
+              <a class="ih-nv is-on" href="#" onclick="return false" aria-current="page"><span data-icon="home:f:28"></span>Home</a>
+              <a class="ih-nv" href="#" onclick="return false"><span data-icon="graduation:f:28"></span>Scholarship</a>
+              <span class="ih-nv-gap" aria-hidden="true"></span>
+              <a class="ih-nv" href="#" onclick="return false"><span data-icon="resume:f:28"></span>Skill Passport</a>
+              <a class="ih-nv" href="#" onclick="return false"><span data-icon="user:f:28"></span>Profile</a>
+              <button class="ih-nv-fab" type="button" aria-label="Face attendance"><span data-icon="user:f:32"></span></button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </main>
+
+
+    <!-- ===== VIEW: iPad App – Placement flow (14/12): Figma section "Placement Screen" (its Home screen is the common iPad Home page), layout made for the iPad ===== -->
+    <main class="content" id="view-ipad-placement" hidden>
+      <div class="card pf-head-card">
+        <div class="page-head af-head">
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="briefcase:f:18"></span></span><div><h3>Placement Flow – iPad</h3><p>5 screens · <span data-ipdim>Landscape · 1180 × 820</span>. Figma section "Placement Screen"; its Home screen is the common iPad Home page, so it is not repeated here.</p></div></div>
+          <div class="ip-tools"><a class="ui-btn ui-btn-outline ui-btn-sm" href="#ipad-flows"><span data-icon="arrow-left:l:14"></span>Back</a></div>
+        </div>
+      </div>
+      <div class="ip-float" role="toolbar" aria-label="iPad view options">
+        <div class="ip-float-grp"><span class="ip-float-lbl">Mode</span>
+          <div class="ip-seg" role="group" aria-label="Orientation"><button type="button" data-ipo="port">Portrait</button><button type="button" data-ipo="land" class="is-on">Landscape</button></div></div>
+        <div class="ip-float-grp ip-zoom"><span class="ip-float-lbl">Size</span>
+          <div class="ip-seg" role="group" aria-label="Screen size"><button type="button" data-ipz=".5">50%</button><button type="button" data-ipz=".75" class="is-on">75%</button><button type="button" data-ipz="1">100%</button></div></div>
+      </div>
+      <div class="ip-screens is-land" id="ipPlaceScreens">
+        <div class="ip-screen">
+          <div class="mob-label"><b>Job Opportunities 01</b><span>Search, filter chips, job cards with checkboxes, Apply to Selected bar, My Application button.</span></div>
+          <div class="ip-frame pl pl-list"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Job Opportunities</h2></header>
+            <div class="pl-body">
+              <div class="pl-tools"><label class="pl-search"><span data-icon="search:l:22"></span><input type="text" placeholder="Search company, job title or skills.." aria-label="Search jobs"></label><button class="pl-filter" type="button" aria-label="Filters"><span data-icon="filter:f:28"></span></button></div>
+              <div class="pl-chips"><button class="is-on" type="button">All Jobs</button><button type="button">On-site</button><button type="button">Hybrid</button><button type="button">Remote</button></div>
+              <div class="pl-count"><span class="ih-pill is-gold">69 Opportunities</span><span class="pl-sort">Sort by : <b>Latest</b><span data-icon="chevron-down:l:16"></span></span></div>
+              <div class="pl-jobs">
+                <article class="pl-job"><div class="pl-job-top"><span class="pl-logo"><img src="img/ipad/logo-tcs.png" alt=""></span><div class="pl-job-info"><span class="pl-tag">On-site</span><b>Software Engineer</b><span>Tata Consultancy Services (TCS)</span></div><span class="pl-cb is-on"><span data-icon="check:l:14"></span></span></div><div class="pl-job-meta"><span><span data-icon="building:f:14"></span>Ahmedabad, Gujarat</span><span><span data-icon="user:f:14"></span>124 Applied</span></div><div class="pl-job-bot"><span class="pl-by"><span class="pl-by-ic"><span data-icon="calendar:f:16"></span></span><span><small>Apply By</small><b>25/11/2026</b></span></span><span class="pl-acts"><button class="ui-btn ui-btn-outline" type="button"><span data-icon="view:f:16"></span>View</button><button class="ui-btn ui-btn-primary" type="button">Apply</button></span></div></article>
+                <article class="pl-job"><div class="pl-job-top"><span class="pl-logo"><img src="img/ipad/logo-wipro.png" alt=""></span><div class="pl-job-info"><span class="pl-tag">Hybrid</span><b>Project Engineer (Intern)</b><span>Wipro Limited</span></div><span class="pl-cb is-on"><span data-icon="check:l:14"></span></span></div><div class="pl-job-meta"><span><span data-icon="building:f:14"></span>Bengaluru, Karnataka</span><span><span data-icon="user:f:14"></span>86 Applied</span></div><div class="pl-job-bot"><span class="pl-by"><span class="pl-by-ic"><span data-icon="calendar:f:16"></span></span><span><small>Apply By</small><b>30/11/2026</b></span></span><span class="pl-acts"><button class="ui-btn ui-btn-outline" type="button"><span data-icon="view:f:16"></span>View</button><button class="ui-btn ui-btn-primary" type="button">Apply</button></span></div></article>
+                <article class="pl-job"><div class="pl-job-top"><span class="pl-logo"><img src="img/ipad/logo-tcs.png" alt=""></span><div class="pl-job-info"><span class="pl-tag">On-site</span><b>Frontend Web Developer Intern</b><span>Tata Consultancy Services (TCS)</span></div><span class="pl-cb"></span></div><div class="pl-job-meta"><span><span data-icon="building:f:14"></span>Gandhinagar, Gujarat</span><span><span data-icon="user:f:14"></span>52 Applied</span></div><div class="pl-job-bot"><span class="pl-by"><span class="pl-by-ic"><span data-icon="calendar:f:16"></span></span><span><small>Apply By</small><b>05/12/2026</b></span></span><span class="pl-acts"><button class="ui-btn ui-btn-outline" type="button"><span data-icon="view:f:16"></span>View</button><button class="ui-btn ui-btn-primary" type="button">Apply</button></span></div></article>
+                <article class="pl-job"><div class="pl-job-top"><span class="pl-logo"><img src="img/ipad/logo-wipro.png" alt=""></span><div class="pl-job-info"><span class="pl-tag">Remote</span><b>Graduate Engineer Trainee</b><span>Wipro Limited</span></div><span class="pl-cb"></span></div><div class="pl-job-meta"><span><span data-icon="building:f:14"></span>Pune, Maharashtra</span><span><span data-icon="user:f:14"></span>210 Applied</span></div><div class="pl-job-bot"><span class="pl-by"><span class="pl-by-ic"><span data-icon="calendar:f:16"></span></span><span><small>Apply By</small><b>12/12/2026</b></span></span><span class="pl-acts"><button class="ui-btn ui-btn-outline" type="button"><span data-icon="view:f:16"></span>View</button><button class="ui-btn ui-btn-primary" type="button">Apply</button></span></div></article>
+              </div>
+            </div>
+            <div class="pl-bulk"><div><b>2 jobs selected</b><a href="#" onclick="return false">Clear All</a></div><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Apply to Selected (2)</button></div>
+            <button class="pl-fab" type="button" aria-label="My Application"><span data-icon="document:f:28"></span></button>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Job Details 02</b><span>Job summary, details, description, eligibility, skills, selection process, timeline; Apply bar at the bottom.</span></div>
+          <div class="ip-frame pl pl-detail"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Job Details</h2></header><div class="pl-body">
+              <section class="pl-card pl-sum"><div class="pl-sum-top"><span class="pl-logo is-lg"><img src="img/ipad/logo-tcs.png" alt=""></span><div><h3>Software Engineer</h3><p>Tata Consultancy Services (TCS)</p><div class="pl-tags"><span class="pl-tag">On-site</span><span class="pl-tag is-green">Open</span></div></div></div><div class="pl-stats"><span><b>05</b>Vacancies</span><span><b>124</b>Applied</span><span><b class="is-gold">25/11</b>Apply By</span></div></section>
+              <div class="pl-det">
+                <div class="pl-col">
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="briefcase:f:20"></span></span>Job Details</h4><div class="pl-kv2">
+                    <div><span class="pl-kic"><span data-icon="building:f:20"></span></span><span><small>Company</small>Tata Consultancy Services</span></div>
+                    <div><span class="pl-kic"><span data-icon="briefcase:f:20"></span></span><span><small>Work Type</small>On-Site</span></div>
+                    <div><span class="pl-kic"><span data-icon="user:f:20"></span></span><span><small>Vacancies</small>05</span></div>
+                    <div><span class="pl-kic"><span data-icon="building:f:20"></span></span><span><small>Location</small>Ahmedabad, Gujarat</span></div>
+                    <div><span class="pl-kic"><span data-icon="link:l:20"></span></span><span><small>Company URL</small><a href="#" onclick="return false">www.tcs.com</a></span></div></div></section>
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="document:f:20"></span></span>Job Description</h4><p class="pl-text">We are looking for a motivated Software Engineer to join our development team. You will design, build and maintain scalable web applications, collaborate with cross-functional teams and contribute to real-world client projects from day one.</p><a class="ip-link" href="#" onclick="return false">Read more</a></section>
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="graduation:f:20"></span></span>Candidate Eligibility</h4><p class="pl-ok"><span data-icon="check:l:18"></span>You meet all the eligibility criteria for this job</p><div class="pl-kv"><div><small>Degree / Program</small>BE / B.Tech</div><div><small>Branch / Subject</small>Automobile Engineering</div><div><small>Minimum Percentage</small>≥ 60%</div><div><small>Minimum CGPA</small>≥ 6.5</div><div><small>Age Criteria</small>≤ 25 Years</div><div><small>Passing Year</small>2027</div><div><small>Backlog Criteria</small>0</div><div><small>Work Experience</small>Fresher</div></div></section>
+                </div>
+                <div class="pl-col">
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="star:f:20"></span></span>Required Skills</h4><div class="pl-skills"><span class="is-on"><span data-icon="check:l:14"></span>Java</span><span class="is-on"><span data-icon="check:l:14"></span>Python</span><span class="is-on"><span data-icon="check:l:14"></span>SQL</span><span>HTML / CSS</span><span class="is-on"><span data-icon="check:l:14"></span>Problem Solving</span><span>Communication</span><span>Teamwork</span></div><p class="pl-note"><i></i>Matches skills in your Skill Passport (4 of 7)</p></section>
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="document:f:20"></span></span>Selection Process</h4><ol class="pl-steps"><li><i>01</i><div><b>Resume Screening</b><span>Your resume and profile are reviewed against job requirements.</span></div></li><li><i>02</i><div><b>Technical Assessment</b><span>Online test to evaluate your technical knowledge.</span></div></li><li><i>03</i><div><b>Technical Interview</b><span>Discussion on projects, skills and problem solving.</span></div></li><li><i>04</i><div><b>HR Interview</b><span>Communication, career goals and overall suitability.</span></div></li><li><i>05</i><div><b>Final Selection</b><span>Selected candidates receive the offer details.</span></div></li></ol></section>
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="calendar:f:20"></span></span>Application Timeline</h4><div class="pl-dates"><span class="is-green"><i><span data-icon="calendar:f:20"></span></i><span><small>Start Date</small><b>26/10/2026</b></span></span><span class="is-red"><i><span data-icon="calendar:f:20"></span></i><span><small>End Date</small><b>25/11/2026</b></span></span></div></section>
+                </div>
+              </div>
+            </div>
+            <div class="pl-apply"><span><small>Apply before</small><b>25/11/2026</b></span><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Apply Now</button></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Apply for Placement 03</b><span>Review & Submit: selected jobs, student information, skills, resume choice, declaration, Cancel / Submit.</span></div>
+          <div class="ip-frame pl pl-apply-screen"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Apply for Placement</h2></header>
+            <div class="pl-body">
+              <div class="pl-intro"><h3>Review &amp; Submit</h3><p>Your details and resume below will be sent to all the selected companies.</p></div>
+              <div class="pl-det">
+                <div class="pl-col">
+                  <section class="pl-card"><div class="pl-ch"><span class="pl-hic is-gold"><span data-icon="briefcase:f:24"></span></span><div><b>Applying to 2 Jobs</b><span>One application for all selected jobs</span></div><a class="ip-link" href="#" onclick="return false">Change List</a></div>
+                    <div class="pl-jrow"><div><b>Software Engineer</b><span class="pl-co">Tata Consultancy Services (TCS)</span><span class="pl-jm"><span data-icon="building:f:14"></span>Ahmedabad, Gujarat <i>•</i> On site</span><span class="pl-jm"><span data-icon="calendar:f:14"></span>Last Date : <em>25/11/2026</em></span></div><button class="pl-del" type="button" aria-label="Remove"><span data-icon="delete:f:20"></span></button></div><div class="pl-jrow"><div><b>Project Engineer (Intern)</b><span class="pl-co">Wipro Limited</span><span class="pl-jm"><span data-icon="building:f:14"></span>Bengaluru, Karnataka <i>•</i> On site</span><span class="pl-jm"><span data-icon="calendar:f:14"></span>Last Date : <em>30/11/2026</em></span></div><button class="pl-del" type="button" aria-label="Remove"><span data-icon="delete:f:20"></span></button></div></section>
+                  <section class="pl-card"><div class="pl-ch"><span class="pl-hic is-gold"><span data-icon="graduation:f:24"></span></span><div><b>Student Information</b><span>Fetched from your student profile</span></div></div>
+                    <div class="pl-info"><div><small>Student Name</small><b>Rathod Dhaval Maheshbhai</b></div><div><small>APAAR ID</small><b>12*********95</b></div><div><small>Email Address</small><b>ra************@gmail.com</b></div><div><small>Mobile Number</small><b>+91 98******25</b></div><div><small>Enrollment / Seat No.</small><b>ENR2020820012</b></div><div><small>Program / Degree</small><b>BE / B.Tech</b></div><div><small>Current Semester</small><b>Semester 7</b></div><div><small>Branch / Subject</small><b>Automobile Engineering</b></div><div><small>CGPA / Percentage</small><b>8.6 (CGPA)</b></div></div></section>
+                </div>
+                <div class="pl-col">
+                  <section class="pl-card"><div class="pl-ch"><span class="pl-hic is-gold"><span data-icon="star:f:24"></span></span><div><b>Your Skills</b><span>From your Skill Passport</span></div></div>
+                    <div class="pl-sk-h">Job-Oriented Skills</div><div class="pl-chips2"><span>Responsive Design</span><span>JavaScript</span><span>Bootstrap</span></div>
+                    <div class="pl-sk-h">Soft Skills</div><div class="pl-chips2"><span>Communication</span><span>Teamwork</span><span>Time Management</span></div></section>
+                  <section class="pl-card"><div class="pl-ch"><span class="pl-hic is-gold"><span data-icon="resume:f:24"></span></span><div><b>Resume</b><span>Choose the resume to send with this application.</span></div></div>
+                    <label class="pl-opt is-on"><span class="pl-pdf">PDF</span><span><b>System-Generated Resume</b><small>Created from your Skill Passport details</small></span><i class="pl-radio is-on"></i></label>
+                    <label class="pl-opt is-dash"><span data-icon="upload:l:28"></span><span><b>Upload Custom Resume</b></span><i class="pl-radio"></i></label>
+                    <label class="pl-confirm"><span class="pl-cb is-on"><span data-icon="check:l:14"></span></span><span>I confirm that the information provided is true and correct. I understand that false or misleading information may lead to rejection of my application.</span></label>
+                    <div class="pl-btns"><button class="ui-btn ui-btn-lg pl-cancel" type="button">Cancel</button><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Submit Application</button></div></section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>My Applications 04</b><span>Status tabs (All, Pending, Rejected, Under view) and application cards with a status badge.</span></div>
+          <div class="ip-frame pl pl-apps"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>My Applications</h2></header>
+            <div class="pl-body">
+              <div class="pl-tabs"><button class="is-on" type="button">All</button><button type="button">Pending</button><button type="button">Rejected</button><button type="button">Under view</button></div>
+              <div class="pl-applist"><article class="pl-app"><span class="pl-logo is-lg"><img src="img/ipad/logo-tcs.png" alt=""></span><div class="pl-app-info"><b>Tata Consultancy Services (TCS)</b><span>IT Services &amp; Consulting</span></div><span class="pl-st is-orange">Applied</span><div class="pl-app-meta"><span><span data-icon="building:f:14"></span>Mumbai, Maharashtra, India</span><span><span data-icon="link:l:14"></span>www.tcs.com</span><span><span data-icon="calendar:f:14"></span>Applied On : <em>20/07/2026</em></span></div></article><article class="pl-app"><span class="pl-logo is-lg"><img src="img/ipad/logo-tcs.png" alt=""></span><div class="pl-app-info"><b>Tata Consultancy Services (TCS)</b><span>IT Services &amp; Consulting</span></div><span class="pl-st is-red">Rejected</span><div class="pl-app-meta"><span><span data-icon="building:f:14"></span>Mumbai, Maharashtra, India</span><span><span data-icon="link:l:14"></span>www.tcs.com</span><span><span data-icon="calendar:f:14"></span>Applied On : <em>20/07/2026</em></span></div></article><article class="pl-app"><span class="pl-logo is-lg"><img src="img/ipad/logo-tcs.png" alt=""></span><div class="pl-app-info"><b>Tata Consultancy Services (TCS)</b><span>IT Services &amp; Consulting</span></div><span class="pl-st is-green">Shortlisted</span><div class="pl-app-meta"><span><span data-icon="building:f:14"></span>Mumbai, Maharashtra, India</span><span><span data-icon="link:l:14"></span>www.tcs.com</span><span><span data-icon="calendar:f:14"></span>Applied On : <em>20/07/2026</em></span></div></article><article class="pl-app"><span class="pl-logo is-lg"><img src="img/ipad/logo-tcs.png" alt=""></span><div class="pl-app-info"><b>Tata Consultancy Services (TCS)</b><span>IT Services &amp; Consulting</span></div><span class="pl-st is-blue">Under view</span><div class="pl-app-meta"><span><span data-icon="building:f:14"></span>Mumbai, Maharashtra, India</span><span><span data-icon="link:l:14"></span>www.tcs.com</span><span><span data-icon="calendar:f:14"></span>Applied On : <em>20/07/2026</em></span></div></article></div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>View Status 05</b><span>Job details of an application that was rejected: same page as Job Details, status badge Rejected, no Apply bar.</span></div>
+          <div class="ip-frame pl pl-detail"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Job Details</h2></header><div class="pl-body">
+              <section class="pl-card pl-sum"><div class="pl-sum-top"><span class="pl-logo is-lg"><img src="img/ipad/logo-tcs.png" alt=""></span><div><h3>Software Engineer</h3><p>Tata Consultancy Services (TCS)</p><div class="pl-tags"><span class="pl-tag">On-site</span><span class="pl-tag is-red">Rejected</span></div></div></div><div class="pl-stats"><span><b>05</b>Vacancies</span><span><b>124</b>Applied</span><span><b class="is-gold">25/11</b>Apply By</span></div></section>
+              <div class="pl-det">
+                <div class="pl-col">
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="briefcase:f:20"></span></span>Job Details</h4><div class="pl-kv2">
+                    <div><span class="pl-kic"><span data-icon="building:f:20"></span></span><span><small>Company</small>Tata Consultancy Services</span></div>
+                    <div><span class="pl-kic"><span data-icon="briefcase:f:20"></span></span><span><small>Work Type</small>On-Site</span></div>
+                    <div><span class="pl-kic"><span data-icon="user:f:20"></span></span><span><small>Vacancies</small>05</span></div>
+                    <div><span class="pl-kic"><span data-icon="building:f:20"></span></span><span><small>Location</small>Ahmedabad, Gujarat</span></div>
+                    <div><span class="pl-kic"><span data-icon="link:l:20"></span></span><span><small>Company URL</small><a href="#" onclick="return false">www.tcs.com</a></span></div></div></section>
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="document:f:20"></span></span>Job Description</h4><p class="pl-text">We are looking for a motivated Software Engineer to join our development team. You will design, build and maintain scalable web applications, collaborate with cross-functional teams and contribute to real-world client projects from day one.</p><a class="ip-link" href="#" onclick="return false">Read more</a></section>
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="graduation:f:20"></span></span>Candidate Eligibility</h4><p class="pl-ok"><span data-icon="check:l:18"></span>You meet all the eligibility criteria for this job</p><div class="pl-kv"><div><small>Degree / Program</small>BE / B.Tech</div><div><small>Branch / Subject</small>Automobile Engineering</div><div><small>Minimum Percentage</small>≥ 60%</div><div><small>Minimum CGPA</small>≥ 6.5</div><div><small>Age Criteria</small>≤ 25 Years</div><div><small>Passing Year</small>2027</div><div><small>Backlog Criteria</small>0</div><div><small>Work Experience</small>Fresher</div></div></section>
+                </div>
+                <div class="pl-col">
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="star:f:20"></span></span>Required Skills</h4><div class="pl-skills"><span class="is-on"><span data-icon="check:l:14"></span>Java</span><span class="is-on"><span data-icon="check:l:14"></span>Python</span><span class="is-on"><span data-icon="check:l:14"></span>SQL</span><span>HTML / CSS</span><span class="is-on"><span data-icon="check:l:14"></span>Problem Solving</span><span>Communication</span><span>Teamwork</span></div><p class="pl-note"><i></i>Matches skills in your Skill Passport (4 of 7)</p></section>
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="document:f:20"></span></span>Selection Process</h4><ol class="pl-steps"><li><i>01</i><div><b>Resume Screening</b><span>Your resume and profile are reviewed against job requirements.</span></div></li><li><i>02</i><div><b>Technical Assessment</b><span>Online test to evaluate your technical knowledge.</span></div></li><li><i>03</i><div><b>Technical Interview</b><span>Discussion on projects, skills and problem solving.</span></div></li><li><i>04</i><div><b>HR Interview</b><span>Communication, career goals and overall suitability.</span></div></li><li><i>05</i><div><b>Final Selection</b><span>Selected candidates receive the offer details.</span></div></li></ol></section>
+                  <section class="pl-card"><h4><span class="pl-hic"><span data-icon="calendar:f:20"></span></span>Application Timeline</h4><div class="pl-dates"><span class="is-green"><i><span data-icon="calendar:f:20"></span></i><span><small>Start Date</small><b>26/10/2026</b></span></span><span class="is-red"><i><span data-icon="calendar:f:20"></span></i><span><small>End Date</small><b>25/11/2026</b></span></span></div></section>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -10442,7 +10947,8 @@ document.querySelectorAll("[data-lgsoon]").forEach(a => a.addEventListener("clic
 $$("[data-ml-status]").forEach(el => { el.innerHTML = $(".mob-status:not([data-ml-status])").innerHTML; });
 /* iPad App (14/12): status bar (time + date left, icons right), 50 / 75 / 100 % view size, Portrait / Landscape */
 $$("[data-ip-status]").forEach(el => { const ico = $(".mob-status:not([data-ml-status]) .mob-status-ic"); el.innerHTML = '<span><b>9:41</b> Mon 14 Dec</span>' + (ico ? ico.outerHTML : ""); });
-document.addEventListener("click", e => { const z = e.target.closest("[data-ipz]"), o = e.target.closest("[data-ipo]"); if (z) { $("#ipScreens").style.setProperty("--ipz", z.dataset.ipz); $$("[data-ipz]").forEach(x => x.classList.toggle("is-on", x === z)); } if (o) { const land = o.dataset.ipo === "land"; $("#ipScreens").classList.toggle("is-land", land); $$("[data-ipo]").forEach(x => x.classList.toggle("is-on", x === o)); $("#ipDim").textContent = land ? "Landscape · 1180 × 820" : "Portrait · 820 × 1180"; } });
+/* 14/12: one handler for every iPad flow page (Login, Home) – acts on the .ip-screens of the page the switch is on; the chosen mode / size is kept in sync on all iPad pages */
+document.addEventListener("click", e => { const z = e.target.closest("[data-ipz]"), o = e.target.closest("[data-ipo]"); if (!z && !o) return; const scr = $$(".ip-screens"); if (z) { scr.forEach(s => s.style.setProperty("--ipz", z.dataset.ipz)); $$("[data-ipz]").forEach(x => x.classList.toggle("is-on", x.dataset.ipz === z.dataset.ipz)); } if (o) { const land = o.dataset.ipo === "land"; scr.forEach(s => s.classList.toggle("is-land", land)); $$("[data-ipo]").forEach(x => x.classList.toggle("is-on", x.dataset.ipo === o.dataset.ipo)); $$("[data-ipdim]").forEach(d => d.textContent = land ? "Landscape · 1180 × 820" : "Portrait · 820 × 1180"); } });
 /* Mobile App – Skill Passport screen (26/11): same content as skill-passport.html (sample data copied by hand), own mobile layout */
 const MSP = {
   facts: [["APAAR / ABC ID", "45XXXX7781", "452819367781"], ["Email", "a•••••l@gmail.com", "aarav.patel.ldce@gmail.com"], ["Mobile", "98XXXX3210", "9876543210"], ["Date of Birth", "14/03/2005"], ["Gender", "Male"]],
@@ -15090,7 +15596,7 @@ function showView(name) {
   // 02/12 (user): the Student Profile keeps the sidebar of the page the student came from (Attendance, Career & Placement, …); from the Home page or a full-width page, or by a direct link, it has none (as before)
   const isPf = /^profile(-edit)?$/.test(name);
   if (isPf && !/^profile(-edit)?$/.test(SV.prev)) { SV.pfSide = SV.prevSide; SV.pfAtt = SV.prevAtt; }
-  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport|ipad-flows|ipad-login)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
+  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport|ipad-flows|ipad-login|ipad-home|ipad-placement)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
   $("#app").classList.toggle("is-dash", name === "dashboard" || schFull || pfFull); // Dashboard + student scholarship pages + Profile have no sidebar
   $("#app").classList.toggle("is-sch", schFull);
   $("#app").classList.toggle("is-pf", pfFull);
@@ -15101,7 +15607,7 @@ function showView(name) {
   $$("[data-schnav]").forEach(a => { const on = schFull && a.dataset.schnav === schTab; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? "ksy2-" + K2.rv.role : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
   $$(".nav a").forEach(a => a.classList.toggle("active", a.dataset.view === navName));
-  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
+  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "ipad-home": "iPad App", "ipad-placement": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
   if (/^ksy2/.test(name)) $(".h-title h2").textContent = "KSY – Version 2";
   if (/^(unnati|un-)/.test(name)) $(".h-title h2").textContent = "Unnati Yojana";
   if (ROLE === "sadmin") $(".h-title h2").textContent = SA_COLLEGE;
