@@ -153,6 +153,9 @@ window.USK_ICONS = {
  "star": {
   "f": "<g fill=\"currentColor\"><path d=\"M12 2l3 6.3 6.9.9-5 4.8 1.3 6.9L12 17.6 5.8 20.9 7.1 14l-5-4.8 6.9-.9z\"/></g>"
  },
+ "tablet": {
+  "f": "<g fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M6.5 2h11A2.5 2.5 0 0120 4.5v15a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2zM6 5v13h12V5H6zm6 14.25a.75.75 0 100 1.5.75.75 0 000-1.5z\"/></g>"
+ },
  "trophy": {
   "f": "<g fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M7 3h10v2h4v3a4 4 0 01-4 4h-.3A5 5 0 0113 15.9V18h3v3H8v-3h3v-2.1A5 5 0 017.3 12H7a4 4 0 01-4-4V5h4zm0 4H5v1a2 2 0 002 2zm10 0v3a2 2 0 002-2V7z\"/></g>"
  },

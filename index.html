@@ -488,10 +488,20 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .sf-inline .ui-btn{flex:none}
 .sf-grid > .ui-field[data-field="aadhaar"]{grid-column:1/-1}
 .ui-field[data-field="aadhaar"] .sf-inline{max-width:560px}
-.k2-aadgrid{display:grid;grid-template-columns:240px 176px 240px;grid-template-areas:"l1 . l2" "in btn l4";column-gap:var(--space-8);align-items:center}
-.k2-g-l1{grid-area:l1}.k2-g-l2{grid-area:l2}.k2-g-in{grid-area:in;font-variant-numeric:tabular-nums;letter-spacing:.08em}.k2-g-btn{grid-area:btn;justify-content:center;justify-self:stretch}.k2-g-l4{grid-area:l4}
-.k2-aadgrid .ui-label{margin-bottom:var(--space-4)}
-@media (max-width:575.98px){.ui-field[data-field="aadhaar"] .sf-inline{flex-wrap:wrap}.ui-field[data-field="aadhaar"] .sf-inline .ui-input{flex-basis:100%}.k2-aadgrid{grid-template-columns:1fr;grid-template-areas:"l1" "in" "btn" "l2" "l4";row-gap:var(--space-8)}.k2-g-btn{width:100%;justify-self:stretch}.ui-field[data-field="aadhaar"] .sf-inline .ui-btn{width:100%;justify-content:center}}
+@media (max-width:575.98px){.ui-field[data-field="aadhaar"] .sf-inline{flex-wrap:wrap}.ui-field[data-field="aadhaar"] .sf-inline .ui-input{flex-basis:100%}.ui-field[data-field="aadhaar"] .sf-inline .ui-btn{width:100%;justify-content:center}}
+/* KSY V2 Aadhaar (10/12, user screenshot): input + Verify joined in one group; verified = green dashed input + grey Verified button */
+.k2-aadg{display:flex;max-width:700px}
+.k2-aadg>.ui-input,.k2-aadg>.ui-input-wrap{flex:1;min-width:0}
+.k2-aadg .ui-input{border-top-right-radius:0;border-bottom-right-radius:0;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.k2-aadg>.ui-btn{flex:none;min-width:130px;justify-content:center;border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-1px}
+.k2-aadg.is-ok .ui-input{border:1px dashed var(--color-success);background:var(--color-bg-surface);color:var(--color-text-heading)}
+.k2-aadg.is-ok>.ui-btn:disabled{opacity:1;background:var(--color-gray-400);border:1px dashed var(--color-success);border-left-color:var(--color-gray-400);color:var(--color-text-inverse)}
+.k2-aadg-ok{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--color-text-inverse);color:var(--color-gray-400)}
+.k2-next-h{display:flex;align-items:center;gap:var(--space-8);margin:0 0 var(--space-8);font-size:var(--font-size-body-lg);color:var(--color-text-heading)}.k2-next-h svg{color:var(--color-gray-500)}
+.k2-next-p{margin:0 0 var(--space-16);font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--color-text-secondary)}
+.k2-decl{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--color-text-heading)}
+.k2-consent{padding:var(--space-16) var(--space-20);border-color:var(--color-border-default);font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--color-text-heading)}
+@media (max-width:575.98px){.k2-aadg{flex-direction:column;gap:var(--space-8)}.k2-aadg .ui-input,.k2-aadg>.ui-btn{border-radius:var(--radius-input,6px);margin-left:0;width:100%}.k2-aadg.is-ok>.ui-btn:disabled{border-left-color:var(--color-success)}}
 .sf-note{display:flex;align-items:flex-start;gap:var(--space-8);padding:var(--space-12);border-radius:8px;border:1px solid var(--color-info-border);background:var(--color-info-bg);font-size:var(--font-size-body-sm);color:var(--color-info-text)}
 .sf-note svg{flex:none;margin-top:1px}
 .sf-note.is-ok{border-color:var(--color-success-border);background:var(--color-success-bg);color:var(--color-success-text)}
@@ -1418,6 +1428,164 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .ml-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-24) var(--space-32) var(--space-40)}
 .ml-back{width:44px;height:44px;border-radius:50%;border:1px solid var(--color-border-default);background:var(--color-bg-surface);display:grid;place-items:center;color:var(--color-primary-600)}
 .ml-foot .ui-btn-block{flex:1}
+/* ===== iPad App (14/12, v2): one markup, portrait 820 x 1180 / landscape 1180 x 820 (.is-land), prefix ip-, tokens only ===== */
+.db-ipadfab{bottom:calc(var(--space-20) + 60px)}
+.db-appfab[hidden] + .db-ipadfab{bottom:var(--space-20)} /* 14/12: phone icon hidden for now, iPad icon takes its place */
+.ip-tools{display:flex;align-items:center;gap:var(--space-12);flex-wrap:wrap}
+.ip-seg{display:inline-flex;border:1px solid var(--color-border-default);border-radius:999px;padding:2px;background:var(--color-bg-surface)}
+.ip-seg button{border:0;background:none;font:inherit;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-text-secondary);padding:var(--space-4) var(--space-12);border-radius:999px;cursor:pointer}
+.ip-seg button.is-on{background:var(--color-primary-600);color:var(--color-text-inverse)}
+.ip-screens{--ipz:.75;display:flex;flex-wrap:wrap;gap:var(--space-32) var(--space-24);align-items:flex-start;overflow-x:auto}
+.ip-screen{zoom:var(--ipz)}
+.ip-screen .mob-label b{font-size:var(--font-size-h5)}
+.ip-frame{position:relative;width:820px;height:1180px;display:flex;flex-direction:column;border-radius:36px;overflow:hidden;background:var(--color-bg-surface);border:10px solid var(--color-gray-800);box-shadow:0 12px 32px rgba(15,31,49,.18);color:var(--color-text-body)}
+.is-land .ip-frame{width:1180px;height:820px}
+.ip-status{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:var(--space-12) var(--space-32) 0;font-size:var(--font-size-body);color:var(--color-text-heading);pointer-events:none}
+.ip-status b{font-weight:var(--font-weight-semibold)}
+.ip-status .mob-status-ic{display:flex;align-items:center;gap:var(--space-4)}
+.ip-top{display:flex;align-items:center;justify-content:space-between;padding:var(--space-48) var(--space-48) 0}
+.ip-lang{display:inline-flex;align-items:center;gap:var(--space-4);padding:var(--space-8) var(--space-16);border:1px solid var(--color-border-default);border-radius:999px;background:var(--color-bg-surface);font:inherit;font-size:var(--font-size-body);font-weight:var(--font-weight-medium);color:var(--color-text-heading)}
+.ip-skip{border:0;background:none;font:inherit;font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold);color:var(--color-primary-600);padding:var(--space-8)}
+/* splash */
+.ip-splash{background:var(--color-bg-surface) url("img/mobile-app/app-doodle.png") center top/820px auto repeat;color:var(--color-text-heading)}
+.ip-splash-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-8);padding:0 var(--space-48) 240px;text-align:center;background:radial-gradient(closest-side at 50% 42%,var(--color-bg-surface) 55%,transparent)}
+.ip-splash-c img{width:200px;height:auto;margin-bottom:var(--space-16)}
+.ip-splash-c h3{margin:0;font-size:var(--font-size-h2);line-height:var(--line-height-h2);font-weight:var(--font-weight-bold);letter-spacing:.06em;text-transform:uppercase}
+.ip-splash-c p{margin:0;font-size:var(--font-size-h5);color:var(--color-text-secondary)}
+.ip-splash-wave{position:absolute;left:0;right:0;bottom:0;height:300px;color:var(--color-text-inverse)}
+.ip-splash-wave svg{position:absolute;inset:0;width:100%;height:100%}
+.ip-splash-txt{position:absolute;left:0;right:0;bottom:var(--space-40);display:flex;flex-direction:column;align-items:center;gap:var(--space-12)}
+.ip-splash-txt span{font-size:var(--font-size-body-lg);opacity:.85;word-spacing:.3em}
+.ip-splash-txt b{display:flex;align-items:center;gap:var(--space-16);font-size:var(--font-size-h5);font-weight:var(--font-weight-semibold)}
+.ip-splash-txt b::before,.ip-splash-txt b::after{content:"";width:48px;height:1px;background:currentColor}
+.is-land .ip-splash-c{padding-bottom:160px}
+.is-land .ip-splash-c img{width:160px}
+.is-land .ip-splash-wave{height:220px}
+/* intros */
+.ip-intro-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.ip-art{flex:none;height:560px;margin:var(--space-32) var(--space-48) 0;border-radius:40px;background:var(--color-primary-50);display:flex;align-items:flex-end;justify-content:center;padding:var(--space-40) var(--space-32) 0;overflow:hidden}
+.ip-art img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.ip-intro-txt{flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--space-16);padding:var(--space-48) 80px;text-align:center}
+.ip-intro-txt h2{margin:0;font-size:40px;line-height:1.2;font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
+.ip-intro-txt h2 em{font-style:normal;color:var(--color-accent-600)}
+.ip-intro-txt p{margin:0;max-width:600px;font-size:var(--font-size-h5);line-height:1.6;color:var(--color-text-secondary)}
+.ip-foot{margin-top:auto;align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:var(--space-16)}
+.ip-foot .ui-btn{min-width:200px;height:52px;font-size:var(--font-size-body-lg)}
+.ip-foot .ui-btn:only-child{margin-left:auto}
+.ip-foot .ip-cta{flex:1}
+.is-land .ip-intro-body{flex-direction:row;gap:56px;padding:var(--space-24) var(--space-48) var(--space-48)}
+.is-land .ip-art{flex:1 1 0;height:auto;margin:0}
+.is-land .ip-intro-txt{flex:1 1 0;align-items:flex-start;justify-content:center;padding:0;text-align:left}
+.is-land .ip-foot{margin-top:var(--space-24);justify-content:flex-start}
+.is-land .ip-foot .ui-btn:only-child{margin-left:0}
+/* welcome */
+.ip-wel{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-40);padding:var(--space-32) 80px var(--space-48);text-align:center}
+.ip-wel-main{display:flex;flex-direction:column;align-items:center}
+.ip-wel-brand{display:flex;flex-direction:column;align-items:center;gap:var(--space-12)}
+.ip-wel-logo{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--color-primary-50),transparent)}
+.ip-wel-logo img{width:84px;height:auto}
+.ip-wel-brand > span:last-child{display:flex;flex-direction:column}
+.ip-wel-brand b{font-size:var(--font-size-h5);font-weight:var(--font-weight-bold);letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-heading)}
+.ip-wel-brand small{font-size:var(--font-size-body-lg);color:var(--color-text-secondary)}
+.ip-wel h1{margin:var(--space-24) 0 0;font-size:44px;line-height:1.2;font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
+.ip-wel h1 em{display:block;font-style:normal;color:var(--color-accent-600)}
+.ip-wel-text{max-width:560px;margin:var(--space-16) 0 0;font-size:var(--font-size-h5);line-height:1.6;color:var(--color-text-secondary)}
+.ip-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16);width:100%;max-width:620px}
+.ip-feat{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);padding:var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface);text-align:left}
+.ip-feat > span{width:52px;height:52px;border-radius:var(--space-12);display:grid;place-items:center;background:var(--color-accent-50);color:var(--color-accent-700);margin-bottom:var(--space-4)}
+.ip-feat b{font-size:var(--font-size-body-lg);line-height:1.35;font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.ip-feat small{font-size:var(--font-size-body-sm);line-height:1.4;color:var(--color-text-secondary)}
+.ip-wel-cta{width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;gap:var(--space-12)}
+.ip-wel-cta .ui-btn{width:100%;height:56px;border-radius:999px;font-size:var(--font-size-body-lg)}
+.ip-wel-cap{margin:0;font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.is-land .ip-wel{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"main feats" "cta feats";align-content:center;align-items:center;column-gap:64px;row-gap:var(--space-40);padding:var(--space-24) 64px var(--space-48);text-align:left}
+.is-land .ip-wel-main{grid-area:main;align-items:flex-start}
+.is-land .ip-wel-brand{flex-direction:row;gap:var(--space-16)}
+.is-land .ip-wel-logo{width:72px;height:72px;background:var(--color-primary-50)}
+.is-land .ip-wel-logo img{width:46px}
+.is-land .ip-feats{grid-area:feats;max-width:none}
+.is-land .ip-feat{padding:var(--space-24)}
+.is-land .ip-wel-cta{grid-area:cta;align-items:flex-start;max-width:420px}
+/* login / forgot / otp / create password – portrait: navy top + floating card; landscape: navy panel left + form right */
+.ip-auth{background:var(--color-bg-page)}
+.ip-auth .ip-status{color:var(--color-text-inverse)}
+.ip-side{position:relative;flex:none;height:460px;display:flex;flex-direction:column;gap:var(--space-40);padding:56px 64px 0;background:linear-gradient(135deg,var(--color-primary-700),var(--color-primary-900));color:var(--color-text-inverse);overflow:hidden}
+.ip-side-wave{position:absolute;inset:0;width:100%;height:100%;fill:rgba(255,255,255,.05);pointer-events:none}
+.ip-brand{position:relative;display:flex;align-items:center;gap:var(--space-12)}
+.ip-brand-ic{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--color-bg-surface)}
+.ip-brand-ic img{width:30px;height:auto}
+.ip-brand > span:last-child{display:flex;flex-direction:column}
+.ip-brand b{font-size:var(--font-size-body-lg);font-weight:var(--font-weight-bold);letter-spacing:.06em;text-transform:uppercase}
+.ip-brand small{font-size:var(--font-size-body-sm);opacity:.8}
+.ip-side-c{position:relative;display:flex;flex-direction:column;gap:var(--space-8)}
+.ip-hero-ic{width:64px;height:64px;border-radius:var(--space-16);display:grid;place-items:center;background:var(--color-bg-surface);color:var(--color-accent-600);margin-bottom:var(--space-12)}
+.ip-side-c h2{margin:0;font-size:40px;line-height:1.2;font-weight:var(--font-weight-bold);color:var(--color-text-inverse)}
+.ip-side-c p{margin:0;font-size:var(--font-size-h5);line-height:1.5;opacity:.85}
+.ip-side-art{display:none}
+.ip-main{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 var(--space-48) var(--space-32)}
+.ip-main-top{position:absolute;top:56px;right:64px;z-index:2}
+.ip-auth .ip-lang{background:transparent;color:var(--color-text-inverse);border-color:rgba(255,255,255,.5)}
+.ip-card{position:relative;width:100%;max-width:640px;margin:-120px auto 0;padding:var(--space-40) var(--space-48);border:1px solid var(--color-border-default);border-radius:32px;background:var(--color-bg-surface);box-shadow:0 12px 32px rgba(15,31,49,.10)}
+.ip-form{display:flex;flex-direction:column;gap:var(--space-20)}
+.is-land .ip-auth{flex-direction:row;background:var(--color-bg-surface)}
+.is-land .ip-auth .ip-status .mob-status-ic{color:var(--color-text-heading)}
+.is-land .ip-side{width:500px;height:auto;gap:var(--space-32);padding:56px var(--space-48) var(--space-48)}
+.is-land .ip-side-art{position:relative;margin-top:auto;height:300px;display:flex;align-items:flex-end;justify-content:center;padding:var(--space-24) var(--space-24) 0;border-radius:32px;background:var(--color-primary-50);overflow:hidden}
+.is-land .ip-side-art img{height:100%;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.is-land .ip-main{position:relative;padding:var(--space-48) 64px var(--space-32);min-width:0}
+.is-land .ip-main-top{position:static;display:flex;justify-content:flex-end}
+.is-land .ip-auth .ip-lang{background:var(--color-bg-surface);color:var(--color-text-heading);border-color:var(--color-border-default)}
+.is-land .ip-card{max-width:460px;margin:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+/* form parts */
+.ip-lead{margin:0;font-size:var(--font-size-body-lg);line-height:1.6;color:var(--color-text-secondary)}
+.ip-form .ui-label,.ip-lbl{font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.ip-form .ip-in{height:52px;font-size:var(--font-size-body-lg)}
+.ip-form .ui-input-wrap > svg{left:16px;width:20px;height:20px}
+.ip-form .ui-input-wrap.has-left .ip-in{padding-left:48px}
+.ip-form .ui-input-end{right:8px;width:40px;height:40px}
+.ip-form .ui-btn-lg{height:52px;font-size:var(--font-size-body-lg)}
+.ip-pwd{display:flex;flex-direction:column;gap:var(--space-8)}
+.ip-link{font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-text-link);text-decoration:none}
+.ip-forgot{align-self:flex-end}
+.ip-or{display:flex;align-items:center;gap:var(--space-16);font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
+.ip-or::before,.ip-or::after{content:"";flex:1;height:1px;background:var(--color-border-default)}
+.ip-help{align-self:center;display:flex;align-items:center;gap:var(--space-12);text-decoration:none;color:var(--color-text-secondary);font-size:var(--font-size-body-sm)}
+.ip-help > span:last-child{display:flex;flex-direction:column}
+.ip-help b{font-size:var(--font-size-body);color:var(--color-text-heading);font-weight:var(--font-weight-semibold)}
+.ip-help-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--color-accent-50);color:var(--color-accent-700)}
+.ip-optset{display:flex;flex-direction:column;gap:var(--space-8)}
+.ip-opts{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16)}
+.ip-opt{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16);border:1px solid var(--color-border-strong);border-radius:var(--space-12);background:var(--color-bg-surface);cursor:pointer}
+.ip-opt input{accent-color:var(--color-primary-600);width:20px;height:20px;margin:0;flex:none}
+.ip-opt span{display:flex;flex-direction:column}
+.ip-opt b{font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.ip-opt small{font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.ip-opt.is-on{border-color:var(--color-primary-600);background:var(--color-primary-50)}
+.ip-note{display:flex;align-items:flex-start;gap:var(--space-8);padding:var(--space-12) var(--space-16);border-radius:var(--space-8);background:var(--color-info-bg);color:var(--color-info-text);font-size:var(--font-size-body-sm);line-height:1.5}
+.ip-note svg{flex:none;margin-top:2px}
+.ip-back{align-self:center;display:inline-flex;align-items:center;gap:var(--space-8);font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-text-link);text-decoration:none}
+.ip-sent{margin:0;font-size:var(--font-size-body-lg);color:var(--color-text-body)}
+.ip-sent b{color:var(--color-accent-700);font-weight:var(--font-weight-semibold)}
+.ip-otp{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--space-12)}
+.ip-otp .ui-input{height:68px;text-align:center;font-size:var(--font-size-h3);font-weight:var(--font-weight-semibold);padding:0}
+.ip-otp .ui-input:first-child{border-color:var(--color-primary-600);box-shadow:0 0 0 3px var(--color-focus-ring)}
+.ip-resend{margin:0;text-align:center;font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.ip-resend span{color:var(--color-text-heading)}
+.ip-resend b{color:var(--color-text-link)}
+.ip-meter{display:flex;align-items:center;gap:var(--space-12);margin-top:var(--space-8)}
+.ip-bars{display:flex;gap:var(--space-4);flex:1}
+.ip-bars i{flex:1;height:6px;border-radius:999px;background:var(--color-gray-200)}
+.ip-bars i.on{background:var(--color-error)}
+.ip-meter small{font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.ip-meter b{color:var(--color-error-text);font-weight:var(--font-weight-semibold)}
+.ip-copy{margin:auto 0 0;padding-top:var(--space-24);text-align:center;font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
+.ip-safe{display:flex;align-items:center;justify-content:center;gap:var(--space-8)}
+.ip-safe svg{color:var(--color-accent-600)}
+.ip-safe span{display:flex;flex-direction:column;text-align:left;font-size:var(--font-size-caption)}
+.ip-safe b{font-size:var(--font-size-body-sm);color:var(--color-text-heading);font-weight:var(--font-weight-semibold)}
+@media (max-width:991.98px){.ip-screens{--ipz:.5}}
+@media (max-width:767.98px){.ip-screens.is-land{--ipz:.4}}
+@media (max-width:575.98px){.ip-screens{--ipz:.4}.ip-screens.is-land{--ipz:.27}.ip-zoom{display:none}}
 /* Mobile App – Skill Passport (26/11): one long screen, own mobile design, DS tokens only */
 .ms-frame{background:var(--color-bg-page);color:var(--color-text-body)}
 /* ===== Mobile App – Home screen (01/12) ===== */
@@ -1985,6 +2153,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 @media (max-width:575.98px){.ml-frame{border-radius:var(--space-16)}.ml-art{margin:var(--space-16) var(--space-16) 0}.ml-copy{padding:var(--space-24) var(--space-20) 0}.ml-foot{padding:var(--space-24) var(--space-20) var(--space-32)}.ml-copy h2{font-size:var(--font-size-h3);line-height:var(--line-height-h3)}}
 
 /* 3. Quick Services */
+#dbQsSec[hidden]{display:none}
 .db-qs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--space-16)} /* 4 on top, Feedback alone in the 2nd row (user, 16/11); every row as tall as the tallest card, so Feedback matches the top row */
 /* compact (16/11, like the live site): padding 12 / 16, icon box 44, gap 12, arrow 32 – the whole card is the button */
 .db-qs{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);border:1px solid;border-radius:8px;text-align:left;cursor:pointer;transition:box-shadow .2s,transform .2s}
@@ -3057,7 +3226,8 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
     <!-- ===== VIEW: Student Dashboard (first page after Sign In; layout from USK_Prototype, rebuilt with the Design System) ===== -->
     <main class="content" id="view-dashboard" hidden>
-      <a class="db-appfab d-none" href="#app-flows" title="Mobile App" aria-label="Open Mobile App screens"><span data-icon="phone:f:20"></span></a>
+      <a class="db-appfab d-none" href="#app-flows" hidden title="Mobile App" aria-label="Open Mobile App screens"><span data-icon="phone:f:20"></span></a>
+      <a class="db-appfab db-ipadfab" href="#ipad-flows" title="iPad App" aria-label="Open iPad App screens"><span data-icon="tablet:f:20"></span></a>
       <div class="db" id="dbRoot">
         <!-- 1. Profile banner -->
         <section class="db-card db-profile" aria-label="Student profile">
@@ -3106,8 +3276,8 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           </div>
         </section>
 
-        <!-- 3. Quick Services -->
-        <section class="db-card">
+        <!-- 3. Quick Services (HIDDEN 10/12 for the user-manual screenshots: remove `hidden` + the CSS line to show it again) -->
+        <section class="db-card" id="dbQsSec" hidden>
           <div class="db-head"><h4><span data-icon="user:f:20"></span>Quick Services</h4></div>
           <div class="db-qs-grid">
             <button class="db-qs is-purple" type="button" data-dbgo="#scholarships" title="Eligibility is checked using your academic records"><span class="db-qs-ic"><img src="icons/live/qs-scholarship.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Scholarship</b><small>Check eligibility and apply</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
@@ -6009,10 +6179,10 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </div>
       </div>
       <div class="af-grid">
-        <a class="card af-item" href="#app-login" hidden><span class="ui-icon-box is-primary"><span data-icon="lock:f:20"></span></span><b>LOGIN FLOW<small>4 screens</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
-        <a class="card af-item" href="#app-home" hidden><span class="ui-icon-box is-primary"><span data-icon="home:f:20"></span></span><b>HOME FLOW<small>1 screen · 2 versions</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
-        <div class="card af-item" hidden><span class="ui-icon-box is-primary"><span data-icon="document:f:20"></span></span><b>COMMON SCREEN &amp; MODAL</b></div>
-        <div class="card af-item" hidden><span class="ui-icon-box is-primary"><span data-icon="calendar:f:20"></span></span><b>EVENTS &amp; GOVERNMENT SCHEMES &amp; ANNOUNCEMENT FLOW</b></div>
+        <a class="card af-item" href="#app-login"><span class="ui-icon-box is-primary"><span data-icon="lock:f:20"></span></span><b>LOGIN FLOW<small>4 screens</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <a class="card af-item" href="#app-home"><span class="ui-icon-box is-primary"><span data-icon="home:f:20"></span></span><b>HOME FLOW<small>1 screen · 2 versions</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <div class="card af-item"><span class="ui-icon-box is-primary"><span data-icon="document:f:20"></span></span><b>COMMON SCREEN &amp; MODAL</b></div>
+        <div class="card af-item"><span class="ui-icon-box is-primary"><span data-icon="calendar:f:20"></span></span><b>EVENTS &amp; GOVERNMENT SCHEMES &amp; ANNOUNCEMENT FLOW</b></div>
         <a class="card af-item" href="#app-passport"><span class="ui-icon-box is-primary"><span data-icon="award:f:20"></span></span><b>SKILL PASSPORT FLOW<small>1 screen · 7 versions</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
       </div>
     </main>
@@ -6085,6 +6255,215 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
               <p>Keep your skills, certificates and internships in one verified Skill Passport and share it when you apply.</p>
             </div>
             <div class="ml-foot"><button class="ml-back" type="button" aria-label="Back"><span data-icon="arrow-left:l:18"></span></button><button class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" type="button">Get Started<span data-icon="arrow-right:l:16"></span></button></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== VIEW: iPad App (14/12, v2 = Option 2: same flow + content as the mobile app, layout made for the iPad, portrait + landscape) ===== -->
+    <main class="content" id="view-ipad-flows" hidden>
+      <div class="card pf-head-card">
+        <div class="page-head">
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="tablet:f:18"></span></span><div><h3>iPad App</h3><p>iPad screens, flow by flow · iPad 10.9" (portrait 820 × 1180, landscape 1180 × 820)</p></div></div>
+        </div>
+      </div>
+      <div class="af-grid">
+        <a class="card af-item" href="#ipad-login"><span class="ui-icon-box is-primary"><span data-icon="lock:f:20"></span></span><b>LOGIN FLOW<small>10 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+      </div>
+    </main>
+
+    <main class="content" id="view-ipad-login" hidden>
+      <div class="card pf-head-card">
+        <div class="page-head af-head">
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="tablet:f:18"></span></span><div><h3>Login Flow – iPad</h3><p>10 screens · <span id="ipDim">Landscape · 1180 × 820</span>. Same flow and content as the mobile app, layout made for the iPad.</p></div></div>
+          <div class="ip-tools">
+            <div class="ip-seg" role="group" aria-label="Orientation"><button type="button" data-ipo="port">Portrait</button><button type="button" data-ipo="land" class="is-on">Landscape</button></div>
+            <div class="ip-seg ip-zoom" role="group" aria-label="Screen size"><button type="button" data-ipz=".5">50%</button><button type="button" data-ipz=".75" class="is-on">75%</button><button type="button" data-ipz="1">100%</button></div>
+            <a class="ui-btn ui-btn-outline ui-btn-sm" href="#ipad-flows"><span data-icon="arrow-left:l:14"></span>Back</a>
+          </div>
+        </div>
+      </div>
+      <div class="ip-screens is-land" id="ipScreens">
+        <div class="ip-screen">
+          <div class="mob-label"><b>Splash Screen 01</b><span>Shown for 2–3 seconds while the app loads.</span></div>
+          <div class="ip-frame ip-splash"><div class="ip-status" data-ip-status></div>
+            <div class="ip-splash-c"><img src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem"><h3>Education Department</h3><p>Government of Gujarat</p></div>
+            <div class="ip-splash-wave"><svg viewBox="0 0 820 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ipWaveG" x1="0" x2="1"><stop offset="0" style="stop-color:var(--color-primary-800)"/><stop offset="1" style="stop-color:var(--color-primary-600)"/></linearGradient></defs><path d="M0 60 C120 92 220 118 300 126 C480 132 650 92 820 40 V300 H0 Z" fill="url(#ipWaveG)"/><path d="M0 60 C240 140 420 170 820 168" fill="none" stroke-width="6" style="stroke:var(--color-accent-500)"/></svg>
+              <div class="ip-splash-txt"><span>Education | Empower | Enrich</span><b>Government of Gujarat</b></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Intro Screen 02</b><span>Step 1 of 3. Portrait: picture on top. Landscape: picture left, text right.</span></div>
+          <div class="ip-frame ip-intro"><div class="ip-status" data-ip-status></div>
+            <div class="ip-top"><button class="ip-lang" type="button">English<span data-icon="chevron-down:l:14"></span></button><button class="ip-skip" type="button">Skip</button></div>
+            <div class="ip-intro-body">
+              <div class="ip-art"><img src="img/mobile-app/inrto-1.png" alt="Two students celebrating their graduation"></div>
+              <div class="ip-intro-txt">
+                <div class="ml-step"><span class="ml-seg"><i class="on"></i><i></i><i></i></span>01 / 03</div>
+                <h2>One app for your <em>college life</em></h2><p>Scholarships, attendance, documents and updates from the Higher Education Department, all in one place.</p>
+                <div class="ip-foot"><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Next<span data-icon="arrow-right:l:16"></span></button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Intro Screen 03</b><span>Step 2 of 3. Portrait: picture on top. Landscape: picture left, text right.</span></div>
+          <div class="ip-frame ip-intro"><div class="ip-status" data-ip-status></div>
+            <div class="ip-top"><button class="ip-lang" type="button">English<span data-icon="chevron-down:l:14"></span></button><button class="ip-skip" type="button">Skip</button></div>
+            <div class="ip-intro-body">
+              <div class="ip-art"><img src="img/mobile-app/intro-2.png" alt="A graduate holding her degree in front of the college"></div>
+              <div class="ip-intro-txt">
+                <div class="ml-step"><span class="ml-seg"><i></i><i class="on"></i><i></i></span>02 / 03</div>
+                <h2>Opportunities <em>picked for you</em></h2><p>See the scholarships, government schemes, internships and jobs that match your course and your skills.</p>
+                <div class="ip-foot"><button class="ml-back" type="button" aria-label="Back"><span data-icon="arrow-left:l:18"></span></button><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Next<span data-icon="arrow-right:l:16"></span></button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Intro Screen 04</b><span>Step 3 of 3. Portrait: picture on top. Landscape: picture left, text right.</span></div>
+          <div class="ip-frame ip-intro"><div class="ip-status" data-ip-status></div>
+            <div class="ip-top"><button class="ip-lang" type="button">English<span data-icon="chevron-down:l:14"></span></button><span></span></div>
+            <div class="ip-intro-body">
+              <div class="ip-art"><img src="img/mobile-app/intro-3.png" alt="A student holding up a trophy and a medal"></div>
+              <div class="ip-intro-txt">
+                <div class="ml-step"><span class="ml-seg"><i></i><i></i><i class="on"></i></span>03 / 03</div>
+                <h2>Your skills, <em>verified</em></h2><p>Keep your skills, certificates and internships in one verified Skill Passport and share it when you apply.</p>
+                <div class="ip-foot"><button class="ml-back" type="button" aria-label="Back"><span data-icon="arrow-left:l:18"></span></button><button class="ui-btn ui-btn-primary ui-btn-lg ip-cta" type="button">Get Started<span data-icon="arrow-right:l:16"></span></button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Welcome Screen 05</b><span>Portrait: one column. Landscape: welcome text left, the 4 services right.</span></div>
+          <div class="ip-frame ip-welcome"><div class="ip-status" data-ip-status></div>
+            <div class="ip-top"><button class="ip-lang" type="button">English<span data-icon="chevron-down:l:14"></span></button><span></span></div>
+            <div class="ip-wel">
+              <div class="ip-wel-main">
+                <div class="ip-wel-brand"><span class="ip-wel-logo"><img src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem"></span><span><b>Education Department</b><small>Government of Gujarat</small></span></div>
+                <h1>Welcome to a <em>Brighter Tomorrow</em></h1>
+                <p class="ip-wel-text">Explore opportunities, build your skills and shape your future with the support of the Government of Gujarat.</p>
+              </div>
+              <div class="ip-feats">
+                <div class="ip-feat"><span><span data-icon="graduation:f:24"></span></span><b>Education Services</b><small>Scholarships, attendance and records</small></div>
+                <div class="ip-feat"><span><span data-icon="document:f:24"></span></span><b>Government Schemes</b><small>Schemes of the Government of Gujarat</small></div>
+                <div class="ip-feat"><span><span data-icon="briefcase:f:24"></span></span><b>Opportunities &amp; Careers</b><small>Internships, jobs and placements</small></div>
+                <div class="ip-feat"><span><span data-icon="award:f:24"></span></span><b>Skill Passport &amp; Achievements</b><small>Your verified skills and certificates</small></div>
+              </div>
+              <div class="ip-wel-cta"><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Get Started<span data-icon="arrow-right:l:16"></span></button><p class="ip-wel-cap">Take the next step towards a brighter future</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Login Screen 06</b><span>Portrait: navy top + form card. Landscape: navy panel left, form right.</span></div>
+          <div class="ip-frame ip-auth"><div class="ip-status" data-ip-status></div>
+            <aside class="ip-side"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><div class="ip-brand"><span class="ip-brand-ic"><img src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem"></span><span><b>Education Department</b><small>Government of Gujarat</small></span></div>
+              <div class="ip-side-c"><span class="ip-hero-ic"><span data-icon="user:f:24"></span></span><h2>Welcome Back</h2><p>Sign in to continue your higher education journey.</p></div>
+              <div class="ip-side-art"><img src="img/mobile-app/inrto-1.png" alt=""></div>
+            </aside>
+            <section class="ip-main">
+              <div class="ip-main-top"><button class="ip-lang" type="button">English<span data-icon="chevron-down:l:14"></span></button></div>
+              <div class="ip-card"><div class="ip-form">
+                <p class="ip-lead">Log in to your academic portal with your secure institutional credentials.</p>
+                <div class="ui-field"><label class="ui-label">User Identification</label><div class="ui-input-wrap has-left"><span data-icon="user:o:16"></span><input class="ui-input ip-in" placeholder="Enter your email, mobile or APAAR ID"></div></div>
+                <div class="ip-pwd"><div class="ui-field"><label class="ui-label">Password</label><div class="ui-input-wrap has-left has-right"><span data-icon="lock:o:16"></span><input class="ui-input ip-in" type="password" placeholder="Enter your password"><button class="ui-input-end" type="button" aria-label="Show password"><span data-icon="eye-off:o:16"></span></button></div></div><a class="ip-link ip-forgot" href="#" onclick="return false">Forgot Password?</a></div>
+                <button class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" type="button">Sign In</button>
+                <div class="ip-or"><span>OR</span></div>
+                <a class="ip-help" href="#" onclick="return false"><span class="ip-help-ic"><span data-icon="phone:f:20"></span></span><span>Need any help?<b>Contact Support</b></span></a>
+              </div></div>
+              <p class="ip-copy">© 2026 Higher Education Department. All Rights Reserved.</p>
+            </section>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Email OTP 07</b><span>Forgot Password – code by email.</span></div>
+          <div class="ip-frame ip-auth"><div class="ip-status" data-ip-status></div>
+            <aside class="ip-side"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><div class="ip-brand"><span class="ip-brand-ic"><img src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem"></span><span><b>Education Department</b><small>Government of Gujarat</small></span></div>
+              <div class="ip-side-c"><span class="ip-hero-ic"><span data-icon="lock:f:24"></span></span><h2>Forgot Password?</h2><p>Get a verification code to reset your password.</p></div>
+              <div class="ip-side-art"><img src="img/mobile-app/intro-2.png" alt=""></div>
+            </aside>
+            <section class="ip-main">
+              <div class="ip-main-top"><button class="ip-lang" type="button">English<span data-icon="chevron-down:l:14"></span></button></div>
+              <div class="ip-card"><div class="ip-form">
+                <p class="ip-lead">Don't worry, we'll help you securely reset your password and get back in.</p>
+                <div class="ip-optset"><span class="ip-lbl">Select Recovery Option</span><div class="ip-opts">
+                <label class="ip-opt is-on"><input type="radio" name="ipRecemail" checked><span><b>Email</b><small>Get the code on your email</small></span></label>
+                <label class="ip-opt"><input type="radio" name="ipRecemail"><span><b>Mobile Number</b><small>Get the code on your mobile</small></span></label>
+              </div></div>
+                <div class="ui-field"><label class="ui-label">Email Address</label><div class="ui-input-wrap has-left"><span data-icon="mail:o:16"></span><input class="ui-input ip-in" placeholder="Enter your email address"></div><span class="ui-help">Use your registered email address.</span></div>
+                <div class="ip-note"><span data-icon="info:o:16"></span><span>Didn't receive the code? Please check your spam or junk folder.</span></div>
+                <button class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" type="button">Get OTP</button>
+                <a class="ip-back" href="#" onclick="return false"><span data-icon="arrow-left:l:16"></span>Back to Login</a>
+              </div></div>
+              <p class="ip-copy ip-safe"><span data-icon="lock:f:14"></span><span><b>Your Privacy &amp; Security Matter</b>Your information is securely protected.</span></p>
+            </section>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Mobile Number OTP 08</b><span>Forgot Password – code by SMS.</span></div>
+          <div class="ip-frame ip-auth"><div class="ip-status" data-ip-status></div>
+            <aside class="ip-side"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><div class="ip-brand"><span class="ip-brand-ic"><img src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem"></span><span><b>Education Department</b><small>Government of Gujarat</small></span></div>
+              <div class="ip-side-c"><span class="ip-hero-ic"><span data-icon="lock:f:24"></span></span><h2>Forgot Password?</h2><p>Get a verification code to reset your password.</p></div>
+              <div class="ip-side-art"><img src="img/mobile-app/intro-2.png" alt=""></div>
+            </aside>
+            <section class="ip-main">
+              <div class="ip-main-top"><button class="ip-lang" type="button">English<span data-icon="chevron-down:l:14"></span></button></div>
+              <div class="ip-card"><div class="ip-form">
+                <p class="ip-lead">Don't worry, we'll help you securely reset your password and get back in.</p>
+                <div class="ip-optset"><span class="ip-lbl">Select Recovery Option</span><div class="ip-opts">
+                <label class="ip-opt"><input type="radio" name="ipRecmobile"><span><b>Email</b><small>Get the code on your email</small></span></label>
+                <label class="ip-opt is-on"><input type="radio" name="ipRecmobile" checked><span><b>Mobile Number</b><small>Get the code on your mobile</small></span></label>
+              </div></div>
+                <div class="ui-field"><label class="ui-label">Mobile Number</label><div class="ui-input-wrap has-left"><span data-icon="phone:o:16"></span><input class="ui-input ip-in" placeholder="Enter your mobile number"></div><span class="ui-help">Use your registered mobile number.</span></div>
+                <div class="ip-note"><span data-icon="info:o:16"></span><span>Please make sure your mobile number is active and has network coverage.</span></div>
+                <button class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" type="button">Get OTP</button>
+                <a class="ip-back" href="#" onclick="return false"><span data-icon="arrow-left:l:16"></span>Back to Login</a>
+              </div></div>
+              <p class="ip-copy ip-safe"><span data-icon="lock:f:14"></span><span><b>Your Privacy &amp; Security Matter</b>Your information is securely protected.</span></p>
+            </section>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>OTP Verify 09</b><span>6 large OTP boxes, resend timer.</span></div>
+          <div class="ip-frame ip-auth"><div class="ip-status" data-ip-status></div>
+            <aside class="ip-side"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><div class="ip-brand"><span class="ip-brand-ic"><img src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem"></span><span><b>Education Department</b><small>Government of Gujarat</small></span></div>
+              <div class="ip-side-c"><span class="ip-hero-ic"><span data-icon="lock:f:24"></span></span><h2>Verify Code</h2><p>Verify your account with the code sent to you.</p></div>
+              <div class="ip-side-art"><img src="img/mobile-app/intro-2.png" alt=""></div>
+            </aside>
+            <section class="ip-main">
+              <div class="ip-main-top"><button class="ip-lang" type="button">English<span data-icon="chevron-down:l:14"></span></button></div>
+              <div class="ip-card"><div class="ip-form">
+                <p class="ip-lead">Enter the 6-digit verification code sent to your registered email or mobile number.</p>
+                <p class="ip-sent">Code sent to <b>a•••••l@gmail.com</b></p>
+                <div class="ip-optset"><span class="ip-lbl">Enter OTP</span>
+                <div class="ip-otp"><input class="ui-input" value="9" maxlength="1" inputmode="numeric" aria-label="Digit 1"><input class="ui-input" maxlength="1" inputmode="numeric" aria-label="Digit 2"><input class="ui-input" maxlength="1" inputmode="numeric" aria-label="Digit 3"><input class="ui-input" maxlength="1" inputmode="numeric" aria-label="Digit 4"><input class="ui-input" maxlength="1" inputmode="numeric" aria-label="Digit 5"><input class="ui-input" maxlength="1" inputmode="numeric" aria-label="Digit 6"></div></div>
+                <p class="ip-resend">Didn't receive the code? <span>Resend in <b>30s</b></span></p>
+                <button class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" type="button">Verify OTP</button>
+                <a class="ip-back" href="#" onclick="return false"><span data-icon="arrow-left:l:16"></span>Back to Login</a>
+              </div></div>
+              <p class="ip-copy ip-safe"><span data-icon="lock:f:14"></span><span><b>Your Privacy &amp; Security Matter</b>Your information is securely protected.</span></p>
+            </section>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Create Password 10</b><span>New password with a strength meter.</span></div>
+          <div class="ip-frame ip-auth"><div class="ip-status" data-ip-status></div>
+            <aside class="ip-side"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><div class="ip-brand"><span class="ip-brand-ic"><img src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem"></span><span><b>Education Department</b><small>Government of Gujarat</small></span></div>
+              <div class="ip-side-c"><span class="ip-hero-ic"><span data-icon="lock:f:24"></span></span><h2>Create Password</h2><p>Create a new password to secure your account.</p></div>
+              <div class="ip-side-art"><img src="img/mobile-app/intro-3.png" alt=""></div>
+            </aside>
+            <section class="ip-main">
+              <div class="ip-main-top"><button class="ip-lang" type="button">English<span data-icon="chevron-down:l:14"></span></button></div>
+              <div class="ip-card"><div class="ip-form">
+                <p class="ip-lead">Create a new password to protect your academic portal and continue your journey.</p>
+                <div class="ui-field"><label class="ui-label">New Password</label><div class="ui-input-wrap has-left has-right"><span data-icon="lock:o:16"></span><input class="ui-input ip-in" type="password" placeholder="Enter your new password"><button class="ui-input-end" type="button" aria-label="Show password"><span data-icon="eye-off:o:16"></span></button></div><div class="ip-meter"><span class="ip-bars"><i class="on"></i><i></i><i></i><i></i></span><small>Password strength: <b>Too short</b></small></div></div>
+                <div class="ui-field"><label class="ui-label">Confirm New Password</label><div class="ui-input-wrap has-left has-right"><span data-icon="lock:o:16"></span><input class="ui-input ip-in" type="password" placeholder="Enter your new password again"><button class="ui-input-end" type="button" aria-label="Show password"><span data-icon="eye-off:o:16"></span></button></div></div>
+                <div class="ip-note"><span data-icon="info:o:16"></span><span>Use 8 or more characters with upper and lower case letters, a number and a symbol (for example @, #, $, &amp;).</span></div>
+                <button class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" type="button">Create Password</button>
+                <a class="ip-back" href="#" onclick="return false"><span data-icon="arrow-left:l:16"></span>Back to Login</a>
+              </div></div>
+              <p class="ip-copy ip-safe"><span data-icon="lock:f:14"></span><span><b>Your Privacy &amp; Security Matter</b>Your information is securely protected.</span></p>
+            </section>
           </div>
         </div>
       </div>
@@ -10061,6 +10440,9 @@ document.querySelectorAll("[data-lgsoon]").forEach(a => a.addEventListener("clic
 
 // Login Flow screens (20/11): reuse the one phone status bar markup instead of copying it into every frame
 $$("[data-ml-status]").forEach(el => { el.innerHTML = $(".mob-status:not([data-ml-status])").innerHTML; });
+/* iPad App (14/12): status bar (time + date left, icons right), 50 / 75 / 100 % view size, Portrait / Landscape */
+$$("[data-ip-status]").forEach(el => { const ico = $(".mob-status:not([data-ml-status]) .mob-status-ic"); el.innerHTML = '<span><b>9:41</b> Mon 14 Dec</span>' + (ico ? ico.outerHTML : ""); });
+document.addEventListener("click", e => { const z = e.target.closest("[data-ipz]"), o = e.target.closest("[data-ipo]"); if (z) { $("#ipScreens").style.setProperty("--ipz", z.dataset.ipz); $$("[data-ipz]").forEach(x => x.classList.toggle("is-on", x === z)); } if (o) { const land = o.dataset.ipo === "land"; $("#ipScreens").classList.toggle("is-land", land); $$("[data-ipo]").forEach(x => x.classList.toggle("is-on", x === o)); $("#ipDim").textContent = land ? "Landscape · 1180 × 820" : "Portrait · 820 × 1180"; } });
 /* Mobile App – Skill Passport screen (26/11): same content as skill-passport.html (sample data copied by hand), own mobile layout */
 const MSP = {
   facts: [["APAAR / ABC ID", "45XXXX7781", "452819367781"], ["Email", "a•••••l@gmail.com", "aarav.patel.ldce@gmail.com"], ["Mobile", "98XXXX3210", "9876543210"], ["Date of Birth", "14/03/2005"], ["Gender", "Male"]],
@@ -13890,7 +14272,9 @@ const K2 = {
 };
 const K2_CASTES = ["General", "SC", "ST", "SEBC", "EWS"], K2_YEARS = ["2021-2022", "2022-2023", "2023-2024", "2024-2025"], K2_AY = "2026-2027";
 const K2_STEPS = { reg: ["Basic Details", "Academic Details", "Aadhaar Verification", "Declaration and Submit"], post: ["Internship Details", "Upload Documents", "Declaration and Submit"] };
-const K2_DECL = "I declare that the above particulars of facts and information stated are correct to the best of my belief and knowledge.";
+const K2_AAD_CONSENT = "I agree that my Aadhaar number is used to verify my identity, and that the assistance of ₹2,000 is paid by DBT to the bank account linked (seeded) with this Aadhaar.";
+const K2_DECL = "I declare that the information given above is correct. I understand that the internship and documents will be verified by the Nodal Officer, Principal and NEP Cell, KCG, and that this application cannot be edited or resubmitted once submitted.";
+const K2_NEXT = "Your application is verified by the Nodal Officer (your internship mentor teacher), then approved by the Principal and the NEP Cell, KCG. The assistance of ₹2,000 is paid by DBT to the bank account linked with your Aadhaar.";
 const K2_REV = { nodal: { title: "Nodal Officer", next: "principal", nextT: "the Principal" }, principal: { title: "Principal", next: "nep", nextT: "the KCG" }, nep: { title: "KCG", next: "approved", nextT: "final approval" } };
 const K2_ORDER = ["nodal", "principal", "nep", "approved"], K2_BY = ["Nodal Officer", "Principal", "KCG"];
 const k2Mine = () => K2_APPS.filter(a => a.mine);
@@ -14002,16 +14386,14 @@ function k2StepHtml(i) {
       <div class="ksy-half sf-full">${k2Lock("University Name", s.university, "Agency data")}${k2Lock("College Name", s.college, "Agency data")}</div>
       ${s.enrolYear ? k2Lock("Enrolment Academic Year", s.enrolYear, "Agency data") : k2Sel("enrolYear", "Enrolment Academic Year", K2_YEARS, K2F.enrolYear)}${k2Lock("Program", s.programme, "Agency data")}${k2Lock("Branch", s.branch, "Agency data")}${k2Lock("Semester", s.semester, "Agency data")}
     </div></section>`;
-    if (i === 2) return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Aadhaar Verification (DigiLocker)</h5><p>The Rs. 2,000 is paid by DBT to the bank account linked with your Aadhaar.</p></div><div class="sf-grid">
-      <div class="ui-field" data-field="aadhaar">
-        <div class="k2-aadgrid"><label class="ui-label k2-g-l1" for="k2Aadhaar">Aadhaar Card Number<span class="ui-req">*</span></label>
-          <div class="ui-input-wrap has-right k2-g-in"><input class="ui-input" id="k2Aadhaar" type="password" value="${esc((K2F.aadhaar || "").replace(/(\d{4})(?=\d)/g, "$1 "))}" placeholder="XXXX XXXX XXXX" inputmode="numeric" maxlength="14" autocomplete="off" ${K2F.aadOk ? "readonly" : ""}>
-            <button class="ui-input-end" type="button" id="k2AadEye" title="Show Aadhaar number" aria-label="Show Aadhaar number">${iconSvg("eye-off", "o", 16)}</button></div>
-          <button class="ui-btn ui-btn-primary k2-g-btn" type="button" id="k2AadVerify" ${K2F.aadOk || !K2F.aadConsent ? "disabled" : ""}>${K2F.aadOk ? "Verified" : "Verify with DigiLocker"}</button>
-          <span class="ui-label k2-g-l2">Last 4 digits of Aadhaar<span class="sf-src">${iconSvg("lock", "o", 12)}DigiLocker</span></span>
-          <input class="ui-input k2-g-l4" readonly value="${K2F.aadOk ? "XXXX XXXX " + SF_AADHAAR_LAST4 : ""}" placeholder="Fetched from DigiLocker"></div>
-        ${K2F.aadOk ? `<span class="ui-help is-success">${iconSvg("check", "l", 14)}Aadhaar verified with DigiLocker.</span>` : `<span class="ui-help" hidden></span>`}</div>
-      <label class="sf-decl sf-consent sf-full${K2F.aadConsent ? " is-on" : ""}"><input class="ui-cb" type="checkbox" id="k2AadConsent" ${K2F.aadConsent ? "checked" : ""} ${K2F.aadOk && K2F.aadConsent ? "disabled" : ""}><span><b>Consent for Aadhaar use<span class="ui-req">*</span></b>${esc(KSY_AAD_CONSENT)}</span></label>
+    if (i === 2) return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Aadhaar Verification</h5><p>The ₹2,000 is paid by DBT to the bank account linked with your Aadhaar. Bank details are not asked.</p></div><div class="sf-grid">
+      <div class="ui-field sf-full" data-field="aadhaar"><label class="ui-label" for="k2Aadhaar">Aadhaar Card Number<span class="ui-req">*</span></label>
+        <div class="k2-aadg${K2F.aadOk ? " is-ok" : ""}">${K2F.aadOk
+          ? `<input class="ui-input" id="k2Aadhaar" readonly value="XXXX XXXX ${SF_AADHAAR_LAST4}" aria-label="Aadhaar Card Number, verified">`
+          : `<div class="ui-input-wrap has-right"><input class="ui-input" id="k2Aadhaar" type="password" value="${esc((K2F.aadhaar || "").replace(/(\d{4})(?=\d)/g, "$1 "))}" placeholder="XXXX XXXX XXXX" inputmode="numeric" maxlength="14" autocomplete="off"><button class="ui-input-end" type="button" id="k2AadEye" title="Show Aadhaar number" aria-label="Show Aadhaar number">${iconSvg("eye-off", "o", 16)}</button></div>`}
+          <button class="ui-btn ui-btn-primary" type="button" id="k2AadVerify" ${K2F.aadOk || !K2F.aadConsent ? "disabled" : ""} ${!K2F.aadOk && !K2F.aadConsent ? `title="Tick the consent below first"` : ""}>${K2F.aadOk ? `<span class="k2-aadg-ok">${iconSvg("check", "l", 12)}</span>Verified` : "Verify"}</button></div>
+        ${K2F.aadOk ? `<span class="ui-help is-success">${iconSvg("check", "l", 14)}Aadhaar verified.</span>` : `<span class="ui-help" hidden></span>`}</div>
+      <label class="sf-decl sf-consent k2-consent sf-full"><input class="ui-cb" type="checkbox" id="k2AadConsent" ${K2F.aadConsent ? "checked" : ""} aria-label="Consent for Aadhaar use"><span>${esc(K2_AAD_CONSENT)}</span></label>
     </div></section>`;
   } else {
     if (i === 0) {
@@ -14025,7 +14407,7 @@ function k2StepHtml(i) {
       ${k2FileRow("cert", "Internship Certificate", "PDF · max 2 MB", K2F.cert)}${k2FileRow("report", "Internship Report", "PDF · max 5 MB", K2F.report)}
       <input type="file" id="k2FileCert" accept=".pdf" hidden><input type="file" id="k2FileReport" accept=".pdf" hidden></div></section>`;
   }
-  return k2SummaryHtml() + `<section class="card sf-sec"><label class="sf-decl"><input class="ui-cb" type="checkbox" id="k2Decl" ${K2F.decl ? "checked" : ""}><span><b>Declaration<span class="ui-req">*</span></b>${esc(K2_DECL)}</span></label><div class="ui-help is-error" id="k2SubErr" hidden></div></section>`;
+  return k2SummaryHtml() + `<section class="card sf-sec k2-next"><h5 class="k2-next-h">${iconSvg("lock", "f", 16)}What happens next</h5><p class="k2-next-p">${esc(K2_NEXT)}</p><label class="sf-decl k2-decl"><input class="ui-cb" type="checkbox" id="k2Decl" ${K2F.decl ? "checked" : ""} aria-label="Declaration"><span>${esc(K2_DECL)}</span></label><div class="ui-help is-error" id="k2SubErr" hidden></div></section>`;
 }
 function k2Pending(step) {
   const s = K2.student, out = [];
@@ -14054,7 +14436,7 @@ function k2FormRender() {
   $("#k2Body").innerHTML = k2StepHtml(i);
   $$("#k2Body .ui-select[data-options]").forEach(initSelect);
   $("#k2Prev").disabled = i === 0;
-  $("#k2Next").innerHTML = i === k2Last() ? (K2.mode === "reg" ? "Submit and Register" : "Submit Application") : `Next${iconSvg("arrow-right", "l", 16)}`;
+  $("#k2Next").innerHTML = i === k2Last() ? (K2.mode === "reg" ? "Submit" : "Submit Application") : `Next${iconSvg("arrow-right", "l", 16)}`;
   k2FormSync();
 }
 function k2FormSync() {
@@ -14199,6 +14581,7 @@ $("#k2MyBody").addEventListener("click", e => {
 });
 $("#k2Reset").addEventListener("click", () => { for (let i = K2_APPS.length - 1; i >= 0; i--) if (K2_APPS[i].mine) K2_APPS.splice(i, 1); K2A = null; k2MyRender(); toast("Demo reset – you can register again"); });
 function k2OpenReview(role, id) { K2.rv = { role, id }; location.hash = "ksy2-review"; }
+const K2_SHOW_TRACK = false;                                              // 10/12 (user): Application Tracking hidden on the student View page for now – set true to show it again
 function k2Tracker(a) {                                                   // Registered -> Submitted -> Nodal Officer -> Principal -> KCG -> Approved
   const names = ["Registered", "Submitted", "Nodal Officer", "Principal", "KCG", "Approved"];
   const cur = { draft: 0, registered: 1, nodal: 2, principal: 3, nep: 4, approved: 6, rejected: -1 }[a.stage], rej = a.stage === "rejected" ? 2 + K2_ORDER.indexOf(a.rejectedAt) : -1;
@@ -14223,7 +14606,7 @@ function k2ReviewRender() {
   const rmk = a.remarks.length ? `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Earlier remarks</h5><p>All levels, latest first.</p></div><div class="ver-remarks">${a.remarks.slice().reverse().map(m => `<div class="ver-rmk"><div class="ver-rmk-h"><b>${esc(m.act)} by ${esc(m.by)}</b><span>${fmt(m.d)}</span></div>${m.text ? `<div>${esc(m.text)}</div>` : ""}</div>`).join("")}</div></section>` : "";
   const legend = stu ? "" : `<div class="ver-legend k2-legend"><span class="is-ver">${iconSvg("check", "l", 12)}Verified by DigiLocker / Agency data</span><span>Entered by student is not marked as verified</span></div>`;
   const docs = (name, label) => `<div class="sf-doc"><div class="sf-doc-name"><b>${esc(label)}</b><small>${esc(name || "–")}</small></div><div class="ksy-doc-acts"><button class="ui-act ui-act-view" type="button" data-k2r-doc="${esc(label + " – " + name)}" title="View" aria-label="View ${esc(label)}">${iconSvg("view", "f", 18)}</button></div></div>`;
-  $("#k2rBody").innerHTML = (stu ? k2Tracker(a) : "") + rmk + legend
+  $("#k2rBody").innerHTML = (stu && K2_SHOW_TRACK ? k2Tracker(a) : "") + rmk + legend
     + k2Sections(a, a.in).map(([t, list]) => `<section class="card sf-sec"><div class="sf-rv-head"><h5>${esc(t)}</h5></div>${k2Kv(list, !stu)}</section>`).join("")
     + (a.in ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Uploaded Documents</h5></div><div class="sf-docs k2-docs2">${docs(a.in.certName, "Internship Certificate")}${docs(a.in.reportName, "Internship Report")}</div></section>` : "")
     + `<section class="card sf-sec"><div class="sf-rv-head"><h5>Declaration</h5></div><div class="sf-kv"><div class="sf-full"><span>Declaration accepted</span><b>Yes – ${esc(K2_DECL)}</b></div></div></section>`
@@ -14235,26 +14618,124 @@ $("#k2rBody").addEventListener("click", e => {
   const b = e.target.closest("[data-k2-act]"); if (b) k2OpenAct(K2.rv.role, b.dataset.k2Act, K2.rv.id);
 });
 $("#k2rDl").addEventListener("click", () => k2Pdf(K2_APPS.find(x => x.id === K2.rv.id)));
-function k2Pdf(a) {                                                        // Download Application: PDF with every detail the student submitted (not for a Draft)
+let K2_EMBLEM = null;                                                        // the Gujarat emblem as a data URL (loaded once, for the PDF header)
+async function k2Emblem() {
+  if (K2_EMBLEM !== null) return K2_EMBLEM;
+  try { const b = await (await fetch("img/logo/header-logo-1.png")).blob(); K2_EMBLEM = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.onerror = () => r(""); f.readAsDataURL(b); }); }
+  catch (e) { K2_EMBLEM = ""; }
+  return K2_EMBLEM;
+}
+const k2Time = d => { const h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0"); return `${String(h % 12 || 12).padStart(2, "0")}:${m} ${h < 12 ? "AM" : "PM"}`; };
+const K2_PDF_ST = { registered: "Registered - Internship Details Pending", nodal: "Submitted - Pending Verification", principal: "Under Review - Principal", nep: "Under Review - NEP Cell, KCG", approved: "Approved", rejected: "Rejected" };
+// Download Application (10/12, user's reference "Kaushalya-Application-KSY_2026_000010.pdf"): A4 application form – header with the emblem,
+// summary table, numbered navy sections with 2 label / value pairs per row (green tick = verified from official records), declaration with
+// date / place / signature, "For office use only" box, footer with page numbers. Not for a Draft.
+async function k2Pdf(a) {
   if (!a || a.stage === "draft") return;
   try {
-    const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: "pt", format: "a4" }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 48;
-    let y = M; const need = h => { if (y + h > H - M) { doc.addPage(); y = M; } };
-    const tx = (size, bold, c = [31, 41, 55]) => { doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size); doc.setTextColor(...c); };
-    doc.setFillColor(35, 60, 90); doc.rect(0, 0, W, 72, "F"); tx(18, true, [255, 255, 255]); doc.text("Kaushalya Sahay Yojana Application", M, 34);
-    tx(9, false, [214, 223, 234]); doc.text("Rs. 2,000 per student by DBT  |  Uccha-Shiksha Samiksha Kendra, Higher Education Department, Gujarat", M, 52); y = 100;
-    const section = (title, rows) => {
-      need(40); tx(12, true, [35, 60, 90]); doc.text(title, M, y); y += 6; doc.setDrawColor(228, 233, 240); doc.line(M, y, W - M, y); y += 16;
-      rows.forEach(([k, v]) => { const lines = doc.splitTextToSize(String(v || "-"), W - M * 2 - 170); need(lines.length * 13 + 6); tx(9, false, [107, 114, 128]); doc.text(k, M, y); tx(10, true); doc.text(lines, M + 170, y); y += lines.length * 13 + 6; });
-      y += 10;
+    const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: "pt", format: "a4" }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+    const M = 30, CW = W - 2 * M, FOOT = 52, logo = await k2Emblem(), now = new Date();
+    const NAVY = [35, 61, 91], GOLD = [181, 140, 79], LINE = [201, 211, 223], TINT = [238, 242, 247], GREY = [90, 100, 112], INK = [20, 24, 31], GREEN = [46, 157, 85];
+    const tx = (size, bold, c = INK, italic) => { doc.setFont("helvetica", bold ? "bold" : italic ? "italic" : "normal"); doc.setFontSize(size); doc.setTextColor(...c); };
+    const tick = (x, y) => { doc.setDrawColor(...GREEN); doc.setLineWidth(1.1); doc.line(x, y - 3, x + 2.6, y); doc.line(x + 2.6, y, x + 7.5, y - 7.5); };
+    const spaced = (s, x, yy, cs, align) => { const w = doc.getTextWidth(s) + cs * (s.length - 1); doc.text(s, align === "right" ? x - w : align === "center" ? x - w / 2 : x, yy, { charSpace: cs }); };
+    let y = 0;
+    const header = () => {                                                       // page header (every page)
+      if (logo) doc.addImage(logo, "PNG", M, 20, 39, 39);
+      tx(8.5, true, GREY); spaced("GOVERNMENT OF GUJARAT", M + 48, 30, 1.6);
+      tx(14, true, NAVY); doc.text("Higher Education Department", M + 48, 46);
+      tx(9, false, INK); doc.text("Education Department", M + 48, 58);
+      const bw = 128, bx = W - M - bw; doc.setDrawColor(...NAVY); doc.setLineWidth(.8); doc.rect(bx, 24, bw, 29);
+      tx(6.5, false, GREY); spaced("APPLICATION NO.", bx + bw - 7, 34, .8, "right");
+      tx(9.5, true, NAVY); doc.text(a.id, bx + bw - 7, 47, { align: "right" });
+      doc.setLineWidth(1.6); doc.setDrawColor(...NAVY); doc.line(M, 66, W - M, 66); doc.setLineWidth(.6); doc.setDrawColor(...GOLD); doc.line(M, 69, W - M, 69);
+      y = 84;
     };
-    section("Submission Details", [["Application Reference Number", a.id], ["Registered On", fmt(a.regDate)], ["Status", k2St(a)]].concat(a.subDate ? [["Internship Submitted On", fmt(a.subDate)]] : []));
-    k2Sections(a, a.in).forEach(([t, list]) => section(t, list.map(([l, v, s]) => [l, v + (s === "DigiLocker" || s === "Agency data" ? "  (Verified)" : "")])));
-    if (a.in) section("Uploaded Documents", [["Internship Certificate", a.in.certName], ["Internship Report", a.in.reportName]]);
-    section("Declaration", [["Declaration accepted", "Yes"]]);
-    const n = doc.getNumberOfPages(); for (let p = 1; p <= n; p++) { doc.setPage(p); tx(8, false, [154, 168, 184]); doc.text(`ARN ${a.id}  |  Downloaded on ${fmt(new Date())}  |  Page ${p} of ${n}`, M, H - 24); }
-    doc.save(`KSY_${a.id}.pdf`); toast(`Downloaded KSY_${a.id}.pdf`);
-  } catch (err) { toast("Unable to download. Please try again."); }
+    const need = h => { if (y + h > H - FOOT - 2) { doc.addPage(); header(); } };
+    header();
+    tx(8.5, true, GREY); spaced("APPLICATION FORM", W / 2, y, 2.2, "center"); y += 20;
+    tx(15, true, NAVY); doc.text("Kaushalya Sahaay Yojana", W / 2, y, { align: "center" }); y += 9;
+    doc.setDrawColor(...GOLD); doc.setLineWidth(1.4); doc.line(W / 2 - 19, y, W / 2 + 19, y); y += 12;
+    // summary table: label (tint, navy bold) | value
+    const lw = CW * .32, sumRows = [["Application No.", a.id, true], ["Applicant Name", a.name, true], ["Scheme", "Kaushalya Sahaay Yojana"],
+      [a.in ? "Submitted On" : "Registered On", `${fmt(a.subDate || a.regDate)} ${k2Time(a.subDate || a.regDate)}`], ["Application Status", K2_PDF_ST[a.stage] || k2St(a)]];
+    doc.setLineWidth(.6);
+    sumRows.forEach(([l, v, b]) => {
+      const rh = 20; doc.setDrawColor(...LINE); doc.setFillColor(...TINT); doc.rect(M, y, lw, rh, "FD"); doc.setFillColor(255, 255, 255); doc.rect(M + lw, y, CW - lw, rh, "FD");
+      tx(8.5, true, NAVY); doc.text(l, M + 6, y + 13); tx(8.5, !!b, INK); doc.text(String(v || "-"), M + lw + 6, y + 13); y += rh;
+    });
+    y += 13; tick(M, y); tx(6.8, false, GREY);
+    doc.text("Verified from official records. All other details are self-declared by the applicant and are subject to verification by the concerned authority.", M + 10, y); y += 14;
+    // numbered section bar
+    let secNo = 0;
+    const bar = t => { need(52); secNo++; doc.setFillColor(...NAVY); doc.rect(M, y, CW, 21, "F"); doc.setFillColor(...GOLD); doc.rect(M + 6, y + 4, 13, 13, "F");
+      tx(8, true, [255, 255, 255]); doc.text(String(secNo), M + 12.5, y + 13.3, { align: "center" }); tx(9.5, true, [255, 255, 255]); doc.text(t, M + 26, y + 14.2); y += 21; };
+    // rows of 2 label / value pairs; ok = verified from official records -> green tick
+    const cw = [CW * .2, CW * .3, CW * .2, CW * .3], cx = [M, M + cw[0], M + cw[0] + cw[1], M + cw[0] + cw[1] + cw[2]];
+    const grid = pairs => {
+      for (let i = 0; i < pairs.length; i += 2) {
+        const row = [pairs[i], pairs[i + 1] || ["", "", false]];
+        tx(8.5, true); const lines = row.map(([, v, ok]) => v ? doc.splitTextToSize(String(v), cw[1] - 12 - (ok ? 11 : 0)) : [""]);
+        const rh = Math.max(20, 9 + Math.max(...lines.map(l => l.length)) * 11); need(rh);
+        row.forEach(([l, v, ok], k) => {
+          const lx = cx[k * 2], vx = cx[k * 2 + 1];
+          doc.setDrawColor(...LINE); doc.setFillColor(...TINT); doc.rect(lx, y, cw[k * 2], rh, "FD"); doc.setFillColor(255, 255, 255); doc.rect(vx, y, cw[k * 2 + 1], rh, "FD");
+          if (!l) return;
+          tx(8.5, false, GREY); doc.text(l, lx + 6, y + rh / 2 + 3);
+          const ls = lines[k], ty = y + rh / 2 + 3 - (ls.length - 1) * 5.5; tx(8.5, true); doc.text(ls, vx + 6, ty);
+          if (ok) { const last = ls[ls.length - 1], w = doc.getTextWidth(last); tick(ls.length > 1 ? vx + cw[k * 2 + 1] - 14 : vx + 6 + w + 4, ls.length > 1 ? y + rh / 2 + 3 : ty + (ls.length - 1) * 11); }
+        });
+        y += rh;
+      }
+      y += 8;
+    };
+    const ver = s => s === "DigiLocker" || s === "Agency data";
+    bar("Basic Details - Personal Details");
+    grid([["Full Name", a.name, true], ["Date of Birth", a.dob, true], ["Gender", a.gender, true], ["Social Category", a.caste, ver(a.casteSrc)],
+      ["Email Address", a.email, true], ["Mobile Number", a.mobile, true], ["APAAR ID", a.apaar, true]]);
+    bar("Academic Details");
+    grid([["Enrolment Academic Year", a.enrolYear, ver(a.yearSrc)], ["University Name", a.university, true], ["College", a.college, true], ["Programme", a.programme, true],
+      ["Branch", a.branch, true], ["Current Year / Semester", a.sem, true], ["Enrolment Number", a.enrol, true]]);
+    bar("Aadhaar Verification");
+    grid([["Aadhaar Number", a.aadLast4 ? "XXXX XXXX " + a.aadLast4 : "-"], ["Verification Status", a.aadLast4 ? "Verified" : "-"], ["Consent for Aadhaar use", "Given"]]);
+    if (a.in) {
+      bar("Internship Details");
+      grid([["Company Name", a.in.company], ["Work Sector", a.in.sector], ["Start Date", a.in.from], ["End Date", a.in.to], ["Total Days", a.in.days + " days"],
+        ["Reporting Manager", a.in.manager], ["Manager Contact", a.in.phone]]);
+      bar("Uploaded Documents");
+      grid([["Internship Certificate", a.in.certName], ["Internship Report", a.in.reportName]]);
+    }
+    // declaration
+    tx(9, false, INK); const dl = doc.splitTextToSize(K2_DECL, CW - 24), dh = 18 + dl.length * 12 + 54;
+    need(dh + 21); bar("Declaration by the Applicant");
+    doc.setDrawColor(...LINE); doc.rect(M, y, CW, dh);
+    tx(9, false, INK); doc.text(K2_DECL, M + 12, y + 18, { maxWidth: CW - 24, align: "justify", lineHeightFactor: 1.33 });
+    const sy = y + 18 + dl.length * 12 + 12;
+    tx(8.5, false, GREY); doc.text("Date", M + 12, sy + 8); doc.text("Place", M + 12, sy + 26);
+    tx(8.5, true); doc.text(fmt(a.subDate || a.regDate), M + 46, sy + 8);
+    doc.setDrawColor(...INK); doc.setLineWidth(.5); doc.line(M + 46, sy + 30, M + 150, sy + 30); doc.line(W - M - 168, sy, W - M - 12, sy);
+    tx(8.5, true); doc.text("Signature of the Applicant", W - M - 90, sy + 12, { align: "center" }); tx(8.5, false, GREY); doc.text(a.name, W - M - 90, sy + 24, { align: "center" });
+    y += dh + 10;
+    // for office use only
+    const oh = 86; need(oh);
+    doc.setDrawColor(...GREY); doc.setLineWidth(.6); doc.setLineDashPattern([2, 2], 0); doc.rect(M, y, CW, oh); doc.setLineDashPattern([], 0);
+    tx(8.5, true, NAVY); spaced("FOR OFFICE USE ONLY", M + 12, y + 17, 1.4);
+    tx(8.5, false, GREY); doc.text("Verified By", M + 12, y + 35); doc.text("Date of Verification", M + CW / 2 + 4, y + 35);
+    doc.setDrawColor(...INK); doc.setLineWidth(.5); doc.line(M + 62, y + 37, M + CW / 2 - 10, y + 37); doc.line(M + CW / 2 + 90, y + 37, W - M - 20, y + 37);
+    doc.text("Status", M + 12, y + 53); tx(8.5, false, INK);
+    let bx = M + 42; ["Approved", "Rejected", "Query Raised"].forEach(s => { doc.text(s, bx, y + 53); bx += doc.getTextWidth(s) + 3; doc.setDrawColor(...INK); doc.rect(bx, y + 46.5, 6.5, 6.5); bx += 16; });
+    tx(8.5, false, GREY); doc.text("Remarks", M + CW / 2 + 4, y + 53); doc.line(M + CW / 2 + 48, y + 55, W - M - 20, y + 58);
+    tx(8.5, true); doc.text("Signature & Seal of the Verifying Officer", W - M - 12, y + oh - 10, { align: "right" });
+    // footer on every page
+    const n = doc.getNumberOfPages();
+    for (let p = 1; p <= n; p++) {
+      doc.setPage(p); doc.setDrawColor(...NAVY); doc.setLineWidth(.6); doc.line(M, H - 44, W - M, H - 44);
+      tx(7, false, GREY); doc.text(`Kaushalya Sahaay Yojana | Generated on ${fmt(now)} ${k2Time(now)}`, M, H - 32);
+      tx(7, false, GREY, true); doc.text("This is a computer-generated application form.", M, H - 23);
+      tx(7.5, true, NAVY); doc.text(`Page ${p} of ${n}`, W - M, H - 23, { align: "right" });
+    }
+    doc.save(`Kaushalya-Application-${a.id}.pdf`); toast(`Downloaded Kaushalya-Application-${a.id}.pdf`);
+  } catch (err) { console.error(err); toast("Unable to download. Please try again."); }
 }
 /* ---------- Nodal Officer (KSY-04), Principal (KSY-06), KCG (KSY-07): list with search + filters ---------- */
 const K2_ID = { nodal: "k2Nodal", principal: "k2Principal", nep: "k2Nep" };
@@ -14609,7 +15090,7 @@ function showView(name) {
   // 02/12 (user): the Student Profile keeps the sidebar of the page the student came from (Attendance, Career & Placement, …); from the Home page or a full-width page, or by a direct link, it has none (as before)
   const isPf = /^profile(-edit)?$/.test(name);
   if (isPf && !/^profile(-edit)?$/.test(SV.prev)) { SV.pfSide = SV.prevSide; SV.pfAtt = SV.prevAtt; }
-  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
+  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport|ipad-flows|ipad-login)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
   $("#app").classList.toggle("is-dash", name === "dashboard" || schFull || pfFull); // Dashboard + student scholarship pages + Profile have no sidebar
   $("#app").classList.toggle("is-sch", schFull);
   $("#app").classList.toggle("is-pf", pfFull);
@@ -14620,7 +15101,7 @@ function showView(name) {
   $$("[data-schnav]").forEach(a => { const on = schFull && a.dataset.schnav === schTab; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? "ksy2-" + K2.rv.role : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
   $$(".nav a").forEach(a => a.classList.toggle("active", a.dataset.view === navName));
-  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
+  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
   if (/^ksy2/.test(name)) $(".h-title h2").textContent = "KSY – Version 2";
   if (/^(unnati|un-)/.test(name)) $(".h-title h2").textContent = "Unnati Yojana";
   if (ROLE === "sadmin") $(".h-title h2").textContent = SA_COLLEGE;
