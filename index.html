@@ -813,17 +813,18 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .lg-dots button.is-on::before{width:24px;background:var(--color-accent-500)}
 .lg-dots button:focus-visible{outline:0;border-radius:6px;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
 @media (prefers-reduced-motion:reduce){.lg-slide,.lg-slide.is-on,.lg-dots button::before{transition:none}}
-.lg-app{position:absolute!important;top:0;right:var(--space-24);width:176px;padding:var(--space-16) var(--space-12) var(--space-12);border-radius:0 0 12px 12px;background:#fff;border:0;border-top:10px solid var(--color-accent-500);box-shadow:0 8px 24px rgba(15,31,49,.35);text-align:center;transform-origin:50% 0;animation:lgQrDrop 1.6s cubic-bezier(.22,.8,.3,1) .3s both,lgQrShake 15s ease-in-out 4s infinite}
+.lg-app{position:absolute!important;top:0;right:var(--space-24);width:168px;padding:var(--space-16) var(--space-12) var(--space-12);border-radius:0 0 12px 12px;background:#fff;border:0;border-top:10px solid var(--color-accent-500);box-shadow:0 8px 24px rgba(15,31,49,.35);text-align:center;transform-origin:50% 0;animation:lgQrDrop 1.6s cubic-bezier(.22,.8,.3,1) .3s both,lgQrShake 15s ease-in-out 4s infinite}
 @keyframes lgQrShake{0%,7%,100%{transform:rotate(0)}1%{transform:rotate(5deg)}2%{transform:rotate(-4.5deg)}3%{transform:rotate(3.5deg)}4%{transform:rotate(-2.5deg)}5%{transform:rotate(1.5deg)}6%{transform:rotate(-.8deg)}}
 @keyframes lgQrDrop{from{transform:translateY(-100%);opacity:1}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.lg-app{animation:none}}
-.lg-app-qr{display:block;width:152px;height:152px;margin:0 auto;cursor:zoom-in}
+.lg-app-qr{display:block;width:120px;height:120px;margin:0 auto;cursor:zoom-in}
 .lg-qrfull{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(0,0,0,.85);padding:var(--space-24)}
 .lg-qrfull[hidden]{display:none}
 .lg-qrfull-box{display:flex;flex-direction:column;align-items:center;gap:var(--space-16);padding:var(--space-24);border-radius:12px;background:#fff;text-align:center}
 .lg-qrfull-box img{width:min(60vh,70vw);height:min(60vh,70vw);display:block}
 .lg-qrfull-box b{font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
 .lg-qrfull-x{position:absolute;top:var(--space-16);right:var(--space-16);width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--color-primary-600);display:grid;place-items:center;cursor:pointer}
+.lg-app[hidden]{display:none}
 .lg-app-qr img{width:100%;height:100%;display:block}
 .lg-app-tx b{display:block;margin-top:var(--space-8);font-size:var(--font-size-body);font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
 .lg-app-tx span{display:block;margin-top:var(--space-4);font-size:var(--font-size-caption);line-height:1.4;color:var(--color-text-secondary)}
@@ -3310,7 +3311,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <button type="button" data-lgslide="1" aria-label="Show slide 2"></button>
       <button type="button" data-lgslide="2" aria-label="Show slide 3"></button>
     </div>
-    <div class="lg-app"><a class="lg-app-qr" href="https://play.google.com/store/apps/details?id=com.usk.student&amp;pcampaignid=web_share" target="_blank" rel="noopener" aria-label="Scan to get the USK Student app on Google Play"><img src="img/sign-in/qr-android.svg" alt="QR code for the USK Student Android app"></a><div class="lg-app-tx"><b>Get the Student App</b><span>Scan for the Android app</span></div></div>
+    <div class="lg-app" hidden><a class="lg-app-qr" href="https://play.google.com/store/apps/details?id=com.usk.student&amp;pcampaignid=web_share" target="_blank" rel="noopener" aria-label="Scan to get the USK Student app"><img src="img/sign-in/qr-app.svg" alt="QR code to get the USK Student app"></a><div class="lg-app-tx"><b>Get the Student App</b><span>Scan for Android &amp; iOS</span></div></div>
     <div class="lg-gov" data-lg="Government Of Gujarat">Government Of Gujarat</div>
   </section>
 
@@ -3371,7 +3372,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
   </section>
 </div>
 
-<div class="lg-qrfull" id="lgQrFull" hidden role="dialog" aria-modal="true" aria-label="QR code"><button type="button" class="lg-qrfull-x" id="lgQrX" aria-label="Close"><span data-icon="close:f:20"></span></button><div class="lg-qrfull-box"><img src="img/sign-in/qr-android.svg" alt="QR code for the USK Student Android app"><b>Scan to get the Student App</b></div></div>
+<div class="lg-qrfull" id="lgQrFull" hidden role="dialog" aria-modal="true" aria-label="QR code"><button type="button" class="lg-qrfull-x" id="lgQrX" aria-label="Close"><span data-icon="close:f:20"></span></button><div class="lg-qrfull-box"><img src="img/sign-in/qr-app.svg" alt="QR code to get the USK Student app"><b>Scan to get the Student App</b></div></div>
 <!-- ============ SSO: Email Address & Mobile No. Confirmation (after DigiLocker, 01/12) ============ -->
 <div class="lg-screen" id="ssoScreen" hidden>
   <section class="lg-left" aria-label="USK Academic Portal">

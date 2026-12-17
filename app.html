@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get the Student App</title>
+<link rel="stylesheet" href="css/usk-design-system.css">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--color-bg-page);font-family:var(--font-family,Inter,sans-serif);padding:var(--space-24);text-align:center}
+.card{max-width:420px;width:100%;background:#fff;border:1px solid var(--color-border-default);border-top:10px solid var(--color-accent-500);border-radius:0 0 12px 12px;padding:var(--space-32) var(--space-24)}
+.card img{width:88px;height:auto;margin-bottom:var(--space-16)}
+h1{margin:0 0 var(--space-8);font-size:var(--font-size-h4);color:var(--color-primary-600)}
+p{margin:0 0 var(--space-24);color:var(--color-text-secondary);font-size:var(--font-size-body)}
+.btns{display:grid;gap:var(--space-12)}
+</style></head><body>
+<main class="card">
+<img src="img/logo/header-logo-1.png" alt="Government of Gujarat emblem">
+<h1>Get the Student App</h1>
+<p id="msg">Choose your phone to download the app.</p>
+<div class="btns">
+<a class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" id="android" href="https://play.google.com/store/apps/details?id=com.instagram.android&amp;pcampaignid=web_share">Get it on Google Play</a>
+<a class="ui-btn ui-btn-outline ui-btn-lg ui-btn-block" id="ios" href="https://apps.apple.com/in/app/instagram/id389801252">Download on the App Store</a>
+</div>
+</main>
+<script>
+/* Redirects by phone type. TEMP: both links are Instagram (for testing). Put the real USK Student links back: Android com.usk.student, iOS = real App Store link. */
+(function(){var ua=navigator.userAgent||"",a=document.getElementById("android").href,i=document.getElementById("ios").href;
+if(/android/i.test(ua)){document.getElementById("msg").textContent="Opening Google Play…";location.replace(a)}
+else if(/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){document.getElementById("msg").textContent="Opening the App Store…";location.replace(i)}})();
+</script></body></html>
