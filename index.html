@@ -1650,6 +1650,43 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .pr-sw span.is-on{background:var(--color-primary-600);color:var(--color-text-inverse)}
 .pr-nav{margin-top:auto}
 /* ===== iPad App – Events / Schemes / Announcement (14/12): prefix ev-, reuses pl- / pr- / ih- parts ===== */
+/* iPad Attendance flow */
+.at-grid{display:flex;flex-direction:column;gap:var(--space-20)}
+.is-land .at-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-32);align-items:start}
+.at-side{display:flex;flex-direction:column;gap:var(--space-20)}
+.at-cam{border-radius:var(--space-24);background:linear-gradient(160deg,var(--color-primary-800),var(--color-gray-900));overflow:hidden;height:460px}
+.is-land .at-cam{height:430px}
+.at-cam svg{display:block;width:100%;height:100%}
+.at-oval{fill:rgba(255,255,255,.06);stroke:var(--color-accent-500);stroke-width:3;stroke-dasharray:10 10}
+.at-sil{fill:rgba(255,255,255,.14)}
+.at-corner{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round}
+.at-h{margin:0;font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
+.at-hint{margin:0;font-size:var(--font-size-body-lg);line-height:1.5;color:var(--color-text-secondary)}
+.at-sub{margin:0;font-size:var(--font-size-h5);font-weight:var(--font-weight-semibold);color:var(--color-primary-600)}
+.at-rules{padding:var(--space-20) var(--space-24)}
+.at-rules ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-12)}
+.at-rules li{display:flex;align-items:flex-start;gap:var(--space-12);font-size:var(--font-size-body-lg);color:var(--color-text-heading)}
+.at-rules li svg{flex:none;margin-top:2px;color:var(--color-success)}
+.at-rules li.is-no svg{color:var(--color-error)}
+.at-side .ui-btn{height:56px;font-size:var(--font-size-body-lg)}
+.at-range{display:flex;align-items:center;gap:var(--space-12);font-size:var(--font-size-body-lg);color:var(--color-text-secondary)}
+.at-range > span:nth-child(2){flex:1}.at-range b{color:var(--color-text-heading);font-weight:var(--font-weight-semibold)}
+.at-days{display:flex;flex-direction:column;gap:var(--space-16)}
+.is-land .at-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.at-day{display:grid;grid-template-columns:auto 1fr 136px;align-items:center;gap:var(--space-16);padding:var(--space-20)}
+.at-day .pl-st{text-align:center}
+.is-land .at-day{grid-template-columns:auto 1fr;}
+.is-land .at-day .pl-st{grid-column:1 / -1;justify-self:start}
+.at-date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;padding:var(--space-12) 0;border-radius:var(--space-16);background:var(--color-primary-50);color:var(--color-primary-700)}
+.at-date b{font-size:28px;line-height:1.1;font-weight:var(--font-weight-bold)}.at-date span{font-size:var(--font-size-body);font-weight:var(--font-weight-medium)}.at-date small{font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.at-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.at-kv span + span{padding-left:var(--space-24);border-left:1px solid var(--color-border-strong)}
+.at-kv span{padding-right:var(--space-24)}
+.is-land .at-kv{grid-template-columns:1fr;gap:var(--space-8)}
+.is-land .at-kv span,.is-land .at-kv span + span{padding:0;border:0}
+.at-kv span{display:flex;flex-direction:column;font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.is-land .at-kv span{flex-direction:row;gap:var(--space-8)}
+.at-kv small{font-size:var(--font-size-body);font-weight:var(--font-weight-regular);color:var(--color-text-secondary)}
 .ev-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16)}
 .is-land .ev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ev-sch{display:flex;gap:var(--space-20);padding:var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface)}
@@ -6656,6 +6693,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <a class="card af-item" href="#ipad-placement"><span class="ui-icon-box is-primary"><span data-icon="briefcase:f:20"></span></span><b>PLACEMENT FLOW<small>5 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
         <a class="card af-item" href="#ipad-profile"><span class="ui-icon-box is-primary"><span data-icon="user:f:20"></span></span><b>PROFILE FLOW<small>13 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
         <a class="card af-item" href="#ipad-events"><span class="ui-icon-box is-primary"><span data-icon="star:f:20"></span></span><b>EVENTS, SCHEMES &amp; ANNOUNCEMENT<small>5 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <a class="card af-item" href="#ipad-attendance"><span class="ui-icon-box is-primary"><span data-icon="calendar:f:20"></span></span><b>ATTENDANCE FLOW<small>4 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
         <a class="card af-item" href="#ipad-common"><span class="ui-icon-box is-primary"><span data-icon="info:f:20"></span></span><b>COMMON SCREENS &amp; MODALS<small>8 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
       </div>
     </main>
@@ -7398,6 +7436,50 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           <div class="mob-label"><b>Password Reset modal 08</b><span>"Password Reset Successful": green lock, message and Back to Login.</span></div>
           <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
             <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Notifications</h2></header><div class="pl-body"><div class="ev-grid"><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article><article class="cm-note"><span class="pl-hic is-gold"><span data-icon="bell:f:24"></span></span><div><b>Scholarship Application Deadline Extended</b><p>The application deadline for selected government scholarship schemes has been extended. Students who have not yet completed their scholarship application are advised to submit it before the new deadline.</p></div></article></div></div><div class="pr-dim"><div class="cm-md"><span class="cm-ic is-green"><span data-icon="lock:f:56"></span></span><h3>Password Reset Successful</h3><p>Your new Password has been set. You can now log in using your updated credentials.</p><div class="cm-btns is-one"><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Back to Login</button></div></div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <main class="content" id="view-ipad-attendance" hidden>
+      <div class="card pf-head-card">
+        <div class="page-head af-head">
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="calendar:f:18"></span></span><div><h3>Attendance Flow – iPad</h3><p>4 screens · <span data-ipdim>Landscape · 1180 × 820</span>. Figma section "ATTENDANCE FLOW" (Face Registration, Clock In, Clock Out, Attendance History). Built from the Figma text and structure (the Figma screenshots could not be read).</p></div></div>
+          <div class="ip-tools"><a class="ui-btn ui-btn-outline ui-btn-sm" href="#ipad-flows"><span data-icon="arrow-left:l:14"></span>Back</a></div>
+        </div>
+      </div>
+      <div class="ip-float" role="toolbar" aria-label="iPad view options">
+        <div class="ip-float-grp"><span class="ip-float-lbl">Mode</span>
+          <div class="ip-seg" role="group" aria-label="Orientation"><button type="button" data-ipo="port">Portrait</button><button type="button" data-ipo="land" class="is-on">Landscape</button></div></div>
+        <div class="ip-float-grp ip-zoom"><span class="ip-float-lbl">Size</span>
+          <div class="ip-seg" role="group" aria-label="Screen size"><button type="button" data-ipz=".5">50%</button><button type="button" data-ipz=".75" class="is-on">75%</button><button type="button" data-ipz="1">100%</button></div></div>
+      </div>
+      <div class="ip-screens is-land" id="ipAttScreens">
+        <div class="ip-screen">
+          <div class="mob-label"><b>Face Registration 01</b><span>Register the face once: camera frame, instruction and tips.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Face Registration</h2></header>
+            <div class="pl-body"><div class="at-grid"><div class="at-cam"><svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse class="at-oval" cx="200" cy="215" rx="120" ry="158"/><circle class="at-sil" cx="200" cy="170" r="42"/><path class="at-sil" d="M118 300c8-44 42-62 82-62s74 18 82 62c-22 20-52 30-82 30s-60-10-82-30z"/><path class="at-corner" d="M40 90V50a10 10 0 0 1 10-10h40M360 90V50a10 10 0 0 0-10-10h-40M40 370v40a10 10 0 0 0 10 10h40M360 370v40a10 10 0 0 1-10 10h-40"/></svg></div><div class="at-side"><h3 class="at-h">Register Your Face</h3><p class="at-hint">We will capture your face from different angles. Make sure you are in a well-lit area.</p><p class="at-sub">Look straight at the camera</p><div class="pl-card at-rules"><ul><li><span data-icon="check:l:16"></span>Ensure you are in a well-lit area</li><li><span data-icon="check:l:16"></span>Keep your face clearly visible</li><li class="is-no"><span data-icon="close:f:16"></span>Remove glasses, mask, or cap</li><li><span data-icon="check:l:16"></span>Hold your phone at eye level</li></ul></div><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Start Face Capture</button></div></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Mark Attendance – Clock In 02</b><span>Camera frame with face guide, 4 rules and the Clock In button.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Attendance</h2></header>
+            <div class="pl-body"><div class="pr-tabs"><button type="button" class="is-on">Mark Attendance</button><button type="button">Attendance History</button></div><div class="at-grid"><div class="at-cam"><svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse class="at-oval" cx="200" cy="215" rx="120" ry="158"/><circle class="at-sil" cx="200" cy="170" r="42"/><path class="at-sil" d="M118 300c8-44 42-62 82-62s74 18 82 62c-22 20-52 30-82 30s-60-10-82-30z"/><path class="at-corner" d="M40 90V50a10 10 0 0 1 10-10h40M360 90V50a10 10 0 0 0-10-10h-40M40 370v40a10 10 0 0 0 10 10h40M360 370v40a10 10 0 0 1-10 10h-40"/></svg></div><div class="at-side"><p class="at-hint">Position your face within the frame and tap “Clock In” to verify</p><div class="pl-card at-rules"><ul><li class="is-no"><span data-icon="close:f:16"></span>Do not wear masks, sunglasses, or caps during scanning.</li><li><span data-icon="check:l:16"></span>Position your face inside the camera frame.</li><li><span data-icon="check:l:16"></span>Keep your face straight and clearly visible.</li><li class="is-no"><span data-icon="close:f:16"></span>Do not allow multiple people in the background</li></ul></div><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Clock In</button></div></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Mark Attendance – Clock Out 03</b><span>Same screen for Clock Out.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Attendance</h2></header>
+            <div class="pl-body"><div class="pr-tabs"><button type="button" class="is-on">Mark Attendance</button><button type="button">Attendance History</button></div><div class="at-grid"><div class="at-cam"><svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse class="at-oval" cx="200" cy="215" rx="120" ry="158"/><circle class="at-sil" cx="200" cy="170" r="42"/><path class="at-sil" d="M118 300c8-44 42-62 82-62s74 18 82 62c-22 20-52 30-82 30s-60-10-82-30z"/><path class="at-corner" d="M40 90V50a10 10 0 0 1 10-10h40M360 90V50a10 10 0 0 0-10-10h-40M40 370v40a10 10 0 0 0 10 10h40M360 370v40a10 10 0 0 1-10 10h-40"/></svg></div><div class="at-side"><p class="at-hint">Position your face within the frame and tap “Clock Out” to verify</p><div class="pl-card at-rules"><ul><li class="is-no"><span data-icon="close:f:16"></span>Do not wear masks, sunglasses, or caps during scanning.</li><li><span data-icon="check:l:16"></span>Position your face inside the camera frame.</li><li><span data-icon="check:l:16"></span>Keep your face straight and clearly visible.</li><li class="is-no"><span data-icon="close:f:16"></span>Do not allow multiple people in the background</li></ul></div><button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Clock Out</button></div></div></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Attendance History 04</b><span>Date range filter and one card per day with Clock In, Clock Out, Total Time and status.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Attendance</h2></header>
+            <div class="pl-body"><div class="pr-tabs"><button type="button">Mark Attendance</button><button type="button" class="is-on">Attendance History</button></div><div class="at-range"><span data-icon="calendar:f:18"></span><span>Date Range : <b>29/04/2026 to 01/05/2026</b></span><button class="pl-filter" type="button" aria-label="Filter"><span data-icon="filter:f:20"></span></button></div><div class="at-days"><article class="pl-card at-day"><div class="at-date"><b>29</b><span>Apr 2026</span><small>Wed</small></div><div class="at-kv"><span><small>Clock In :</small><b>08:30 AM</b></span><span><small>Clock Out:</small><b>06:23 PM</b></span><span><small>Total Time:</small><b>09h 53m</b></span></div><span class="pl-st is-green">Present</span></article><article class="pl-card at-day"><div class="at-date"><b>30</b><span>Apr 2026</span><small>Thu</small></div><div class="at-kv"><span><small>Clock In :</small><b>08:30 AM</b></span><span><small>Clock Out:</small><b>--:--</b></span><span><small>Total Time:</small><b>--:--</b></span></div><span class="pl-st is-orange">Incomplete</span></article><article class="pl-card at-day"><div class="at-date"><b>01</b><span>May 2026</span><small>Fri</small></div><div class="at-kv"><span><small>Clock In :</small><b>--:--</b></span><span><small>Clock Out:</small><b>--:--</b></span><span><small>Total Time:</small><b>--:--</b></span></div><span class="pl-st is-red">Absent</span></article></div></div>
           </div>
         </div>
       </div>
@@ -16025,7 +16107,7 @@ function showView(name) {
   // 02/12 (user): the Student Profile keeps the sidebar of the page the student came from (Attendance, Career & Placement, …); from the Home page or a full-width page, or by a direct link, it has none (as before)
   const isPf = /^profile(-edit)?$/.test(name);
   if (isPf && !/^profile(-edit)?$/.test(SV.prev)) { SV.pfSide = SV.prevSide; SV.pfAtt = SV.prevAtt; }
-  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport|ipad-flows|ipad-login|ipad-home|ipad-placement|ipad-profile|ipad-events|ipad-common)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
+  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport|ipad-flows|ipad-login|ipad-home|ipad-placement|ipad-profile|ipad-events|ipad-common|ipad-attendance)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
   $("#app").classList.toggle("is-dash", name === "dashboard" || schFull || pfFull); // Dashboard + student scholarship pages + Profile have no sidebar
   $("#app").classList.toggle("is-sch", schFull);
   $("#app").classList.toggle("is-pf", pfFull);
@@ -16036,7 +16118,7 @@ function showView(name) {
   $$("[data-schnav]").forEach(a => { const on = schFull && a.dataset.schnav === schTab; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? "ksy2-" + K2.rv.role : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
   $$(".nav a").forEach(a => a.classList.toggle("active", a.dataset.view === navName));
-  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "ipad-home": "iPad App", "ipad-placement": "iPad App", "ipad-profile": "iPad App", "ipad-events": "iPad App", "ipad-common": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
+  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "ipad-home": "iPad App", "ipad-placement": "iPad App", "ipad-profile": "iPad App", "ipad-events": "iPad App", "ipad-common": "iPad App", "ipad-attendance": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
   if (/^ksy2/.test(name)) $(".h-title h2").textContent = "KSY – Version 2";
   if (/^(unnati|un-)/.test(name)) $(".h-title h2").textContent = "Unnati Yojana";
   if (ROLE === "sadmin") $(".h-title h2").textContent = SA_COLLEGE;
