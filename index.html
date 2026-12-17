@@ -797,7 +797,7 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .lg-screen{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--color-bg-surface)}
 /* Left: campus photo with a dark overlay and the message */
 .lg-left{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--space-48) var(--space-48) var(--space-24);background:var(--color-primary-800) url("img/sign-in/sign-in-image.png") center/cover no-repeat;color:#fff;overflow:hidden}
-.lg-left::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,31,49,.45) 0%,rgba(15,31,49,.55) 45%,rgba(15,31,49,.85) 100%)}
+.lg-left::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
 .lg-left > *{position:relative}
 .lg-pill{align-self:flex-start;padding:6px var(--space-16);border-radius:20px;background:var(--color-accent-500);color:#fff;font-size:var(--font-size-body-lg);font-weight:var(--font-weight-medium)}
 .lg-left h1{max-width:480px;margin-top:var(--space-16);font-size:var(--font-size-display);line-height:var(--line-height-display);font-weight:var(--font-weight-bold)}
@@ -813,6 +813,20 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .lg-dots button.is-on::before{width:24px;background:var(--color-accent-500)}
 .lg-dots button:focus-visible{outline:0;border-radius:6px;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
 @media (prefers-reduced-motion:reduce){.lg-slide,.lg-slide.is-on,.lg-dots button::before{transition:none}}
+.lg-app{position:absolute!important;top:0;right:var(--space-24);width:176px;padding:var(--space-16) var(--space-12) var(--space-12);border-radius:0 0 12px 12px;background:#fff;border:0;border-top:10px solid var(--color-accent-500);box-shadow:0 8px 24px rgba(15,31,49,.35);text-align:center;transform-origin:50% 0;animation:lgQrDrop 1.6s cubic-bezier(.22,.8,.3,1) .3s both,lgQrShake 15s ease-in-out 4s infinite}
+@keyframes lgQrShake{0%,7%,100%{transform:rotate(0)}1%{transform:rotate(5deg)}2%{transform:rotate(-4.5deg)}3%{transform:rotate(3.5deg)}4%{transform:rotate(-2.5deg)}5%{transform:rotate(1.5deg)}6%{transform:rotate(-.8deg)}}
+@keyframes lgQrDrop{from{transform:translateY(-100%);opacity:1}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lg-app{animation:none}}
+.lg-app-qr{display:block;width:152px;height:152px;margin:0 auto;cursor:zoom-in}
+.lg-qrfull{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(0,0,0,.85);padding:var(--space-24)}
+.lg-qrfull[hidden]{display:none}
+.lg-qrfull-box{display:flex;flex-direction:column;align-items:center;gap:var(--space-16);padding:var(--space-24);border-radius:12px;background:#fff;text-align:center}
+.lg-qrfull-box img{width:min(60vh,70vw);height:min(60vh,70vw);display:block}
+.lg-qrfull-box b{font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
+.lg-qrfull-x{position:absolute;top:var(--space-16);right:var(--space-16);width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--color-primary-600);display:grid;place-items:center;cursor:pointer}
+.lg-app-qr img{width:100%;height:100%;display:block}
+.lg-app-tx b{display:block;margin-top:var(--space-8);font-size:var(--font-size-body);font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
+.lg-app-tx span{display:block;margin-top:var(--space-4);font-size:var(--font-size-caption);line-height:1.4;color:var(--color-text-secondary)}
 .lg-gov{margin-top:var(--space-48);text-align:center;font-size:var(--font-size-body-sm);color:rgba(255,255,255,.85)}
 /* Right: top bar + form + footer links */
 .lg-right{display:flex;flex-direction:column;min-height:100vh;padding:0 var(--space-24)}
@@ -893,6 +907,10 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
   .lg-left{min-height:300px;padding:var(--space-32) var(--space-24) var(--space-16)}
   .lg-gov{margin-top:var(--space-24)}
   .lg-right{min-height:0}
+}
+@media (max-width:767.98px){
+  #loginScreen .lg-right{order:1}
+  #loginScreen .lg-left{display:none}
 }
 @media (max-width:575.98px){
   .lg-left{min-height:240px}
@@ -3292,6 +3310,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <button type="button" data-lgslide="1" aria-label="Show slide 2"></button>
       <button type="button" data-lgslide="2" aria-label="Show slide 3"></button>
     </div>
+    <div class="lg-app"><a class="lg-app-qr" href="https://play.google.com/store/apps/details?id=com.usk.student&amp;pcampaignid=web_share" target="_blank" rel="noopener" aria-label="Scan to get the USK Student app on Google Play"><img src="img/sign-in/qr-android.svg" alt="QR code for the USK Student Android app"></a><div class="lg-app-tx"><b>Get the Student App</b><span>Scan for the Android app</span></div></div>
     <div class="lg-gov" data-lg="Government Of Gujarat">Government Of Gujarat</div>
   </section>
 
@@ -3352,6 +3371,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
   </section>
 </div>
 
+<div class="lg-qrfull" id="lgQrFull" hidden role="dialog" aria-modal="true" aria-label="QR code"><button type="button" class="lg-qrfull-x" id="lgQrX" aria-label="Close"><span data-icon="close:f:20"></span></button><div class="lg-qrfull-box"><img src="img/sign-in/qr-android.svg" alt="QR code for the USK Student Android app"><b>Scan to get the Student App</b></div></div>
 <!-- ============ SSO: Email Address & Mobile No. Confirmation (after DigiLocker, 01/12) ============ -->
 <div class="lg-screen" id="ssoScreen" hidden>
   <section class="lg-left" aria-label="USK Academic Portal">
@@ -16068,6 +16088,7 @@ try { roleSet(sessionStorage.getItem("usk-role") || "student", false); } catch (
 showView(location.hash.slice(1));
 try { schUseStudent(lgStore?.getItem("usk-sid") || "s1"); } catch (e) { schUseStudent("s1"); }
 lgShow(lgSignedIn()); // index.html opens on Student Sign In until the student signs in
+(function(){const q=document.querySelector(".lg-app-qr"),f=document.getElementById("lgQrFull");if(!q||!f)return;const close=()=>{f.hidden=true};q.addEventListener("click",e=>{e.preventDefault();f.hidden=false;document.getElementById("lgQrX").focus()});f.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!f.hidden)close()})})();
 </script>
 </body>
 </html>

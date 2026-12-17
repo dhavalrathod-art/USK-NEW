@@ -1965,3 +1965,37 @@ Each entry: **asked** → **done** → **open**. Dates are DD/MM/YYYY (2026).
 **14/12/2026 – iPad Coming Soon: Figma illustration added:** user sent the Figma Coming Soon screenshot; the rocket / tablet / girl illustration was cropped from it to `img/ipad/coming-soon.png` (236×236, low resolution) and replaces the clock icon (`.cm-soon-img` 340 pt wide). Word handoff not updated for this (say if needed). Open: original export from Figma. Nothing committed.
 
 **14/12/2026 – iPad Coming Soon: illustration removed again (user: not good):** clock icon back; `img/ipad/coming-soon.png` deleted. Do not re-add unless the user sends a sharp original.
+
+**17/12/2026 – Sign In: 60 / 40 split + Android app QR (new Claude login, same project):** user wants every Gujarat student to land on the Sign In page and to promote the USK Student mobile app. `#loginScreen` is now 60 % photo / 40 % form (`grid-template-columns:6fr 4fr`, only this screen; the SSO screen stays 50 / 50; 1 column ≤991px). Under the slider dots in `.lg-left` a glass card `.lg-app`: QR `img/sign-in/qr-android.svg` (made with the npm `qrcode` package, navy on white, links to https://play.google.com/store/apps/details?id=com.usk.student&pcampaignid=web_share), text "Get the Student App" + "Open Google Play" link. User chose: photo + slider stay, QR strip below, **Android only for now** – the iOS App Store link is still needed (then add an Android / iOS switch or a 2nd QR). English only (not in `LG_GU`). Tested 1024 (614 / 410 px, QR loads, no sideways scroll); 375px not checked; at 1024 the header logo text wraps in the narrower right column. Backup `index.before-qr.html` in the Claude scratchpad. Nothing committed.
+
+**17/12/2026 – Sign In: back to 50 / 50, QR in the top-right corner of the photo (user):** the 60 / 40 split was removed (`#loginScreen` grid rule deleted). The QR card `.lg-app` is now `position:absolute` top 24px / right 24px of the left photo, bigger (QR 152px in a 176px glass card, "Get the Student App" + "Scan for the Android app"; the Open Google Play link and bottom strip were removed). Checked 1024: 512 / 512, card 24px from top and right, no sideways scroll; 375px not checked. Still Android only (iOS link pending). Nothing committed.
+
+**17/12/2026 – Sign In QR card: solid white + drop animation (user):** `.lg-app` background is now solid white (dark text, shadow) instead of glass; it slides down slowly from the top into its place on load (`@keyframes lgQrDrop`, 1.6 s, 0.3 s delay, once; off with reduced motion). Nothing committed.
+
+**17/12/2026 – Sign In QR: hanging banner + darker overlay (user):** the QR card `.lg-app` now hangs from the top edge of the photo on a white strap (`::before`, 14×48px) with a gold pin (`::after`), top 48px / right 32px; after the drop-in it sways like a pendulum for ever (`lgQrSway`, ±5°, 4.5 s, pivot at the top edge) with a gold pulse ring (`lgQrGlow`, 2.2 s) to keep attracting the eye; all off with reduced motion. The photo overlay got darker: `rgba(15,31,49,.62 / .72 / .92)` (was .45 / .55 / .85; this replaces the 16/11 "gradient stays" values on request). Checked 1024: sway matrix changes over time, card ~46px from top; 375px not checked (card not resized for small screens yet). Nothing committed.
+
+**17/12/2026 – Sign In QR: hanging strap / pin / sway removed (user: do not do this):** back to the simple white card at top 24px / right 24px that only slides down once on load (`lgQrDrop`). The darker photo overlay (.62 / .72 / .92) stays. Nothing committed.
+
+**17/12/2026 – Sign In QR: white card touches the top edge (user):** `.lg-app` is now top:0 (square top corners, rounded bottom 12px, no border, 20px top padding) so the white card reaches the top of the photo like a hanging tag; it still slides down once on load. Nothing committed.
+
+**17/12/2026 – Sign In QR colour black (user):** `img/sign-in/qr-android.svg` modules are now #000000 on white (was navy) for easier scanning. Nothing committed.
+
+**17/12/2026 – Sign In QR card: more top padding + bold title (user):** `.lg-app` top padding 20 → 40px; "Get the Student App" is now bold (700). Nothing committed.
+
+**17/12/2026 – Sign In photo overlay = black (user):** `.lg-left::before` is now flat `rgba(0,0,0,.55)` (was the navy gradient .62 / .72 / .92). Also used by the SSO screen (same class). Nothing committed.
+
+**17/12/2026 – Sign In QR: click opens it full screen (user):** the QR link no longer goes to the Play Store on click; it opens `#lgQrFull` (fixed dark overlay, white box with a big QR (min 70vh / 70vw) + "Scan to get the Student App", × button; closes on click anywhere, ×, Esc). Cursor zoom-in on the QR. The QR image itself still encodes the Play Store link (Android only). Plan for one QR for iOS + Android: a static redirect page (e.g. `app.html`) that detects the OS – needs the iOS link + live site address, not built. Nothing committed.
+
+**17/12/2026 – Sign In QR card shakes every 15 s (user: so it feels hanging / attracts):** after the one-time drop-in the card swings like a hanging tag every 15 s (`lgQrShake`, pivot at the top edge, ±5° fading out in about 1 s, first shake 4 s after load); still for the rest of the time. Off with reduced motion (the existing rule). Nothing committed.
+
+**17/12/2026 – Sign In QR card: navy top border (user):** `.lg-app` got `border-top:6px solid var(--color-primary-600)` (theme navy) along the top edge. Nothing committed.
+
+**17/12/2026 – Sign In QR card: thicker border, less top padding (user):** navy top border 6 → 8px; top padding 40 → 24px. Nothing committed.
+
+**17/12/2026 – Sign In QR card: border 10px, top padding 16px (user):** navy top border 8 → 10px; top padding 24 → 16px. Nothing committed.
+
+**17/12/2026 – Sign In ≤767px: form first, photo + QR below (user):** many students open the site on a phone, so ≤767px on `#loginScreen` the slider text + dots are hidden, the login form comes first (`.lg-right{order:1}`) and the photo part comes below (`.lg-left{order:2}`) with the QR card centred (position relative, hangs from the top of the photo part). SSO screen unchanged. Nothing committed.
+
+**17/12/2026 – Sign In ≤767px: left photo part fully hidden (user):** `#loginScreen .lg-left{display:none}` below 768px (replaces the previous "form first, photo + QR below" rule), so phones show only the login form (QR full-screen is not available there). Nothing committed.
+
+**17/12/2026 – Sign In QR card: gold top border (user asked, try it):** `.lg-app` border-top colour navy → gold (`--color-accent-500`). To go back use `--color-primary-600`. Nothing committed.
