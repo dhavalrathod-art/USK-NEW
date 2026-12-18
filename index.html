@@ -1687,6 +1687,49 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 .at-kv span{display:flex;flex-direction:column;font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
 .is-land .at-kv span{flex-direction:row;gap:var(--space-8)}
 .at-kv small{font-size:var(--font-size-body);font-weight:var(--font-weight-regular);color:var(--color-text-secondary)}
+/* ===== iPad Scholarship flow (18/12, prefix sc-) ===== */
+.sc-title{margin:0;font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
+.sc-grid,.sc-applist{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-20)}
+.is-land .sc-grid,.is-land .sc-applist{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sc-card,.sc-app{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-24);border:1px solid var(--color-border-default);border-radius:var(--space-24);background:var(--color-bg-surface)}
+.sc-card-top,.sc-app-top{display:flex;align-items:flex-start;gap:var(--space-16)}
+.sc-card-top > div,.sc-app-top > div{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
+.sc-card-top b,.sc-app-top b{font-size:var(--font-size-h5);line-height:1.3;font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.sc-card-top small,.sc-app-top small{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.sc-ic{width:56px;height:56px;flex:none;border-radius:var(--space-12);display:grid;place-items:center;background:var(--color-primary-50);color:var(--color-primary-600)}
+.sc-ic.is-lg{width:64px;height:64px}
+.sc-card > p{margin:0;font-size:var(--font-size-body-lg);line-height:1.5;color:var(--color-text-secondary)}
+.sc-grant{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-12)}
+.sc-grant b{font-size:var(--font-size-h5);font-weight:var(--font-weight-bold);color:var(--color-accent-700)}
+.sc-card-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);flex-wrap:wrap;margin-top:auto;padding-top:var(--space-16);border-top:1px solid var(--color-border-default)}
+.sc-by{display:inline-flex;align-items:center;gap:var(--space-8);font-size:var(--font-size-body-lg);color:var(--color-text-secondary)}
+.sc-by em{font-style:normal;font-weight:var(--font-weight-semibold);color:var(--color-error)}
+.sc-btns{display:flex;gap:var(--space-12)}
+.sc-btns .ui-btn,.sc-app-kv .ui-btn{height:48px;padding:0 var(--space-20);font-size:var(--font-size-body-lg)}
+.sc-info{display:flex;align-items:flex-start;gap:var(--space-16);padding:var(--space-20) var(--space-24);border:1px solid var(--color-info-border);border-radius:var(--space-20);background:var(--color-info-bg)}
+.sc-info-ic{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--color-bg-surface);color:var(--color-info)}
+.sc-info b{display:block;font-size:var(--font-size-h5);font-weight:var(--font-weight-semibold);color:var(--color-info-text)}
+.sc-info p{margin:var(--space-4) 0 0;font-size:var(--font-size-body-lg);line-height:1.5;color:var(--color-info-text)}
+.sc-info.is-tip{align-items:center;padding:var(--space-16) var(--space-20)}.sc-info.is-tip p{margin:0}
+.sc-sum{display:flex;flex-direction:column;gap:var(--space-16)}
+.sc-amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:var(--space-16);background:var(--color-bg-page)}
+.sc-amts span{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-16) var(--space-20)}
+.sc-amts span + span{border-left:1px solid var(--color-border-strong)}
+.sc-amts small{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.sc-amts b{font-size:var(--font-size-h5);font-weight:var(--font-weight-bold);color:var(--color-accent-700)}
+.sc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-12)}
+.sc-list li{display:flex;align-items:flex-start;gap:var(--space-12);font-size:var(--font-size-body-lg);line-height:1.5;color:var(--color-text-body)}
+.sc-list li > svg{flex:none;margin-top:4px;color:var(--color-success)}
+.pl-tabs.sc-tabs{grid-template-columns:repeat(5,1fr)}
+.sc-app-top .pl-st{flex:none}
+.pl-st.sc-st-draft{background:var(--color-neutral-bg);color:var(--color-neutral-text)}
+.sc-app-kv{display:flex;align-items:flex-end;gap:var(--space-24);padding-top:var(--space-16);border-top:1px solid var(--color-border-default)}
+.sc-app-kv > span{display:flex;flex-direction:column;gap:var(--space-2)}
+.sc-app-kv small{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.sc-app-kv b{font-size:var(--font-size-body-lg);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.sc-app-kv > span:first-child b{color:var(--color-accent-700)}
+.sc-app-kv .ui-btn{margin-left:auto}
+
 .ev-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16)}
 .is-land .ev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ev-sch{display:flex;gap:var(--space-20);padding:var(--space-20);border:1px solid var(--color-border-default);border-radius:var(--space-20);background:var(--color-bg-surface)}
@@ -6694,6 +6737,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <a class="card af-item" href="#ipad-profile"><span class="ui-icon-box is-primary"><span data-icon="user:f:20"></span></span><b>PROFILE FLOW<small>13 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
         <a class="card af-item" href="#ipad-events"><span class="ui-icon-box is-primary"><span data-icon="star:f:20"></span></span><b>EVENTS, SCHEMES &amp; ANNOUNCEMENT<small>5 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
         <a class="card af-item" href="#ipad-attendance"><span class="ui-icon-box is-primary"><span data-icon="calendar:f:20"></span></span><b>ATTENDANCE FLOW<small>4 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
+        <a class="card af-item" href="#ipad-scholarship"><span class="ui-icon-box is-primary"><span data-icon="graduation:f:20"></span></span><b>SCHOLARSHIP FLOW<small>3 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
         <a class="card af-item" href="#ipad-common"><span class="ui-icon-box is-primary"><span data-icon="info:f:20"></span></span><b>COMMON SCREENS &amp; MODALS<small>8 screens · portrait + landscape</small></b><span class="af-go"><span data-icon="arrow-right:l:16"></span></span></a>
       </div>
     </main>
@@ -7484,6 +7528,72 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </div>
       </div>
     </main>
+
+    <!-- ===== VIEW: iPad App – Scholarship flow (18/12): Figma section "SCHOLARSHIP  FLOW" (3 screens, built from its text + structure) ===== -->
+    <main class="content" id="view-ipad-scholarship" hidden>
+      <div class="card pf-head-card">
+        <div class="page-head af-head">
+          <div class="pf-title-row"><span class="ui-icon-box is-primary"><span data-icon="graduation:f:18"></span></span><div><h3>Scholarship Flow – iPad</h3><p>3 screens · <span data-ipdim>Landscape · 1180 × 820</span>. Figma section "SCHOLARSHIP FLOW" (Scholarship Main Page, Scholarship View Details, My Application Status). Built from the Figma text and structure (the Figma screenshots could not be read).</p></div></div>
+          <div class="ip-tools"><a class="ui-btn ui-btn-outline ui-btn-sm" href="#ipad-flows"><span data-icon="arrow-left:l:14"></span>Back</a></div>
+        </div>
+      </div>
+      <div class="ip-float" role="toolbar" aria-label="iPad view options">
+        <div class="ip-float-grp"><span class="ip-float-lbl">Mode</span>
+          <div class="ip-seg" role="group" aria-label="Orientation"><button type="button" data-ipo="port">Portrait</button><button type="button" data-ipo="land" class="is-on">Landscape</button></div></div>
+        <div class="ip-float-grp ip-zoom"><span class="ip-float-lbl">Size</span>
+          <div class="ip-seg" role="group" aria-label="Screen size"><button type="button" data-ipz=".5">50%</button><button type="button" data-ipz=".75" class="is-on">75%</button><button type="button" data-ipz="1">100%</button></div></div>
+      </div>
+      <div class="ip-screens is-land" id="ipSchScreens">
+        <div class="ip-screen">
+          <div class="mob-label"><b>Scholarship Main Page 01</b><span>Scholarships open this year: a card for CMSS and MYSY with grant amount, apply-by date, See Eligibility and Apply Now; note that the form is filled on the web portal.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Scholarship</h2></header>
+            <div class="pl-body">
+              <h3 class="sc-title">Scholarships open for 2026-27</h3>
+              <div class="sc-grid">
+                <article class="sc-card"><div class="sc-card-top"><span class="sc-ic"><span data-icon="graduation:f:24"></span></span><div><b>Chief Minister Scholarship Scheme (CMSS)</b><small>Education Department, Government of Gujarat</small></div></div><p>Tuition fee assistance for Diploma and UG students from special categories.</p><div class="sc-grant"><span class="ih-pill is-gold">Grant Amount</span><b>Tuition fee reimbursement</b></div><div class="sc-card-foot"><span class="sc-by"><span data-icon="calendar:f:16"></span>Apply by <em>15/12/2026</em></span><div class="sc-btns"><button class="ui-btn ui-btn-outline" type="button">See Eligibility</button><button class="ui-btn ui-btn-primary" type="button">Apply Now<span data-icon="external:l:16"></span></button></div></div></article>
+                <article class="sc-card"><div class="sc-card-top"><span class="sc-ic"><span data-icon="graduation:f:24"></span></span><div><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><small>Education Department, Government of Gujarat</small></div></div><p>Tuition, hostel and book assistance for meritorious students.</p><div class="sc-grant"><span class="ih-pill is-gold">Grant Amount</span><b>Up to ₹ 2,00,000 / Yr</b></div><div class="sc-card-foot"><span class="sc-by"><span data-icon="calendar:f:16"></span>Apply by <em>30/11/2026</em></span><div class="sc-btns"><button class="ui-btn ui-btn-outline" type="button">See Eligibility</button><button class="ui-btn ui-btn-primary" type="button">Apply Now<span data-icon="external:l:16"></span></button></div></div></article>
+              </div>
+              <div class="sc-info"><span class="sc-info-ic"><span data-icon="info:f:20"></span></span><div><b>Apply on the web portal</b><p>Tap Apply Now to open the web portal in your browser and fill in the application form.</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>Scholarship View Details 02</b><span>Opens from See Eligibility: scholarship name, grant amount by course, eligibility, additional eligibility criteria and the Apply Scholarship Now bar.</span></div>
+          <div class="ip-frame pl pl-detail"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>Scholarship Details</h2></header>
+            <div class="pl-body">
+              <section class="pl-card sc-sum"><div class="sc-card-top"><span class="sc-ic is-lg"><span data-icon="graduation:f:24"></span></span><div><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><small>Education Department, Govt. of Gujarat</small></div></div>
+                <div class="sc-grant"><span class="ih-pill is-gold">Grant Amount</span></div>
+                <div class="sc-amts"><span><small>Medical / Dental</small><b>up to ₹ 2,00,000 / yr</b></span><span><small>Professional (Engg)</small><b>up to ₹ 50,000 / yr</b></span><span><small>Diploma</small><b>up to ₹ 25,000 / yr</b></span></div>
+                <div class="sc-info is-tip"><span class="sc-info-ic"><span data-icon="info:f:20"></span></span><div><p>Check your eligibility and keep all documents ready before applying.</p></div></div>
+              </section>
+              <div class="pl-det">
+                <section class="pl-card"><h4><span class="pl-hic"><span data-icon="check:l:20"></span></span>Eligibility Criteria</h4><ul class="sc-list"><li><span data-icon="check:l:16"></span><span>Admission pathway – UG after Class 12 Science / General or Diploma; Diploma after Class 10.</span></li><li><span data-icon="check:l:16"></span><span>Eligible course – the course is in the MYSY eligible course list.</span></li><li><span data-icon="check:l:16"></span><span>MBBS – MBBS admission must be through NEET.</span></li><li><span data-icon="check:l:16"></span><span>Seat type – not admitted on an NRI seat.</span></li><li><span data-icon="check:l:16"></span><span>Previous marks – Class 10 / Class 12: 80 percentile or more. Diploma: 65% or more.</span></li><li><span data-icon="check:l:16"></span><span>Family income – annual family income ₹ 6,00,000 or less.</span></li><li><span data-icon="check:l:16"></span><span>Domicile – Gujarat domicile.</span></li></ul></section>
+                <section class="pl-card"><h4><span class="pl-hic"><span data-icon="document:f:20"></span></span>Additional Eligibility Criteria</h4><ul class="sc-list"><li><span data-icon="check:l:16"></span><span>Applicant must have secured admission through a merit-based selection process (like ACPC or other recognized admission authorities).</span></li><li><span data-icon="check:l:16"></span><span>The student must be enrolled in a recognized institute approved by AICTE / UGC / State Government.</span></li><li><span data-icon="check:l:16"></span><span>The scholarship is applicable only for first-time applicants in the respective course (no repeat year benefits).</span></li><li><span data-icon="check:l:16"></span><span>The applicant should not be availing benefits from any other state or central government scholarship for the same course.</span></li><li><span data-icon="check:l:16"></span><span>The student must maintain minimum academic performance (as per rules) to continue receiving the scholarship in subsequent years.</span></li><li><span data-icon="check:l:16"></span><span>Required documents such as income certificate, domicile certificate, mark sheets, and admission proof must be valid and verified.</span></li></ul></section>
+              </div>
+            </div>
+            <div class="pl-apply"><span><small>Apply by</small><b>30/11/2026</b></span><button class="ui-btn ui-btn-primary" type="button">Apply Scholarship Now<span data-icon="external:l:16"></span></button></div>
+          </div>
+        </div>
+        <div class="ip-screen">
+          <div class="mob-label"><b>My Application Status 03</b><span>Status tabs (All, Pending, Rejected, Approved, Draft) and application cards: scholarship, status badge, scholarship amount, application ID, View.</span></div>
+          <div class="ip-frame pl"><div class="ip-status" data-ip-status></div>
+            <header class="pl-head"><svg class="ip-side-wave" viewBox="0 0 500 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C360 120 320 230 400 330 C450 392 480 400 500 396 V0 Z"/><path d="M0 800 C80 700 160 690 240 720 C320 750 420 740 500 690 V800 Z"/></svg><a class="pl-back" href="#" onclick="return false" aria-label="Back"><span data-icon="arrow-left:l:24"></span></a><h2>My Applications</h2></header>
+            <div class="pl-body">
+              <div class="pl-tabs sc-tabs"><button class="is-on" type="button">All</button><button type="button">Pending</button><button type="button">Rejected</button><button type="button">Approved</button><button type="button">Draft</button></div>
+              <div class="sc-applist">
+                <article class="sc-app"><div class="sc-app-top"><span class="sc-ic"><span data-icon="graduation:f:24"></span></span><div><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><small>Education Department, Govt. of Gujarat</small></div><span class="pl-st is-orange">Pending</span></div><div class="sc-app-kv"><span><small>Scholarship Amount</small><b>₹ 50,000 / Yr</b></span><span><small>Application ID</small><b>ISEL78575967994</b></span><button class="ui-btn ui-btn-outline" type="button"><span data-icon="view:f:16"></span>View</button></div></article>
+                <article class="sc-app"><div class="sc-app-top"><span class="sc-ic"><span data-icon="graduation:f:24"></span></span><div><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><small>Education Department, Govt. of Gujarat</small></div><span class="pl-st sc-st-draft">Draft</span></div><div class="sc-app-kv"><span><small>Scholarship Amount</small><b>₹ 50,000 / Yr</b></span><span><small>Application ID</small><b>ISEL78575967994</b></span><button class="ui-btn ui-btn-outline" type="button"><span data-icon="view:f:16"></span>View</button></div></article>
+                <article class="sc-app"><div class="sc-app-top"><span class="sc-ic"><span data-icon="graduation:f:24"></span></span><div><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><small>Education Department, Govt. of Gujarat</small></div><span class="pl-st is-red">Rejected</span></div><div class="sc-app-kv"><span><small>Scholarship Amount</small><b>₹ 50,000 / Yr</b></span><span><small>Application ID</small><b>ISEL78575967994</b></span><button class="ui-btn ui-btn-outline" type="button"><span data-icon="view:f:16"></span>View</button></div></article>
+                <article class="sc-app"><div class="sc-app-top"><span class="sc-ic"><span data-icon="graduation:f:24"></span></span><div><b>Mukhyamantri Yuva Swavalamban Yojana (MYSY)</b><small>Education Department, Govt. of Gujarat</small></div><span class="pl-st is-green">Approved</span></div><div class="sc-app-kv"><span><small>Scholarship Amount</small><b>₹ 50,000 / Yr</b></span><span><small>Application ID</small><b>ISEL78575967994</b></span><button class="ui-btn ui-btn-outline" type="button"><span data-icon="view:f:16"></span>View</button></div></article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
 
     <!-- ===== VIEW: Mobile App – Home Flow (01/12): Home screen with Quick Services and the Sahay Yojana highlight section ===== -->
     <main class="content" id="view-app-home" hidden>
@@ -16107,7 +16217,7 @@ function showView(name) {
   // 02/12 (user): the Student Profile keeps the sidebar of the page the student came from (Attendance, Career & Placement, …); from the Home page or a full-width page, or by a direct link, it has none (as before)
   const isPf = /^profile(-edit)?$/.test(name);
   if (isPf && !/^profile(-edit)?$/.test(SV.prev)) { SV.pfSide = SV.prevSide; SV.pfAtt = SV.prevAtt; }
-  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport|ipad-flows|ipad-login|ipad-home|ipad-placement|ipad-profile|ipad-events|ipad-common|ipad-attendance)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
+  const pfFull = ROLE === "student" && ((isPf && !SV.pfSide) || /^(app-flows|app-login|app-home|app-passport|ipad-flows|ipad-login|ipad-home|ipad-placement|ipad-profile|ipad-events|ipad-common|ipad-attendance|ipad-scholarship)$/.test(name)); // Student Profile: full width too (19/11), same header pattern as Skill Passport/Scholarships but no Scholarship/My Applications nav
   $("#app").classList.toggle("is-dash", name === "dashboard" || schFull || pfFull); // Dashboard + student scholarship pages + Profile have no sidebar
   $("#app").classList.toggle("is-sch", schFull);
   $("#app").classList.toggle("is-pf", pfFull);
@@ -16118,7 +16228,7 @@ function showView(name) {
   $$("[data-schnav]").forEach(a => { const on = schFull && a.dataset.schnav === schTab; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? "ksy2-" + K2.rv.role : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
   $$(".nav a").forEach(a => a.classList.toggle("active", a.dataset.view === navName));
-  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "ipad-home": "iPad App", "ipad-placement": "iPad App", "ipad-profile": "iPad App", "ipad-events": "iPad App", "ipad-common": "iPad App", "ipad-attendance": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
+  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "ipad-home": "iPad App", "ipad-placement": "iPad App", "ipad-profile": "iPad App", "ipad-events": "iPad App", "ipad-common": "iPad App", "ipad-attendance": "iPad App", "ipad-scholarship": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
   if (/^ksy2/.test(name)) $(".h-title h2").textContent = "KSY – Version 2";
   if (/^(unnati|un-)/.test(name)) $(".h-title h2").textContent = "Unnati Yojana";
   if (ROLE === "sadmin") $(".h-title h2").textContent = SA_COLLEGE;
