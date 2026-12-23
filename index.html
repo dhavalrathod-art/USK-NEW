@@ -368,10 +368,6 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2d-flt{display:flex;align-items:flex-end;flex-wrap:wrap;gap:var(--space-16);padding:var(--space-16) var(--space-20);margin-bottom:var(--space-16)}
 .k2d-flt-f{display:flex;flex-direction:column;gap:var(--space-4);width:220px;max-width:100%}
 .k2d-flt .ui-filter-clear{align-self:center;margin-top:var(--space-20);white-space:nowrap;border:0;background:none;padding:0;cursor:pointer}
-.k2d-total{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding:var(--space-8) var(--space-12);border:1px solid var(--color-primary-100,var(--color-border-default));border-left:4px solid var(--color-primary-600);border-radius:8px;background:var(--color-primary-50)}   /* 23/12: highlighted total box */
-.k2d-total > span{font-size:var(--font-size-caption);color:var(--color-primary-600);text-transform:uppercase;letter-spacing:.04em;font-weight:var(--font-weight-semibold)}
-.k2d-total > b{font-size:28px;line-height:1.15;font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
-.k2d-total > small{font-size:var(--font-size-caption);color:var(--color-text-secondary)}
 .k2d-parts{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-8)}
 .k2d-parts i{font-style:normal;padding:2px var(--space-8);border-radius:999px;background:var(--color-bg-page);color:var(--color-text-body);font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);white-space:nowrap}
 .k2d-parts i.is-warn{background:var(--color-warning-bg);color:var(--color-warning-text)}
@@ -381,7 +377,7 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2d-row:hover{background:var(--color-primary-50)}
 .k2d-row:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-focus-ring)}
 @media (max-width:991.98px){.k2d-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:575.98px){.k2d-flt-f{width:100%}.k2d-total{margin-left:0;align-items:flex-start;text-align:left}.k2d-cards{gap:var(--space-8)}.k2d-card{flex-direction:column;gap:var(--space-8);padding:var(--space-12)}.k2d-tx > small{display:none}}
+@media (max-width:575.98px){.k2d-flt-f{width:100%}.k2d-cards{gap:var(--space-8)}.k2d-card{flex-direction:column;gap:var(--space-8);padding:var(--space-12)}.k2d-tx > small{display:none}}
 .k2-rep tbody tr:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-focus-ring)}
 .k2-rep thead th:last-child,.k2-rep tbody td:last-child,.k2-rep tfoot td:last-child{position:static;box-shadow:none}
 .k2-rep tbody tr:hover td,.k2-rep tbody tr.is-on td{background:var(--color-primary-50)}
@@ -6187,14 +6183,13 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     <!-- ===== VIEW: KSY V2 – Nodal Officer "Dashboard New" (23/12): 4 count cards, a click shows that group in the table, no filters ===== -->
     <main class="content" id="view-ksy2-dash" hidden>
       <div class="page-head"><div><h3>KSY Dashboard <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p id="k2dSub"></p></div></div>
-      <div class="k2d-cards" id="k2dCards" role="group" aria-label="Application groups"></div>
       <section class="card k2d-flt" aria-label="Filter">
         <div class="k2d-flt-f"><label class="ui-label" for="k2dProg">Program</label><div class="ui-select" id="k2dProg" data-ph="All" data-search></div></div>
         <div class="k2d-flt-f"><label class="ui-label" for="k2dBranch">Branch / Subject</label><div class="ui-select" id="k2dBranch" data-ph="All" data-search></div></div>
         <div class="k2d-flt-f"><label class="ui-label" for="k2dStat">Status</label><div class="ui-select" id="k2dStat" data-ph="All"></div></div>
         <button class="ui-filter-clear" type="button" id="k2dClear" hidden>Clear</button>
-        <div class="k2d-total"><span>Total applications</span><b id="k2dTotal">0</b><small id="k2dTotalOf"></small></div>
       </section>
+      <div class="k2d-cards" id="k2dCards" role="group" aria-label="Application groups"></div>
       <section class="card table-card">
         <div class="ma-toolbar"><b id="k2dTitle"></b><span id="k2dCount"></span></div>
         <div class="table-wrap"><table>
@@ -16018,8 +16013,8 @@ const K2D_PEND = a => a.stage === "nodal", K2D_FWD = a => ["principal", "nep", "
 const K2D_TABS = [   // 23/12 round 3: Created = Submitted + Registered; Submitted = Pending (to review) + Forwarded + Rejected; Approved = approved by KCG
   { k: "created", l: "KSY Created Applications", ic: "document:f", tone: "primary", f: a => a.stage !== "draft",
     parts: [["Submitted", K2D_SUB, ""], ["Registered", a => a.stage === "registered", ""]] },
-  { k: "submitted", l: "KSY Submitted Applications", ic: "send:f", tone: "info", f: a => K2D_SUB(a) && a.stage !== "approved",   // 23/12: approved ones are only in the Disbursement card
-    parts: [["Pending", K2D_PEND, "is-warn"], ["Forwarded", a => /^(principal|nep)$/.test(a.stage), ""], ["Rejected", a => a.stage === "rejected", "is-err"]] },
+  { k: "submitted", l: "KSY Submitted Applications", ic: "send:f", tone: "info", f: K2D_SUB,   // 23/12: = Pending + Forwarded + Rejected; an application approved by KCG counts (and shows) as Forwarded here
+    parts: [["Pending", K2D_PEND, "is-warn"], ["Forwarded", K2D_FWD, ""], ["Rejected", a => a.stage === "rejected", "is-err"]] },
   { k: "pending", l: "KSY Not Submitted Applications", ic: "warning:f", tone: "warning", f: a => a.stage === "registered", h: "Registered, internship details not submitted yet" },
   { k: "disb", l: "KSY Disbursement Applications", ic: "rupee:f", tone: "success", f: a => a.stage === "approved", h: "Approved by KCG · ₹2,000 by DBT" }
 ];
@@ -16028,6 +16023,7 @@ const k2dStatus = a => a.stage === "nodal" ? ["Pending", "ui-badge-warning"] : /
 function k2dRowStatus(a, tab) {   // the status a row shows depends on the open card
   if (tab === "disb") return ["KSY Disbursement", "ui-badge-approved"];
   if (tab === "created") return K2D_SUB(a) ? ["Submitted", "ui-badge-review"] : ["Registered", "ui-badge-shortlisted"];
+  if (tab === "submitted" && a.stage === "approved") return ["Forwarded", "ui-badge-shortlisted"];
   return k2dStatus(a);
 }
 const K2D_STAT_ORDER = ["Submitted", "Registered", "Pending", "Forwarded", "Approved", "Rejected", "KSY Disbursement"];
@@ -16055,10 +16051,7 @@ function k2DashRender() {
   if (K2D.stat !== "All" && !stats.includes(K2D.stat)) K2D.stat = "All";
   const so = $("#k2dStat"); if (so.dataset.options !== ["All", ...stats].join("|") || cjpVal(so) !== K2D.stat) cjpSel(so, ["All", ...stats], K2D.stat);
   const rows = cardRows.filter(([, [s]]) => K2D.stat === "All" || s === K2D.stat);
-  // Total = the open card after every filter
-  const flt = [K2D.prog, K2D.branch, K2D.stat].filter(v => v !== "All");
-  $("#k2dTotal").textContent = rows.length;
-  $("#k2dTotalOf").textContent = flt.length ? `${t.l} · ${flt.join(" · ")}` : t.l;
+  const flt = [K2D.prog, K2D.branch, K2D.stat].filter(v => v !== "All");   // 23/12: Total box removed; the table toolbar count is the total
   $("#k2dClear").hidden = !flt.length;
   $("#k2dTitle").textContent = t.l;
   $("#k2dCount").textContent = `${rows.length} application${rows.length === 1 ? "" : "s"}`;
