@@ -16018,8 +16018,8 @@ const K2D_PEND = a => a.stage === "nodal", K2D_FWD = a => ["principal", "nep", "
 const K2D_TABS = [   // 23/12 round 3: Created = Submitted + Registered; Submitted = Pending (to review) + Forwarded + Rejected; Approved = approved by KCG
   { k: "created", l: "KSY Created Applications", ic: "document:f", tone: "primary", f: a => a.stage !== "draft",
     parts: [["Submitted", K2D_SUB, ""], ["Registered", a => a.stage === "registered", ""]] },
-  { k: "submitted", l: "KSY Submitted Applications", ic: "send:f", tone: "info", f: K2D_SUB,
-    parts: [["Pending", K2D_PEND, "is-warn"], ["Forwarded", K2D_FWD, ""], ["Rejected", a => a.stage === "rejected", "is-err"]] },
+  { k: "submitted", l: "KSY Submitted Applications", ic: "send:f", tone: "info", f: a => K2D_SUB(a) && a.stage !== "approved",   // 23/12: approved ones are only in the Disbursement card
+    parts: [["Pending", K2D_PEND, "is-warn"], ["Forwarded", a => /^(principal|nep)$/.test(a.stage), ""], ["Rejected", a => a.stage === "rejected", "is-err"]] },
   { k: "pending", l: "KSY Not Submitted Applications", ic: "warning:f", tone: "warning", f: a => a.stage === "registered", h: "Registered, internship details not submitted yet" },
   { k: "disb", l: "KSY Disbursement Applications", ic: "rupee:f", tone: "success", f: a => a.stage === "approved", h: "Approved by KCG · ₹2,000 by DBT" }
 ];
