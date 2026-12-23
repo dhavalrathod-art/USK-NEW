@@ -359,7 +359,11 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2d-card{display:flex;align-items:flex-start;gap:var(--space-12);padding:var(--space-16);border:1px solid var(--color-border-default);border-radius:8px;background:var(--color-bg-surface);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
 .k2d-card:hover{border-color:var(--color-primary-600)}
 .k2d-card:focus-visible{outline:none;box-shadow:0 0 0 3px var(--color-focus-ring)}
-.k2d-card.is-on{border-color:var(--color-primary-600);background:var(--color-primary-50);box-shadow:inset 0 -3px 0 var(--color-primary-600)}
+.k2d-card.is-on{border-color:var(--color-primary-600);background:var(--color-primary-50);box-shadow:0 0 0 1px var(--color-primary-600),0 8px 20px -10px var(--color-primary-600),inset 0 -4px 0 var(--color-primary-600)}   /* 23/12: picked card more visible */
+.k2d-card.is-on .ui-icon-box{background:var(--color-primary-600);color:var(--color-text-inverse)}
+.k2d-card.is-on .k2d-tx > b,.k2d-card.is-on .k2d-tx > span{color:var(--color-primary-600)}
+.k2d-tools{display:flex;align-items:center;gap:var(--space-12);flex-wrap:wrap}
+@media (max-width:575.98px){.k2d-tools{width:100%}.k2d-tools .ui-btn{width:100%}}
 .k2d-card .ui-icon-box{flex:none}
 .k2d-tx{min-width:0;display:flex;flex-direction:column}
 .k2d-tx > b{font-size:var(--font-size-h3);line-height:var(--line-height-h3);font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
@@ -371,6 +375,11 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2d-flt .ui-filter-clear{align-self:center;margin-top:var(--space-20);white-space:nowrap;border:0;background:none;padding:0;cursor:pointer}
 .k2d-parts{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-8)}
 .k2d-parts i{font-style:normal;padding:2px var(--space-8);border-radius:999px;background:var(--color-bg-page);color:var(--color-text-body);font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);white-space:nowrap}
+.k2d-parts i em{font-style:normal;font-weight:var(--font-weight-regular);opacity:.8}
+.k2d-parts i{max-width:100%;white-space:normal}   /* 23/12: chip with % wraps inside a narrow card instead of running out */
+.k2d-tx > b{display:flex;align-items:center;gap:var(--space-8)}
+.k2d-pct{font-style:normal;padding:2px var(--space-8);border-radius:999px;background:var(--color-primary-50);border:1px solid var(--color-primary-100,var(--color-border-default));color:var(--color-primary-600);font-size:var(--font-size-caption);line-height:var(--line-height-caption);font-weight:var(--font-weight-semibold)}
+.k2d-card.is-on .k2d-pct{background:var(--color-bg-surface)}
 .k2d-parts i.is-warn{background:var(--color-warning-bg);color:var(--color-warning-text)}
 .k2d-parts i.is-err{background:var(--color-error-bg);color:var(--color-error-text)}
 .k2d-todo{display:inline-flex;white-space:nowrap;align-items:center;gap:4px;align-self:flex-start;margin-top:var(--space-4);padding:2px var(--space-8);border-radius:999px;background:var(--color-warning-bg);color:var(--color-warning-text);font-style:normal;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold)}
@@ -6193,7 +6202,12 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       </section>
       <div class="k2d-cards" id="k2dCards" role="group" aria-label="Application groups"></div>
       <section class="card table-card">
-        <div class="ma-toolbar"><b id="k2dTitle"></b><span id="k2dCount"></span></div>
+        <div class="ma-toolbar k2-rep-bar"><div class="k2-rep-ttl"><b id="k2dTitle"></b><span id="k2dCount"></span></div>
+          <div class="k2d-tools">
+            <div class="ui-input-wrap has-left k2-rep-search"><span data-icon="search:o:16"></span><input class="ui-input" id="k2dSearch" placeholder="Search ARN, name or enrolment number" aria-label="Search applications" autocomplete="off"></div>
+            <button class="ui-btn ui-btn-outline" type="button" id="k2dExport"><span data-icon="download:l:16"></span>Export Excel</button>
+          </div>
+        </div>
         <div class="table-wrap"><table>
           <thead><tr><th>ARN</th><th>Student Name</th><th>Enrolment Number</th><th>Program</th><th>Branch / Subject</th><th>Semester / Year</th><th>Registered On</th><th>Status</th></tr></thead>
           <tbody id="k2dBody"></tbody>
@@ -16020,7 +16034,7 @@ const K2D_TABS = [   // 23/12 round 3: Created = Submitted + Registered; Submitt
   { k: "pending", l: "KSY Not Submitted Applications", ic: "warning:f", tone: "warning", f: a => a.stage === "registered", h: "Registered, internship details not submitted yet" },
   { k: "disb", l: "KSY Disbursement Applications", ic: "rupee:f", tone: "success", f: a => a.stage === "approved", h: "Approved by KCG · ₹2,000 by DBT" }
 ];
-const K2D = { tab: "created", prog: "All", branch: "All", stat: "All" };
+const K2D = { tab: "created", prog: "All", branch: "All", stat: "All", q: "", rows: [] };
 const k2dStatus = a => a.stage === "nodal" ? ["Pending", "ui-badge-warning"] : /^(principal|nep)$/.test(a.stage) ? ["Forwarded", "ui-badge-shortlisted"] : [k2St(a), k2Badge(a)];
 function k2dRowStatus(a, tab) {   // the status a row shows depends on the open card
   if (tab === "disb") return ["KSY Disbursement", "ui-badge-approved"];
@@ -16044,15 +16058,20 @@ function k2DashRender() {
   const all = college.filter(a => (K2D.prog === "All" || a.programme === K2D.prog) && (K2D.branch === "All" || a.branch === K2D.branch));
   const t = K2D_TABS.find(x => x.k === K2D.tab) || K2D_TABS[0];
   $("#k2dSub").textContent = `${K2.nodalCollege} · Academic Year ${K2_AY}`;
+  // 23/12: percentages – a card = its share of KSY Created Applications, a status chip = its share of that card
+  const pct = (n, d) => d ? Math.round(n * 100 / d) : 0, base = all.filter(K2D_TABS[0].f).length;
   $("#k2dCards").innerHTML = K2D_TABS.map(x => { const [nm, st] = x.ic.split(":"), list = all.filter(x.f), on = x.k === t.k;
-    const sub = x.parts ? `<span class="k2d-parts">${x.parts.map(([l, f, c]) => `<i class="${c}">${list.filter(f).length} ${l}</i>`).join("")}</span>` : `<small>${esc(x.h)}</small>`;
-    return `<button class="k2d-card${on ? " is-on" : ""}" type="button" data-k2d="${x.k}" aria-pressed="${on}"><span class="ui-icon-box is-${x.tone}">${iconSvg(nm, st, 20)}</span><span class="k2d-tx"><b>${list.length}</b><span>${esc(x.l)}</span>${sub}</span></button>`; }).join("");
+    const sub = x.parts ? `<span class="k2d-parts">${x.parts.map(([l, f, c]) => { const n = list.filter(f).length; return `<i class="${c}" title="${pct(n, list.length)}% of ${esc(x.l)}">${n} ${l} <em>${pct(n, list.length)}%</em></i>`; }).join("")}</span>` : `<small>${esc(x.h)}</small>`;
+    const p = x.k === "created" ? "" : `<em class="k2d-pct" title="${pct(list.length, base)}% of KSY Created Applications">${pct(list.length, base)}%</em>`;
+    return `<button class="k2d-card${on ? " is-on" : ""}" type="button" data-k2d="${x.k}" aria-pressed="${on}"><span class="ui-icon-box is-${x.tone}">${iconSvg(nm, st, 20)}</span><span class="k2d-tx"><b>${list.length}${p}</b><span>${esc(x.l)}</span>${sub}</span></button>`; }).join("");
   // the open card's rows, then the Status filter (its options = the statuses this card shows)
   const cardRows = all.filter(t.f).sort((a, b) => b.regDate - a.regDate).map(a => [a, k2dRowStatus(a, t.k)]);
   const stats = K2D_STAT_ORDER.filter(s => cardRows.some(([, [x]]) => x === s));
   if (K2D.stat !== "All" && !stats.includes(K2D.stat)) K2D.stat = "All";
   const so = $("#k2dStat"); if (so.dataset.options !== ["All", ...stats].join("|") || cjpVal(so) !== K2D.stat) cjpSel(so, ["All", ...stats], K2D.stat);
-  const rows = cardRows.filter(([, [s]]) => K2D.stat === "All" || s === K2D.stat);
+  const q = K2D.q.trim().toLowerCase();
+  const rows = cardRows.filter(([a, [s]]) => (K2D.stat === "All" || s === K2D.stat) && (!q || [a.id, a.name, a.enrol].some(v => String(v || "").toLowerCase().includes(q))));
+  K2D.rows = rows;
   const flt = [K2D.prog, K2D.branch, K2D.stat].filter(v => v !== "All");   // 23/12: Total box removed; the table toolbar count is the total
   $("#k2dClear").hidden = !flt.length;
   $("#k2dTitle").textContent = t.l;
@@ -16063,6 +16082,17 @@ function k2DashRender() {
 $("#k2dProg").addEventListener("ui-select-change", e => { const v = e.detail[0] || "All"; if (v === K2D.prog) return; K2D.prog = v; k2DashRender(); });
 $("#k2dBranch").addEventListener("ui-select-change", e => { const v = e.detail[0] || "All"; if (v === K2D.branch) return; K2D.branch = v; k2DashRender(); });
 $("#k2dStat").addEventListener("ui-select-change", e => { const v = e.detail[0] || "All"; if (v === K2D.stat) return; K2D.stat = v; k2DashRender(); });
+$("#k2dSearch").addEventListener("input", e => { K2D.q = e.target.value; k2DashRender(); });
+$("#k2dExport").addEventListener("click", () => {                         // Excel = CSV (opens in Excel): the rows now shown in the table
+  const t = K2D_TABS.find(x => x.k === K2D.tab) || K2D_TABS[0];
+  if (!K2D.rows.length) { toast("No applications to export"); return; }
+  const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  const lines = [["ARN", "Student Name", "Enrolment Number", "Program", "Branch / Subject", "Semester / Year", "Registered On", "Status"].map(q).join(",")]
+    .concat(K2D.rows.map(([a, [s]]) => [a.id, a.name, a.enrol, a.programme, a.branch, a.sem, fmt(a.regDate), s].map(q).join(",")));
+  const el = document.createElement("a"), url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  el.href = url; el.download = `${t.l.replace(/\s+/g, "_")}_${fmt(new Date()).replace(/\//g, "-")}.csv`; document.body.appendChild(el); el.click(); el.remove(); URL.revokeObjectURL(url);
+  toast(`${K2D.rows.length} applications exported`);
+});
 $("#k2dClear").addEventListener("click", () => { K2D.prog = "All"; K2D.branch = "All"; K2D.stat = "All"; k2DashRender(); });
 $("#k2dBody").addEventListener("click", e => { const tr = e.target.closest("[data-k2d-rv]"); if (tr) k2OpenReview("nodal", tr.dataset.k2dRv, "ksy2-dash"); });
 $("#k2dBody").addEventListener("keydown", e => { const tr = e.target.closest("[data-k2d-rv]"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); k2OpenReview("nodal", tr.dataset.k2dRv, "ksy2-dash"); } });
