@@ -366,6 +366,7 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2d-tx > span{margin-top:2px;font-size:var(--font-size-body-sm);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
 .k2d-tx > small{margin-top:2px;font-size:var(--font-size-caption);color:var(--color-text-secondary)}
 .k2d-flt{display:flex;align-items:flex-end;flex-wrap:wrap;gap:var(--space-16);padding:var(--space-16) var(--space-20);margin-bottom:var(--space-16)}
+.k2d-flt-head{flex-basis:100%}   /* 23/12: "Filter" title row, same DS title as the Advanced Filter */
 .k2d-flt-f{display:flex;flex-direction:column;gap:var(--space-4);width:220px;max-width:100%}
 .k2d-flt .ui-filter-clear{align-self:center;margin-top:var(--space-20);white-space:nowrap;border:0;background:none;padding:0;cursor:pointer}
 .k2d-parts{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-8)}
@@ -6184,6 +6185,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     <main class="content" id="view-ksy2-dash" hidden>
       <div class="page-head"><div><h3>KSY Dashboard <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p id="k2dSub"></p></div></div>
       <section class="card k2d-flt" aria-label="Filter">
+        <div class="ui-filter-title k2d-flt-head"><span class="ui-icon-box is-primary"><span data-icon="filter:f:18"></span></span><h5>Filter</h5></div>
         <div class="k2d-flt-f"><label class="ui-label" for="k2dProg">Program</label><div class="ui-select" id="k2dProg" data-ph="All" data-search></div></div>
         <div class="k2d-flt-f"><label class="ui-label" for="k2dBranch">Branch / Subject</label><div class="ui-select" id="k2dBranch" data-ph="All" data-search></div></div>
         <div class="k2d-flt-f"><label class="ui-label" for="k2dStat">Status</label><div class="ui-select" id="k2dStat" data-ph="All"></div></div>
