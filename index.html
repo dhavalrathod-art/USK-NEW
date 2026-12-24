@@ -356,12 +356,17 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2-rep tbody tr:hover,.k2-rep tbody tr.is-on{background:var(--color-primary-50)}
 /* KSY V2 Nodal "Dashboard New" (23/12): clickable count cards, the picked one is navy-outlined */
 .k2d-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-16);margin-bottom:var(--space-16)}
-.k2d-card{display:flex;align-items:flex-start;gap:var(--space-12);padding:var(--space-16);border:1px solid var(--color-border-default);border-radius:8px;background:var(--color-bg-surface);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
-.k2d-card:hover{border-color:var(--color-primary-600)}
+.k2d-card{position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:var(--space-12);padding:var(--space-16);border:0;border-radius:12px;background:var(--color-bg-surface);box-shadow:0 1px 2px rgba(35,60,90,.06),0 6px 16px -8px rgba(35,60,90,.16);font:inherit;text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}   /* 24/12: no border; each card in the tone of its icon, corner rings */
+.k2d-card.is-primary{--k:var(--color-primary-600);--kb:var(--color-primary-50)}
+.k2d-card.is-info{--k:var(--color-info);--kb:var(--color-info-bg)}
+.k2d-card.is-warning{--k:var(--color-warning);--kb:var(--color-warning-bg)}
+.k2d-card.is-success{--k:var(--color-success);--kb:var(--color-success-bg)}
+.k2d-card .ui-icon-box.k2d-ic{background:var(--color-primary-50);color:var(--color-primary-600)}   /* 24/12: icon navy on light navy */
+.k2d-card.is-on .ui-icon-box.k2d-ic{background:var(--color-primary-600);color:var(--color-text-inverse)}   /* picked: dark navy box, white icon */
+.k2d-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(35,60,90,.06),0 12px 24px -10px rgba(35,60,90,.22)}
 .k2d-card:focus-visible{outline:none;box-shadow:0 0 0 3px var(--color-focus-ring)}
-.k2d-card.is-on{border-color:var(--color-primary-600);background:var(--color-primary-50);box-shadow:0 0 0 1px var(--color-primary-600),0 8px 20px -10px var(--color-primary-600),inset 0 -4px 0 var(--color-primary-600)}   /* 23/12: picked card more visible */
-.k2d-card.is-on .ui-icon-box{background:var(--color-primary-600);color:var(--color-text-inverse)}
-.k2d-card.is-on .k2d-tx > b,.k2d-card.is-on .k2d-tx > span{color:var(--color-primary-600)}
+.k2d-card.is-on{box-shadow:inset 0 0 0 2px var(--color-primary-600),0 2px 4px rgba(35,60,90,.06),0 10px 24px -8px rgba(35,60,90,.22)}   /* 24/12: picked card = 2px navy border on all 4 sides, same for every card (inset, so the size does not change) */
+.k2d-card.is-on .k2d-tx > b{color:var(--k)}
 .k2d-tools{display:flex;align-items:center;gap:var(--space-12);flex-wrap:wrap}
 @media (max-width:575.98px){.k2d-tools{width:100%}.k2d-tools .ui-btn{width:100%}}
 .k2d-card .ui-icon-box{flex:none}
@@ -378,8 +383,7 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2d-parts i em{font-style:normal;font-weight:var(--font-weight-regular);opacity:.8}
 .k2d-parts i{max-width:100%;white-space:normal}   /* 23/12: chip with % wraps inside a narrow card instead of running out */
 .k2d-tx > b{display:flex;align-items:center;gap:var(--space-8)}
-.k2d-pct{font-style:normal;padding:2px var(--space-8);border-radius:999px;background:var(--color-primary-50);border:1px solid var(--color-primary-100,var(--color-border-default));color:var(--color-primary-600);font-size:var(--font-size-caption);line-height:var(--line-height-caption);font-weight:var(--font-weight-semibold)}
-.k2d-card.is-on .k2d-pct{background:var(--color-bg-surface)}
+.k2d-pct{font-style:normal;padding:2px var(--space-8);border-radius:999px;background:var(--kb);color:var(--k);font-size:var(--font-size-caption);line-height:var(--line-height-caption);font-weight:var(--font-weight-semibold)}
 .k2d-parts i.is-warn{background:var(--color-warning-bg);color:var(--color-warning-text)}
 .k2d-parts i.is-err{background:var(--color-error-bg);color:var(--color-error-text)}
 .k2d-todo{display:inline-flex;white-space:nowrap;align-items:center;gap:4px;align-self:flex-start;margin-top:var(--space-4);padding:2px var(--space-8);border-radius:999px;background:var(--color-warning-bg);color:var(--color-warning-text);font-style:normal;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold)}
@@ -16063,7 +16067,7 @@ function k2DashRender() {
   $("#k2dCards").innerHTML = K2D_TABS.map(x => { const [nm, st] = x.ic.split(":"), list = all.filter(x.f), on = x.k === t.k;
     const sub = x.parts ? `<span class="k2d-parts">${x.parts.map(([l, f, c]) => { const n = list.filter(f).length; return `<i class="${c}" title="${pct(n, list.length)}% of ${esc(x.l)}">${n} ${l} <em>${pct(n, list.length)}%</em></i>`; }).join("")}</span>` : `<small>${esc(x.h)}</small>`;
     const p = x.k === "created" ? "" : `<em class="k2d-pct" title="${pct(list.length, base)}% of KSY Created Applications">${pct(list.length, base)}%</em>`;
-    return `<button class="k2d-card${on ? " is-on" : ""}" type="button" data-k2d="${x.k}" aria-pressed="${on}"><span class="ui-icon-box is-${x.tone}">${iconSvg(nm, st, 20)}</span><span class="k2d-tx"><b>${list.length}${p}</b><span>${esc(x.l)}</span>${sub}</span></button>`; }).join("");
+    return `<button class="k2d-card is-${x.tone}${on ? " is-on" : ""}" type="button" data-k2d="${x.k}" aria-pressed="${on}"><span class="ui-icon-box k2d-ic">${iconSvg(nm, st, 20)}</span><span class="k2d-tx"><b>${list.length}${p}</b><span>${esc(x.l)}</span>${sub}</span></button>`; }).join("");
   // the open card's rows, then the Status filter (its options = the statuses this card shows)
   const cardRows = all.filter(t.f).sort((a, b) => b.regDate - a.regDate).map(a => [a, k2dRowStatus(a, t.k)]);
   const stats = K2D_STAT_ORDER.filter(s => cardRows.some(([, [x]]) => x === s));
