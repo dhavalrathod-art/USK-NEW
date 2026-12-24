@@ -6176,9 +6176,9 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <div class="page-head"><div><h3>KSY – Program and Branch-wise Report <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p id="k2RepSub"></p></div></div>
       <div id="k2RepFlt"></div>
       <section class="card table-card">
-        <div class="ma-toolbar"><b>Registered students by Program and Branch</b><span id="k2RepCount"></span></div>
+        <div class="ma-toolbar"><b id="k2RepTtl">Registered students by Program and Branch</b><span id="k2RepCount"></span></div>
         <div class="table-wrap"><table class="k2-rep">
-          <thead><tr><th>Program</th><th>Branch</th><th>Registered Students</th><th>Action</th></tr></thead>
+          <thead><tr><th>Program</th><th>Branch</th><th id="k2RepCol">Registered Students</th><th>Action</th></tr></thead>
           <tbody id="k2RepBody"></tbody><tfoot id="k2RepFoot"></tfoot>
         </table></div>
       </section>
@@ -6213,7 +6213,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           </div>
         </div>
         <div class="table-wrap"><table>
-          <thead><tr><th>ARN</th><th>Student Name</th><th>Enrolment Number</th><th>Program</th><th>Branch / Subject</th><th>Semester / Year</th><th>Registered On</th><th>Status</th></tr></thead>
+          <thead><tr><th>ARN</th><th>Student Name</th><th>Enrolment Number</th><th>Program</th><th>Branch / Subject</th><th>Semester / Year</th><th>Created On</th><th>Status</th></tr></thead>
           <tbody id="k2dBody"></tbody>
         </table></div>
       </section>
@@ -15812,7 +15812,7 @@ function k2ReviewRender() {
   $("#k2rBack").href = "#" + (stu ? "ksy2-my" : (K2.rv.from || "ksy2-" + role)); $("#k2rBackT").textContent = stu ? "My Application" : "Back"; $("#k2rDl").hidden = true;
   if (!a) { $("#k2rTitle").textContent = "Application not found"; $("#k2rSub").textContent = ""; $("#k2rBody").innerHTML = ""; return; }
   $("#k2rTitle").textContent = `Kaushalya Sahay Yojana – ${a.id}`;
-  $("#k2rSub").innerHTML = (stu ? "" : `${esc(a.name)} · ${esc(a.college)} · `) + `Registered on ${fmt(a.regDate)} · <span class="ui-badge ${stu ? k2Badge(a) : k2BadgeOf(k2RoleSt(a, role))}">${esc(stu ? k2St(a) : k2RoleSt(a, role))}</span>`;
+  $("#k2rSub").innerHTML = (stu ? "" : `${esc(a.name)} · ${esc(a.college)} · `) + `${role === "nodal" ? "Created" : "Registered"} on ${fmt(a.regDate)} · <span class="ui-badge ${stu ? k2Badge(a) : k2BadgeOf(k2RoleSt(a, role))}">${esc(stu ? k2St(a) : k2RoleSt(a, role))}</span>`;
   if (stu) $("#k2rDl").hidden = false;
   const canAct = !stu && a.stage === role;
   const rmk = a.remarks.length ? `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Earlier remarks</h5><p>All levels, latest first.</p></div><div class="ver-remarks">${a.remarks.slice().reverse().map(m => `<div class="ver-rmk"><div class="ver-rmk-h"><b>${esc(m.act)} by ${esc(m.by)}</b><span>${fmt(m.d)}</span></div>${m.text ? `<div>${esc(m.text)}</div>` : ""}</div>`).join("")}</div></section>` : "";
@@ -16032,21 +16032,22 @@ $("#k2ActYes").addEventListener("click", () => {
 const K2D_PEND = a => a.stage === "nodal", K2D_FWD = a => ["principal", "nep", "approved"].includes(a.stage), K2D_SUB = a => !["draft", "registered"].includes(a.stage);
 const K2D_TABS = [   // 23/12 round 3: Created = Submitted + Registered; Submitted = Pending (to review) + Forwarded + Rejected; Approved = approved by KCG
   { k: "created", l: "KSY Created Applications", ic: "document:f", tone: "primary", f: a => a.stage !== "draft",
-    parts: [["Submitted", K2D_SUB, ""], ["Registered", a => a.stage === "registered", ""]] },
+    parts: [["Submitted", K2D_SUB, ""], ["Created", a => a.stage === "registered", ""]] },   // 24/12: "Registered" shown as "Created" for the Nodal Officer
   { k: "submitted", l: "KSY Submitted Applications", ic: "send:f", tone: "info", f: K2D_SUB,   // 23/12: = Pending + Forwarded + Rejected; an application approved by KCG counts (and shows) as Forwarded here
     parts: [["Pending", K2D_PEND, "is-warn"], ["Forwarded", K2D_FWD, ""], ["Rejected", a => a.stage === "rejected", "is-err"]] },
-  { k: "pending", l: "KSY Not Submitted Applications", ic: "warning:f", tone: "warning", f: a => a.stage === "registered", h: "Registered, internship details not submitted yet" },
+  { k: "pending", l: "KSY Not Submitted Applications", ic: "warning:f", tone: "warning", f: a => a.stage === "registered", h: "Created, internship details not submitted yet" },
   { k: "disb", l: "KSY Disbursement Applications", ic: "rupee:f", tone: "success", f: a => a.stage === "approved", h: "Approved by KCG · ₹2,000 by DBT" }
 ];
 const K2D = { tab: "created", prog: "All", branch: "All", stat: "All", q: "", rows: [] };
 const k2dStatus = a => a.stage === "nodal" ? ["Pending", "ui-badge-warning"] : /^(principal|nep)$/.test(a.stage) ? ["Forwarded", "ui-badge-shortlisted"] : [k2St(a), k2Badge(a)];
 function k2dRowStatus(a, tab) {   // the status a row shows depends on the open card
   if (tab === "disb") return ["KSY Disbursement", "ui-badge-approved"];
-  if (tab === "created") return K2D_SUB(a) ? ["Submitted", "ui-badge-review"] : ["Registered", "ui-badge-shortlisted"];
+  if (a.stage === "registered") return ["Created", "ui-badge-shortlisted"];   // 24/12: Nodal sees "Created", not "Registered"
+  if (tab === "created") return ["Submitted", "ui-badge-review"];
   if (tab === "submitted" && a.stage === "approved") return ["Forwarded", "ui-badge-shortlisted"];
   return k2dStatus(a);
 }
-const K2D_STAT_ORDER = ["Submitted", "Registered", "Pending", "Forwarded", "Approved", "Rejected", "KSY Disbursement"];
+const K2D_STAT_ORDER = ["Submitted", "Created", "Pending", "Forwarded", "Approved", "Rejected", "KSY Disbursement"];
 function k2dFilters(college) {   // Program / Branch – Subject lists from the college data; Branch follows the Program
   const progs = [...new Set(college.map(a => a.programme))].sort();
   if (K2D.prog !== "All" && !progs.includes(K2D.prog)) K2D.prog = "All";
@@ -16091,7 +16092,7 @@ $("#k2dExport").addEventListener("click", () => {                         // Exc
   const t = K2D_TABS.find(x => x.k === K2D.tab) || K2D_TABS[0];
   if (!K2D.rows.length) { toast("No applications to export"); return; }
   const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-  const lines = [["ARN", "Student Name", "Enrolment Number", "Program", "Branch / Subject", "Semester / Year", "Registered On", "Status"].map(q).join(",")]
+  const lines = [["ARN", "Student Name", "Enrolment Number", "Program", "Branch / Subject", "Semester / Year", "Created On", "Status"].map(q).join(",")]
     .concat(K2D.rows.map(([a, [s]]) => [a.id, a.name, a.enrol, a.programme, a.branch, a.sem, fmt(a.regDate), s].map(q).join(",")));
   const el = document.createElement("a"), url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
   el.href = url; el.download = `${t.l.replace(/\s+/g, "_")}_${fmt(new Date()).replace(/\//g, "-")}.csv`; document.body.appendChild(el); el.click(); el.remove(); URL.revokeObjectURL(url);
@@ -16148,13 +16149,15 @@ function k2RepStudents() {
   const q = K2R.search.trim().toLowerCase(), list = k2RepScope().filter(a => a.programme === K2R.prog && a.branch === K2R.branch && (!q || a.id.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || String(a.enrol).includes(q)))
     .sort((a, b) => b.regDate - a.regDate);
   $("#k2RepSubj").textContent = `Students of ${K2R.prog} – ${K2R.branch}`; $("#k2RepStuCount").textContent = `${list.length} student${list.length === 1 ? "" : "s"}`;
-  $("#k2RepStuHead").innerHTML = `<tr><th>ARN</th><th>Student Name</th><th>Enrolment Number</th>${nep ? "<th>College</th>" : ""}<th>Registered On</th><th>Status</th></tr>`;
-  $("#k2RepStuBody").innerHTML = list.map(a => `<tr><td><span class="ma-id">${esc(a.id)}</span></td><td>${esc(a.name)}</td><td>${esc(a.enrol)}</td>${nep ? `<td>${esc(a.college)}</td>` : ""}<td>${fmt(a.regDate)}</td><td><span class="ui-badge ui-badge-neutral">Registered</span></td></tr>`).join("") || `<tr class="ver-empty"><td colspan="${nep ? 6 : 5}">No student found.</td></tr>`;
+  $("#k2RepStuHead").innerHTML = `<tr><th>ARN</th><th>Student Name</th><th>Enrolment Number</th>${nep ? "<th>College</th>" : ""}<th>${ROLE === "nodal" ? "Created" : "Registered"} On</th><th>Status</th></tr>`;
+  $("#k2RepStuBody").innerHTML = list.map(a => `<tr><td><span class="ma-id">${esc(a.id)}</span></td><td>${esc(a.name)}</td><td>${esc(a.enrol)}</td>${nep ? `<td>${esc(a.college)}</td>` : ""}<td>${fmt(a.regDate)}</td><td><span class="ui-badge ui-badge-neutral">${ROLE === "nodal" ? "Created" : "Registered"}</span></td></tr>`).join("") || `<tr class="ver-empty"><td colspan="${nep ? 6 : 5}">No student found.</td></tr>`;
 }
 function k2RepOpen() {
   Object.assign(K2R, { prog: "", branch: "", university: "All", college: "All", fProg: "All", fBranch: "All", search: "" });
   $("#k2RepSearch").value = "";
-  $("#k2RepSub").textContent = ROLE === "nep" ? "KCG: registered students of all colleges, Program and Branch-wise." : "Registered students of your college, Program and Branch-wise.";
+  const rw = ROLE === "nodal" ? "Created" : "Registered";   // 24/12: Nodal Officer sees "Created" instead of "Registered"
+  $("#k2RepSub").textContent = ROLE === "nep" ? "KCG: registered students of all colleges, Program and Branch-wise." : rw + " students of your college, Program and Branch-wise.";
+  $("#k2RepTtl").textContent = rw + " students by Program and Branch"; $("#k2RepCol").textContent = rw + " Students";
   k2RepFltMount(); k2RepRender();
 }
 $("#k2RepFlt").addEventListener("ui-select-change", () => { if ($("#k2RepFlt [data-k2r-preview]")) k2RepFltPreview(); });
