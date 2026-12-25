@@ -389,11 +389,111 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2d-parts i.is-err{background:var(--color-error-bg);color:var(--color-error-text)}
 .k2d-todo{display:inline-flex;white-space:nowrap;align-items:center;gap:4px;align-self:flex-start;margin-top:var(--space-4);padding:2px var(--space-8);border-radius:999px;background:var(--color-warning-bg);color:var(--color-warning-text);font-style:normal;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold)}
 .k2d-row{cursor:pointer}
+.k2d-flt[hidden],#k2dAdv[hidden]{display:none}
+/* 26/12 (client, Nodal Officer first): the 4 status cards = ONE light card with 4 parts, dotted lines between them, count first and big, status split below a line */
+.k2d-part{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:var(--space-4);min-width:0;padding:var(--space-20);border:0;border-radius:12px;background:var(--color-bg-surface);box-shadow:0 1px 2px rgba(35,60,90,.06),0 6px 16px -8px rgba(35,60,90,.16);transition:transform .15s,box-shadow .15s;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.k2d-part:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(35,60,90,.06),0 12px 24px -10px rgba(35,60,90,.22)}
+.k2d-part:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-focus-ring)}
+.k2d-part.is-on{box-shadow:inset 0 0 0 2px var(--color-primary-600),0 2px 4px rgba(35,60,90,.06),0 10px 24px -8px rgba(35,60,90,.22)}   /* picked: navy border on all 4 sides, same as the old cards */
+.k2d-part-top{display:flex;align-items:center;gap:var(--space-8)}
+.k2d-num{font-size:40px;line-height:48px;font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
+.k2d-part.is-on .k2d-num{color:var(--color-primary-600)}
+.k2d-part-top .k2d-ic{margin-left:auto;flex:none;background:var(--color-primary-50);color:var(--color-primary-600)}
+.k2d-part.is-on .k2d-ic{background:var(--color-primary-600);color:var(--color-text-inverse)}
+.k2d-part-l{font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.k2d-part-rows{display:flex;align-items:stretch;margin-top:var(--space-12);padding-top:var(--space-12);border-top:1px solid var(--color-border-default)}
+.k2d-st{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;padding:0 var(--space-12)}
+.k2d-st:first-child{padding-left:0}
+.k2d-st + .k2d-st{border-left:1px solid var(--color-border-default)}
+.k2d-st > span{display:flex;align-items:center;gap:6px;font-size:var(--font-size-caption);color:var(--color-text-secondary);white-space:nowrap}
+.k2d-st > b{font-size:var(--font-size-h5);line-height:var(--line-height-h5);font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
+.k2d-st > b em{font-style:normal;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-text-secondary);margin-left:4px}
+.k2d-st.is-hint > span{white-space:normal}
+.k2d-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot)}
+.k2d-dot.is-success{--dot:var(--color-success)}.k2d-dot.is-warning{--dot:var(--color-warning)}.k2d-dot.is-info{--dot:var(--color-info)}
+.k2d-dot.is-primary{--dot:var(--color-primary-600)}.k2d-dot.is-error{--dot:var(--color-error)}.k2d-dot.is-neutral{--dot:var(--color-gray-400)}
+.k2d-legend{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-16);padding:var(--space-12) var(--space-20);border-radius:12px;border:1px solid var(--color-border-default);background:var(--color-bg-surface);font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.k2d-legend > b{color:var(--color-text-heading);font-weight:var(--font-weight-semibold)}
+.k2d-legend > span{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:1199.98px){.k2d-v3 .k2d-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:575.98px){.k2d-v3 .k2d-cards{grid-template-columns:1fr}.k2d-num{font-size:32px;line-height:40px}}
 .k2d-row:hover{background:var(--color-primary-50)}
 .k2d-row:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-focus-ring)}
 @media (max-width:991.98px){.k2d-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:575.98px){.k2d-flt-f{width:100%}.k2d-cards{gap:var(--space-8)}.k2d-card{flex-direction:column;gap:var(--space-8);padding:var(--space-12)}.k2d-tx > small{display:none}}
 .k2-rep tbody tr:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-focus-ring)}
+/* 25/12: KSY V2 KCG "Dashboard-Latest" (institution-wise status) */
+.k2l-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-16);margin-bottom:var(--space-16)}
+.k2l-stat{padding:var(--space-20);display:flex;flex-direction:column;gap:var(--space-8)}
+.k2l-stat > span{font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.k2l-stat > b{font-size:var(--font-size-display);line-height:var(--line-height-display);font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
+.k2l-stat > small{font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
+.k2l-bar{display:flex;align-items:center;gap:var(--space-12)}
+.k2l-bar > i{flex:1;height:8px;border-radius:999px;background:var(--color-gray-100);overflow:hidden}
+.k2l-bar > i > em{display:block;height:100%;border-radius:999px;background:var(--color-primary-600)}
+.k2l-bar > small{font-size:var(--font-size-body-sm);color:var(--color-text-secondary);white-space:nowrap}
+.k2l-kcg{padding:var(--space-20);margin-bottom:var(--space-16)}
+.k2l-kcg-head h5{margin:0}
+.k2l-kcg-head p{margin:var(--space-4) 0 var(--space-16);color:var(--color-text-secondary);font-size:var(--font-size-body-sm)}
+.k2l-kcg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-16)}
+.k2l-box{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16);border-radius:8px;border:1px solid var(--bd);background:var(--bg)}
+.k2l-box.is-warn{--bd:var(--color-warning-border);--bg:var(--color-warning-bg);--fg:var(--color-warning-text)}
+.k2l-box.is-ok{--bd:var(--color-success-border);--bg:var(--color-success-bg);--fg:var(--color-success-text)}
+.k2l-box.is-err{--bd:var(--color-error-border);--bg:var(--color-error-bg);--fg:var(--color-error-text)}
+.k2l-box .ui-icon-box{background:var(--color-bg-surface);color:var(--fg)}
+.k2l-box > div > span{display:block;font-size:var(--font-size-body-sm);font-weight:var(--font-weight-semibold);color:var(--fg)}
+.k2l-box > div > b{display:block;font-size:var(--font-size-h2);line-height:var(--line-height-h2);font-weight:var(--font-weight-bold);color:var(--fg)}
+.k2l-t th,.k2l-t td{white-space:nowrap}
+.k2l-t tbody td:last-child{position:static;box-shadow:none}   /* no sticky last column: it is a number column, not Action */
+#k2lWrap{max-height:560px;overflow:auto}   /* the table scrolls inside its card: 10 institutions first, 5 more each time the student scrolls to the end */
+.k2l-t thead th,.k2l-t thead th:last-child{position:sticky;top:0;right:auto;z-index:2;box-shadow:none}
+.k2l-t thead tr+tr th,.k2l-t thead tr+tr th:last-child{top:var(--k2l-h1,41px)}
+.k2l-more{position:sticky;left:0;display:flex;align-items:center;justify-content:center;gap:var(--space-8);padding:var(--space-16);font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
+.k2l-more.is-end{color:var(--color-success-text);font-weight:var(--font-weight-semibold)}
+.k2l-more .ui-spin{color:var(--color-primary-600)}
+.k2l-more:empty{display:none}
+.k2l-t thead tr:first-child th{vertical-align:middle}
+.k2l-t .k2l-g{border-left:1px solid var(--color-border-default)}
+.k2l-t .k2l-inst{white-space:normal;min-width:240px;max-width:320px}
+.k2l-t td.is-p{color:var(--color-warning-text);font-weight:var(--font-weight-semibold)}
+.k2l-t td.is-a{color:var(--color-success-text);font-weight:var(--font-weight-semibold)}
+.k2l-t td.is-r{color:var(--color-error-text);font-weight:var(--font-weight-semibold)}
+.k2l-flt{align-items:flex-end}
+.k2l-types{display:flex;gap:var(--space-12);flex:1 1 480px;min-width:0}
+.k2l-type{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);border:0;border-radius:8px;background:var(--color-bg-surface);box-shadow:inset 0 0 0 1px var(--color-border-default);text-align:left;cursor:pointer;font:inherit;color:inherit;transition:box-shadow .15s,background .15s}
+.k2l-type:hover{box-shadow:inset 0 0 0 1px var(--color-border-hover)}
+.k2l-type:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-focus-ring)}
+.k2l-type .ui-icon-box{flex-shrink:0;background:var(--color-primary-50);color:var(--color-primary-600)}
+.k2l-type > span:last-child{min-width:0}
+.k2l-type b{display:block;font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.k2l-type small{display:block;font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
+.k2l-type.is-on{background:var(--color-primary-50);box-shadow:inset 0 0 0 2px var(--color-primary-600)}
+.k2l-type.is-on .ui-icon-box{background:var(--color-primary-600);color:var(--color-text-inverse)}
+@media (max-width:767.98px){.k2l-types{flex-basis:100%;flex-direction:column}#k2lWrap{max-height:70vh}}
+.k2l-row{cursor:pointer}
+.k2l-tip{display:block;font-size:var(--font-size-caption);color:var(--color-text-secondary);font-weight:var(--font-weight-regular)}
+.k2l-dsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-12);margin-bottom:var(--space-16)}
+.k2l-dsum > div{padding:var(--space-12);border-radius:8px;background:var(--color-bg-page);border:1px solid var(--color-border-default)}
+.k2l-dsum span{display:block;font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.k2l-dsum b{display:block;font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);color:var(--fg,var(--color-text-heading))}
+.k2l-dsum .is-p{--fg:var(--color-warning-text)}.k2l-dsum .is-a{--fg:var(--color-success-text)}.k2l-dsum .is-r{--fg:var(--color-error-text)}
+.k2l-dbar{padding:0 0 var(--space-12);border:0}
+.k2l-dwrap{border:1px solid var(--color-border-default);border-radius:8px}
+.k2l-dt{min-width:0;width:100%}
+.k2l-dt th,.k2l-dt td{white-space:normal;vertical-align:middle}
+.k2l-dt th,.k2l-dt td{padding-left:10px;padding-right:10px}
+.k2l-dt td:first-child,.k2l-dt td:nth-child(4),.k2l-dt td:nth-child(5),.k2l-dt .ui-badge{white-space:nowrap}
+.k2l-dt td small{display:block;font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+@media (max-width:575.98px){.k2l-dsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k2l-row:hover td,.k2l-row.is-on td{background:var(--color-primary-50)}
+.k2l-row.is-on td.k2l-inst{color:var(--color-primary-600);font-weight:var(--font-weight-semibold)}
+.k2l-row:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-focus-ring)}
+@media (max-width:1199.98px){.k2l-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:991.98px){.k2l-kcg-grid{grid-template-columns:1fr}}
+@media (max-width:575.98px){.k2l-stats{grid-template-columns:1fr}}
+.k2l-pend{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.k2l-pend i{font-style:normal;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);padding:2px var(--space-8);border-radius:999px;background:var(--color-warning-bg);color:var(--color-warning-text);border:1px solid var(--color-warning-border)}
+.k2l-pend i.is-r{background:var(--color-error-bg);color:var(--color-error-text);border-color:var(--color-error-border)}
 .k2-rep thead th:last-child,.k2-rep tbody td:last-child,.k2-rep tfoot td:last-child{position:static;box-shadow:none}
 .k2-rep tbody tr:hover td,.k2-rep tbody tr.is-on td{background:var(--color-primary-50)}
 .k2-rep tfoot td{font-size:11.5px;font-weight:var(--font-weight-semibold);color:var(--color-text-heading);background:var(--table-head-bg);border-top:1px solid var(--table-head-border);padding:14px 12px;vertical-align:middle}
@@ -2654,6 +2754,8 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
 /* 3. Quick Services */
 #dbQsSec[hidden]{display:none}
+.db-qs[hidden]{display:none}
+@media (min-width:576px){.db-qs-grid.is-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .db-qs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--space-16)} /* 4 on top, Feedback alone in the 2nd row (user, 16/11); every row as tall as the tallest card, so Feedback matches the top row */
 /* compact (16/11, like the live site): padding 12 / 16, icon box 44, gap 12, arrow 32 – the whole card is the button */
 .db-qs{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);border:1px solid;border-radius:8px;text-align:left;cursor:pointer;transition:box-shadow .2s,transform .2s}
@@ -3610,6 +3712,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <a href="#ksy2-dash" data-view="ksy2-dash" data-tip="Dashboard New (V2)" data-role="principal" data-kv="2" hidden><span data-icon="research:f:18"></span><span class="nav-label">Dashboard New</span></a>
       <a href="#ksy2-report" data-view="ksy2-report" data-tip="Reports (V2)" data-role="nep" data-kv="2" hidden><span data-icon="research:f:18"></span><span class="nav-label">Reports</span></a>
       <a href="#ksy2-dash" data-view="ksy2-dash" data-tip="Dashboard New (V2)" data-role="nep" data-kv="2" hidden><span data-icon="research:f:18"></span><span class="nav-label">Dashboard New</span></a>
+      <a href="#ksy2-latest" data-view="ksy2-latest" data-tip="Dashboard-Latest (V2)" data-role="nep" data-kv="2" hidden><span data-icon="home:f:18"></span><span class="nav-label">Dashboard-Latest</span></a>
       <!-- Student Admin (02/12): only Student Records is built; the other menus show a toast for now -->
       <a href="#sa-records" data-view="sa-records" data-tip="Student Records" data-role="sadmin" hidden><span data-icon="user:f:18"></span><span class="nav-label">Student Records</span></a>
       <a href="#" data-sa-soon="Division Management" data-tip="Division Management" data-role="sadmin" hidden><span data-icon="document:f:18"></span><span class="nav-label">Division Management</span><span class="nav-chev" data-icon="chevron-down:l:14"></span></a>
@@ -3782,15 +3885,15 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </section>
 
         <!-- 3. Quick Services (HIDDEN 10/12 for the user-manual screenshots: remove `hidden` + the CSS line to show it again) -->
-        <section class="db-card" id="dbQsSec" hidden>
+        <section class="db-card" id="dbQsSec">
           <div class="db-head"><h4><span data-icon="user:f:20"></span>Quick Services</h4></div>
-          <div class="db-qs-grid">
+          <div class="db-qs-grid is-2">   <!-- 26/12: only Scholarship + Skill Passport shown; Attendance, Career & Placement, Feedback hidden (not deleted) -->
             <button class="db-qs is-purple" type="button" data-dbgo="#scholarships" title="Eligibility is checked using your academic records"><span class="db-qs-ic"><img src="icons/live/qs-scholarship.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Scholarship</b><small>Check eligibility and apply</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
-            <button class="db-qs is-green" type="button" data-dbgo="#att-dash" title="Marked from the mobile app with face check"><span class="db-qs-ic"><img src="icons/live/qs-attendance.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Attendance</b><small>View and monitor your attendance</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
-            <button class="db-qs is-blue" type="button" data-dbgo="#jobs" title="Jobs matched to your Skill Passport"><span class="db-qs-ic"><img src="icons/live/qs-career.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Career &amp; Placement</b><small>Explore career opportunities</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
+            <button class="db-qs is-green" type="button" data-dbgo="#att-dash" hidden title="Marked from the mobile app with face check"><span class="db-qs-ic"><img src="icons/live/qs-attendance.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Attendance</b><small>View and monitor your attendance</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
+            <button class="db-qs is-blue" type="button" data-dbgo="#jobs" hidden title="Jobs matched to your Skill Passport"><span class="db-qs-ic"><img src="icons/live/qs-career.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Career &amp; Placement</b><small>Explore career opportunities</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
             <button class="db-qs is-orange" type="button" data-dbgo="skill-passport.html" title="Your verified skills and certificates in one place"><span class="db-qs-ic"><img src="icons/live/qs-skill-passport.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Skill Passport</b><small>Manage your skills, showcase achievements</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
             <!-- Feedback (16/11): last, alone in the 2nd row under the 4 cards: live icon + live teal colour; the page is not built yet → toast -->
-            <button class="db-qs is-teal" type="button" data-dbsoon="Feedback" title="Share your feedback and suggestions"><span class="db-qs-ic"><img src="icons/live/qs-feedback.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Feedback</b><small>Share feedback and suggestions</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
+            <button class="db-qs is-teal" type="button" data-dbsoon="Feedback" hidden title="Share your feedback and suggestions"><span class="db-qs-ic"><img src="icons/live/qs-feedback.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Feedback</b><small>Share feedback and suggestions</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
           </div>
         </section>
 
@@ -6203,6 +6306,32 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       </section>
     </main>
 
+    <!-- ===== VIEW: KSY V2 – KCG "Dashboard-Latest" (25/12): District / University filter, totals, KCG side, institution-wise table (sort, Institution filter), row click = that institution's applications ===== -->
+    <main class="content" id="view-ksy2-latest" hidden>
+      <div class="page-head"><div><h3>KSY Dashboard <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p>Kaushalya Sahaay Yojana: registrations, internship submissions and approval status of every institution.</p></div>
+        <button class="ui-btn ui-btn-outline" type="button" id="k2lExport"><span data-icon="download:l:16"></span>Export Excel</button></div>
+      <section class="card k2d-flt k2l-flt" aria-label="Filter">
+        <div class="ui-filter-title k2d-flt-head"><span class="ui-icon-box is-primary"><span data-icon="filter:f:18"></span></span><h5>Filter</h5></div>
+        <div class="k2d-flt-f"><label class="ui-label" for="k2lDist">District</label><div class="ui-select" id="k2lDist" data-ph="All" data-search></div></div>
+        <div class="k2l-types" id="k2lTypes" role="group" aria-label="Institution type"></div>
+        <button class="ui-filter-clear" type="button" id="k2lClear" hidden>Clear</button>
+      </section>
+      <div class="k2l-stats" id="k2lStats"></div>
+      <section class="card k2l-kcg">
+        <div class="k2l-kcg-head"><h5>KCG side applications</h5><p>Final approval status of the submitted applications.</p></div>
+        <div class="k2l-kcg-grid" id="k2lKcg"></div>
+      </section>
+      <section class="card table-card">
+        <div class="ma-toolbar"><div class="k2-rep-ttl"><b>Institution-wise status</b><span class="k2l-tip">Click an institution to see its applications</span></div><span id="k2lCount"></span></div>
+        <div class="tb-chips" id="k2lChips"></div>
+        <div class="table-wrap" id="k2lWrap"><table class="k2l-t">
+          <thead id="k2lHead"><tr><th rowspan="2">#</th><th rowspan="2"><span class="th">Institution <button class="ui-th-btn" type="button" id="k2lInstBtn" title="Filter Institution" aria-label="Filter Institution"><span data-icon="filter:f:14"></span></button><button class="ui-th-sort" type="button" data-k2lsort="inst" title="Sort Institution" aria-label="Sort Institution"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th rowspan="2"><span class="th">KSY registrations <button class="ui-th-sort" type="button" data-k2lsort="reg" title="Sort KSY registrations" aria-label="Sort KSY registrations"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th rowspan="2"><span class="th">Internship details submitted <button class="ui-th-sort" type="button" data-k2lsort="sub" title="Sort Internship details submitted" aria-label="Sort Internship details submitted"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th colspan="3" class="k2l-g">Nodal Officer side</th><th colspan="3" class="k2l-g">Principal side</th><th colspan="3" class="k2l-g">KCG side</th></tr>
+            <tr><th class="k2l-g"><span class="th">Pending <button class="ui-th-sort" type="button" data-k2lsort="np" title="Sort Nodal Officer Pending" aria-label="Sort Nodal Officer Pending"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th><span class="th">Approved <button class="ui-th-sort" type="button" data-k2lsort="na" title="Sort Nodal Officer Approved" aria-label="Sort Nodal Officer Approved"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th><span class="th">Rejected <button class="ui-th-sort" type="button" data-k2lsort="nr" title="Sort Nodal Officer Rejected" aria-label="Sort Nodal Officer Rejected"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th class="k2l-g"><span class="th">Pending <button class="ui-th-sort" type="button" data-k2lsort="pp" title="Sort Principal Pending" aria-label="Sort Principal Pending"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th><span class="th">Approved <button class="ui-th-sort" type="button" data-k2lsort="pa" title="Sort Principal Approved" aria-label="Sort Principal Approved"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th><span class="th">Rejected <button class="ui-th-sort" type="button" data-k2lsort="pr" title="Sort Principal Rejected" aria-label="Sort Principal Rejected"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th class="k2l-g"><span class="th">Pending <button class="ui-th-sort" type="button" data-k2lsort="kp" title="Sort KCG Pending" aria-label="Sort KCG Pending"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th><span class="th">Approved <button class="ui-th-sort" type="button" data-k2lsort="ka" title="Sort KCG Approved" aria-label="Sort KCG Approved"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th><th><span class="th">Rejected <button class="ui-th-sort" type="button" data-k2lsort="kr" title="Sort KCG Rejected" aria-label="Sort KCG Rejected"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l5 6H7zm0 16l-5-6h10z"/></svg></button></span></th></tr></thead>
+          <tbody id="k2lBody"></tbody>
+        </table><div class="k2l-more" id="k2lMore" aria-live="polite"></div></div>
+      </section>
+    </main>
+
     <!-- ===== VIEW: KSY V2 – Nodal Officer "Dashboard New" (23/12): 4 count cards, a click shows that group in the table, no filters ===== -->
     <main class="content" id="view-ksy2-dash" hidden>
       <div class="page-head"><div><h3>KSY Dashboard <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p id="k2dSub"></p></div></div>
@@ -6215,6 +6344,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <div class="k2d-flt-f"><label class="ui-label" for="k2dBranch">Branch / Subject</label><div class="ui-select" id="k2dBranch" data-ph="All" data-search></div></div>
         <button class="ui-filter-clear" type="button" id="k2dClear" hidden>Clear</button>
       </section>
+      <div id="k2dAdv" hidden></div>   <!-- 26/12: Nodal Officer – DS Advanced Filter (collapsible) -->
       <div class="k2d-cards" id="k2dCards" role="group" aria-label="Application groups"></div>
       <section class="card table-card">
         <div class="ma-toolbar k2-rep-bar"><div class="k2-rep-ttl"><b id="k2dTitle"></b><span id="k2dCount"></span></div>
@@ -8249,6 +8379,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 <div class="pop" id="maPop"></div>
 <div class="pop" id="saPop"></div>
 <div class="pop" id="k2dPop"></div>
+<div class="pop" id="k2lPop"></div>
 
 <!-- ===== Design System – Drawer examples (right side panel) ===== -->
 <div class="ui-drawer-backdrop" id="drBackdrop"></div>
@@ -8462,6 +8593,24 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
   <div class="ui-drawer-foot"><button class="ui-btn ui-btn-outline" data-drawer-close>Close</button><a class="ui-btn ui-btn-primary" href="#my-apps" data-drawer-close>My Applications</a></div>
 </aside>
 <!-- ===== Document viewer (25/11): every uploaded scholarship document opens here – one common dummy document for the demo ===== -->
+<!-- KSY V2 Dashboard-Latest (25/12): the applications of one institution, opened by a click on its row -->
+<aside class="ui-drawer ui-drawer-lg" id="drK2l" role="dialog" aria-modal="true" aria-labelledby="k2lAppsTtl">
+  <div class="ui-modal-head">
+    <span class="ui-modal-icon"><span data-icon="building:f:22"></span></span>
+    <div class="ui-modal-title"><h4 id="k2lAppsTtl">Applications</h4><p id="k2lAppsSub"></p></div>
+    <button class="ui-modal-close" data-drawer-close title="Close"><span data-icon="close:l:20"></span></button>
+  </div>
+  <div class="ui-drawer-body">
+    <div class="k2l-dsum" id="k2lAppsSum"></div>
+    <div class="ma-toolbar k2-rep-bar k2l-dbar"><div class="k2-rep-ttl"><b>Applications</b><span id="k2lAppsCount"></span></div>
+      <div class="ui-input-wrap has-left k2-rep-search"><span data-icon="search:o:16"></span><input class="ui-input" id="k2lAppsSearch" placeholder="Search ARN, name or enrolment number" aria-label="Search applications" autocomplete="off"></div></div>
+    <div class="table-wrap k2l-dwrap"><table class="k2l-dt">
+      <thead><tr><th>ARN</th><th>Student Name</th><th>Program · Branch / Subject</th><th>Created On</th><th>Submitted On</th><th>Status</th></tr></thead>
+      <tbody id="k2lAppsBody"></tbody>
+    </table></div>
+  </div>
+  <div class="ui-drawer-foot"><button class="ui-btn ui-btn-outline" data-drawer-close>Close</button></div>
+</aside>
 <aside class="ui-drawer ui-drawer-lg" id="drDoc" role="dialog" aria-modal="true" aria-labelledby="drDocTitle">
   <div class="ui-modal-head">
     <span class="ui-modal-icon"><span data-icon="document:f:22"></span></span>
@@ -15576,6 +15725,40 @@ const K2_DISTRICT = { [K2_LD]: "Ahmedabad", [K2_VG]: "Ahmedabad", [K2_GE]: "Gand
     K2_SEED.push(s);
   });
 })();
+/* 25/12: KCG Dashboard-Latest – 21 more dummy colleges (30 in all) + college type (Government / Grant-in-Aid college or Institute) */
+const K2_SPU = "Sardar Patel University, Vallabh Vidyanagar", K2_MKBU = "Maharaja Krishnakumarsinhji Bhavnagar University", K2_HNGU = "Hemchandracharya North Gujarat University, Patan", K2_BKNMU = "Bhakta Kavi Narsinh Mehta University, Junagadh";
+const K2_INSTITUTES = new Set(["Faculty of Arts, M.S. University, Vadodara"]);   // every other college = Government / Grant-in-Aid college
+const k2CType = college => K2_INSTITUTES.has(college) ? "inst" : "gov";
+(function k2MoreColleges() {
+  const cols = [   // name, university, district, institute?
+    ["Government Arts College, Gandhinagar", K2_GU, "Gandhinagar"], ["Government Commerce College, Gandhinagar", K2_GU, "Gandhinagar"],
+    ["Sardar Patel Arts College, Anand", K2_SPU, "Anand"], ["V.P. Science College, Vallabh Vidyanagar", K2_SPU, "Anand"],
+    ["Government Arts College, Bhavnagar", K2_MKBU, "Bhavnagar"], ["Shamaldas Arts College, Bhavnagar", K2_MKBU, "Bhavnagar"],
+    ["P.T. Science College, Surat", K2_VNSGU, "Surat"], ["Government Commerce College, Surat", K2_VNSGU, "Surat"],
+    ["Kotak Science College, Rajkot", K2_SU, "Rajkot"], ["Government Commerce College, Rajkot", K2_SU, "Rajkot"],
+    ["Government Arts College, Navsari", K2_VNSGU, "Navsari"], ["Government Science College, Mehsana", K2_HNGU, "Mehsana"],
+    ["Government Arts College, Patan", K2_HNGU, "Patan"], ["Government Commerce College, Palanpur", K2_HNGU, "Banaskantha"],
+    ["Government Arts College, Junagadh", K2_BKNMU, "Junagadh"],
+    ["School of Sciences, Gujarat University", K2_GU, "Ahmedabad", 1], ["School of Languages, Gujarat University", K2_GU, "Ahmedabad", 1],
+    ["Faculty of Commerce, M.S. University, Vadodara", K2_MSU, "Vadodara", 1], ["Faculty of Science, M.S. University, Vadodara", K2_MSU, "Vadodara", 1],
+    ["Department of Economics, Saurashtra University, Rajkot", K2_SU, "Rajkot", 1], ["Department of Physics, Sardar Patel University", K2_SPU, "Anand", 1]];
+  const prog = n => /Commerce/.test(n) ? ["B.Com", ["Accounting", "Banking"]] : /Science|Sciences|Physics/.test(n) ? ["B.Sc", ["Physics", "Chemistry", "Mathematics"]] : /Economics/.test(n) ? ["B.A", ["Economics"]] : ["B.A", ["English", "History", "Gujarati"]];
+  const firsts = ["Aarti", "Bhargav", "Chirag", "Dhara", "Esha", "Foram", "Hardik", "Ishita", "Jay", "Kinjal", "Meet", "Nidhi", "Parth", "Riddhi", "Sagar", "Tanvi", "Urvi", "Vivek", "Yash", "Zeel"];
+  const lasts = ["Patel", "Shah", "Joshi", "Parmar", "Solanki", "Chaudhary", "Makwana", "Rathod", "Vaghela", "Prajapati"];
+  const stages = ["nodal", "approved", "registered", "principal", "nep", "approved", "rejected", "nodal", "nep", "principal", "registered"];
+  let k = 0;
+  cols.forEach(([college, university, district, inst], c) => {
+    K2_DISTRICT[college] = district; if (inst) K2_INSTITUTES.add(college);
+    const [programme, subs] = prog(college), count = 2 + (c * 7) % 4;   // 2 to 5 students a college
+    for (let i = 0; i < count; i++, k++) {
+      const st = stages[(k + c) % stages.length];
+      const s = { name: firsts[k % firsts.length] + " " + lasts[(k * 3 + c) % lasts.length], college, university, programme, branch: subs[k % subs.length], stage: st, daysAgo: 1 + (k * 3) % 29 };
+      if (st !== "registered") Object.assign(s, { company: ["Civic Data Labs", "Sabar Fintech", "Pixel Forge Studio", "Gujarat Agro Co-op"][k % 4], sector: ["Data Analytics", "Finance", "Design", "Research"][k % 4], from: "0" + (1 + k % 9) + "/05/2026", to: (20 + k % 9) + "/06/2026", manager: ["Nidhi Shah", "Rohit Vyas", "Alpesh Patel"][k % 3] });
+      if (st === "rejected") Object.assign(s, { at: k % 3, reason: "Internship certificate is not clear." });
+      K2_SEED.push(s);
+    }
+  });
+})();
 const K2_APPS = K2_SEED.map((s, i) => k2Seed(s, i));
 K2_APPS.forEach(a => { a.district = K2_DISTRICT[a.college] || ""; });
 /* ---------- landing (KSY-01): only criteria a and b are checked from the admission record ---------- */
@@ -16112,7 +16295,7 @@ const k2dColOk = (r, skip) => ["prog", "branch", "stat"].every(c => c === skip |
 const k2dStatus = a => K2D_PEND(a) ? ["Pending", "ui-badge-warning"] : K2D_ATNODAL(a) ? ["With Nodal Officer", "ui-badge-review"] : K2D_ATPRIN(a) ? ["With Principal", "ui-badge-review"] : K2D_FWD(a) && a.stage !== "approved" ? ["Forwarded", "ui-badge-shortlisted"] : [k2St(a), k2Badge(a)];
 function k2dRowStatus(a, tab) {   // the status a row shows depends on the open card
   if (tab === "disb") return ["KSY Disbursement", "ui-badge-approved"];
-  if (a.stage === "registered") return ["Created", "ui-badge-shortlisted"];   // 24/12: Nodal sees "Created", not "Registered"
+  if (a.stage === "registered") return ["Created", k2dRole() === "nodal" ? "ui-badge-neutral" : "ui-badge-shortlisted"];   // 26/12: grey for the Nodal Officer (colour guide)
   if (tab === "created") return ["Submitted", "ui-badge-review"];
   if (tab === "submitted" && a.stage === "approved" && k2dRole() !== "nep") return ["Forwarded", "ui-badge-shortlisted"];   // KCG sees its own Approved
   return k2dStatus(a);
@@ -16147,7 +16330,16 @@ function k2DashRender() {
   $("#k2dSub").textContent = (kcg ? "KCG · All colleges" : K2.nodalCollege) + ` · Academic Year ${K2_AY}`;
   // 23/12: percentages – a card = its share of KSY Created Applications, a status chip = its share of that card
   const pct = (n, d) => d ? Math.round(n * 100 / d) : 0, base = all.filter(K2D_TABS[0].f).length;
-  $("#k2dCards").innerHTML = K2D_TABS.map(x => { const [nm, st] = x.ic.split(":"), list = all.filter(x.f), on = x.k === t.k;
+  const v3 = k2dRole() === "nodal";   // 26/12: new look – Nodal Officer only for now (Principal / KCG keep the old one until the client says)
+  $("#view-ksy2-dash").classList.toggle("k2d-v3", v3); 
+  $("#view-ksy2-dash .k2d-flt").hidden = v3; $("#k2dAdv").hidden = !v3; if (v3) k2dAdvMount();
+  if (v3) { $("#k2dCards").innerHTML = K2D_TABS.map(x => { const [nm, st] = x.ic.split(":"), list = all.filter(x.f), on = x.k === t.k;
+      const p = x.k === "created" || x.k === "disb" ? "" : `<em class="k2d-pct" title="${pct(list.length, base)}% of KSY Created Applications">${pct(list.length, base)}%</em>`;
+      const rows = x.parts ? x.parts.map(([l, f2]) => { const n = list.filter(f2).length; return `<span class="k2d-st" title="${pct(n, list.length)}% of ${esc(x.l)}"><span><i class="k2d-dot is-${K2D_DOT[l] || "neutral"}"></i>${esc(l)}</span><b>${n}<em>${pct(n, list.length)}%</em></b></span>`; }).join("")
+        : `<span class="k2d-st is-hint"><span><i class="k2d-dot is-${x.k === "disb" ? "success" : "neutral"}"></i>${esc(x.h)}</span></span>`;
+      return `<button class="k2d-part is-${x.tone}${on ? " is-on" : ""}" type="button" data-k2d="${x.k}" aria-pressed="${on}"><span class="k2d-part-top"><b class="k2d-num">${list.length}</b>${p}<span class="ui-icon-box k2d-ic">${iconSvg(nm, st, 20)}</span></span><span class="k2d-part-l">${esc(x.l)}</span><span class="k2d-part-rows">${rows}</span></button>`; }).join("")
+      + `<div class="k2d-legend" aria-label="Status colours"><b>Status colours:</b>${K2D_LEGEND.map(([l, c]) => `<span><i class="k2d-dot is-${c}"></i>${l}</span>`).join("")}</div>`; }
+  else $("#k2dCards").innerHTML = K2D_TABS.map(x => { const [nm, st] = x.ic.split(":"), list = all.filter(x.f), on = x.k === t.k;
     const sub = x.parts ? `<span class="k2d-parts">${x.parts.map(([l, f, c]) => { const n = list.filter(f).length; return `<i class="${c}" title="${pct(n, list.length)}% of ${esc(x.l)}">${n} ${l} <em>${pct(n, list.length)}%</em></i>`; }).join("")}</span>` : `<small>${esc(x.h)}</small>`;
     const p = x.k === "created" || x.k === "disb" ? "" :   /* 25/12: no % pill on the Disbursement card (all 3 roles) */ `<em class="k2d-pct" title="${pct(list.length, base)}% of KSY Created Applications">${pct(list.length, base)}%</em>`;
     return `<button class="k2d-card is-${x.tone}${on ? " is-on" : ""}" type="button" data-k2d="${x.k}" aria-pressed="${on}"><span class="ui-icon-box k2d-ic">${iconSvg(nm, st, 20)}</span><span class="k2d-tx"><b>${list.length}${p}</b><span>${esc(x.l)}</span>${sub}</span></button>`; }).join("");
@@ -16166,7 +16358,7 @@ function k2DashRender() {
   const chips = []; ["prog", "branch", "stat"].forEach(c => K2D.col[c].forEach(v => chips.push(`<span class="chip"><b>${K2D_COLS[c]}:</b> ${esc(v)}<button type="button" data-k2dchip="${c}" data-v="${esc(v)}" title="Remove" aria-label="Remove ${K2D_COLS[c]} ${esc(v)}">&times;</button></span>`)));
   $("#k2dChips").innerHTML = chips.length ? chips.join("") + (chips.length > 1 ? `<button type="button" class="chip-clear" data-k2dchip="all">Clear all</button>` : "") : "";
   const flt = (kcg ? [K2D.dist, K2D.univ, K2D.inst] : []).concat([K2D.prog, K2D.branch]).filter(v => v !== "All");
-  $("#k2dClear").hidden = !flt.length;
+  $("#k2dClear").hidden = !flt.length; if (v3) k2dAdvChips();
   $("#k2dTitle").textContent = t.l;
   $("#k2dCount").textContent = `${rows.length} application${rows.length === 1 ? "" : "s"}`;
   $("#k2dBody").innerHTML = rows.map(([a, [s, cls]]) => `<tr class="k2d-row" data-k2d-rv="${esc(a.id)}" tabindex="0" title="Open application ${esc(a.id)}"><td><span class="ma-id">${esc(a.id)}</span></td><td>${esc(a.name)}</td><td>${esc(a.enrol)}</td>${kcg ? `<td>${esc(a.university)}</td><td>${esc(a.college)}</td>` : ""}<td>${esc(a.programme)}</td><td>${esc(a.branch)}</td><td>${esc(a.sem)}</td><td>${fmt(a.regDate)}</td><td><span class="ui-badge ${cls}">${esc(s)}</span></td></tr>`).join("")
@@ -16188,6 +16380,53 @@ $("#k2dExport").addEventListener("click", () => {                         // Exc
   const el = document.createElement("a"), url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
   el.href = url; el.download = `${t.l.replace(/\s+/g, "_")}_${fmt(new Date()).replace(/\//g, "-")}.csv`; document.body.appendChild(el); el.click(); el.remove(); URL.revokeObjectURL(url);
   toast(`${K2D.rows.length} applications exported`);
+});
+/* 26/12: colour meaning ("badge mark") – the same colour everywhere: green = approved, orange = pending, blue = submitted, navy = forwarded, red = rejected, grey = created */
+const K2D_DOT = { Submitted: "info", Created: "neutral", Pending: "warning", Forwarded: "primary", Rejected: "error", Approved: "success", "With Nodal Officer": "info", "With Principal": "info" };
+const K2D_LEGEND = [["Approved / Disbursement", "success"], ["Pending", "warning"], ["Submitted", "info"], ["Forwarded", "primary"], ["Rejected", "error"], ["Created", "neutral"]];
+/* 26/12: Nodal Officer – DS Advanced Filter (collapsed by default, gold Filter button, Apply / Cancel, chips); Branch / Subject list follows the Program picked in the panel */
+function k2dAdvScope() { return K2_APPS.filter(a => a.stage !== "draft" && a.college === K2.nodalCollege); }
+function k2dAdvOpts(prog) { const sc = k2dAdvScope(), u = (l, k) => [...new Set(l.map(a => a[k]).filter(Boolean))].sort(); return { progs: u(sc, "programme"), branches: u(sc.filter(a => prog === "All" || a.programme === prog), "branch") }; }
+function k2dAdvMount() {
+  const box = $("#k2dAdv"); if (box.dataset.mounted) return;
+  const o = k2dAdvOpts("All");
+  box.innerHTML = `<section class="card ui-filter"><div class="ui-filter-top"><div class="ui-filter-title"><span class="ui-icon-box is-primary">${iconSvg("filter", "f", 18)}</span><h5>Advanced Filter</h5></div>
+    <button class="ui-btn ui-btn-accent ui-filter-btn" type="button" data-k2da-toggle aria-expanded="false" aria-controls="k2dAdvPanel">${iconSvg("filter", "f", 16)}Filter<span class="ui-filter-cnt" data-k2da-cnt hidden>0</span>${iconSvg("chevron-down", "l", 14)}</button></div>
+    <div class="ui-filter-panel" id="k2dAdvPanel" hidden><div class="ui-filter-grid">
+      <div class="ui-field"><span class="ui-label">Program</span><div class="ui-select" data-k2da="prog" data-search data-options="All|${o.progs.map(esc).join("|")}" data-value="All" aria-label="Program"></div></div>
+      <div class="ui-field"><span class="ui-label">Branch / Subject</span><div class="ui-select" data-k2da="branch" data-search data-options="All|${o.branches.map(esc).join("|")}" data-value="All" aria-label="Branch / Subject"></div></div></div>
+      <div class="ui-filter-acts"><span class="ui-filter-count" data-k2da-preview></span><div class="ui-filter-btns"><button class="ui-btn ui-btn-primary" type="button" data-k2da-apply>${iconSvg("check", "l", 16)}Apply</button><button class="ui-btn ui-btn-danger" type="button" data-k2da-cancel>${iconSvg("close", "l", 16)}Cancel</button></div></div></div>
+    <div class="ui-filter-chips" data-k2da-chips></div></section>`;
+  box.querySelectorAll(".ui-select[data-options]").forEach(initSelect); box.dataset.mounted = "1";
+}
+const k2dAdvSel = k => $(`#k2dAdv [data-k2da="${k}"]`);
+function k2dAdvDraft() { return { prog: cjpVal(k2dAdvSel("prog")) || "All", branch: cjpVal(k2dAdvSel("branch")) || "All" }; }
+function k2dAdvPreview() {
+  const d = k2dAdvDraft(), n = k2dAdvScope().filter(a => (d.prog === "All" || a.programme === d.prog) && (d.branch === "All" || a.branch === d.branch)).length;
+  $("#k2dAdv [data-k2da-preview]").innerHTML = `<b>${n}</b> application${n === 1 ? " matches" : "s match"} these filters`;
+}
+function k2dAdvSync(prog, branch) {   // panel dropdowns = the given values; Branch list follows the Program
+  const o = k2dAdvOpts(prog); if (branch !== "All" && !o.branches.includes(branch)) branch = "All";
+  cjpSel(k2dAdvSel("prog"), ["All", ...o.progs], prog); cjpSel(k2dAdvSel("branch"), ["All", ...o.branches], branch);
+}
+function k2dAdvChips() {
+  const box = $("#k2dAdv"); if (!box.dataset.mounted) return;
+  const on = [["prog", "Program", K2D.prog], ["branch", "Branch / Subject", K2D.branch]].filter(x => x[2] !== "All");
+  box.querySelector("[data-k2da-chips]").innerHTML = on.map(([k, l, v]) => `<span class="ui-chip"><b>${l}:</b>${esc(v)}<button type="button" data-k2da-rm="${k}" title="Remove ${l} filter" aria-label="Remove ${l} filter">${iconSvg("close", "l", 14)}</button></span>`).join("") + (on.length > 1 ? `<button class="ui-filter-clear" type="button" data-k2da-clear>Clear all</button>` : "");
+  const c = box.querySelector("[data-k2da-cnt]"); c.hidden = !on.length; c.textContent = on.length;
+}
+$("#k2dAdv").addEventListener("click", e => {
+  const panel = $("#k2dAdvPanel"), tg = $("#k2dAdv [data-k2da-toggle]"); if (!panel) return;
+  const close = () => { panel.hidden = true; tg.setAttribute("aria-expanded", false); };
+  if (e.target.closest("[data-k2da-toggle]")) { const open = panel.hidden; if (open) { k2dAdvSync(K2D.prog, K2D.branch); k2dAdvPreview(); } panel.hidden = !open; tg.setAttribute("aria-expanded", open); return; }
+  if (e.target.closest("[data-k2da-apply]")) { const d = k2dAdvDraft(); K2D.prog = d.prog; K2D.branch = d.branch; close(); return k2DashRender(); }
+  if (e.target.closest("[data-k2da-cancel]") || e.target.closest("[data-k2da-clear]")) { K2D.prog = "All"; K2D.branch = "All"; close(); return k2DashRender(); }
+  const rm = e.target.closest("[data-k2da-rm]"); if (rm) { K2D[rm.dataset.k2daRm] = "All"; if (rm.dataset.k2daRm === "prog") K2D.branch = "All"; return k2DashRender(); }
+});
+$("#k2dAdv").addEventListener("ui-select-change", e => {
+  const el = e.target.closest("[data-k2da]"); if (!el) return;
+  if (el.dataset.k2da === "prog") { const d = k2dAdvDraft(); if (k2dAdvSel("branch").dataset.forProg !== d.prog) { k2dAdvSel("branch").dataset.forProg = d.prog; k2dAdvSync(d.prog, d.branch); } }
+  k2dAdvPreview();
 });
 $("#k2dClear").addEventListener("click", () => { Object.assign(K2D, { dist: "All", univ: "All", inst: "All", prog: "All", branch: "All" }); k2DashRender(); });
 /* 24/12: table-head filter popover (same as Student Application / My Applications): search + checkbox list with counts; Branch / Subject options follow the picked Program */
@@ -16245,6 +16484,151 @@ addEventListener("hashchange", k2dClosePop);
 $("#k2dBody").addEventListener("click", e => { const tr = e.target.closest("[data-k2d-rv]"); if (tr) k2OpenReview(k2dRole(), tr.dataset.k2dRv, "ksy2-dash"); });
 $("#k2dBody").addEventListener("keydown", e => { const tr = e.target.closest("[data-k2d-rv]"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); k2OpenReview(k2dRole(), tr.dataset.k2dRv, "ksy2-dash"); } });
 $("#k2dCards").addEventListener("click", e => { const b = e.target.closest("[data-k2d]"); if (!b) return; K2D.tab = b.dataset.k2d; K2D.col.stat.clear(); k2DashRender(); });   // statuses differ per card
+/* ---------- KCG "Dashboard-Latest" (25/12, user screenshot = layout only): District / University filter, 3 totals, KCG side Pending / Approved / Rejected, institution-wise table (sort on every column, Institution filter), row click = that institution's applications ---------- */
+const K2L = { dist: "All", type: "", inst: new Set(), shown: 10, total: 0, sort: null, sel: "", q: "", back: "" };   // shown = institutions loaded in the table (10 first, +5 on scroll)
+const K2L_FIRST = 10, K2L_STEP = 5, K2L_TYPES = [["gov", "Government / Grant-in-Aid Colleges", "building:f"], ["inst", "Institutes", "graduation:f"]];
+const k2lReset = () => { K2L.shown = K2L_FIRST; const w = $("#k2lWrap"); if (w) w.scrollTop = 0; };
+function k2lCount(list) {   // one institution (or all): numbers per level
+  const c = { reg: list.length, sub: list.filter(a => a.in).length };
+  c.np = list.filter(a => a.stage === "nodal").length; c.nr = list.filter(a => a.stage === "rejected" && a.rejectedAt === "nodal").length;
+  c.na = list.filter(a => ["principal", "nep", "approved"].includes(a.stage) || (a.stage === "rejected" && a.rejectedAt !== "nodal")).length;
+  c.pp = list.filter(a => a.stage === "principal").length; c.pr = list.filter(a => a.stage === "rejected" && a.rejectedAt === "principal").length;
+  c.pa = list.filter(a => ["nep", "approved"].includes(a.stage) || (a.stage === "rejected" && a.rejectedAt === "nep")).length;
+  c.kp = list.filter(a => a.stage === "nep").length; c.ka = list.filter(a => a.stage === "approved").length; c.kr = list.filter(a => a.stage === "rejected" && a.rejectedAt === "nep").length;
+  return c;
+}
+const K2L_COLS = [["np", "is-p"], ["na", "is-a"], ["nr", "is-r"], ["pp", "is-p"], ["pa", "is-a"], ["pr", "is-r"], ["kp", "is-p"], ["ka", "is-a"], ["kr", "is-r"]];
+const K2L_LAB = { inst: "Institution", reg: "KSY registrations", sub: "Internship details submitted", np: "Nodal Officer Pending", na: "Nodal Officer Approved", nr: "Nodal Officer Rejected", pp: "Principal Pending", pa: "Principal Approved", pr: "Principal Rejected", kp: "KCG Pending", ka: "KCG Approved", kr: "KCG Rejected" };
+function k2lByDist() {   // District filter, drafts left out (the type cards count from this)
+  const all = K2_APPS.filter(a => a.stage !== "draft"), dists = [...new Set(all.map(a => a.district).filter(Boolean))].sort();
+  if (!dists.includes(K2L.dist)) K2L.dist = "All";
+  k2dSelSync($("#k2lDist"), dists, K2L.dist);
+  return all.filter(a => K2L.dist === "All" || a.district === K2L.dist);
+}
+const k2lBase = () => k2lByDist().filter(a => !K2L.type || k2CType(a.college) === K2L.type);
+function k2lRows(base) {
+  const names = [...new Set(base.map(a => a.college))];
+  const rows = names.map(n => ({ inst: n, c: k2lCount(base.filter(a => a.college === n)) })).sort((x, y) => y.c.reg - x.c.reg || x.inst.localeCompare(y.inst));
+  if (K2L.sort) { const { k, dir } = K2L.sort; rows.sort((x, y) => k === "inst" ? dir * x.inst.localeCompare(y.inst) : dir * (x.c[k] - y.c[k]) || x.inst.localeCompare(y.inst)); }
+  return rows;
+}
+const k2lShown = base => k2lRows(base).filter(r => !K2L.inst.size || K2L.inst.has(r.inst));
+function k2lStatus(a) {   // where one application is now (KCG view)
+  if (a.stage === "registered") return ["Created", "ui-badge-shortlisted"];
+  if (a.stage === "nodal") return ["With Nodal Officer", "ui-badge-review"];
+  if (a.stage === "principal") return ["With Principal", "ui-badge-review"];
+  if (a.stage === "nep") return ["Pending at KCG", "ui-badge-warning"];
+  if (a.stage === "approved") return ["Approved", "ui-badge-approved"];
+  return ["Rejected by " + ({ nodal: "Nodal Officer", principal: "Principal", nep: "KCG" })[a.rejectedAt], "ui-badge-rejected"];
+}
+function k2lAppsRender(base) {   // fills the drawer #drK2l with the applications of the picked institution
+  if (!K2L.sel) return;
+  const own = base.filter(a => a.college === K2L.sel), c = k2lCount(own), one = own[0] || {};
+  const q = K2L.q.trim().toLowerCase(), list = own.filter(a => !q || [a.id, a.name, a.enrol].some(v => String(v || "").toLowerCase().includes(q))).sort((x, y) => y.regDate - x.regDate);
+  $("#k2lAppsTtl").textContent = K2L.sel;
+  $("#k2lAppsSub").textContent = [one.district, one.university, k2CType(K2L.sel) === "inst" ? "Institute" : "Government / Grant-in-Aid College"].filter(Boolean).join(" · ");
+  $("#k2lAppsSum").innerHTML = [["KSY registrations", c.reg, ""], ["Internship details submitted", c.sub, ""], ["Pending at KCG", c.kp, "is-p"], ["Approved by KCG", c.ka, "is-a"]].map(([l, n, cls]) => `<div class="${cls}"><span>${l}</span><b>${n}</b></div>`).join("");
+  $("#k2lAppsCount").textContent = `${list.length} application${list.length === 1 ? "" : "s"}`;
+  $("#k2lAppsBody").innerHTML = list.map(a => { const [s, cls] = k2lStatus(a), open = !!a.in;
+    return `<tr${open ? ` class="k2d-row" data-k2l-rv="${esc(a.id)}" tabindex="0" title="Open application ${esc(a.id)}"` : ` title="Internship details are not submitted yet"`}><td><span class="ma-id">${esc(a.id)}</span></td><td>${esc(a.name)}<small>${esc(a.enrol)}</small></td><td>${esc(a.programme)}<small>${esc(a.branch)} · ${esc(a.sem)}</small></td><td>${fmt(a.regDate)}</td><td>${a.subDate ? fmt(a.subDate) : "–"}</td><td><span class="ui-badge ${cls}">${esc(s)}</span></td></tr>`; }).join("")
+    || `<tr class="ver-empty"><td colspan="6">No application found.</td></tr>`;
+}
+function k2LatestRender() {
+  const base = k2lBase(), t = k2lCount(base), nf = n => n.toLocaleString("en-IN");
+  const pct = t.reg ? Math.round(t.sub * 100 / t.reg) : 0, insts = new Set(base.map(a => a.college)).size;
+  $("#k2lClear").hidden = K2L.dist === "All" && !K2L.type;
+  const byD = k2lByDist();
+  $("#k2lTypes").innerHTML = K2L_TYPES.map(([k, l, ic]) => { const list = byD.filter(a => k2CType(a.college) === k), n = new Set(list.map(a => a.college)).size, [nm, st] = ic.split(":");
+    return `<button type="button" class="k2l-type${K2L.type === k ? " is-on" : ""}" data-k2ltype="${k}" aria-pressed="${K2L.type === k}" title="${K2L.type === k ? "Show all institutions" : "Show only " + l}"><span class="ui-icon-box">${iconSvg(nm, st, 20)}</span><span><b>${l}</b><small>${nf(n)} institution${n === 1 ? "" : "s"} · ${nf(list.length)} registrations</small></span></button>`; }).join("");
+  $("#k2lStats").innerHTML = `<div class="card k2l-stat"><span>Total KSY registrations</span><b>${nf(t.reg)}</b><small>Students who registered for KSY</small></div>
+    <div class="card k2l-stat"><span>Total internship details submitted</span><b>${nf(t.sub)}</b><div class="k2l-bar"><i><em style="width:${pct}%"></em></i><small>${pct}% of registrations</small></div></div>
+    <div class="card k2l-stat"><span>Total nodal officers</span><b>${nf(insts)}</b><small>KSY nodal officers on the portal (one per institution)</small></div>
+    <div class="card k2l-stat"><span>Pending with Nodal Officer &amp; Principal</span><b>${nf(t.np + t.pp)}</b><div class="k2l-pend"><i title="Waiting for the Nodal Officer">Nodal Officer ${nf(t.np)}</i><i title="Waiting for the Principal">Principal ${nf(t.pp)}</i><i class="is-r" title="Rejected by the Nodal Officer (${t.nr}) and the Principal (${t.pr})">Rejected ${nf(t.nr + t.pr)}</i></div></div>`;
+  $("#k2lKcg").innerHTML = [["Pending", t.kp, "is-warn", "clock:f"], ["Approved", t.ka, "is-ok", "check:l"], ["Rejected", t.kr, "is-err", "close:l"]].map(([l, n, c, ic]) => { const [nm, st] = ic.split(":");
+    return `<div class="k2l-box ${c}"><span class="ui-icon-box">${iconSvg(nm, st, 20)}</span><div><span>${l}</span><b>${nf(n)}</b></div></div>`; }).join("");
+  const all = k2lRows(base); K2L.inst.forEach(v => { if (!all.some(r => r.inst === v)) K2L.inst.delete(v); });
+  if (K2L.sel && !all.some(r => r.inst === K2L.sel)) K2L.sel = "";
+  const rows = all.filter(r => !K2L.inst.size || K2L.inst.has(r.inst)); K2L.total = rows.length; if (K2L.shown < K2L_FIRST) K2L.shown = K2L_FIRST;
+  const from = 0, page = rows.slice(0, K2L.shown), sum = k2lCount(base.filter(a => !K2L.inst.size || K2L.inst.has(a.college)));
+  const cells = c => `<td>${nf(c.reg)}</td><td>${nf(c.sub)}</td>` + K2L_COLS.map(([k, cls], i) => `<td class="${cls}${i % 3 === 0 ? " k2l-g" : ""}">${nf(c[k])}</td>`).join("");
+  $("#k2lBody").innerHTML = page.map((r, i) => `<tr class="k2l-row${r.inst === K2L.sel ? " is-on" : ""}" data-k2l-inst="${esc(r.inst)}" tabindex="0" title="Show the applications of ${esc(r.inst)}"><td>${from + i + 1}</td><td class="k2l-inst">${esc(r.inst)}</td>${cells(r.c)}</tr>`).join("") || `<tr class="ver-empty"><td colspan="13">No institution found.</td></tr>`;
+  $("#k2lCount").textContent = rows.length ? `Showing ${page.length} of ${rows.length} institution${rows.length === 1 ? "" : "s"}` : "0 institutions";
+  const more = $("#k2lMore"); more.classList.toggle("is-end", rows.length > 0 && page.length >= rows.length);
+  more.innerHTML = !rows.length ? "" : page.length >= rows.length ? `${iconSvg("check", "l", 16)}<span>That's all – you have seen all ${rows.length} institution${rows.length === 1 ? "" : "s"}.</span>` : `<span>Scroll down to load more institutions</span>`;
+  const h1 = $("#k2lHead tr").offsetHeight; if (h1) $("#k2lWrap").style.setProperty("--k2l-h1", h1 + "px");
+  requestAnimationFrame(k2lMaybeMore);   // a short list that does not fill the box loads the rest by itself
+  $("#k2lInstBtn").classList.toggle("is-active", K2L.inst.size > 0);
+  $$("#k2lHead .ui-th-sort").forEach(b => { const on = K2L.sort?.k === b.dataset.k2lsort, k = b.dataset.k2lsort;
+    b.classList.toggle("is-active", on); b.title = (on ? (k === "inst" ? (K2L.sort.dir === 1 ? "Sorted A to Z" : "Sorted Z to A") : (K2L.sort.dir === -1 ? "Sorted high to low" : "Sorted low to high")) : "Sort") + " – " + K2L_LAB[k]; });
+  $("#k2lChips").innerHTML = [...K2L.inst].map(v => `<span class="chip"><b>Institution:</b> ${esc(v)}<button type="button" data-k2lchip="${esc(v)}" title="Remove" aria-label="Remove Institution ${esc(v)}">&times;</button></span>`).join("") + (K2L.inst.size > 1 ? `<button type="button" class="chip-clear" data-k2lchip="*all*">Clear all</button>` : "");
+  k2lAppsRender(base);
+}
+$("#k2lDist").addEventListener("ui-select-change", e => { const v = e.detail[0] || "All"; if (v === K2L.dist) return; K2L.dist = v; k2lReset(); k2LatestRender(); });
+$("#k2lTypes").addEventListener("click", e => { const b = e.target.closest("[data-k2ltype]"); if (!b) return; K2L.type = K2L.type === b.dataset.k2ltype ? "" : b.dataset.k2ltype; k2lReset(); k2LatestRender(); });   // a 2nd click on the picked card shows all again
+$("#k2lClear").addEventListener("click", () => { K2L.dist = "All"; K2L.type = ""; k2lReset(); k2LatestRender(); });
+/* load more: 5 institutions each time the table is scrolled to its end (short "Loading…" line first) */
+let k2lBusy = false;
+function k2lMaybeMore() {
+  const w = $("#k2lWrap"); if (!w || k2lBusy || $("#view-ksy2-latest").hidden || K2L.shown >= K2L.total) return;
+  if (w.scrollTop + w.clientHeight < w.scrollHeight - 24) return;
+  k2lBusy = true; $("#k2lMore").innerHTML = `<span class="ui-spin"></span><span>Loading more institutions…</span>`;
+  setTimeout(() => { k2lBusy = false; K2L.shown += K2L_STEP; k2LatestRender(); }, 450);
+}
+$("#k2lWrap").addEventListener("scroll", k2lMaybeMore);
+$("#k2lHead").addEventListener("click", e => {   // sort: numbers high -> low -> low -> high -> off; Institution A -> Z -> Z -> A -> off
+  const s = e.target.closest(".ui-th-sort"); if (!s) return;
+  const k = s.dataset.k2lsort, first = k === "inst" ? 1 : -1;
+  K2L.sort = K2L.sort?.k !== k ? { k, dir: first } : K2L.sort.dir === first ? { k, dir: -first } : null; k2lReset(); k2LatestRender();
+});
+function k2lOpen(college) { K2L.sel = college; K2L.q = ""; $("#k2lAppsSearch").value = ""; k2LatestRender(); openDrawer2("drK2l"); $("#drK2l .ui-drawer-body").scrollTop = 0; }
+const k2lPick = tr => k2lOpen(tr.dataset.k2lInst);
+new MutationObserver(() => { if (!$("#drK2l").classList.contains("is-open") && K2L.sel) { K2L.sel = ""; $$("#k2lBody .k2l-row.is-on").forEach(r => r.classList.remove("is-on")); } }).observe($("#drK2l"), { attributes: true, attributeFilter: ["class"] });
+const k2lToReview = id => { K2L.back = K2L.sel; closeDrawer2(); k2OpenReview("nep", id, "ksy2-latest"); };   // Back from the review page opens this drawer again
+$("#k2lBody").addEventListener("click", e => { const tr = e.target.closest("[data-k2l-inst]"); if (tr) k2lPick(tr); });
+$("#k2lBody").addEventListener("keydown", e => { const tr = e.target.closest("[data-k2l-inst]"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); k2lPick(tr); } });
+$("#k2lAppsSearch").addEventListener("input", e => { K2L.q = e.target.value; k2lAppsRender(k2lBase()); });
+$("#k2lAppsBody").addEventListener("click", e => { const tr = e.target.closest("[data-k2l-rv]"); if (tr) k2lToReview(tr.dataset.k2lRv); });
+$("#k2lAppsBody").addEventListener("keydown", e => { const tr = e.target.closest("[data-k2l-rv]"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); k2lToReview(tr.dataset.k2lRv); } });
+$("#k2lChips").addEventListener("click", e => { const b = e.target.closest("[data-k2lchip]"); if (!b) return; b.dataset.k2lchip === "*all*" ? K2L.inst.clear() : K2L.inst.delete(b.dataset.k2lchip); k2lReset(); k2LatestRender(); });
+/* Institution filter in the table head (same popover as Dashboard New / My Applications: search + checkbox list with registration counts); options follow District / University */
+const k2lPop = $("#k2lPop"); let k2lPopOpen = false;
+function k2lClosePop() { k2lPop.classList.remove("show"); $("#k2lInstBtn").classList.remove("is-open"); k2lPopOpen = false; }
+$("#k2lInstBtn").addEventListener("click", e => {
+  e.stopPropagation(); if (k2lPopOpen) return k2lClosePop();
+  const btn = e.currentTarget, rows = k2lRows(k2lBase()).sort((x, y) => x.inst.localeCompare(y.inst)), draft = new Set(K2L.inst); k2lPopOpen = true; btn.classList.add("is-open");
+  k2lPop.innerHTML = `<h4>Filter Institution <button type="button" data-pclose aria-label="Close">&times;</button></h4>
+    <div class="pin"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search institution..."></div>
+    <div class="opts"></div>
+    <div class="pf"><button type="button" class="ui-btn ui-btn-outline ui-btn-sm" data-pclear>Clear</button><button type="button" class="ui-btn ui-btn-primary ui-btn-sm" data-papply>Apply</button></div>`;
+  const draw = (q = "") => k2lPop.querySelector(".opts").innerHTML = rows.filter(r => r.inst.toLowerCase().includes(q.toLowerCase())).map(r =>
+    `<label><input type="checkbox" class="ui-cb" value="${esc(r.inst)}" ${draft.has(r.inst) ? "checked" : ""}><span>${esc(r.inst)}</span><span class="c">${r.c.reg}</span></label>`).join("") || `<div class="meta" style="padding:6px">No options</div>`;
+  draw();
+  k2lPop.querySelector("input").addEventListener("input", ev => draw(ev.target.value));
+  k2lPop.querySelector(".opts").addEventListener("change", ev => ev.target.checked ? draft.add(ev.target.value) : draft.delete(ev.target.value));
+  k2lPop.querySelector("[data-papply]").addEventListener("click", () => { K2L.inst = draft; k2lReset(); k2LatestRender(); k2lClosePop(); });
+  k2lPop.querySelector("[data-pclear]").addEventListener("click", () => { K2L.inst.clear(); k2lReset(); k2LatestRender(); k2lClosePop(); });
+  k2lPop.querySelector("[data-pclose]").addEventListener("click", k2lClosePop);
+  k2lPop.classList.add("show");
+  const r = btn.getBoundingClientRect();
+  k2lPop.style.left = Math.max(8, Math.min(r.left + scrollX - 10, scrollX + innerWidth - k2lPop.offsetWidth - 12)) + "px";
+  k2lPop.style.top = (r.bottom + scrollY + 8) + "px";
+  k2lPop.querySelector("input").focus();
+});
+$("#k2lWrap").addEventListener("scroll", k2lClosePop);
+document.addEventListener("click", e => { if (k2lPopOpen && !k2lPop.contains(e.target)) k2lClosePop(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && k2lPopOpen) k2lClosePop(); });
+addEventListener("resize", () => { if (k2lPopOpen) k2lClosePop(); });
+addEventListener("hashchange", () => { if (k2lPopOpen) k2lClosePop(); });
+$("#k2lExport").addEventListener("click", () => {   // CSV of every institution in the filters (all pages, current sort) + the total row
+  const base = k2lBase(), rows = k2lShown(base); if (!rows.length) { toast("No institutions to export"); return; }
+  const sum = k2lCount(base.filter(a => !K2L.inst.size || K2L.inst.has(a.college))), q = v => `"${String(v).replace(/"/g, '""')}"`;
+  const head = ["#", "Institution", "KSY registrations", "Internship details submitted"].concat(...["Nodal Officer", "Principal", "KCG"].map(g => ["Pending", "Approved", "Rejected"].map(x => g + " – " + x)));
+  const line = (n, name, c) => [n, name, c.reg, c.sub].concat(K2L_COLS.map(([k]) => c[k])).map(q).join(",");
+  const lines = [head.map(q).join(",")].concat(rows.map((r, i) => line(i + 1, r.inst, r.c)), [line("", K2L.inst.size || K2L.dist !== "All" || K2L.type ? "Selected institutions" : "All institutions", sum)]);
+  const el = document.createElement("a"), url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  el.href = url; el.download = `KSY_Dashboard_Institutions_${fmt(new Date()).replace(/\//g, "-")}.csv`; document.body.appendChild(el); el.click(); el.remove(); URL.revokeObjectURL(url);
+  toast(`${rows.length} institution${rows.length === 1 ? "" : "s"} exported`);
+});
 /* ---------- Reports (KSY-08 Nodal Officer + Principal, KSY-09 KCG; sheet 14): Program and Branch-wise registered students, "View students" shows the students of a row ---------- */
 const K2R = { prog: "", branch: "", university: "All", college: "All", fProg: "All", fBranch: "All", search: "" };
 function k2RepScope() {
@@ -16572,6 +16956,8 @@ function showView(name) {
   if (/^ksy2-(nodal|principal|nep)$/.test(name)) k2ListRender(name.slice(5));
   if (name === "ksy2-report") k2RepOpen();
   if (name === "ksy2-dash") k2DashRender();
+  if (name === "ksy2-latest") { k2LatestRender(); if (K2L.back) { const c = K2L.back; K2L.back = ""; k2lOpen(c); } }
+  else if (name !== "ksy2-review") { try { K2L.back = ""; } catch (e) {} }
   if (name === "my-apps-view") { maOpenView(); const a = MA_APPS.find(x => x.id === MA.current); if (a && !$("#maDetail").hidden) $("#maDetail").insertAdjacentHTML("afterbegin", stTracker(a)); } // View Application + status tracker (COM-03)
   if (name === "company-job-form") cjpOpenForm(); // Create / Edit Job Posting (CJP.editId = the job being edited, or null)
   if (name === "company-job") cjpRender();
