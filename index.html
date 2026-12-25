@@ -561,6 +561,12 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .un-decls{display:grid;gap:var(--space-12)}
 .un-acts-cell{display:flex;align-items:center;gap:var(--space-8)}
 .md-list{display:flex;flex-direction:column}
+/* 26/12: first-visit instruction modal (#mdWelcome) */
+.wl-intro{margin:0 0 var(--space-12);color:var(--color-text-body)}
+.wl-bul{margin:0 0 var(--space-12);padding-left:var(--space-20);color:var(--color-text-heading);font-weight:var(--font-weight-semibold);line-height:1.9}
+.wl-end{margin:0}
+.wl-info{display:flex;align-items:center;gap:var(--space-8)}
+.wl-info > svg,.wl-info > span{flex:none;color:var(--color-info)}
 .md-item{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16) var(--space-20)}
 .md-item + .md-item{border-top:1px solid var(--color-border-default)}
 .md-item-tx{flex:1;min-width:0}
@@ -6546,6 +6552,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     <main class="content" id="view-modals" hidden>
       <div class="page-head"><div><h3>Modals</h3><p>Every modal of the portal in one place. Click a button to open that modal.</p></div></div>
       <section class="card md-list">
+        <div class="md-item"><span class="ui-icon-box is-primary"><span data-icon="user:f:20"></span></span><div class="md-item-tx"><b>Profile Instructions (first visit)</b><small>Shown once after sign in, when the student first opens the Home page. Edit Profile opens the Edit Profile page.</small></div><button class="ui-btn ui-btn-outline" type="button" data-modal-open="mdWelcome">Open</button></div>
         <div class="md-item"><span class="ui-icon-box is-warning"><span data-icon="warning:f:20"></span></span><div class="md-item-tx"><b>Profile Under Review</b><small>Shown after the profile is updated, until it is approved.</small></div><button class="ui-btn ui-btn-outline" type="button" data-modal-open="mdProfReview">Open</button></div>
         <div class="md-item"><span class="ui-icon-box is-success"><span data-icon="check:l:20"></span></span><div class="md-item-tx"><b>Password Created Successfully</b><small>Shown after the student sets a new password. Then the student signs in.</small></div><button class="ui-btn ui-btn-outline" type="button" data-modal-open="mdPwdDone">Open</button></div>
         <div class="md-item"><span class="ui-icon-box is-warning"><span data-icon="warning:f:20"></span></span><div class="md-item-tx"><b>Record Not Found</b><small>Shown when the student record is not found. The student continues by entering the details manually.</small></div><button class="ui-btn ui-btn-outline" type="button" data-modal-open="mdRecNotFound">Open</button></div>
@@ -9039,6 +9046,29 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
   </div>
 </div>
 <!-- ===== Edit Family Details (30/11) ===== -->
+<!-- 26/12: first-visit instruction modal – shown once after sign-in when the student first reaches the Home page (sessionStorage "usk-welcome"; cleared on sign in / log out) -->
+<div class="ui-modal-backdrop" id="mdWelcome" data-static>
+  <div class="ui-modal" role="dialog" aria-modal="true" aria-labelledby="mdWelcomeTitle" aria-describedby="mdWelcomeSub">
+    <div class="ui-modal-head">
+      <span class="ui-modal-icon"><span data-icon="info:f:20"></span></span>
+      <div class="ui-modal-title"><h4 id="mdWelcomeTitle">Welcome</h4><p id="mdWelcomeSub">Keep your profile up to date.</p></div>
+      <button class="ui-modal-close" data-modal-close title="Close"><span data-icon="close:l:20"></span></button>
+    </div>
+    <div class="ui-modal-body">
+      <p class="wl-intro wl-info"><span data-icon="info:f:18"></span>You can now edit these details from your profile:</p>
+      <ul class="wl-bul">
+        <li>Personal Information</li>
+        <li>Current Academic Details</li>
+        <li>Address Details</li>
+      </ul>
+      <p class="wl-intro wl-end">Please check them and keep them up to date. Click <b>Edit Profile</b> to update them now.</p>
+    </div>
+    <div class="ui-modal-foot">
+      <button class="ui-btn ui-btn-outline" type="button" data-modal-close>Close</button>
+      <button class="ui-btn ui-btn-primary" type="button" id="mdWelcomeEdit"><span data-icon="edit:f:16"></span>Edit Profile</button>
+    </div>
+  </div>
+</div>
 <div class="ui-modal-backdrop" id="mdSoc" data-static>
   <div class="ui-modal" role="dialog" aria-modal="true" aria-labelledby="mdSocTitle">
     <div class="ui-modal-head">
@@ -11723,6 +11753,7 @@ $("#lgForm").addEventListener("submit", e => {
     btn.classList.remove("is-loading"); btn.disabled = false; btn.textContent = lgT("Sign In");
     try { lgStore?.setItem("usk-student", "1"); lgStore?.setItem("usk-sid", demo.sid); } catch (err) {}
     schUseStudent(demo.sid);                  // which sample student (scholarship history, profile)
+    try { sessionStorage.removeItem("usk-welcome"); } catch (err) {}   // 26/12: show the first-visit modal again after every sign in
     lgShow(true);
     if (location.hash !== "#dashboard") location.hash = "dashboard"; else showView("dashboard");
     scrollTo(0, 0);
@@ -12125,7 +12156,7 @@ document.addEventListener("scroll", e => {                              // slide
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { close(); btn.focus(); } });
   addEventListener("hashchange", close);
 })();
-$(".logout").addEventListener("click", () => { try { lgStore?.removeItem("usk-student"); } catch (e) {} lgShow(false); toast("Logged out"); });
+$(".logout").addEventListener("click", () => { try { lgStore?.removeItem("usk-student"); sessionStorage.removeItem("usk-welcome"); } catch (e) {} lgShow(false); toast("Logged out"); });
 $(".h-logout").addEventListener("click", () => $(".logout").click()); // Dashboard header Log out (same action)
 /* Header account dropdown: avatar + chevron → Profile / Settings / Logout (19/11) */
 (function () {
@@ -12146,6 +12177,16 @@ try { const r = localStorage.getItem("usk-remember"); if (r) { $("#lgUser").valu
    Layout and sample data from USK_Prototype (index → s-dash), rebuilt with Design System components and tokens.
    Prototype colours are mapped to DS tones: primary · accent · success · info · warning · error · neutral. */
 const DB_TODAY = new Date(2026, 10, 16); // sample "today" for expiry / NEW checks (16/11/2026)
+/* 26/12: first-visit instruction modal on the Home page (once per sign in) */
+function wlMaybeShow() {   // waits a moment, then opens only if the signed-in student is really on the Home page; the flag is set when it opens
+  setTimeout(() => {
+    try { if (sessionStorage.getItem("usk-welcome")) return; } catch (e) { return; }
+    if ($("#app").hidden || $("#view-dashboard").hidden || ROLE !== "student" || $(".ui-modal-backdrop.is-open")) return;
+    try { sessionStorage.setItem("usk-welcome", "1"); } catch (e) {}
+    openModal("mdWelcome");
+  }, 500);
+}
+$("#mdWelcomeEdit").addEventListener("click", () => { closeModal($("#mdWelcome")); location.hash = "profile"; });   // 26/12: opens My Profile
 const DB_STUDENT = {
   name: "Aarav Patel", initials: "AP", apaar: "452819367781", apaarMasked: "45XXXX7781",
   email: "aarav.patel.ldce@gmail.com", emailMasked: "a•••••l@gmail.com", mobile: "9876543210", mobileMasked: "98XXXX3210",
@@ -16930,6 +16971,7 @@ function showView(name) {
   if (/^profile(-edit)?$/.test(name) && ROLE !== "student") name = ROLE_HOME[ROLE];   // the Student Profile is only for the student
   if (name === "dashboard" && ROLE !== "student") name = ROLE_HOME[ROLE];   // Help Center / Commissioner Office have no student dashboard
   $$(".content[id^='view-']").forEach(v => v.hidden = v.id !== "view-" + name);
+  if (name === "dashboard" && ROLE === "student") wlMaybeShow();   // 26/12: first-visit instruction modal
   if (name === "profile-edit") peOpen();
   // 26/11 (user): Kaushalya Sahaay Yojana + Unnati Yojana work like Scholarships – full width, no sidebar, 2 module buttons in the header
   const modOf = n => /^(scholarships|sch-declare|sch-form|my-apps|my-apps-view|ma-update)$/.test(n) ? "sch" : /^(ksy|ksy-form|ksy-my|ksy-review)$/.test(n) ? "ksy" : /^(ksy2|ksy2-form|ksy2-my|ksy2-review)$/.test(n) ? "ksy2" : /^(unnati|unnati-form|unnati-complete|unnati-my|un-review)$/.test(n) ? "un" : "";
