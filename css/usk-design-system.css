@@ -579,6 +579,8 @@ body.ui-dragging{cursor:grabbing;user-select:none}
 /* Neutral – non-status labels such as job type (On-site, Remote, Hybrid). No dot. */
 .ui-badge-neutral{color:var(--color-neutral-text);background:var(--color-neutral-bg);border-color:var(--color-neutral-border)}
 .ui-badge-neutral::before{display:none}
+/* Purple – a hand-over step (e.g. KSY "Forwarded" to the next level). Added 26/12; uses the category purple token. */
+.ui-badge-purple{color:var(--color-cat-purple);background:var(--color-cat-purple-bg);border-color:var(--color-cat-purple-border)}
 /* ===== Advanced Filter (17/11) – one pattern for every list page: card with title + gold Filter button (count + chevron);
    the panel opens below a dashed line: fields in 4 EQUAL columns (3 / 2 / 1 on smaller screens), "N … match these filters" on the left,
    Apply (primary) + Cancel (danger: clears all + closes) on the right; applied filters show as chips with "Clear all". ===== */

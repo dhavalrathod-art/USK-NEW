@@ -394,10 +394,31 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2d-part{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:var(--space-4);min-width:0;padding:var(--space-20);border:0;border-radius:12px;background:var(--color-bg-surface);box-shadow:0 1px 2px rgba(35,60,90,.06),0 6px 16px -8px rgba(35,60,90,.16);transition:transform .15s,box-shadow .15s;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .k2d-part:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(35,60,90,.06),0 12px 24px -10px rgba(35,60,90,.22)}
 .k2d-part:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-focus-ring)}
-.k2d-part.is-on{box-shadow:inset 0 0 0 2px var(--color-primary-600),0 2px 4px rgba(35,60,90,.06),0 10px 24px -8px rgba(35,60,90,.22)}   /* picked: navy border on all 4 sides, same as the old cards */
+.k2d-v3 .k2d-part{border:3px solid transparent}   /* 26/12: real border (snaps to whole pixels); every card has it so sizes stay equal */
+.k2d-part.is-on,.k2d-part.is-on:hover{transform:none;box-shadow:none;border-color:var(--k)}   /* picked = 3px border on all 4 sides in the card colour, no shadow, no pointer */   /* 26/12: bottom line in the card colour, no drop shadow */   /* 26/12 (client, option 5): picked = 2px border at the BOTTOM only, in the card colour + a pointer arrow down to the table */
 .k2d-part-top{display:flex;align-items:center;gap:var(--space-8)}
+.k2d-pct3{font-style:normal;font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-text-secondary);align-self:flex-end;margin-bottom:6px}
 .k2d-num{font-size:40px;line-height:48px;font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
 .k2d-part.is-on .k2d-num{color:var(--color-primary-600)}
+.k2d-part.is-primary{--k:var(--color-primary-600);--kb:var(--color-primary-50);--kt:var(--color-primary-600)}
+.k2d-part.is-info{--k:var(--color-info);--kb:var(--color-info-bg);--kt:var(--color-info-text)}
+.k2d-part.is-warning{--k:var(--color-warning);--kb:var(--color-warning-bg);--kt:var(--color-warning-text)}
+.k2d-part.is-error{--k:var(--color-error);--kb:var(--color-error-bg);--kt:var(--color-error-text)}
+.k2d-part.is-success{--k:var(--color-success);--kb:var(--color-success-bg);--kt:var(--color-success-text)}
+/* 26/12 (Nodal Officer only, client: colour in the cards): soft tint background + 2px border in the related colour; active = strong-colour border + pointer to the table */
+.k2d-tint .k2d-part.is-primary{--kt2:var(--color-primary-50);--kbd:var(--color-primary-200)}
+.k2d-tint .k2d-part.is-info{--kt2:var(--color-info-bg);--kbd:var(--color-info-border)}
+.k2d-tint .k2d-part.is-warning{--kt2:var(--color-warning-bg);--kbd:var(--color-warning-border)}
+.k2d-tint .k2d-part.is-error{--kt2:var(--color-error-bg);--kbd:var(--color-error-border)}
+.k2d-tint .k2d-part.is-success{--kt2:var(--color-success-bg);--kbd:var(--color-success-border)}
+.k2d-tint .k2d-part{background:var(--color-bg-surface);border:2px solid var(--kbd);box-shadow:none}   /* 26/12: white background (user), border in the related colour */
+.k2d-tint .k2d-part:hover{box-shadow:0 8px 18px -10px rgba(35,60,90,.25)}
+.k2d-tint .k2d-part.is-on,.k2d-tint .k2d-part.is-on:hover{border-color:var(--k);box-shadow:none}
+.k2d-ptr{position:absolute;left:50%;bottom:-20px;width:48px;height:21px;margin-left:-24px;overflow:visible;color:var(--k);pointer-events:none}
+.k2d-ptr .f{fill:var(--color-bg-surface)}
+.k2d-ptr .s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k2d-tint .k2d-cards{row-gap:var(--space-24);margin-bottom:var(--space-32)}   /* room for the pointer above the table */
+.k2d-v-b .k2d-num,.k2d-v-b.is-on .k2d-num{color:var(--kt);background:var(--kb);padding:4px 14px;border-radius:10px;font-size:36px;line-height:44px}
 .k2d-part-top .k2d-ic{margin-left:auto;flex:none;background:var(--color-primary-50);color:var(--color-primary-600)}
 .k2d-part.is-on .k2d-ic{background:var(--color-primary-600);color:var(--color-text-inverse)}
 .k2d-part-l{font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
@@ -406,15 +427,17 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2d-st:first-child{padding-left:0}
 .k2d-st + .k2d-st{border-left:1px solid var(--color-border-default)}
 .k2d-st > span{display:flex;align-items:center;gap:6px;font-size:var(--font-size-caption);color:var(--color-text-secondary);white-space:nowrap}
+.k2d-part-rows.is-4{flex-direction:column;gap:0;padding-top:var(--space-4)}   /* 26/12: 4 statuses (Principal) = a clean list – one status per line, name left, number right */
+.k2d-part-rows.is-4 .k2d-st{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--space-12);padding:6px 0;border-left:0}
+.k2d-part-rows.is-4 .k2d-st + .k2d-st{border-top:1px dashed var(--color-border-default)}
+.k2d-part-rows.is-4 .k2d-st > span{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:var(--font-size-body-sm)}
+.k2d-part-rows.is-4 .k2d-st > b{flex:none;font-size:var(--font-size-body);line-height:var(--line-height-body)}
 .k2d-st > b{font-size:var(--font-size-h5);line-height:var(--line-height-h5);font-weight:var(--font-weight-bold);color:var(--color-text-heading)}
 .k2d-st > b em{font-style:normal;font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);color:var(--color-text-secondary);margin-left:4px}
 .k2d-st.is-hint > span{white-space:normal}
 .k2d-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot)}
-.k2d-dot.is-success{--dot:var(--color-success)}.k2d-dot.is-warning{--dot:var(--color-warning)}.k2d-dot.is-info{--dot:var(--color-info)}
+.k2d-dot.is-purple{--dot:var(--color-cat-purple)}.k2d-dot.is-success{--dot:var(--color-success)}.k2d-dot.is-warning{--dot:var(--color-warning)}.k2d-dot.is-info{--dot:var(--color-info)}
 .k2d-dot.is-primary{--dot:var(--color-primary-600)}.k2d-dot.is-error{--dot:var(--color-error)}.k2d-dot.is-neutral{--dot:var(--color-gray-400)}
-.k2d-legend{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-16);padding:var(--space-12) var(--space-20);border-radius:12px;border:1px solid var(--color-border-default);background:var(--color-bg-surface);font-size:var(--font-size-caption);color:var(--color-text-secondary)}
-.k2d-legend > b{color:var(--color-text-heading);font-weight:var(--font-weight-semibold)}
-.k2d-legend > span{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:1199.98px){.k2d-v3 .k2d-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:575.98px){.k2d-v3 .k2d-cards{grid-template-columns:1fr}.k2d-num{font-size:32px;line-height:40px}}
 .k2d-row:hover{background:var(--color-primary-50)}
@@ -3887,13 +3910,13 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <!-- 3. Quick Services (HIDDEN 10/12 for the user-manual screenshots: remove `hidden` + the CSS line to show it again) -->
         <section class="db-card" id="dbQsSec">
           <div class="db-head"><h4><span data-icon="user:f:20"></span>Quick Services</h4></div>
-          <div class="db-qs-grid is-2">   <!-- 26/12: only Scholarship + Skill Passport shown; Attendance, Career & Placement, Feedback hidden (not deleted) -->
+          <div class="db-qs-grid">
             <button class="db-qs is-purple" type="button" data-dbgo="#scholarships" title="Eligibility is checked using your academic records"><span class="db-qs-ic"><img src="icons/live/qs-scholarship.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Scholarship</b><small>Check eligibility and apply</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
-            <button class="db-qs is-green" type="button" data-dbgo="#att-dash" hidden title="Marked from the mobile app with face check"><span class="db-qs-ic"><img src="icons/live/qs-attendance.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Attendance</b><small>View and monitor your attendance</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
-            <button class="db-qs is-blue" type="button" data-dbgo="#jobs" hidden title="Jobs matched to your Skill Passport"><span class="db-qs-ic"><img src="icons/live/qs-career.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Career &amp; Placement</b><small>Explore career opportunities</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
+            <button class="db-qs is-green" type="button" data-dbgo="#att-dash" title="Marked from the mobile app with face check"><span class="db-qs-ic"><img src="icons/live/qs-attendance.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Attendance</b><small>View and monitor your attendance</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
+            <button class="db-qs is-blue" type="button" data-dbgo="#jobs" title="Jobs matched to your Skill Passport"><span class="db-qs-ic"><img src="icons/live/qs-career.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Career &amp; Placement</b><small>Explore career opportunities</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
             <button class="db-qs is-orange" type="button" data-dbgo="skill-passport.html" title="Your verified skills and certificates in one place"><span class="db-qs-ic"><img src="icons/live/qs-skill-passport.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Skill Passport</b><small>Manage your skills, showcase achievements</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
             <!-- Feedback (16/11): last, alone in the 2nd row under the 4 cards: live icon + live teal colour; the page is not built yet → toast -->
-            <button class="db-qs is-teal" type="button" data-dbsoon="Feedback" hidden title="Share your feedback and suggestions"><span class="db-qs-ic"><img src="icons/live/qs-feedback.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Feedback</b><small>Share feedback and suggestions</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
+            <button class="db-qs is-teal" type="button" data-dbsoon="Feedback" title="Share your feedback and suggestions"><span class="db-qs-ic"><img src="icons/live/qs-feedback.svg" alt="" width="26" height="26"></span><span class="db-qs-txt"><b>Feedback</b><small>Share feedback and suggestions</small></span><span class="db-qs-go"><span data-icon="arrow-right:l:18"></span></span></button>
           </div>
         </section>
 
@@ -16275,15 +16298,16 @@ $("#k2ActYes").addEventListener("click", () => {
 });
 /* ---------- Dashboard New (23/12, Nodal Officer V2 only): 4 count cards; the picked card's applications show in the table (no filters, one click) ---------- */
 const k2dRole = () => ROLE === "principal" ? "principal" : ROLE === "nep" ? "nep" : "nodal";   // 24/12: + KCG (NEP Cell)   // 24/12: Dashboard New is shared by the Nodal Officer and the Principal (V2)
-const K2D_PEND = a => k2dRole() === "nep" ? ["nodal", "principal", "nep"].includes(a.stage) : a.stage === k2dRole(),   // 24/12: KCG sees only Pending / Approved / Rejected – Pending = not decided yet (Nodal, Principal or KCG stage)
-      K2D_FWD = a => ({ principal: ["nep", "approved"], nep: [], nodal: ["principal", "nep", "approved"] })[k2dRole()].includes(a.stage), K2D_ATNODAL = a => k2dRole() === "principal" && a.stage === "nodal", K2D_ATPRIN = () => false, K2D_SUB = a => !["draft", "registered"].includes(a.stage);
+const K2D_PEND = a => k2dRole() === "nep" ? ["nodal", "principal", "nep"].includes(a.stage) : k2dRole() === "principal" ? ["nodal", "principal"].includes(a.stage) : a.stage === k2dRole(),   // 26/12: Principal like the Nodal Officer – no "With Nodal Officer"; Pending = not yet decided by the Principal (still with the Nodal Officer or with the Principal)
+        // 24/12: KCG sees only Pending / Approved / Rejected – Pending = not decided yet (Nodal, Principal or KCG stage)
+      K2D_FWD = a => ({ principal: ["nep", "approved"], nep: [], nodal: ["principal", "nep", "approved"] })[k2dRole()].includes(a.stage), K2D_ATNODAL = () => false, K2D_ATPRIN = () => false, K2D_SUB = a => !["draft", "registered"].includes(a.stage);
 const K2D_TABS = [   // 23/12 round 3: Created = Submitted + Registered; Submitted = Pending (to review) + Forwarded + Rejected; Approved = approved by KCG
   { k: "created", l: "KSY Created Applications", ic: "document:f", tone: "primary", f: a => a.stage !== "draft",
     parts: [["Submitted", K2D_SUB, ""], ["Created", a => a.stage === "registered", ""]] },   // 24/12: "Registered" shown as "Created" for the Nodal Officer
   { k: "submitted", l: "KSY Submitted Applications", ic: "send:f", tone: "info", f: K2D_SUB,   // 23/12: = Pending + Forwarded + Rejected; an application approved by KCG counts (and shows) as Forwarded here
     get parts() { const r = k2dRole(), rej = ["Rejected", a => a.stage === "rejected", "is-err"];
       if (r === "nep") return [["Pending", K2D_PEND, "is-warn"], ["Approved", a => a.stage === "approved", ""], rej];   // KCG: its own approval is final
-      return [["Pending", K2D_PEND, "is-warn"]].concat(r === "principal" ? [["With Nodal Officer", K2D_ATNODAL, ""]] : [], [["Forwarded", K2D_FWD, ""], rej]); } },   // Principal also sees the ones still with the Nodal Officer
+      return [["Pending", K2D_PEND, "is-warn"], ["Forwarded", K2D_FWD, ""], rej]; } },   // 26/12: Principal = same 3 as the Nodal Officer (With Nodal Officer removed)
   { k: "pending", l: "KSY Not Submitted Applications", ic: "warning:f", tone: "warning", f: a => a.stage === "registered", h: "Created, internship details not submitted yet" },
   { k: "disb", l: "KSY Disbursement Applications", ic: "rupee:f", tone: "success", f: a => a.stage === "approved", h: "Approved by KCG · ₹2,000 by DBT" }
 ];
@@ -16294,11 +16318,13 @@ const k2dVal = ([a, [s]], c) => c === "prog" ? a.programme : c === "branch" ? a.
 const k2dColOk = (r, skip) => ["prog", "branch", "stat"].every(c => c === skip || !K2D.col[c].size || K2D.col[c].has(k2dVal(r, c)));
 const k2dStatus = a => K2D_PEND(a) ? ["Pending", "ui-badge-warning"] : K2D_ATNODAL(a) ? ["With Nodal Officer", "ui-badge-review"] : K2D_ATPRIN(a) ? ["With Principal", "ui-badge-review"] : K2D_FWD(a) && a.stage !== "approved" ? ["Forwarded", "ui-badge-shortlisted"] : [k2St(a), k2Badge(a)];
 function k2dRowStatus(a, tab) {   // the status a row shows depends on the open card
-  if (tab === "disb") return ["KSY Disbursement", "ui-badge-approved"];
-  if (a.stage === "registered") return ["Created", k2dRole() === "nodal" ? "ui-badge-neutral" : "ui-badge-shortlisted"];   // 26/12: grey for the Nodal Officer (colour guide)
-  if (tab === "created") return ["Submitted", "ui-badge-review"];
-  if (tab === "submitted" && a.stage === "approved" && k2dRole() !== "nep") return ["Forwarded", "ui-badge-shortlisted"];   // KCG sees its own Approved
-  return k2dStatus(a);
+  const nod = ["nodal", "principal"].includes(k2dRole());   // 26/12: Nodal + Principal table badges follow the Nodal card colours – Created orange, Submitted green, KSY Disbursement blue
+  if (tab === "disb") return ["KSY Disbursement", nod ? "ui-badge-review" : "ui-badge-approved"];
+  if (a.stage === "registered") return ["Created", nod ? "ui-badge-warning" : k2dRole() === "principal" ? "ui-badge-neutral" : "ui-badge-shortlisted"];   // 26/12: grey for the Principal
+  if (tab === "created") return ["Submitted", nod ? "ui-badge-approved" : "ui-badge-review"];
+  if (tab === "submitted" && a.stage === "approved" && k2dRole() !== "nep") return ["Forwarded", nod ? "ui-badge-purple" : "ui-badge-shortlisted"];   // KCG sees its own Approved
+  const st = k2dStatus(a); if (nod && st[0] === "Forwarded") return ["Forwarded", "ui-badge-purple"];   // 26/12: Forwarded = purple for the Nodal Officer
+  return st;
 }
 const K2D_STAT_ORDER = ["Submitted", "Created", "Pending", "With Nodal Officer", "With Principal", "Forwarded", "Approved", "Rejected", "KSY Disbursement"];
 function k2dSelSync(el, opts, cur) { const o = ["All", ...opts].join("|"); if (el.dataset.options !== o || cjpVal(el) !== cur) cjpSel(el, ["All", ...opts], cur); }
@@ -16330,15 +16356,20 @@ function k2DashRender() {
   $("#k2dSub").textContent = (kcg ? "KCG · All colleges" : K2.nodalCollege) + ` · Academic Year ${K2_AY}`;
   // 23/12: percentages – a card = its share of KSY Created Applications, a status chip = its share of that card
   const pct = (n, d) => d ? Math.round(n * 100 / d) : 0, base = all.filter(K2D_TABS[0].f).length;
-  const v3 = k2dRole() === "nodal";   // 26/12: new look – Nodal Officer only for now (Principal / KCG keep the old one until the client says)
-  $("#view-ksy2-dash").classList.toggle("k2d-v3", v3); 
-  $("#view-ksy2-dash .k2d-flt").hidden = v3; $("#k2dAdv").hidden = !v3; if (v3) k2dAdvMount();
-  if (v3) { $("#k2dCards").innerHTML = K2D_TABS.map(x => { const [nm, st] = x.ic.split(":"), list = all.filter(x.f), on = x.k === t.k;
-      const p = x.k === "created" || x.k === "disb" ? "" : `<em class="k2d-pct" title="${pct(list.length, base)}% of KSY Created Applications">${pct(list.length, base)}%</em>`;
-      const rows = x.parts ? x.parts.map(([l, f2]) => { const n = list.filter(f2).length; return `<span class="k2d-st" title="${pct(n, list.length)}% of ${esc(x.l)}"><span><i class="k2d-dot is-${K2D_DOT[l] || "neutral"}"></i>${esc(l)}</span><b>${n}<em>${pct(n, list.length)}%</em></b></span>`; }).join("")
-        : `<span class="k2d-st is-hint"><span><i class="k2d-dot is-${x.k === "disb" ? "success" : "neutral"}"></i>${esc(x.h)}</span></span>`;
-      return `<button class="k2d-part is-${x.tone}${on ? " is-on" : ""}" type="button" data-k2d="${x.k}" aria-pressed="${on}"><span class="k2d-part-top"><b class="k2d-num">${list.length}</b>${p}<span class="ui-icon-box k2d-ic">${iconSvg(nm, st, 20)}</span></span><span class="k2d-part-l">${esc(x.l)}</span><span class="k2d-part-rows">${rows}</span></button>`; }).join("")
-      + `<div class="k2d-legend" aria-label="Status colours"><b>Status colours:</b>${K2D_LEGEND.map(([l, c]) => `<span><i class="k2d-dot is-${c}"></i>${l}</span>`).join("")}</div>`; }
+  const v3 = ["nodal", "principal"].includes(k2dRole()), adv = v3;   // 26/12: new cards + Advanced Filter – Nodal Officer and Principal (KCG keeps the old ones)
+  $("#view-ksy2-dash").classList.toggle("k2d-v3", v3); $("#view-ksy2-dash").classList.toggle("k2d-tint", v3);   // 26/12: soft tinted cards + border + pointer – Nodal Officer only
+  $("#view-ksy2-dash .k2d-flt").hidden = adv; $("#k2dAdv").hidden = !adv; if (adv) k2dAdvMount();
+  const nod = v3, dotOf = l => (nod && K2D_DOT_N[l]) || K2D_DOT[l] || "neutral";   // 26/12: Nodal card colours (client) – Created orange, Submitted green, Not Submitted red, Disbursement blue
+  if (v3) { const K2D_TABS_V3 = K2D_TABS.map(x => { const list = all.filter(x.f), on = x.k === t.k, tone = (nod && K2D_TONE_N[x.k]) || x.tone;
+      const p = x.k === "created" || x.k === "disb" ? "" : `<em class="k2d-pct3" title="${pct(list.length, base)}% of KSY Created Applications">(${pct(list.length, base)}%)</em>`;   // 26/12: % in brackets
+      const rows = x.parts ? x.parts.map(([l, f2]) => { const n = list.filter(f2).length; return `<span class="k2d-st" title="${pct(n, list.length)}% of ${esc(x.l)}"><span><i class="k2d-dot is-${dotOf(l)}"></i>${esc(l)}</span><b>${n}<em>(${pct(n, list.length)}%)</em></b></span>`; }).join("")
+        : `<span class="k2d-st is-hint"><span><i class="k2d-dot is-${nod ? K2D_TONE_N[x.k] : x.k === "disb" ? "success" : "neutral"}"></i>${esc(x.h)}</span></span>`;
+      return { x, on, p, rows, tone, n: list.length, n4: (x.parts || []).length > 3 }; });
+    /* 26/12: 3 number styles shown together so the client can choose (no icon): A = number in the card colour + colour bar, B = number in a tinted box, C = big number + a bar filled to its % of created */
+    /* 26/12: client picked Option B (number in a soft tinted box), no icon */
+    const card = c => `<button class="k2d-part k2d-v-b is-${c.tone}${c.on ? " is-on" : ""}" type="button" data-k2d="${c.x.k}" aria-pressed="${c.on}"><span class="k2d-part-top"><b class="k2d-num">${c.n}</b>${c.p}</span><span class="k2d-part-l">${esc(c.x.l)}</span><span class="k2d-part-rows${c.n4 ? " is-4" : ""}">${c.rows}</span>${c.on ? K2D_PTR : ""}</button>`;
+    const cards = K2D_TABS_V3;
+    $("#k2dCards").innerHTML = cards.map(card).join(""); }   /* 26/12: Status colours strip removed (client) */
   else $("#k2dCards").innerHTML = K2D_TABS.map(x => { const [nm, st] = x.ic.split(":"), list = all.filter(x.f), on = x.k === t.k;
     const sub = x.parts ? `<span class="k2d-parts">${x.parts.map(([l, f, c]) => { const n = list.filter(f).length; return `<i class="${c}" title="${pct(n, list.length)}% of ${esc(x.l)}">${n} ${l} <em>${pct(n, list.length)}%</em></i>`; }).join("")}</span>` : `<small>${esc(x.h)}</small>`;
     const p = x.k === "created" || x.k === "disb" ? "" :   /* 25/12: no % pill on the Disbursement card (all 3 roles) */ `<em class="k2d-pct" title="${pct(list.length, base)}% of KSY Created Applications">${pct(list.length, base)}%</em>`;
@@ -16358,7 +16389,7 @@ function k2DashRender() {
   const chips = []; ["prog", "branch", "stat"].forEach(c => K2D.col[c].forEach(v => chips.push(`<span class="chip"><b>${K2D_COLS[c]}:</b> ${esc(v)}<button type="button" data-k2dchip="${c}" data-v="${esc(v)}" title="Remove" aria-label="Remove ${K2D_COLS[c]} ${esc(v)}">&times;</button></span>`)));
   $("#k2dChips").innerHTML = chips.length ? chips.join("") + (chips.length > 1 ? `<button type="button" class="chip-clear" data-k2dchip="all">Clear all</button>` : "") : "";
   const flt = (kcg ? [K2D.dist, K2D.univ, K2D.inst] : []).concat([K2D.prog, K2D.branch]).filter(v => v !== "All");
-  $("#k2dClear").hidden = !flt.length; if (v3) k2dAdvChips();
+  $("#k2dClear").hidden = !flt.length; if (adv) k2dAdvChips();
   $("#k2dTitle").textContent = t.l;
   $("#k2dCount").textContent = `${rows.length} application${rows.length === 1 ? "" : "s"}`;
   $("#k2dBody").innerHTML = rows.map(([a, [s, cls]]) => `<tr class="k2d-row" data-k2d-rv="${esc(a.id)}" tabindex="0" title="Open application ${esc(a.id)}"><td><span class="ma-id">${esc(a.id)}</span></td><td>${esc(a.name)}</td><td>${esc(a.enrol)}</td>${kcg ? `<td>${esc(a.university)}</td><td>${esc(a.college)}</td>` : ""}<td>${esc(a.programme)}</td><td>${esc(a.branch)}</td><td>${esc(a.sem)}</td><td>${fmt(a.regDate)}</td><td><span class="ui-badge ${cls}">${esc(s)}</span></td></tr>`).join("")
@@ -16381,6 +16412,9 @@ $("#k2dExport").addEventListener("click", () => {                         // Exc
   el.href = url; el.download = `${t.l.replace(/\s+/g, "_")}_${fmt(new Date()).replace(/\//g, "-")}.csv`; document.body.appendChild(el); el.click(); el.remove(); URL.revokeObjectURL(url);
   toast(`${K2D.rows.length} applications exported`);
 });
+const K2D_TONE_N = { created: "warning", submitted: "success", pending: "error", disb: "info" };   // 26/12: Nodal Officer card colours (client)
+const K2D_DOT_N = { Submitted: "success", Created: "warning", Forwarded: "purple" };   // dots that name a card follow that card colour (Nodal)
+const K2D_PTR = `<svg class="k2d-ptr" viewBox="-24 -2 48 21" aria-hidden="true" focusable="false"><path class="f" d="M -23 -2 L -22 0 Q -17 0 -13 4 L -1.8 15 Q 0 16.8 1.8 15 L 13 4 Q 17 0 22 0 L 23 -2 Z"/><path class="s" d="M -22 0 Q -17 0 -13 4 L -1.8 15 Q 0 16.8 1.8 15 L 13 4 Q 17 0 22 0"/></svg>`;   // 26/12: active card pointer (Nodal) – one smooth line joined to the bottom border
 /* 26/12: colour meaning ("badge mark") – the same colour everywhere: green = approved, orange = pending, blue = submitted, navy = forwarded, red = rejected, grey = created */
 const K2D_DOT = { Submitted: "info", Created: "neutral", Pending: "warning", Forwarded: "primary", Rejected: "error", Approved: "success", "With Nodal Officer": "info", "With Principal": "info" };
 const K2D_LEGEND = [["Approved / Disbursement", "success"], ["Pending", "warning"], ["Submitted", "info"], ["Forwarded", "primary"], ["Rejected", "error"], ["Created", "neutral"]];

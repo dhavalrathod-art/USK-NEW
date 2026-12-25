@@ -2194,3 +2194,147 @@ Each entry: **asked** → **done** → **open**. Dates are DD/MM/YYYY (2026).
 - Asked: the Quick Services section that was hidden (10/12, for the user-manual screenshots) – show it again with Scholarship and Skill Passport.
 - Done (backup `index.before-qsshow.html` in the Claude scratchpad): `#dbQsSec` no longer `hidden`. Only 2 cards show: **Scholarship** (→ `#scholarships`) and **Skill Passport** (→ `skill-passport.html`). Attendance, Career & Placement and Feedback cards got the `hidden` attribute (not deleted; rule `.db-qs[hidden]{display:none}` because `.db-qs` sets display). Grid class `.db-qs-grid.is-2` = 2 equal columns ≥576px (the old ≤575px rule keeps 1 column). To bring a card back remove its `hidden`; with 3+ cards also remove `is-2`.
 - Tested: section visible under Sahay Yojana, 2 cards side by side at 1366, 1 column at 375, Scholarship click → #scholarships, no sideways scroll, no console errors. Nothing committed.
+
+**26/12/2026 – Home: Quick Services – all 5 cards shown again**
+- Asked: put all the menus back in the Quick Services section (not only Scholarship + Skill Passport).
+- Done: `hidden` removed from Attendance, Career & Placement and Feedback; the `is-2` class removed from `.db-qs-grid`, so the section is exactly as before 10/12 (Scholarship, Attendance, Career & Placement, Skill Passport on top, Feedback in the 2nd row; 4 → 2 columns ≤1199px → 1 ≤575px). The unused rules `.db-qs[hidden]` and `.db-qs-grid.is-2` stay in the CSS (harmless).
+- Tested: 5 cards visible, no sideways scroll, no console errors (one 404 came from the preview's root URL before the page loaded). Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: percentages in brackets**
+- Asked: show the percentages on the cards in ( ) brackets.
+- Done (Nodal look only, `.k2d-v3`): the share next to the big count is now plain grey text "(76%)" (`.k2d-pct3`, body size, semibold, no pill) on Submitted / Not Submitted; every status cell shows "11 (28%)", "24 (62%)" … Principal / KCG cards unchanged (still the % pill).
+- Tested: 51 · 39 (76%) · 12 (24%) · 14; splits 39 (76%) / 12 (24%) and 11 (28%) / 24 (62%) / 4 (10%); no console errors (the only 404 was the preview root URL). Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: 3 number styles shown together (A, B, C), icon removed – TEMPORARY, for the client to choose**
+- Asked: make the big numbers (51 · 39 · 12 · 14) unique and remove the icon; Claude showed 3 ideas; the user asked to put **A, B and C all on the page together**, then they will choose one.
+- Done (backup `index.before-k2dabc.html` in the Claude scratchpad, patch `k2dabc.js`; Nodal look only): `#k2dCards` now shows 3 labelled rows (`.k2d-optlbl` "Option A – …", "Option B – …", "Option C – …"), each with the same 4 cards (12 `.k2d-part` buttons), **no icon box** in any. Tone vars per card on `.k2d-part.is-{primary|info|warning|success}` (`--k` / `--kb` / `--kt`). **A** `.k2d-v-a`: number in the card colour (`--kt`) + 4px colour bar `.k2d-vbar` before it. **B** `.k2d-v-b`: number in a tinted box (`--kb` bg, `--kt` text, 36px). **C** `.k2d-v-c`: dark number + a 6px bar `.k2d-fill` filled to its share of KSY Created (Created 100%, Submitted 76%, Not Submitted 24%, Disbursement 27%) in the card colour. A click on any card in any row picks that card (all 3 rows highlight the same card) and switches the table. Colour guide strip stays under the 3 rows. Principal / KCG unchanged.
+- **When the user picks one:** keep only that row – remove `K2D_OPTS` / the loop to one variant and the `.k2d-optlbl` label; drop the unused `.k2d-v-*` CSS.
+- Tested: 3 labels, 12 cards, 0 icons, A number blue on Submitted, C bar 76%, click on a B card → all 3 rows pick Not Submitted + table title; 375 no sideways scroll; no console errors (404 only from the preview root URL earlier). Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: 6 "active card" styles shown as samples – TEMPORARY, for the client to choose**
+- Asked: besides the navy border, what other ways show the active card? Claude listed 6; the user asked to build one sample card of each in a new section below.
+- Done (backup `index.before-k2dact.html` in the Claude scratchpad, patch `k2dact.js`; Nodal look only): `k2dActDemo(cards)` adds a dashed section `.k2d-actdemo` "Active card – 6 styles to choose from" at the end of `#k2dCards` (under the colour guide, above the table), grid 3 → 2 (≤991px) → 1 (≤575px). Each sample = the real KSY Submitted card (39 (76%), Pending / Forwarded / Rejected row), static (`aria-hidden`, no `data-k2d`, not clickable): **1** light tint background `.k2d-act-1` (card tint + number in card colour); **2** solid navy card `.k2d-act-2` (white / primary-100 text); **3** colour bar at the bottom `.k2d-act-3` (inset 4px in the card colour); **4** "Selected" check badge `.k2d-selbadge` (round, card colour, top right); **5** pointer arrow under the card `.k2d-act-5::after` (rotated square pointing down to the table); **6** others faded `.k2d-act6` (3 mini cards, 2 at 45% opacity). The Options A / B / C rows above stay as they are.
+- **When the user picks:** apply that style to `.k2d-part.is-on`, then delete `k2dActDemo`, its call and the `.k2d-act*` / `.k2d-selbadge` CSS.
+- Note: in sample 2 the navy "Forwarded" dot is hard to see on navy – if 2 is picked, that dot needs a lighter colour.
+- Tested: 6 labels, 0 clickable samples, the 12 option cards still work; 375 one column, no sideways scroll; no console errors (404 only from the preview root URL earlier). Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: FINAL – Option B numbers + pointer-arrow active card (2px border in the card colour)**
+- Asked: keep Option B; active card = option 5 (pointer arrow to the table), with a **2px border in the card's own colour** around the card and on the pointer.
+- Done (backup `index.before-k2dfinal.html` in the Claude scratchpad; Nodal look only): `#k2dCards` shows only the 4 Option B cards (`card(c)` → `.k2d-part.k2d-v-b`; number in a soft tinted box in the card colour, no icon). Removed: the A / C rows and labels (`K2D_OPTS`, `.k2d-optlbl`), the 6-sample section (`k2dActDemo`, `.k2d-act*`, `.k2d-selbadge`) and the unused A / C CSS (`.k2d-v-a`, `.k2d-vbar`, `.k2d-numc`, `.k2d-fill`). **Picked card** `.k2d-part.is-on` = inset 2px border in `--k` (Created navy, Submitted blue, Not Submitted orange, Disbursement green) + drop shadow, and `::after` = a 16px rotated square under the card (white, 2px right / bottom border in `--k`) = a pointer arrow down to the table. Colour guide strip stays.
+- Tested: 4 cards, no option labels / samples, Submitted picked → blue 2px border + blue pointer, table "KSY Submitted Applications"; 375 no sideways scroll; no console errors (404 only from the preview root URL earlier). Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: active card border only at the bottom**
+- Asked: the 2px border only at the bottom, not on all sides.
+- Done: `.k2d-part.is-on` shadow `inset 0 -2px 0 var(--k)` (was `inset 0 0 0 2px`); the pointer arrow (2px border in `--k`) unchanged and sits on that bottom line. Tested: Not Submitted picked → orange bottom line + orange pointer, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: pointer = one smooth line (no cut, not sharp)**
+- Asked (screenshot of a line that dips into a rounded V): the pointer must not look cut off from the bottom line and must not be sharp.
+- Done (backup `index.before-k2dptr.html` in the Claude scratchpad): the CSS rotated square (`.k2d-part.is-on::after`) was replaced by an inline SVG `K2D_PTR` added only to the picked card (`.k2d-ptr`, 36 × 16px, centred on the bottom edge, `color:var(--k)`): a white fill shape `.f` hides the bottom line under the V, and one stroke path `.s` (2px, round caps / joins, curves `Q` at both shoulders and at the tip) runs from the bottom line down into the V and back up – so line and pointer are one continuous, rounded line in the card colour. The bottom border is still `inset 0 -2px 0 var(--k)`.
+- Tested: 1 pointer (picked card only), centred (offset 0), joins the bottom line, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: active card keeps its bottom line on hover**
+- Asked: on the active card, hovering made the line above the pointer disappear (it came back when the mouse left); the line must always stay when the card is active.
+- Cause: `.k2d-part:hover` set its own `box-shadow` (lift shadow), which replaced the active card's `inset 0 -2px 0 var(--k)` bottom line.
+- Done: `.k2d-part.is-on, .k2d-part.is-on:hover{transform:none; box-shadow: inset 0 -2px 0 var(--k), …}` – the active card does not lift on hover and keeps the bottom line + pointer; other cards still lift on hover. Tested with a real hover (line stays, transform none), no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: active card – bottom line and drop shadow removed**
+- Asked: not like this – remove that line completely and remove the drop shadow.
+- Done (backup `index.before-k2dnoline.html` in the Claude scratchpad): `.k2d-part.is-on, .k2d-part.is-on:hover{transform:none; box-shadow:none}` – the active card has no bottom line and no shadow (other cards keep their soft shadow + lift on hover). The pointer `K2D_PTR` is now only the V (2px, card colour, round tip, white inside): stroke `M -12 0 L -1.5 10.5 Q 0 12 1.5 10.5 L 12 0`, no shoulder lines. So the picked card = flat card + a small coloured V under it pointing to the table.
+- Tested: active card box-shadow none, V shows under Submitted in blue, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: bottom line back (still no drop shadow)**
+- Asked: add the line back.
+- Done: `.k2d-part.is-on, .k2d-part.is-on:hover{transform:none; box-shadow: inset 0 -2px 0 var(--k)}` – 2px bottom line in the card colour, **no drop shadow**, no lift on hover; `K2D_PTR` back to the smooth line-into-V path (shoulder curves joined to the bottom line). **Current final active card = flat card + 2px coloured bottom line that dips into a rounded V pointing to the table.**
+- Tested: box-shadow = only the inset line, V joined to the line, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: bigger pointer**
+- Asked: make `.k2d-ptr` a bit taller and wider.
+- Done: `.k2d-ptr` 36 × 16 → **48 × 21px** (`bottom:-18px; margin-left:-24px`), viewBox `-24 -2 48 21`, path redrawn bigger (shoulders ±22, tip depth ~17, same 2px stroke and round curves). `.k2d-v3 .k2d-legend{margin-top:8px}` so the tip does not touch the colour-guide strip. Tested: 48 × 21, joined to the bottom line, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: faint line above the active card's bottom line removed**
+- Asked: remove the faint (light) line that shows just above the coloured bottom line / pointer.
+- Cause: the bottom line was an `inset` box-shadow; the card sits on a fractional pixel (e.g. y = 403.89), so the 2px shadow was drawn blurred over 3 pixel rows – a light row above the colour line, which also ran across the V opening.
+- Done (backup `index.before-k2dline2.html` in the Claude scratchpad): the line is now a real border – `.k2d-v3 .k2d-part{border-bottom:2px solid transparent}` and `.k2d-part.is-on{border-bottom-color:var(--k); box-shadow:none}` (borders snap to whole pixels; every card has the transparent border, so heights stay equal). `.k2d-ptr` moved to `bottom:-20px` (it sits inside the border now) and its white fill starts 1px higher (`y=-2`) so nothing shows across the V opening.
+- Tested: active card border-bottom in the card colour, no box-shadow, no faint line in a zoomed screenshot, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: pointer removed, active card = 2px border on all 4 sides in the card colour (FINAL for now)**
+- Asked: remove the pointer; the active card gets a border on all 4 sides in its related colour.
+- Done (backup `index.before-k2dborder4.html` in the Claude scratchpad): `K2D_PTR` + `.k2d-ptr*` CSS + the legend margin removed. `.k2d-v3 .k2d-part{border:2px solid transparent}` (real border, snaps to whole pixels, same size for every card) and `.k2d-part.is-on, .k2d-part.is-on:hover{transform:none; box-shadow:none; border-color:var(--k)}` – Created navy, Submitted blue, Not Submitted orange, Disbursement green; no shadow, no lift on hover. Other cards keep the soft shadow + lift on hover.
+- Tested: 0 pointers, Disbursement picked → green 2px solid border on all sides, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: active card border 3px**
+- Asked: make the border 1px thicker. Done: `.k2d-v3 .k2d-part{border:3px solid transparent}` (active card border = 3px in the card colour, all 4 sides). Tested: Submitted picked → blue border (3px; the preview pane's 125% screen scale reports 2.4 CSS px = 3 screen px), no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: "Status colours" strip removed**
+- Asked: remove the Status colours section. Done: the `.k2d-legend` strip (markup in `k2DashRender` + its 3 CSS rules) removed. `K2D_LEGEND` (data list) stays unused; the coloured dots inside the cards (`K2D_DOT`, `.k2d-dot`) and the grey "Created" badge stay. Tested: 4 cards, 51 rows, no "Status colours" text, no console errors. Nothing committed.
+
+**26/12/2026 – Principal V2 Dashboard New: same new cards as the Nodal Officer (cards only)**
+- Asked: make the same cards in the Principal (only Principal).
+- Done (backup `index.before-k2dprin3.html` in the Claude scratchpad): in `k2DashRender` the card look `v3` is now `["nodal", "principal"].includes(k2dRole())` (class `.k2d-v3`), and a separate flag `adv = k2dRole() === "nodal"` keeps the **Advanced Filter Nodal-only** – the Principal still has the old always-open filter card (Program, Branch / Subject); say if it should get the Advanced Filter too. The Principal gets: 4 separate light cards, Option B number (tinted box), % in brackets, status row with dots, active card = 3px border in the card colour, no icon, grey "Created" badge in the table. KCG unchanged.
+- The Principal's Submitted card has **4 statuses** (Pending, With Nodal Officer, Forwarded, Rejected) – too tight for one row, so `.k2d-part-rows.is-4` lays them out **2 × 2** (`n4` flag in the card data; labels may wrap by word, e.g. "With Nodal / Officer"). Nodal (3 statuses) stays one row.
+- Tested: Principal – v3 cards, old filter visible, Advanced Filter hidden, Submitted 6 (15%) · 11 (28%) · 18 (46%) · 4 (10%) in 2 × 2 with no overflow, equal card heights; Nodal unchanged (Advanced Filter, one-row statuses); KCG old cards; 375 no sideways scroll; no console errors. Nothing committed.
+
+**26/12/2026 – Principal V2 Dashboard New: Advanced Filter too**
+- Asked: yes, put the Advanced Filter in the Principal as well. Done: `adv = v3` (Nodal Officer + Principal) – the Principal now has the same DS Advanced Filter `#k2dAdv` (closed by default, gold Filter button, Program + Branch / Subject, preview, Apply / Cancel, chips) and the old filter card is hidden. KCG keeps its old always-open filter (District, University, Institute, Program, Branch / Subject). Tested: Principal – preview 51, B.Com → Branch list Accounting / Banking / Commerce, Apply → 15 + chip, Cancel → 51; KCG unchanged; no console errors. Nothing committed.
+
+**26/12/2026 – Principal V2 Dashboard New: 4-status Submitted card = clean list (not 2 × 2)**
+- Asked (screenshot of the 4 statuses squeezed in one row with words broken letter by letter): 2 × 2 does not look good either – design it properly.
+- Done (backup `index.before-k2d4list.html` in the Claude scratchpad): `.k2d-part-rows.is-4` is now a **vertical list** – one status per line: coloured dot + name on the left, **number (%)** on the right, thin dashed line between the lines, body-sm name, body number; names never break (ellipsis only if ever too narrow). Used only when a card has 4 statuses (Principal Submitted: Pending 6 (15%), With Nodal Officer 11 (28%), Forwarded 18 (46%), Rejected 4 (10%)). The 3-status cards (Nodal) keep the one-row layout. All 4 cards stay the same height (grid stretch).
+- Tested: 1366 + 1024 + 375 – no name cut, no sideways scroll, equal card heights; no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: solid colour cards with white text (Nodal Officer only)**
+- Asked: can the cards have other background colours, with the text white / related to it – only in the Nodal Officer.
+- Done (backup `index.before-k2dsolid.html` in the Claude scratchpad): class `.k2d-solid` on `#view-ksy2-dash` only when `k2dRole() === "nodal"`. Each card is filled with a **dark tone of its own colour** so white text keeps 4.5:1 – Created `--color-primary-600` (#233C5A), Submitted `--color-info-text` (#2A5BC2), Not Submitted `--color-warning-text` (#A2600C), Disbursement `--color-success-text` (#1E7B45) (`--kbg`). Text white: number (in a 16% white box), label, status numbers; secondary text (%, status names, hint) white 82%; divider lines white 28%; status dots get a white ring so they show on any card colour. **Active card** = `outline:3px solid var(--kbg); outline-offset:3px` (a ring in the card colour 3px outside the card – a same-colour border would be invisible on a filled card). Principal keeps the white cards; KCG unchanged.
+- Tested: Nodal 4 card colours as above, active ring, Principal still white, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: lighter (medium) card colours – option A**
+- Asked: the client says the colours are dark; Claude showed A (medium colour + white text) and B (soft light colour + same-colour text); the user picked **A**.
+- Done (backup `index.before-k2dsolidA.html` in the Claude scratchpad; Nodal only, `.k2d-solid`): `--kbg` = Created `--color-primary-400` (#4F6F95), Submitted `--color-info` (#3A6FD8), Not Submitted `color-mix(in srgb, --color-warning 55%, --color-warning-text)` (≈ #C47716), Disbursement `--color-success` (#2E9D55). White text, dots with white ring, active = 3px outer ring in the card colour – unchanged.
+- **Contrast note:** white on the orange (≈3.3:1) and green (≈3.4:1) cards passes only for large text (the numbers); the small labels are below AA 4.5:1. If an accessibility review asks, use option B or a slightly darker shade.
+- Tested: 4 colours as above, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: solid colour cards REVERTED (back to white cards)**
+- Asked: put it back as it was (user chose: the white cards, not the dark coloured ones).
+- Done: `index.html` restored from `index.before-k2dsolid.html` (Claude scratchpad), checked byte-for-byte identical (`cmp`); `.k2d-solid` is gone. So the two entries above ("solid colour cards" and "lighter colours – option A") are **undone**. Nodal cards = same as the Principal: white cards, Option B number in a tinted box, % in brackets, status row with dots, active card = 3px border in the card colour, Advanced Filter.
+- Tested: 4 white cards, active Submitted card blue 3px border, Advanced Filter visible, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: soft tinted cards + related-colour border + pointer on the active card (Nodal only)**
+- Asked (client wants colour in the cards; sidebar is navy): Claude recommended soft tinted cards; the user said: border on all cards in the related colour, and the active one gets the pointer below.
+- Done (backup `index.before-k2dtint.html` in the Claude scratchpad): class `.k2d-tint` on `#view-ksy2-dash` only for the Nodal Officer. Each card: soft tint background `--kt2` (primary-50 / info-bg / warning-bg / success-bg) + **2px border in the related soft colour** `--kbd` (primary-200 / info-border / warning-border / success-border), no shadow (soft shadow only on hover); label in the card colour `--kt`; number in a white box; divider lines in `--kbd`. **Active card** = border in the strong card colour `--k` + the **pointer** `K2D_PTR` (the same smooth 48 × 21px SVG V joined to the bottom border, fill = the card tint, stroke `--k`, `bottom:-20px`), added only for the Nodal role. Card row gap 24px so the pointer has room. Principal keeps white cards with the 3px active border and no pointer; KCG unchanged.
+- Tested: Nodal tints + borders as above, Submitted active → blue border + blue pointer, Principal no tint / no pointer, 375 no sideways scroll (after reload), no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: card background white again (border + pointer kept)**
+- Asked: keep the card background white. Done: `.k2d-tint .k2d-part{background:var(--color-bg-surface)}` (tint removed), pointer fill white, the number box is back to its tinted box (Option B). Kept: 2px border in the related soft colour on every card, label in the card colour, active = strong-colour border + pointer. Tested: 4 white cards, coloured borders, Submitted active with blue pointer, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: more space between the cards and the table**
+- Asked (screenshot: the pointer touched the table card): add a little space. Done: `.k2d-tint .k2d-cards{margin-bottom:32px}` (was 16px) – the pointer now has clear room above the table. Nodal only. Tested at 1366, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: divider lines inside the cards back to the default grey**
+- Asked: the line / divider inside the card – keep its colour as before, not the light related colour. Done: removed `.k2d-tint .k2d-part-rows{border-top-color}` and `.k2d-tint .k2d-st + .k2d-st{border-left-color}` – both dividers use `--color-border-default` (#E4E9F0) again. Card outer border stays in the related colour. Tested, no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: new card colours (client)**
+- Asked: Disbursement blue, Not Submitted red, Submitted green, Created orange.
+- Done (backup `index.before-k2dtones.html` in the Claude scratchpad; Nodal only): `K2D_TONE_N = { created: "warning", submitted: "success", pending: "error", disb: "info" }` overrides each card's tone for the Nodal Officer (`tone` in the card data, `is-${c.tone}`); new tone `.k2d-part.is-error` (+ `.k2d-tint .k2d-part.is-error` tint / border vars). Border, number box, label and active pointer follow the new colour. Dots that name a card follow it (`K2D_DOT_N`: Submitted green, Created orange; the Not Submitted / Disbursement hint dots red / blue); Pending (orange), Forwarded (navy), Rejected (red) dots unchanged. Table badges unchanged. Principal keeps navy / blue / orange / green.
+- Tested: Nodal cards warning / success / error / info with matching borders, Created active → orange pointer; Principal unchanged; no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: table status badges follow the new card colours**
+- Asked: change the status colours in the table the same way. Done (backup `index.before-k2dbadges.html` in the Claude scratchpad; Nodal only, in `k2dRowStatus`): **Created** → orange (`ui-badge-warning`), **Submitted** → green (`ui-badge-approved`), **KSY Disbursement** → blue (`ui-badge-review`). Pending (orange), Forwarded (navy), Rejected (red) unchanged. (Created and Pending are both orange but never in the same table: Created shows in the Created / Not Submitted tables, Pending in the Submitted table.) Principal keeps grey Created / blue Submitted / green Disbursement; KCG unchanged.
+- Tested: Nodal Created table Created orange + Submitted green, Not Submitted table Created orange, Disbursement table blue, Submitted table Pending / Forwarded / Rejected as before; Principal unchanged; no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: "Forwarded" status purple (+ new DS badge `.ui-badge-purple`)**
+- Asked: make Forwarded a purple-like colour in the table status.
+- Done (backups `index.before-k2dpurple.html`, `usk-ds.before-purple.css` in the Claude scratchpad): the DS had no purple badge, so **`.ui-badge-purple` was added to `css/usk-design-system.css`** (after `.ui-badge-neutral`; text `--color-cat-purple` #7C3AED, bg / border the cat-purple 10% / 15% tokens; for hand-over steps like "Forwarded"). Not shown on the Design System Table tab yet. In `k2dRowStatus` the Nodal Officer's **Forwarded** badge = `ui-badge-purple` (both the "approved → Forwarded" case and the normal Forwarded); the Forwarded dot in the Nodal Submitted card is purple too (`K2D_DOT_N.Forwarded`, `.k2d-dot.is-purple`) so card and table match. Principal / KCG keep navy Forwarded.
+- Tested: Nodal Forwarded badge rgb(124,58,237) on 10% purple, card dot purple; Principal unchanged; no console errors. Nothing committed.
+
+**26/12/2026 – Nodal V2 Dashboard New: card names in black again**
+- Asked: keep the card names (KSY Created / Submitted / Not Submitted / Disbursement Applications) in black. Done: removed `.k2d-tint .k2d-part-l{color:var(--kt)}` – the names use `--color-text-heading` (#111827) again. Number box, border and pointer keep the card colour. Tested: all 4 names rgb(17,24,39), no console errors. Nothing committed.
+
+**26/12/2026 – Principal V2 Dashboard New: same as the Nodal Officer (colours, border, pointer, badges)**
+- Asked: do the same in the Principal. Done (backup `index.before-k2dprin4.html` in the Claude scratchpad): every Nodal-only switch of today now covers the Principal too (`.k2d-tint` = `v3`; `nod = v3` in the card render; `K2D_PTR` for every v3 active card; `nod = ["nodal","principal"]` in `k2dRowStatus`). The Principal now has: white cards with a 2px border in the related colour, card colours Created orange / Submitted green / Not Submitted red / Disbursement blue, black card names, Option B number box, % in brackets, active card = strong border + pointer, 32px space above the table, Advanced Filter; table badges Created orange, Submitted green, KSY Disbursement blue, Forwarded purple (With Nodal Officer blue, Pending orange, Rejected red). Its 4-status Submitted card keeps the list layout (Forwarded dot purple). **Nodal Officer and Principal Dashboard New are now the same look; KCG (NEP Cell) still has the old one.**
+- Tested: Principal tones / badges / dots / pointer as above, Nodal unchanged, KCG no tint / no pointer; no console errors. Nothing committed.
+
+**26/12/2026 – Principal V2 Dashboard New: "With Nodal Officer" removed (same 3 statuses as the Nodal Officer)**
+- Asked: in the Principal's KSY Submitted Applications, remove "With Nodal Officer" – exactly like the Nodal Officer.
+- Done (backup `index.before-k2dnowno.html` in the Claude scratchpad): the Principal's Submitted card / table now show only **Pending · Forwarded · Rejected**. So the numbers still add up to Submitted, the Principal's **Pending = not yet decided by the Principal** (stage `nodal` or `principal` – still with the Nodal Officer or with the Principal) in `K2D_PEND`; `K2D_ATNODAL` always false. One-row status layout (no list, `n4` false). A Pending row that is still with the Nodal Officer opens the review page without Approve / Reject (not the Principal's stage yet). Nodal and KCG unchanged.
+- Sample LD (Principal): 39 = Pending 17 (44%) · Forwarded 18 (46%) · Rejected 4 (10%); table 17 / 18 / 4. No "With Nodal Officer" left on the page; no console errors. Nothing committed.
+- Open: confirm with the client that "Pending" for the Principal should include the ones still with the Nodal Officer (the other choice would be to leave them out, then Submitted ≠ Pending + Forwarded + Rejected).
