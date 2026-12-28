@@ -2473,3 +2473,14 @@ Each entry: **asked** → **done** → **open**. Dates are DD/MM/YYYY (2026).
 - Asked: remove the % data at the bottom of the 4 cards and the 2 hints ("Created, internship details not submitted yet", "Approved by KCG · ₹2,000 by DBT"); in the College-wise status table rename "KSY created" → "KSY created Application" and "Internship details submitted" → "KSY Submitted Applications".
 - Done (backup `index.before-k2lnofoot2.html` in the Claude scratchpad): `sc()` in `k2LatestRender` draws the `.k2d-part-rows` part only when it has content; all 4 cards now pass no rows, so each card = number (+ "(N%)" of Created next to the number on Submitted / Not Submitted – kept, it is at the top) + label (all 115px high). Table heads, sort titles (`K2L_LAB`) and the Excel export header use the new names. The unused `st` / `hint` helpers stay in the code. The Nodal Officers page column "KSY created" was not changed (not asked).
 - Tested: 146 / 118 (81%) / 28 (19%) / 30, no rows, no hint text, new heads, no sideways scroll, no console errors. Nothing committed.
+
+**28/12/2026 – KSY V2 KCG Nodal Officers page: last 2 columns removed, full college type text**
+- Asked: remove the last 2 columns "KSY created" and "Pending with Nodal Officer" from the KSY Nodal Officers table; College type text "Government College Higher Education" / "Grant-in-Aid Higher Education".
+- Done (backup `index.before-k2ncols2.html` in the Claude scratchpad): `#k2nHead` + row template without the 2 columns (9 columns now, empty-row colspan 9), Excel export without them too; `k2NodalOf` type = "Government College Higher Education" / "Grant-in-Aid Higher Education" (was Government-Higher / GIA-Higher; shows under the college name and in the export "Institute Type"). The College filter popover still shows each college's created count, and the Dashboard-Latest Nodal card is unchanged.
+- Bug made + fixed during the change: a `//` comment put in the middle of the object line hid `dept`, so Department showed "undefined" – comment removed, checked again.
+- Tested: 45 rows, 9 columns, no "undefined", no sideways scroll, no console errors. Nothing committed.
+
+**28/12/2026 – KSY V2 KCG Dashboard-Latest: College type buttons renamed**
+- Asked: in the 2 College type buttons use "Government College Higher Education" and "Grant-in-Aid Higher Education" (was Government Colleges / Grant-in-Aid Colleges).
+- Done (backup `index.before-k2ltypetxt.html` in the Claude scratchpad): `K2L_TYPES` labels changed, so the buttons, the "College type" chip and the Nodal Officers page subtitle follow. The longer text did not fit a 216px button at 1024, so `.k2l-type` now grows (`min-height` 38px, `white-space:normal` on the label, centred, line-height 1.25): it wraps to 2 lines (42px) on narrow screens, one line where there is room.
+- Tested: no overflow, chip text correct, no sideways scroll, no console errors. Nothing committed.

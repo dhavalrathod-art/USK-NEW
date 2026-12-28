@@ -551,6 +551,9 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2l-types{display:flex;flex-wrap:wrap;gap:var(--space-8)}
 .k2l-type{display:inline-flex;align-items:center;gap:var(--space-8);height:var(--input-height);padding:0 var(--space-8) 0 var(--space-12);border:1px solid var(--input-border);border-radius:var(--input-radius);background:var(--color-bg-surface);font:inherit;font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-text-heading);white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .k2l-type > svg{flex:none;color:var(--color-primary-600)}
+.k2l-type{height:auto;min-height:var(--input-height);padding-block:var(--space-4)}   /* 28/12: longer labels may wrap to 2 lines instead of overflowing */
+.k2l-type > span:not(.k2l-type-n){min-width:0;line-height:1.25;text-align:center;white-space:normal}
+.k2l-type-n{flex:none}
 .k2l-type-n{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 var(--space-8);border-radius:999px;background:var(--color-primary-50);color:var(--color-primary-600);font-size:var(--font-size-caption);font-weight:var(--font-weight-bold)}
 .k2l-type:hover{border-color:var(--color-primary-600);background:var(--color-primary-50)}
 .k2l-type:focus-visible{outline:none;box-shadow:0 0 0 3px var(--color-focus-ring)}
@@ -6456,7 +6459,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </div>
         <div class="tb-chips" id="k2nChips"></div>
         <div class="table-wrap" id="k2nWrap"><table class="k2n-t">
-          <thead id="k2nHead"><tr><th>#</th><th>Nodal Officer</th><th><span class="th">College <button class="ui-th-btn" type="button" id="k2nColBtn" title="Filter College" aria-label="Filter College"><span data-icon="filter:f:14"></span></button></span></th><th>Department</th><th>Staff Type</th><th>Work Type</th><th>Mobile</th><th>Email</th><th>Gujgov Email</th><th>KSY created</th><th>Pending with Nodal Officer</th></tr></thead>
+          <thead id="k2nHead"><tr><th>#</th><th>Nodal Officer</th><th><span class="th">College <button class="ui-th-btn" type="button" id="k2nColBtn" title="Filter College" aria-label="Filter College"><span data-icon="filter:f:14"></span></button></span></th><th>Department</th><th>Staff Type</th><th>Work Type</th><th>Mobile</th><th>Email</th><th>Gujgov Email</th></tr></thead>
           <tbody id="k2nBody"></tbody>
         </table></div>
       </section>
@@ -16665,7 +16668,7 @@ $("#k2dBody").addEventListener("keydown", e => { const tr = e.target.closest("[d
 $("#k2dCards").addEventListener("click", e => { const b = e.target.closest("[data-k2d]"); if (!b) return; K2D.tab = b.dataset.k2d; K2D.col.stat.clear(); k2DashRender(); });   // statuses differ per card
 /* ---------- KCG "Dashboard-Latest" (25/12, user screenshot = layout only): District / University filter, 3 totals, KCG side Pending / Approved / Rejected, institution-wise table (sort on every column, Institution filter), row click = that institution's applications ---------- */
 const K2L = { dist: "All", type: "", inst: new Set(), shown: 10, total: 0, sort: null, college: "" };   // 28/12: college = the one opened on its own page   // shown = institutions loaded in the table (10 first, +5 on scroll)
-const K2L_FIRST = 10, K2L_STEP = 5, K2L_TYPES = [["gov", "Government Colleges", "building:f"], ["gia", "Grant-in-Aid Colleges", "graduation:f"]];   // 28/12: none picked = every college
+const K2L_FIRST = 10, K2L_STEP = 5, K2L_TYPES = [["gov", "Government College Higher Education", "building:f"], ["gia", "Grant-in-Aid Higher Education", "graduation:f"]];   // 28/12: none picked = every college
 const k2lReset = () => { K2L.shown = K2L_FIRST; const w = $("#k2lWrap"); if (w) w.scrollTop = 0; };
 function k2lCount(list) {   // one institution (or all): numbers per level
   const c = { reg: list.length, sub: list.filter(a => a.in).length };
@@ -16770,7 +16773,7 @@ const K2N = { q: "", rows: [], col: new Set(), all: [] };   // 28/12: col = Coll
 function k2NodalOf(college, i, own) {
   const f = K2N_FIRST[i % K2N_FIRST.length], l = K2N_LAST[(i * 5) % K2N_LAST.length], one = own[0] || K2_APPS.find(a => a.college === college) || {};
   return { name: (i % 3 === 2 ? "Dr. " : "Prof. ") + f + " " + l, desg: K2N_DESG[i % 3], college, district: one.district || K2_DISTRICT[college] || "", university: one.university || "",
-    type: k2CType(college) === "gov" ? "Government-Higher" : "GIA-Higher", dept: /Engineering/.test(college) ? "Engineering" : (K2N_DEPT[one.programme] || "Arts"),
+    type: k2CType(college) === "gov" ? "Government College Higher Education" : "Grant-in-Aid Higher Education", dept: /Engineering/.test(college) ? "Engineering" : (K2N_DEPT[one.programme] || "Arts"),
     staff: i % 5 === 4 ? "Ad-hoc" : "Regular", work: "Teaching", mobile: "9" + String(824000000 + i * 3712345).slice(-9),
     email: (f + "." + l + (10 + i)).toLowerCase() + "@gmail.com", gujgov: (f + "." + l).toUpperCase() + "@gujgov.edu.in", c: k2lCount(own) };
 }
@@ -16793,8 +16796,8 @@ function k2NodalsRender() {
   $("#k2nSub").textContent = `${flt.join(" · ")} (as filtered on Dashboard-Latest)`;   // 28/12: no "one per college" text – a college can have 2–3 nodal officers
   $("#k2nCount").textContent = `${rows.length} nodal officer${rows.length === 1 ? "" : "s"}`;
   const pill = v => v ? `<span class="k2l-n is-p">${v}</span>` : `<span class="k2l-n is-0">0</span>`;
-  $("#k2nBody").innerHTML = rows.map((n, i) => `<tr><td>${i + 1}</td><td><b>${esc(n.name)}</b><small>${esc(n.desg)}</small></td><td>${esc(n.college)}<small>${esc(n.district)} · ${esc(n.type)}</small></td><td>${esc(n.dept)}</td><td>${esc(n.staff)}</td><td>${esc(n.work)}</td><td>${esc(n.mobile)}</td><td>${esc(n.email)}</td><td>${esc(n.gujgov)}</td><td class="k2l-num"><b class="k2l-big">${n.c.reg}</b></td><td class="k2l-num">${pill(n.c.np)}</td></tr>`).join("")
-    || `<tr class="ver-empty"><td colspan="11">No nodal officer found.</td></tr>`;
+  $("#k2nBody").innerHTML = rows.map((n, i) => `<tr><td>${i + 1}</td><td><b>${esc(n.name)}</b><small>${esc(n.desg)}</small></td><td>${esc(n.college)}<small>${esc(n.district)} · ${esc(n.type)}</small></td><td>${esc(n.dept)}</td><td>${esc(n.staff)}</td><td>${esc(n.work)}</td><td>${esc(n.mobile)}</td><td>${esc(n.email)}</td><td>${esc(n.gujgov)}</td></tr>`).join("")
+    || `<tr class="ver-empty"><td colspan="9">No nodal officer found.</td></tr>`;
 }
 $("#k2lNodal").addEventListener("click", () => { location.hash = "ksy2-nodals"; });
 $("#k2nSearch").addEventListener("input", e => { K2N.q = e.target.value; k2NodalsRender(); });
@@ -16832,8 +16835,8 @@ addEventListener("hashchange", () => { if (k2nPopOpen) k2nClosePop(); });
 $("#k2nExport").addEventListener("click", () => {
   if (!K2N.rows.length) { toast("No nodal officers to export"); return; }
   const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-  const lines = [["#", "Nodal Officer", "Designation", "Role", "College", "District", "University", "Institute Type", "Department", "Staff Type", "Work Type", "Mobile", "Email", "Gujgov Email", "KSY created", "Pending with Nodal Officer"].map(q).join(",")]
-    .concat(K2N.rows.map((n, i) => [i + 1, n.name, n.desg, "KSY Nodal officer", n.college, n.district, n.university, n.type, n.dept, n.staff, n.work, n.mobile, n.email, n.gujgov, n.c.reg, n.c.np].map(q).join(",")));
+  const lines = [["#", "Nodal Officer", "Designation", "Role", "College", "District", "University", "Institute Type", "Department", "Staff Type", "Work Type", "Mobile", "Email", "Gujgov Email"].map(q).join(",")]
+    .concat(K2N.rows.map((n, i) => [i + 1, n.name, n.desg, "KSY Nodal officer", n.college, n.district, n.university, n.type, n.dept, n.staff, n.work, n.mobile, n.email, n.gujgov].map(q).join(",")));
   const el = document.createElement("a"), url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
   el.href = url; el.download = `KSY_Nodal_Officers_${fmt(new Date()).replace(/\//g, "-")}.csv`; document.body.appendChild(el); el.click(); el.remove(); URL.revokeObjectURL(url);
   toast(`${K2N.rows.length} nodal officers exported`);
