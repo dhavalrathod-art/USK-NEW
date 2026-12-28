@@ -2433,3 +2433,16 @@ Each entry: **asked** → **done** → **open**. Dates are DD/MM/YYYY (2026).
 - User: remove the background behind the arrow – only the underline had to be removed.
 - Done: `index.html` restored from `index.before-k2lnoul.html` (checked identical with `cmp`), then only the underline was removed from `.k2l-link` (and its hover underline-colour rule). So the cell is again: navy semibold college name + "View students →" under it (plain arrow, no background). The entry above ("college name without underline, only an arrow") is undone except the underline removal.
 - Tested: no underline, "View students" + arrow shown, arrow background transparent, no console errors. Nothing committed.
+
+**28/12/2026 – KSY V2 KCG Dashboard-Latest: no colour dot before the card hints**
+- Asked: remove the coloured dots in front of "Students who registered for KSY" and "KSY nodal officers on the portal (one per college)".
+- Done: `hint()` in `k2LatestRender` no longer adds the `.k2d-dot`; the hint text alone stays under the divider. Tested: 0 dots in `#k2lStats`, no console errors. Nothing committed.
+
+**28/12/2026 – KSY V2 KCG Dashboard-Latest: "registrations" → "created"**
+- Asked: change "registrations" to "created".
+- Done (backup `index.before-k2lcreated.html` in the Claude scratchpad), on the Dashboard-Latest page only: card "Total KSY created" + hint "Students who created a KSY application"; Submitted card "(81%)" tooltip "81% of the created" and bar "81% of created"; table column + sort label "KSY created" (`K2L_LAB.reg`), mini bar tooltip; College type button tooltip "N colleges · N created"; Excel header "KSY created"; page line "Kaushalya Sahaay Yojana: created applications, internship submissions and approval status of every college in Gujarat." No "registration" text left on the page. Tested, no console errors. Nothing committed.
+
+**28/12/2026 – KSY V2 KCG Dashboard-Latest: only the 4 KSY cards (Total nodal officers removed for now)**
+- Asked: show only 4 cards – KSY Created / Submitted / Not Submitted / Disbursement Applications; remove the nodal officer card for now.
+- Done (backup `index.before-k2l4cards.html`, patch `k2l4cards.js` in the Claude scratchpad): `#k2lStats` now has the 4 cards in the Nodal / Principal look (same `sc()` builder, not clickable): **KSY Created Applications** (orange, = all non-draft; Submitted / Created split with %), **KSY Submitted Applications** (green, "(N%)" of Created; Pending = not decided yet at Nodal / Principal / KCG, Approved = approved by KCG, Rejected = rejected at any level, each with % of Submitted), **KSY Not Submitted Applications** (red, "(N%)", hint "Created, internship details not submitted yet"), **KSY Disbursement Applications** (blue, = approved by KCG, hint "Approved by KCG · ₹2,000 by DBT"). Hints have no dot. Grid 4 columns → 2 ≤1199px → 1 ≤575px, `grid-auto-rows:1fr` so all cards have the same height. "Total nodal officers" card removed (the bar card too). Cards follow the District / College type filter.
+- Tested: All = 146 / 118 (81%) [74 · 30 · 14] / 28 (19%) / 30; Rajkot = 13 / 11 / 2 / 2; all cards 182px high; 375 1 column 347px, no overflow, no sideways scroll; no console errors. Nothing committed.
