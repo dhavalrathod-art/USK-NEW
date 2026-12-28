@@ -455,6 +455,26 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .k2l-bar > i{flex:1;height:8px;border-radius:999px;background:var(--color-gray-100);overflow:hidden}
 .k2l-bar > i > em{display:block;height:100%;border-radius:999px;background:var(--k,var(--color-primary-600))}
 .k2l-sc,.k2l-sc:hover{transform:none;cursor:default}
+/* 28/12: KSY Nodal Officers card on Dashboard-Latest (clickable, opens its own page) + the page */
+.k2l-nodal{display:flex;align-items:center;gap:var(--space-16);width:100%;padding:var(--space-16) var(--space-20);margin-bottom:var(--space-16);border:2px solid var(--color-primary-200);border-radius:12px;background:var(--color-bg-surface);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.k2l-nodal:hover{border-color:var(--color-primary-600);box-shadow:0 8px 18px -10px rgba(35,60,90,.25)}
+.k2l-nodal:focus-visible{outline:none;box-shadow:0 0 0 3px var(--color-focus-ring)}
+.k2l-nodal > .ui-icon-box{flex:none}
+.k2l-nodal-tx{flex:1;min-width:0}
+.k2l-nodal-tx b{display:block;font-size:var(--font-size-h4);line-height:var(--line-height-h4);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
+.k2l-nodal-tx small{display:block;margin-top:2px;font-size:var(--font-size-body);color:var(--color-text-secondary)}
+.k2l-nodal-n{flex:none;text-align:center;padding:0 var(--space-20);border-left:1px solid var(--color-border-default);border-right:1px solid var(--color-border-default)}
+.k2l-nodal-n b{display:block;font-size:var(--font-size-h1);line-height:var(--line-height-h1);font-weight:var(--font-weight-bold);color:var(--color-primary-600)}
+.k2l-nodal-n small{font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
+.k2l-nodal-go{flex:none;display:inline-flex;align-items:center;gap:var(--space-8);height:var(--input-height);padding:0 var(--space-16);border-radius:var(--input-radius);background:var(--color-primary-600);color:var(--color-text-inverse);font-weight:var(--font-weight-semibold);white-space:nowrap}
+.k2l-nodal-go > svg{transition:transform .15s}
+.k2l-nodal:hover .k2l-nodal-go > svg{transform:translateX(3px)}
+@media (max-width:575.98px){.k2l-nodal{flex-wrap:wrap}.k2l-nodal-n{border:0;padding:0;text-align:left}.k2l-nodal-go{width:100%;justify-content:center}}
+.k2n-head{display:flex;align-items:center;gap:var(--space-12)}
+.k2n-head h3{margin:0}
+.k2n-t td small{display:block;font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.k2n-t td.k2l-num{text-align:center}
+.k2n-t thead th:last-child,.k2n-t tbody td:last-child{position:static;box-shadow:none}
 .k2d-tint .k2l-sc:hover{box-shadow:none}
 .k2l-barst{padding:0}
 .k2l-barst .k2l-bar{width:100%}
@@ -6405,6 +6425,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <div class="ui-filter-chips" id="k2lFChips" aria-live="polite"></div>
       </section>
       <div class="k2l-stats k2d-tint" id="k2lStats"></div>   <!-- 28/12: same card look as the Nodal / Principal Dashboard New -->
+      <button type="button" class="card k2l-nodal" id="k2lNodal" aria-label="View info of the KSY nodal officers"></button>   <!-- 28/12: KSY nodal officers – opens its own page -->
       <section class="card k2l-kcg">
         <div class="k2l-kcg-head"><span class="ui-icon-box is-primary"><span data-icon="award:f:20"></span></span><div><h5>KCG side applications</h5><p>Final approval status of the applications that reached KCG (approved by the Principal).</p></div><div class="k2l-kcg-tot" id="k2lKcgTot"></div></div>
         <div class="k2l-split" id="k2lSplit" role="img"></div>
@@ -6422,6 +6443,25 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     </main>
 
     <!-- ===== VIEW: KSY V2 – Nodal Officer "Dashboard New" (23/12): 4 count cards, a click shows that group in the table, no filters ===== -->
+    <!-- ===== VIEW: KSY V2 – KCG "KSY Nodal Officers" (28/12): one nodal officer per college, opened from Dashboard-Latest ===== -->
+    <main class="content" id="view-ksy2-nodals" hidden>
+      <a class="ui-btn ui-btn-outline ui-btn-sm k2c-back" href="#ksy2-latest"><span data-icon="arrow-left:l:16"></span>Back to Dashboard-Latest</a>
+      <div class="page-head"><div class="k2n-head"><span class="ui-icon-box is-primary"><span data-icon="user:f:20"></span></span><div><h3>KSY Nodal Officers</h3><p id="k2nSub"></p></div></div></div>
+      <section class="card table-card">
+        <div class="ma-toolbar k2-rep-bar"><div class="k2-rep-ttl"><b>Nodal officers</b><span id="k2nCount"></span></div>
+          <div class="k2d-tools">
+            <div class="ui-input-wrap has-left k2-rep-search"><span data-icon="search:o:16"></span><input class="ui-input" id="k2nSearch" placeholder="Search name, college, mobile or email" aria-label="Search nodal officers" autocomplete="off"></div>
+            <button class="ui-btn ui-btn-outline" type="button" id="k2nExport"><span data-icon="download:l:16"></span>Export Excel</button>
+          </div>
+        </div>
+        <div class="tb-chips" id="k2nChips"></div>
+        <div class="table-wrap" id="k2nWrap"><table class="k2n-t">
+          <thead id="k2nHead"><tr><th>#</th><th>Nodal Officer</th><th><span class="th">College <button class="ui-th-btn" type="button" id="k2nColBtn" title="Filter College" aria-label="Filter College"><span data-icon="filter:f:14"></span></button></span></th><th>Department</th><th>Staff Type</th><th>Work Type</th><th>Mobile</th><th>Email</th><th>Gujgov Email</th><th>KSY created</th><th>Pending with Nodal Officer</th></tr></thead>
+          <tbody id="k2nBody"></tbody>
+        </table></div>
+      </section>
+    </main>
+
     <main class="content" id="view-ksy2-dash" hidden>
       <div class="page-head" id="k2dHeadBar"><div><h3>KSY Dashboard <span class="ui-badge ui-badge-neutral k2-ver-badge">Version 2</span></h3><p id="k2dSub"></p></div></div>
       <div class="k2c-head" id="k2cHead" hidden>   <!-- 28/12: KCG – one college opened from Dashboard-Latest (same page as Dashboard New) -->
@@ -8476,6 +8516,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 <div class="pop" id="saPop"></div>
 <div class="pop" id="k2dPop"></div>
 <div class="pop" id="k2lPop"></div>
+<div class="pop" id="k2nPop"></div>
 
 <!-- ===== Design System – Drawer examples (right side panel) ===== -->
 <div class="ui-drawer-backdrop" id="drBackdrop"></div>
@@ -16679,6 +16720,8 @@ function k2LatestRender() {
     + sc("success", nf(t.sub), "KSY Submitted Applications", pc(t.sub), st("warning", "Pending", und, t.sub) + st("success", "Approved", t.ka, t.sub) + st("error", "Rejected", rej, t.sub))
     + sc("error", nf(ns), "KSY Not Submitted Applications", pc(ns), hint("", "Created, internship details not submitted yet"))
     + sc("info", nf(t.ka), "KSY Disbursement Applications", "", hint("", "Approved by KCG · ₹2,000 by DBT"));
+  const nCol = k2NodalList(base).length;   // 28/12: number of KSY nodal officers (a college can have 2–3)
+  $("#k2lNodal").innerHTML = `<span class="ui-icon-box is-primary">${iconSvg("user", "f", 20)}</span><span class="k2l-nodal-tx"><b>KSY Nodal Officers</b><small>${nf(t.np)} application${t.np === 1 ? "" : "s"} waiting with the nodal officers</small></span><span class="k2l-nodal-n"><b>${nf(nCol)}</b><small>nodal officers</small></span><span class="k2l-nodal-go">View info${iconSvg("arrow-right", "l", 16)}</span>`;
   const kt = t.kp + t.ka + t.kr, kpc = n => kt ? Math.round(n * 100 / kt) : 0, KS = [["Pending", t.kp, "is-warn", "clock:f"], ["Approved", t.ka, "is-ok", "check:l"], ["Rejected", t.kr, "is-err", "close:l"]];
   $("#k2lKcgTot").innerHTML = `<b>${nf(kt)}</b><span>reached KCG</span>`;
   $("#k2lSplit").innerHTML = KS.filter(x => x[1]).map(([l, n, c]) => `<i class="${c}" style="flex:${n} 1 0" title="${l}: ${nf(n)} (${kpc(n)}%)"></i>`).join("");
@@ -16719,6 +16762,81 @@ $("#k2lHead").addEventListener("click", e => {   // sort: numbers high -> low ->
   const s = e.target.closest(".ui-th-sort"); if (!s) return;
   const k = s.dataset.k2lsort, first = k === "inst" ? 1 : -1;
   K2L.sort = K2L.sort?.k !== k ? { k, dir: first } : K2L.sort.dir === first ? { k, dir: -first } : null; k2lReset(); k2LatestRender();
+});
+/* 28/12: KSY Nodal Officers page (KCG) – dummy officers, one per college of the Dashboard-Latest filter; fields like the real staff record (name, designation, college, department, staff / work type, mobile, email, gujgov email) */
+const K2N_FIRST = ["Harshad", "Hetal", "Rajesh", "Nimisha", "Bhavesh", "Priti", "Sanjay", "Kinjal", "Mukesh", "Jagruti", "Ashok", "Rina", "Vipul", "Falguni", "Dinesh"], K2N_LAST = ["Desai", "Shah", "Patel", "Joshi", "Mehta", "Trivedi", "Pandya", "Vyas", "Dave", "Bhatt", "Parmar", "Rathod"];
+const K2N_DESG = ["Associate Professor", "Assistant Professor", "Professor"], K2N_DEPT = { "B.A": "Arts", "B.Com": "Commerce", "B.Sc": "Science" };
+const K2N = { q: "", rows: [], col: new Set(), all: [] };   // 28/12: col = College head filter
+function k2NodalOf(college, i, own) {
+  const f = K2N_FIRST[i % K2N_FIRST.length], l = K2N_LAST[(i * 5) % K2N_LAST.length], one = own[0] || K2_APPS.find(a => a.college === college) || {};
+  return { name: (i % 3 === 2 ? "Dr. " : "Prof. ") + f + " " + l, desg: K2N_DESG[i % 3], college, district: one.district || K2_DISTRICT[college] || "", university: one.university || "",
+    type: k2CType(college) === "gov" ? "Government-Higher" : "GIA-Higher", dept: /Engineering/.test(college) ? "Engineering" : (K2N_DEPT[one.programme] || "Arts"),
+    staff: i % 5 === 4 ? "Ad-hoc" : "Regular", work: "Teaching", mobile: "9" + String(824000000 + i * 3712345).slice(-9),
+    email: (f + "." + l + (10 + i)).toLowerCase() + "@gmail.com", gujgov: (f + "." + l).toUpperCase() + "@gujgov.edu.in", c: k2lCount(own) };
+}
+const k2NodalCount = i => i % 7 === 3 ? 3 : i % 4 === 1 ? 2 : 1;   // 28/12: dummy – some colleges have 2 or 3 nodal officers
+function k2NodalList(base) {   // every nodal officer of the colleges in base; a college's applications are shared between its officers
+  const cols = [...new Set(base.map(a => a.college))].sort(), out = []; let k = 0;
+  cols.forEach((c, i) => { const own = base.filter(a => a.college === c), n = k2NodalCount(i);
+    for (let m = 0; m < n; m++, k++) out.push(k2NodalOf(c, k, own.filter((a, j) => j % n === m))); });
+  return out;
+}
+function k2NodalsRender() {
+  const base = k2lBase(), cols = [...new Set(base.map(a => a.college))].sort();
+  const all = k2NodalList(base);
+  K2N.all = all; K2N.col.forEach(v => { if (!cols.includes(v)) K2N.col.delete(v); });
+  const q = K2N.q.trim().toLowerCase(), rows = all.filter(n => (!K2N.col.size || K2N.col.has(n.college)) && (!q || [n.name, n.college, n.mobile, n.email, n.gujgov, n.district].some(v => v.toLowerCase().includes(q))));
+  $("#k2nColBtn").classList.toggle("is-active", K2N.col.size > 0);
+  $("#k2nChips").innerHTML = [...K2N.col].map(v => `<span class="chip"><b>College:</b> ${esc(v)}<button type="button" data-k2nchip="${esc(v)}" title="Remove" aria-label="Remove College ${esc(v)}">&times;</button></span>`).join("") + (K2N.col.size > 1 ? `<button type="button" class="chip-clear" data-k2nchip="*all*">Clear all</button>` : "");
+  K2N.rows = rows;
+  const flt = [K2L.dist !== "All" ? "District: " + K2L.dist : "All districts", K2L.type ? K2L_TYPES.find(x => x[0] === K2L.type)[1] : "Government and Grant-in-Aid colleges"];
+  $("#k2nSub").textContent = `${flt.join(" · ")} (as filtered on Dashboard-Latest)`;   // 28/12: no "one per college" text – a college can have 2–3 nodal officers
+  $("#k2nCount").textContent = `${rows.length} nodal officer${rows.length === 1 ? "" : "s"}`;
+  const pill = v => v ? `<span class="k2l-n is-p">${v}</span>` : `<span class="k2l-n is-0">0</span>`;
+  $("#k2nBody").innerHTML = rows.map((n, i) => `<tr><td>${i + 1}</td><td><b>${esc(n.name)}</b><small>${esc(n.desg)}</small></td><td>${esc(n.college)}<small>${esc(n.district)} · ${esc(n.type)}</small></td><td>${esc(n.dept)}</td><td>${esc(n.staff)}</td><td>${esc(n.work)}</td><td>${esc(n.mobile)}</td><td>${esc(n.email)}</td><td>${esc(n.gujgov)}</td><td class="k2l-num"><b class="k2l-big">${n.c.reg}</b></td><td class="k2l-num">${pill(n.c.np)}</td></tr>`).join("")
+    || `<tr class="ver-empty"><td colspan="11">No nodal officer found.</td></tr>`;
+}
+$("#k2lNodal").addEventListener("click", () => { location.hash = "ksy2-nodals"; });
+$("#k2nSearch").addEventListener("input", e => { K2N.q = e.target.value; k2NodalsRender(); });
+/* 28/12: College filter in the Nodal Officers table head (same popover as Dashboard-Latest: search + checkbox list, Clear / Apply, chips) */
+const k2nPop = $("#k2nPop"); let k2nPopOpen = false;
+function k2nClosePop() { k2nPop.classList.remove("show"); $("#k2nColBtn").classList.remove("is-open"); k2nPopOpen = false; }
+$("#k2nColBtn").addEventListener("click", e => {
+  e.stopPropagation(); if (k2nPopOpen) return k2nClosePop();
+  const btn = e.currentTarget, byC = new Map(); K2N.all.forEach(n => byC.set(n.college, (byC.get(n.college) || 0) + n.c.reg));
+  const rows = [...byC].map(([college, reg]) => ({ college, c: { reg } })).sort((x, y) => x.college.localeCompare(y.college)), draft = new Set(K2N.col); k2nPopOpen = true; btn.classList.add("is-open");
+  k2nPop.innerHTML = `<h4>Filter College <button type="button" data-pclose aria-label="Close">&times;</button></h4>
+    <div class="pin"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search college..."></div>
+    <div class="opts"></div>
+    <div class="pf"><button type="button" class="ui-btn ui-btn-outline ui-btn-sm" data-pclear>Clear</button><button type="button" class="ui-btn ui-btn-primary ui-btn-sm" data-papply>Apply</button></div>`;
+  const draw = (q = "") => k2nPop.querySelector(".opts").innerHTML = rows.filter(n => n.college.toLowerCase().includes(q.toLowerCase())).map(n =>
+    `<label><input type="checkbox" class="ui-cb" value="${esc(n.college)}" ${draft.has(n.college) ? "checked" : ""}><span>${esc(n.college)}</span><span class="c">${n.c.reg}</span></label>`).join("") || `<div class="meta" style="padding:6px">No options</div>`;
+  draw();
+  k2nPop.querySelector("input").addEventListener("input", ev => draw(ev.target.value));
+  k2nPop.querySelector(".opts").addEventListener("change", ev => ev.target.checked ? draft.add(ev.target.value) : draft.delete(ev.target.value));
+  k2nPop.querySelector("[data-papply]").addEventListener("click", () => { K2N.col = draft; k2NodalsRender(); k2nClosePop(); });
+  k2nPop.querySelector("[data-pclear]").addEventListener("click", () => { K2N.col.clear(); k2NodalsRender(); k2nClosePop(); });
+  k2nPop.querySelector("[data-pclose]").addEventListener("click", k2nClosePop);
+  k2nPop.classList.add("show");
+  const r = btn.getBoundingClientRect();
+  k2nPop.style.left = Math.max(8, Math.min(r.left + scrollX - 10, scrollX + innerWidth - k2nPop.offsetWidth - 12)) + "px";
+  k2nPop.style.top = (r.bottom + scrollY + 8) + "px";
+  k2nPop.querySelector("input").focus();
+});
+$("#k2nWrap").addEventListener("scroll", k2nClosePop);
+$("#k2nChips").addEventListener("click", e => { const b = e.target.closest("[data-k2nchip]"); if (!b) return; b.dataset.k2nchip === "*all*" ? K2N.col.clear() : K2N.col.delete(b.dataset.k2nchip); k2NodalsRender(); });
+document.addEventListener("click", e => { if (k2nPopOpen && !k2nPop.contains(e.target)) k2nClosePop(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && k2nPopOpen) k2nClosePop(); });
+addEventListener("resize", () => { if (k2nPopOpen) k2nClosePop(); });
+addEventListener("hashchange", () => { if (k2nPopOpen) k2nClosePop(); });
+$("#k2nExport").addEventListener("click", () => {
+  if (!K2N.rows.length) { toast("No nodal officers to export"); return; }
+  const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  const lines = [["#", "Nodal Officer", "Designation", "Role", "College", "District", "University", "Institute Type", "Department", "Staff Type", "Work Type", "Mobile", "Email", "Gujgov Email", "KSY created", "Pending with Nodal Officer"].map(q).join(",")]
+    .concat(K2N.rows.map((n, i) => [i + 1, n.name, n.desg, "KSY Nodal officer", n.college, n.district, n.university, n.type, n.dept, n.staff, n.work, n.mobile, n.email, n.gujgov, n.c.reg, n.c.np].map(q).join(",")));
+  const el = document.createElement("a"), url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  el.href = url; el.download = `KSY_Nodal_Officers_${fmt(new Date()).replace(/\//g, "-")}.csv`; document.body.appendChild(el); el.click(); el.remove(); URL.revokeObjectURL(url);
+  toast(`${K2N.rows.length} nodal officers exported`);
 });
 const k2lPick = tr => { K2L.college = tr.dataset.k2lInst; location.hash = "ksy2-college"; };   // 28/12: a college opens on its own page (no drawer)
 $("#k2lBody").addEventListener("click", e => { const tr = e.target.closest("[data-k2l-inst]"); if (tr) k2lPick(tr); });
@@ -17026,6 +17144,7 @@ socRender();
 function showView(name) {
   const SV = window.SV || (window.SV = { prev: "", prevSide: false, prevAtt: false, pfSide: false, pfAtt: false });   // where the student came from (for the Profile sidebar, 02/12)
   if (name === "ksy2-college" && (ROLE !== "nep" || !K2L.college)) name = "ksy2-latest";   // 28/12: KCG college page needs a picked college
+  if (name === "ksy2-nodals" && ROLE !== "nep") name = ROLE_HOME[ROLE];   // 28/12: KSY Nodal Officers page is for KCG only
   const vName = name === "ksy2-college" ? "ksy2-dash" : name;   // the college page is the Dashboard New page in college mode
   if (!document.getElementById("view-" + vName)) name = "dashboard";
   if (ROLE === "sadmin" && !/^sa-/.test(name)) name = "sa-records";   // Student Admin only has its own pages
@@ -17051,7 +17170,7 @@ function showView(name) {
   SV.prev = name; SV.prevSide = !$("#app").classList.contains("is-dash"); SV.prevAtt = $("#app").classList.contains("is-att") && /^att-/.test(name);
   const schTab = schMod === "ksy2" ? (/^(ksy2-my|ksy2-review)$/.test(name) ? "ksy2-my" : "ksy2") : schMod === "ksy" ? (/^(ksy-my|ksy-review)$/.test(name) ? "ksy-my" : "ksy") : schMod === "un" ? (/^(unnati-my|un-review|unnati-complete)$/.test(name) ? "unnati-my" : "unnati") : /^(my-apps|my-apps-view|ma-update)$/.test(name) ? "my-apps" : "scholarships";
   $$("[data-schnav]").forEach(a => { const on = schFull && a.dataset.schnav === schTab; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? (K2.rv.from === "ksy2-college" ? "ksy2-latest" : "ksy2-" + K2.rv.role) : name === "ksy2-college" ? "ksy2-latest" : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
+  const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? (K2.rv.from === "ksy2-college" ? "ksy2-latest" : "ksy2-" + K2.rv.role) : name === "ksy2-college" || name === "ksy2-nodals" ? "ksy2-latest" : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
   $$(".nav a").forEach(a => a.classList.toggle("active", a.dataset.view === navName));
   $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "ipad-home": "iPad App", "ipad-placement": "iPad App", "ipad-profile": "iPad App", "ipad-events": "iPad App", "ipad-common": "iPad App", "ipad-attendance": "iPad App", "ipad-scholarship": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
   if (/^ksy2/.test(name)) $(".h-title h2").textContent = "KSY – Version 2";
@@ -17094,6 +17213,7 @@ function showView(name) {
   if (name === "ksy2-report") k2RepOpen();
   if (name === "ksy2-dash" || name === "ksy2-college") { k2dEnter(name === "ksy2-college"); if (name === "ksy2-college") scrollTo(0, 0); }
   if (name === "ksy2-latest") k2LatestRender();
+  if (name === "ksy2-nodals") { k2NodalsRender(); scrollTo(0, 0); }
   if (name === "my-apps-view") { maOpenView(); const a = MA_APPS.find(x => x.id === MA.current); if (a && !$("#maDetail").hidden) $("#maDetail").insertAdjacentHTML("afterbegin", stTracker(a)); } // View Application + status tracker (COM-03)
   if (name === "company-job-form") cjpOpenForm(); // Create / Edit Job Posting (CJP.editId = the job being edited, or null)
   if (name === "company-job") cjpRender();
