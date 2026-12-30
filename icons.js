@@ -16,6 +16,9 @@ window.USK_ICONS = {
   "f": "<g fill=\"currentColor\"><circle cx=\"12\" cy=\"9\" r=\"6.5\"/><path d=\"M8 15.2L6.5 23l5.5-3.2 5.5 3.2L16 15.2a8 8 0 01-8 0z\"/></g>",
   "o": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M8.5 14L7 22l5-3 5 3-1.5-8\"/></g>"
  },
+ "ban": {
+  "f": "<g fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM6.9 5.2l11.9 11.9-1.7 1.7L5.2 6.9z\"/></g>"
+ },
  "bell": {
   "f": "<g fill=\"currentColor\"><path d=\"M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6v-5a6 6 0 00-5-5.9V4a1 1 0 00-2 0v1.1A6 6 0 006 11v5l-2 2v1h16v-1z\"/></g>",
   "o": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 16v-5a6 6 0 00-12 0v5l-2 2h16zM10 21h4\"/></g>"
@@ -230,6 +233,9 @@ window.USK_ICONS = {
  "touch": {
   "o": "<path d=\"M9 11V5a2 2 0 014 0v6\"/><path d=\"M13 9a2 2 0 014 0v4a7 7 0 01-7 7 6 6 0 01-5.2-3L3 14a2 2 0 013-2.5l3 2.5\"/>"
  },
+ "trending-up": {
+  "l": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/></g>"
+ },
  "trophy": {
   "f": "<g fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M7 3h10v2h4v3a4 4 0 01-4 4h-.3A5 5 0 0113 15.9V18h3v3H8v-3h3v-2.1A5 5 0 017.3 12H7a4 4 0 01-4-4V5h4zm0 4H5v1a2 2 0 002 2zm10 0v3a2 2 0 002-2V7z\"/></g>"
  },
@@ -239,6 +245,9 @@ window.USK_ICONS = {
  "user": {
   "f": "<g fill=\"currentColor\"><circle cx=\"12\" cy=\"8\" r=\"4.5\"/><path d=\"M3.5 21c0-4.5 4-7 8.5-7s8.5 2.5 8.5 7z\"/></g>",
   "o": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4 4-6 8-6s8 2 8 6\"/></g>"
+ },
+ "user-check": {
+  "l": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 11l2 2 4-4\"/></g>"
  },
  "view": {
   "f": "<g fill=\"currentColor\"><path d=\"M12 5C6.5 5 2.7 9.2 1.5 12c1.2 2.8 5 7 10.5 7s9.3-4.2 10.5-7C21.3 9.2 17.5 5 12 5zm0 11.5a4.5 4.5 0 110-9 4.5 4.5 0 010 9zm0-7a2.5 2.5 0 100 5 2.5 2.5 0 000-5z\"/></g>",

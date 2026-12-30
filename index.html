@@ -323,6 +323,21 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .sm-pre li.is-fail{color:var(--color-error-text)}
 .sm-pre li.is-fail svg{color:var(--color-error)}
 .sm-grid .cjp-radios{margin-bottom:0}
+/* 30/12 ISEL: repeatable rows in the form (loan disbursements, rate of interest changes) */
+.sf-list{display:grid;gap:var(--space-12)}
+.sf-ladd{display:grid;gap:var(--space-12);align-items:end}
+.sf-ladd.is-c3{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.sf-ladd.is-c2{grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+.sf-ladd > .ui-btn{margin-bottom:0}
+.sf-ladd .ui-field{min-width:0}
+.sf-lrows{border:1px solid var(--color-border-default);border-radius:8px;overflow:hidden}
+.sf-lrow{display:grid;gap:var(--space-12);align-items:center;padding:var(--space-8) var(--space-12);border-top:1px solid var(--color-border-default);font-size:var(--font-size-body)}
+.sf-lrow:first-child{border-top:0}
+.sf-lrows.is-c3 .sf-lrow{grid-template-columns:repeat(3,minmax(0,1fr)) 36px}
+.sf-lrows.is-c2 .sf-lrow{grid-template-columns:repeat(2,minmax(0,1fr)) 36px}
+.sf-lrow.is-head{background:var(--color-bg-table-head);font-size:var(--font-size-body-sm);font-weight:600;color:var(--color-text-secondary)}
+.sf-lnone{font-size:var(--font-size-body-sm);color:var(--color-text-secondary)}
+@media (max-width:767.98px){.sf-ladd.is-c3,.sf-ladd.is-c2{grid-template-columns:1fr}.sf-lrow{font-size:var(--font-size-body-sm)}}
 .sch-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);flex-wrap:wrap;margin-top:var(--space-20);padding-top:var(--space-16);border-top:1px solid var(--color-border-default)}
 /* ===== KSY Version 2 (03/12): version chooser + Version 2 pages ===== */
 .k2v-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
@@ -1530,6 +1545,13 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .sa-who{width:100%;box-sizing:border-box;margin:var(--space-12) 0 0;padding:var(--space-12) var(--space-16);background:var(--color-bg-page);border:1px solid var(--color-border-default);border-radius:8px;text-align:left;display:grid;gap:var(--space-4)}
 .sa-who div{display:grid;grid-template-columns:120px 1fr;gap:var(--space-8);font-size:var(--font-size-body)}
 .sa-who span{color:var(--color-text-secondary);min-width:96px}
+/* Student Promotion / Detention (30/12) */
+.spm-flt{margin-bottom:var(--space-16)}
+.spm-selcnt{font-weight:600;color:var(--color-text-heading)}
+.spm-t th:first-child,.spm-t td:first-child{width:48px}
+.spm-t tr.is-sel td{background:var(--color-primary-50)}
+.sa-who[hidden]{display:none}
+@media (max-width:575.98px){.spm-bar .k2-rep-ttl{width:100%;justify-content:space-between}}
 .sa-who b{color:var(--color-text-heading);font-weight:600;word-break:break-word}
 .sa-top{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);border:1px solid var(--color-border-default);border-radius:10px;background:var(--color-primary-50);margin-bottom:var(--space-16)}
 .sa-ph{width:72px;height:72px;border-radius:12px;background:var(--color-primary-600);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:600;flex-shrink:0;border-bottom:3px solid var(--color-accent-500)}
@@ -3828,8 +3850,8 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <a href="#" data-sa-soon="Student Management" data-tip="Student Management" data-role="sadmin" hidden><span data-icon="graduation:f:18"></span><span class="nav-label">Student Management</span><span class="nav-chev" data-icon="chevron-down:l:14"></span></a>
       <a href="#" data-sa-soon="Government Announcement" data-tip="Government Announcement" data-role="sadmin" hidden><span data-icon="bell:f:18"></span><span class="nav-label">Government Announcement</span></a>
       <a href="#" data-sa-soon="Education Dashboard Analytics" data-tip="Education Dashboard Analytics" data-role="sadmin" hidden><span data-icon="star:f:18"></span><span class="nav-label">Education Dashboard Analytics</span></a>
-      <a href="#" data-sa-soon="Student Promotion / Detention" data-tip="Student Promotion / Detention" data-role="sadmin" hidden><span data-icon="award:f:18"></span><span class="nav-label">Student Promotion / Detention</span></a>
-      <a href="#" data-sa-soon="Detained Students" data-tip="Detained Students" data-role="sadmin" hidden><span data-icon="warning:f:18"></span><span class="nav-label">Detained Students</span></a>
+      <a href="#sa-promote" data-view="sa-promote" data-tip="Student Promotion / Detention" data-role="sadmin" hidden><span data-icon="award:f:18"></span><span class="nav-label">Student Promotion / Detention</span></a>
+      <a href="#sa-detained" data-view="sa-detained" data-tip="Detained Students" data-role="sadmin" hidden><span data-icon="warning:f:18"></span><span class="nav-label">Detained Students</span></a>
       <a href="#my-apps" data-view="my-apps" data-tip="My Applications" data-role="student">
         <span data-icon="clipboard:f:18"></span>
         <span class="nav-label">My Applications</span>
@@ -5927,6 +5949,21 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           <button class="ui-btn ui-btn-primary" type="button" id="smContinue" disabled>Continue<span data-icon="arrow-right:l:16"></span></button>
         </div>
       </section>
+      <!-- 30/12 ISEL-04: marks and education loan bank (Fresh only) -->
+      <section class="card sch-sec" id="slSec" hidden>
+        <div class="ui-form-sec-head sch-sec-head">
+          <div><h5>Marks and Education Loan Bank</h5><p>Answer all questions. Your answers are checked now and shown again (locked) in the application form.</p></div>
+          <button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-sl-criteria><span data-icon="info:o:16"></span>View Eligibility Criteria</button>
+        </div>
+        <span class="sch-lbl">Checked from your admission record</span>
+        <ul class="sch-hl sm-pre" id="slPre"></ul>
+        <div class="sf-grid sm-grid" id="slFields"></div>
+        <div class="sd-msg" id="slMsg" role="alert" hidden></div>
+        <div class="sch-foot">
+          <span class="ui-help" id="slHint"></span>
+          <button class="ui-btn ui-btn-primary" type="button" id="slContinue" disabled>Continue<span data-icon="arrow-right:l:16"></span></button>
+        </div>
+      </section>
       <section class="card sch-sec" id="sdSec">
         <div class="ui-form-sec-head sch-sec-head">
           <div><h5>Special Category</h5><p>Tick all that apply to you. The categories you select decide which details and documents are needed in the application form.</p></div>
@@ -6796,6 +6833,60 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </table></div>
       </section>
       <div class="ui-menu" id="saMenu" role="menu"></div>
+    </main>
+
+    <!-- ===== VIEW: Student Admin – Student Promotion / Detention Flow (30/12) ===== -->
+    <main class="content" id="view-sa-promote" hidden>
+      <div class="page-head"><div><h3>Student Promotion / Detention Flow</h3><p>Manage student promotion and detention processes based on academic performance and criteria.</p></div></div>
+      <section class="card ui-filter spm-flt" id="spFlt">
+        <div class="ui-filter-top"><div class="ui-filter-title"><span class="ui-icon-box is-primary"><span data-icon="filter:f:18"></span></span><h5>Select Academic Criteria</h5></div>
+          <button class="ui-btn ui-btn-accent ui-filter-btn" type="button" id="spFltBtn" aria-expanded="false" aria-controls="spFltPanel"><span data-icon="filter:f:16"></span>Filter<span class="ui-filter-cnt" id="spFltCnt" hidden>0</span><span data-icon="chevron-down:l:14"></span></button></div>
+        <div class="ui-filter-panel" id="spFltPanel" hidden><div class="ui-filter-grid">
+          <div class="ui-field" data-critf="prog"><span class="ui-label">Select Degree / Program<span class="ui-req">*</span></span><div class="ui-select" data-crit="prog" data-search data-ph="Select degree / program" data-options="" aria-label="Select Degree / Program"></div><p class="ui-help" hidden></p></div>
+          <div class="ui-field" data-critf="branch"><span class="ui-label">Select Branch / Subject<span class="ui-req">*</span></span><div class="ui-select" data-crit="branch" data-search data-ph="Select branch / subject" data-options="" aria-label="Select Branch / Subject"></div><p class="ui-help" hidden></p></div>
+          <div class="ui-field" data-critf="sem"><span class="ui-label">Select Semester / Year<span class="ui-req">*</span></span><div class="ui-select" data-crit="sem" data-search data-ph="Select semester / year" data-options="" aria-label="Select Semester / Year"></div><p class="ui-help" hidden></p></div>
+          <div class="ui-field" data-critf="year"><span class="ui-label">Select Academic Year<span class="ui-req">*</span></span><div class="ui-select" data-crit="year" data-search data-ph="Select academic year" data-options="" aria-label="Select Academic Year"></div><p class="ui-help" hidden></p></div></div>
+          <div class="ui-filter-acts"><span class="ui-filter-count" id="spFltPrev">Showing all records</span><div class="ui-filter-btns"><button class="ui-btn ui-btn-primary" type="button" id="spApply"><span data-icon="check:l:16"></span>Apply</button><button class="ui-btn ui-btn-danger" type="button" id="spCancel"><span data-icon="close:l:16"></span>Cancel</button></div></div></div>
+        <div class="ui-filter-chips" id="spChips"></div>
+      </section>
+      <section class="card table-card">
+        <div class="ma-toolbar k2-rep-bar spm-bar">
+          <div class="k2-rep-ttl"><span class="spm-selcnt" id="spSelTxt">No students selected</span><button class="ui-btn ui-btn-primary" type="button" id="spAct" disabled><span data-icon="trending-up:l:16"></span>Promote</button></div>
+          <div class="ui-input-wrap has-left k2-rep-search"><span data-icon="search:o:16"></span><input class="ui-input" id="spSearch" placeholder="Search by name, USK ID, enrollment no..." aria-label="Search students" autocomplete="off"></div>
+        </div>
+        <div class="table-wrap"><table class="spm-t">
+          <thead><tr><th><input type="checkbox" class="ui-cb" id="spAll" aria-label="Select all students on this page"></th><th><span class="th">Name<button class="ui-th-sort" type="button" id="spSortName" title="Sort Name" aria-label="Sort Name"><span data-icon="sort:f:0"></span></button></span></th><th>USK ID</th><th>Enrollment No.</th><th>Degree / Program</th><th>Branch / Subject</th><th>Semester / Year</th><th>Action</th></tr></thead>
+          <tbody id="spBody"></tbody>
+        </table></div>
+        <div class="t-foot"><div class="showing" id="spShowing"></div><div class="pager" id="spPager"></div></div>
+      </section>
+    </main>
+
+    <!-- ===== VIEW: Student Admin – Detained Students (30/12) ===== -->
+    <main class="content" id="view-sa-detained" hidden>
+      <div class="page-head"><div><h3>Detained Students</h3><p>Manage and review students who have been detained based on academic performance and criteria.</p></div></div>
+      <section class="card ui-filter spm-flt" id="sdFlt">
+        <div class="ui-filter-top"><div class="ui-filter-title"><span class="ui-icon-box is-primary"><span data-icon="filter:f:18"></span></span><h5>Select Academic Criteria</h5></div>
+          <button class="ui-btn ui-btn-accent ui-filter-btn" type="button" id="sdFltBtn" aria-expanded="false" aria-controls="sdFltPanel"><span data-icon="filter:f:16"></span>Filter<span class="ui-filter-cnt" id="sdFltCnt" hidden>0</span><span data-icon="chevron-down:l:14"></span></button></div>
+        <div class="ui-filter-panel" id="sdFltPanel" hidden><div class="ui-filter-grid">
+          <div class="ui-field" data-critf="prog"><span class="ui-label">Select Degree / Program<span class="ui-req">*</span></span><div class="ui-select" data-crit="prog" data-search data-ph="Select degree / program" data-options="" aria-label="Select Degree / Program"></div><p class="ui-help" hidden></p></div>
+          <div class="ui-field" data-critf="branch"><span class="ui-label">Select Branch / Subject<span class="ui-req">*</span></span><div class="ui-select" data-crit="branch" data-search data-ph="Select branch / subject" data-options="" aria-label="Select Branch / Subject"></div><p class="ui-help" hidden></p></div>
+          <div class="ui-field" data-critf="sem"><span class="ui-label">Select Semester / Year<span class="ui-req">*</span></span><div class="ui-select" data-crit="sem" data-search data-ph="Select semester / year" data-options="" aria-label="Select Semester / Year"></div><p class="ui-help" hidden></p></div>
+          <div class="ui-field" data-critf="year"><span class="ui-label">Select Academic Year<span class="ui-req">*</span></span><div class="ui-select" data-crit="year" data-search data-ph="Select academic year" data-options="" aria-label="Select Academic Year"></div><p class="ui-help" hidden></p></div></div>
+          <div class="ui-filter-acts"><span class="ui-filter-count" id="sdFltPrev">Showing all records</span><div class="ui-filter-btns"><button class="ui-btn ui-btn-primary" type="button" id="sdApply"><span data-icon="check:l:16"></span>Apply</button><button class="ui-btn ui-btn-danger" type="button" id="sdCancel"><span data-icon="close:l:16"></span>Cancel</button></div></div></div>
+        <div class="ui-filter-chips" id="sdChips"></div>
+      </section>
+      <section class="card table-card">
+        <div class="ma-toolbar k2-rep-bar spm-bar">
+          <div class="k2-rep-ttl"><span class="spm-selcnt" id="sdSelTxt">No students selected</span><button class="ui-btn ui-btn-primary" type="button" id="sdAct" disabled><span data-icon="user-check:l:16"></span>Mark as Regular</button></div>
+          <div class="ui-input-wrap has-left k2-rep-search"><span data-icon="search:o:16"></span><input class="ui-input" id="sdSearch" placeholder="Search by name, USK ID, enrollment no..." aria-label="Search students" autocomplete="off"></div>
+        </div>
+        <div class="table-wrap"><table class="spm-t">
+          <thead><tr><th><input type="checkbox" class="ui-cb" id="sdAll" aria-label="Select all students on this page"></th><th>Sr No.</th><th><span class="th">Name<button class="ui-th-sort" type="button" id="sdSortName" title="Sort Name" aria-label="Sort Name"><span data-icon="sort:f:0"></span></button></span></th><th>USK ID</th><th>Enrollment No.</th><th>Degree / Program</th><th>Branch / Subject</th><th>Semester / Year</th><th>Academic Year</th></tr></thead>
+          <tbody id="sdBody"></tbody>
+        </table></div>
+        <div class="t-foot"><div class="showing" id="sdShowing"></div><div class="pager" id="sdPager"></div></div>
+      </section>
     </main>
 
     <!-- ===== VIEW: Unnati Yojana – KCG (one KCG role): UNN-KCG-01 applications + UNN-KCG-02 claims ===== -->
@@ -8952,6 +9043,21 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
     </div>
   </div>
 </div>
+<!-- ===== Student Promotion / Detention (30/12): Promote / Detain confirm ===== -->
+<div class="ui-modal-backdrop" id="mdSpAct" data-static>
+  <div class="ui-modal ui-confirm" role="alertdialog" aria-modal="true" aria-labelledby="mdSpActTitle" aria-describedby="mdSpActSub">
+    <div class="ui-confirm-body">
+      <span class="ui-confirm-icon" id="mdSpActIcon"></span>
+      <h4 id="mdSpActTitle"></h4>
+      <p id="mdSpActSub"></p>
+      <div class="sa-who" id="spWho"></div>
+    </div>
+    <div class="ui-confirm-foot">
+      <button class="ui-btn ui-btn-outline" data-modal-close>Cancel</button>
+      <button class="ui-btn ui-btn-primary" id="spActYes">Ok</button>
+    </div>
+  </div>
+</div>
 <!-- ===== Profile Under Review (02/12): alert-style confirm modal, one button ===== -->
 <div class="ui-modal-backdrop" id="mdProfReview" data-static>
   <div class="ui-modal ui-confirm" role="alertdialog" aria-modal="true" aria-labelledby="mdProfReviewTitle" aria-describedby="mdProfReviewSub">
@@ -10839,6 +10945,7 @@ jbRender();
 const MA_SCHEMES = {
   CMSS: "Chief Minister Scholarship Scheme",
   MYSY: "Mukhyamantri Yuva Swavalamban Yojana",
+  ISEL: "Interest Subsidy Scheme on Education Loan",
   "PMS-SC": "Post Matric Scholarship (SC)"
 };
 const MA_STEPS = ["Basic Details", "Admission Details", "Fees Details", "Family Details", "Aadhaar Verification", "Uploaded Documents", "Review"];
@@ -12468,7 +12575,12 @@ const SCH_LIST = [
   { code: "MYSY", name: MA_SCHEMES.MYSY, dept: "Education Department, Government of Gujarat", period: "01/10/2026 – 30/11/2026", deadline: new Date(2026, 10, 30, 23, 59),
     desc: "Tuition, hostel and book assistance for meritorious students.",
     hl: ["Admission route: Class 10 → Diploma, Class 12 / Diploma → UG", "Minimum marks (see eligibility criteria)", "MBBS admission through NEET", "Not admitted on an NRI seat", "Family income ₹6,00,000 or less"],
-    benefit: "Tuition fee, hostel and book assistance as per the MYSY rules." }
+    benefit: "Tuition fee, hostel and book assistance as per the MYSY rules." },
+  // 30/12 (ISEL-01): Interest Subsidy Scheme on Education Loan – sample deadline (the sheet gives no dates)
+  { code: "ISEL", name: MA_SCHEMES.ISEL, dept: "Education Department, Government of Gujarat", period: "01/11/2026 – 31/12/2026", deadline: new Date(2026, 11, 31, 23, 59),
+    desc: "Interest subsidy on education loan for students.",
+    hl: ["Class 12 / Diploma marks (see eligibility criteria)", "Admission to a UG or PG course", "Family income ₹6,00,000 or less", "Education loan from a scheduled bank"],
+    benefit: "100% interest subsidy on an education loan up to ₹10 lakh from a scheduled bank." }
 ];
 const SCH_CRIT = {
   CMSS: { checks: [["Special category", "At least one of the 7 categories below applies to you."], ["Education pathway", "Class 10 → Diploma, Diploma → UG, or Class 12 Science / General → UG."], ["Family income", "Annual family income from all sources ₹4,50,000 or less."], ["Domicile", "Gujarat domicile."]],
@@ -12480,7 +12592,12 @@ const SCH_CRIT = {
       ["6", "Orphan – both parents have died (not adopted).", "Parents' Death Certificates, Orphanage Certificate or Orphan Certificate; Guardian Affidavit if living with a relative"],
       ["7", "Child of a divorced or abandoned (Tyakta) mother who has not remarried.", "Divorce proof + Non-Remarriage Affidavit, or Mamlatdar / Gazetted Officer certificate or Abandonment Affidavit"]] },
   MYSY: { checks: [["Admission pathway", "UG after Class 12 Science / General or Diploma; Diploma after Class 10."], ["Eligible course", "Course is in the MYSY eligible course list."], ["MBBS", "MBBS admission must be through NEET."], ["Seat type", "Not admitted on an NRI seat."], ["Previous marks", "Class 10 / Class 12: 80 percentile or more. Diploma: 65% or more."], ["Family income", "Annual family income ₹6,00,000 or less."], ["Domicile", "Gujarat domicile."]],
-    special: ["Main earning member of the family died: considered for MYSY for the remaining period of the course.", "Child of a Gujarat-domicile Army / para-military jawan who died on duty (war, terrorism, Naxalism): marks and income limits are not applied.", "Integrated course of up to 6 years after Class 10: first 3 years as Class 10 → Diploma, last 3 years as Diploma → Degree.", "College outside Gujarat: eligible for MYSY."] }
+    special: ["Main earning member of the family died: considered for MYSY for the remaining period of the course.", "Child of a Gujarat-domicile Army / para-military jawan who died on duty (war, terrorism, Naxalism): marks and income limits are not applied.", "Integrated course of up to 6 years after Class 10: first 3 years as Class 10 → Diploma, last 3 years as Diploma → Degree.", "College outside Gujarat: eligible for MYSY."] },
+  // 30/12 (ISEL-02): Fresh + Renewal tables (links of the scheduled bank / eligible program lists are PDFs in the sheet)
+  ISEL: { freshLbl: "Eligibility for Fresh applicants", checks: [["Class 12", "Passed from a recognized Gujarat Board or a recognized Central Board with 60 percentile or more, and admission to a UG or PG course in India or abroad."],
+      ["Diploma", "Passed from a university / college in Gujarat with 60% or more, and admission to a UG or PG course in India or abroad."], ["Family income", "₹6,00,000 or less."],
+      ["Education loan", "Taken from a scheduled bank (scheduled bank list)."], ["Eligible programs", "Your course must be in the ISEL eligible program list."]],
+    renew: [["Previous year exam", "Passed the exam of the year for which the interest subsidy was received."], ["Family income", "₹6,00,000 or less for the renewal year."], ["Other schemes", "Not eligible if any other scholarship or subsidy scheme is taken."]] }
 };
 const SCH_CATS = [
   ["1", "Category 1 – Girl from a low female literacy taluka", "Passed from a school / college in a taluka where female literacy is below 50%."],
@@ -12530,7 +12647,8 @@ function schOpenCriteria(code) {
   const rows = (head, data) => `<div class="table-wrap"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${data.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   $("#mdSchEligBody").innerHTML = `<div class="sch-el">
     <div class="sch-el-meta"><div><span>Department</span><b>${esc(s.dept)}</b></div><div><span>Application period</span><b>${s.period}</b></div></div>
-    <h5>Eligibility checks</h5>${rows(["#", "Criteria", "Requirement"], c.checks.map((r, i) => [i + 1, ...r]))}
+    <h5>${c.freshLbl || "Eligibility checks"}</h5>${rows(["#", "Criteria", "Requirement"], c.checks.map((r, i) => [i + 1, ...r]))}
+    ${c.renew ? `<h5>Eligibility for Renewal applicants</h5>${rows(["#", "Criteria", "Requirement"], c.renew.map((r, i) => [i + 1, ...r]))}` : ""}
     ${c.cats ? `<h5>Special categories and supporting documents</h5>${rows(["#", "Who can apply", "Documents"], c.cats)}` : ""}
     ${c.special ? `<h5>Special cases</h5>${rows(["#", "Case"], c.special.map((r, i) => [i + 1, r]))}` : ""}
   </div>`;
@@ -12541,6 +12659,7 @@ function schOpenCriteria(code) {
 // ---------- Apply Now → application type (APT-COM-00…04; checked in this order, the first true one applies) ----------
 function schAppType(code) {
   const ap = SCH.approved[code] || [];
+  if (code === "ISEL") return ap.length ? "Renewal" : "Fresh";             // ISEL-03: only Fresh / Renewal
   if (ap.includes(SCH.prevYear)) return "Renewal";                       // APT-COM-02
   if (ap.length) return "Renewal Delayed";                                // APT-COM-04
   if (SCH.student.admissionYear === SCH.year) return "Fresh";             // APT-COM-01
@@ -12557,7 +12676,9 @@ function schApply(code) {
     return sfResumeNoSave(existing);
   }
   const type = schAppType(code);
+  if (code === "ISEL" && type === "Renewal") return toast("The ISEL renewal form will be added later.");   // ISEL-07 is not in the sheet yet
   SCH.code = code; SCH.type = type; SCH.cats = new Set();
+  if (code === "ISEL") { Object.assign(SL, { marks: "", bank: "", last: "", adm: "" }); return location.hash === "#sch-declare" ? sdOpen() : (location.hash = "sch-declare"); }
   if (type === "Renewal" || type === "Renewal Delayed") {          // APT-COM-05: no declaration → straight to the renewal form (Phase 3)
     sfStartRenewal();
     return location.hash === "#sch-form" ? sfOpen() : (location.hash = "sch-form");
@@ -12573,8 +12694,9 @@ function sdOpen() {
   $("#sdTitle").textContent = `${SCH.code} – Declaration`;
   $("#sdSub").innerHTML = `${esc(s.name)} · Academic year <b>${SCH.year}</b> · Application type <b>${SCH.type}</b>`;
   $("#sdDeadline").innerHTML = `${iconSvg("calendar", "o", 16)}<span>Application deadline: <b>${fmt(s.deadline)}</b></span>`;
-  $("#smSec").hidden = SCH.code !== "MYSY"; $("#sdSec").hidden = SCH.code === "MYSY";
+  $("#smSec").hidden = SCH.code !== "MYSY"; $("#slSec").hidden = SCH.code !== "ISEL"; $("#sdSec").hidden = SCH.code !== "CMSS";
   if (SCH.code === "MYSY") { smRender(); scrollTo(0, 0); return; }
+  if (SCH.code === "ISEL") { slRender(); scrollTo(0, 0); return; }
   const female = SCH.student.gender === "Female";
   $("#sdList").innerHTML = SCH_CATS.map(([n, t, d]) => {
     const off = n === "1" && !female;                                     // Category 1 needs Gender = Female (profile)
@@ -12623,6 +12745,9 @@ const SF_GEO = {
   Rajasthan: { Udaipur: { Girwa: ["Udaipur", "Badgaon"], Mavli: ["Mavli", "Fatehnagar"] } }
 };
 const SF_STEPS = ["Basic Details", "Admission Details", "Fees Details", "Family Details", "Aadhaar Verification", "Upload Documents", "Review"];
+const SF_ISEL_STEPS = ["Basic Details", "Family Details", "Academic Details", "Loan Details", "Upload Documents", "Review"];   // 30/12 ISEL-05: 6 steps, no Aadhaar
+const sfStepList = () => SCH.code === "ISEL" ? SF_ISEL_STEPS : SF_STEPS;
+const sfDocI = () => sfStepList().length - 2, sfRevI = () => sfStepList().length - 1;    // Upload Documents / Review step index
 const SF_SVC = ["Serving", "Retired", "Died on duty – war / terrorism / Naxalism", "Permanently disabled on duty", "Deceased – other reason"];
 const SF_WORK = ["Organised sector worker", "Salt worker", "Silicosis affected / died of silicosis", "Landless unorganised worker – died in an accident", "Construction worker"];
 const SF_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -12793,17 +12918,18 @@ function sfErrOf(f) {                                        // error text of on
   return f.v ? f.v(v) : "";
 }
 // Sub-steps (17/11): the visible sections of a step are shown one at a time (right, horizontal). Steps 6 / 7 have none.
-const sfSubsOf = step => step >= 5 ? [] : sfSecs()[step].filter(x => !x.show || x.show());
+const sfSubsOf = step => step >= sfDocI() ? [] : sfSecs()[step].filter(x => !x.show || x.show());
 function sfPendingOf(step, sub) {                             // names of mandatory fields / documents that are missing or wrong (sub = one sub-step only)
   const out = [];
-  if (step === 5) { sfDocGroups().forEach(g => { if (!sfGroupOk(g)) out.push(g.common ? g.items.filter(d => d.r && !F.files[d.k] && !d.auto).map(d => d.l).join(", ") : g.t); }); return out.filter(Boolean); }
-  if (step === 6) return F.decl ? [] : ["Declaration"];
+  if (step === sfDocI()) { sfDocGroups().forEach(g => { if (!sfGroupOk(g)) out.push(g.common ? g.items.filter(d => d.r && !F.files[d.k] && !d.auto).map(d => d.l).join(", ") : g.t); }); return out.filter(Boolean); }
+  if (step === sfRevI()) return F.decl ? [] : ["Declaration"];
   const secs = sub === undefined ? sfSecs()[step] : [sfSubsOf(step)[sub]].filter(Boolean);
   secs.forEach(s => { if (s.show && !s.show()) return; s.f.forEach(f => {
     if (!sfEn(f)) return;
+    if (f.t === "list") { if (sfReq(f) && !(F[f.k] || []).length) out.push(f.need || f.l); return; }
     const v = String(F[f.k] ?? "").trim();
     if (f.t === "aadhaar" && !F.aadConsent) out.push("Consent for Aadhaar use");
-    if (f.t === "aadhaar" ? !F.aadOk : f.t === "fetch" ? (!v || F.incApi === undefined) : (sfReq(f) && !v) || (v && sfErrOf(f))) out.push(f.l.replace(/\?$/, ""));
+    if (f.t === "aadhaar" ? !F.aadOk : f.t === "fetch" ? (!v || F.incApi === undefined || (f.strict && F.incApi !== true)) : (sfReq(f) && !v) || (v && sfErrOf(f))) out.push(f.l.replace(/\?$/, ""));
   }); });
   return out;
 }
@@ -12811,18 +12937,18 @@ function sfPendingOf(step, sub) {                             // names of mandat
 // ---------- start / restore ----------
 function sfStart() {                                           // new application after the declaration
   F = { files: {} }; SRC = {};
-  Object.entries(SCH.code === "MYSY" ? SF_MYSY_PREFILL() : SF_PREFILL).forEach(([k, [v, s]]) => { F[k] = v; SRC[k] = s; });
+  Object.entries(SCH.code === "MYSY" ? SF_MYSY_PREFILL() : SCH.code === "ISEL" ? SF_ISEL_PREFILL() : SF_PREFILL).forEach(([k, [v, s]]) => { F[k] = v; SRC[k] = s; });
   F.instCountry = "India";                                     // default India (editable)
   F.incNo = SF_INC_API.no;                                     // testing (23/11): sample numbers prefilled (editable) – the student still clicks Fetch / Verify
   F.aadhaar = SF_AADHAAR_TEST;
   F.files.dPhoto = { name: "Photo_from_DigiLocker.jpg", size: 48000, auto: true };
-  SF.step = 0; SF.maxStep = 0; SF.sub = 0; SF.seen = {}; SF.draftId = SCH.resumeId; SCH.resumeId = null;
+  SF.step = 0; SF.maxStep = 0; SF.sub = 0; SF.seen = {}; SF.lnew = {}; SF.draftId = SCH.resumeId; SCH.resumeId = null;
 }
 function sfOpen() {
   if (!SCH.code || !F.files) { location.hash = "scholarships"; return; }
   const s = SCH_LIST.find(x => x.code === SCH.code);
   $("#sfTitle").textContent = `${s.name} (${SCH.code})${sfIsRenew() ? " – Renewal" : ""}`;
-  $("#sfSub").innerHTML = `Academic year <b>${SCH.year}</b> · Application type <b>${SCH.type}</b>${SCH.code === "MYSY" ? ` · ${esc(smMarksLabel().replace(/^Your /, ""))} <b>${esc(SM.marks)}</b>` : ` · Categories <b>${[...SCH.cats].join(", ")}</b>`}`;
+  $("#sfSub").innerHTML = `Academic year <b>${SCH.year}</b> · Application type <b>${SCH.type}</b>${SCH.code === "MYSY" ? ` · ${esc(smMarksLabel().replace(/^Your /, ""))} <b>${esc(SM.marks)}</b>` : SCH.code === "ISEL" ? ` · ${esc(slMarksLabel().replace(/^Your /, ""))} <b>${esc(SL.marks)}</b> · Loan bank <b>${esc(SL.bank)}</b>` : ` · Categories <b>${[...SCH.cats].join(", ")}</b>`}`;
   $("#sfDeadline").innerHTML = `${iconSvg("calendar", "o", 16)}<span>Application deadline: <b>${fmt(s.deadline)}</b></span>`;
   $("#sfDone").hidden = true; $("#sfStepsCard").hidden = false; $("#sfFoot").hidden = false; $("#sfLayout").classList.remove("is-done");
   sfRender();
@@ -12835,27 +12961,28 @@ function sfFieldHtml(f) {
   const lab = `<span class="ui-label">${esc(f.l)}${req ? '<span class="ui-req">*</span>' : ""}${sfSrcTag(f.k)}</span>`;
   const dis = en ? "" : "disabled", ro = locked || f.calc ? "readonly" : "";
   let ctl;
-  if (locked && f.t !== "aadhaar") ctl = `<input class="ui-input" value="${esc(v)}" readonly aria-label="${esc(f.l)}">`;
+  if (f.t === "list") ctl = sfListHtml(f);
+  else if (locked && f.t !== "aadhaar") ctl = `<input class="ui-input" value="${esc(v)}" readonly aria-label="${esc(f.l)}">`;
   else if (f.t === "sel") ctl = `<div class="ui-select${en ? "" : " is-disabled"}" data-k="${f.k}" data-ph="Select" ${f.search ? "data-search" : ""}></div>`;
-  else if (f.t === "radio") ctl = `<div class="cjp-radios sf-radios" role="radiogroup" aria-label="${esc(f.l)}">${["Yes", "No"].map(o => `<label class="cjp-radio"><input type="radio" name="sf-${f.k}" value="${o}" data-k="${f.k}" ${v === o ? "checked" : ""} ${dis}>${o}</label>`).join("")}</div>`;
+  else if (f.t === "radio") ctl = `<div class="cjp-radios sf-radios" role="radiogroup" aria-label="${esc(f.l)}">${(f.o || ["Yes", "No"]).map(o => `<label class="cjp-radio"><input type="radio" name="sf-${f.k}" value="${o}" data-k="${f.k}" ${v === o ? "checked" : ""} ${dis}>${o}</label>`).join("")}</div>`;
   else if (f.t === "area") ctl = `<textarea class="ui-input" data-k="${f.k}" maxlength="${f.max || 250}" rows="2" ${dis}>${esc(v)}</textarea><span class="sf-count" data-count="${f.k}">${String(v).length} / ${f.max || 250}</span>`;
   else if (f.t === "fetch") ctl = `<div class="sf-inline"><input class="ui-input" data-k="${f.k}" value="${esc(v)}" placeholder="${esc(f.ph || "")}" ${F.incApi ? "readonly" : ""}><button class="ui-btn ui-btn-outline" type="button" data-sf-fetch ${F.incApi ? "disabled" : ""}>${F.incApi ? "Fetched" : "Fetch"}</button></div>`;
   else if (f.t === "aadhaar") ctl = `<div class="sf-inline"><input class="ui-input" data-k="aadhaar" value="${esc(v)}" placeholder="12 digits" inputmode="numeric" maxlength="12" ${F.aadOk ? "readonly" : ""}><button class="ui-btn ui-btn-primary" type="button" data-sf-aadhaar ${F.aadOk || !F.aadConsent ? "disabled" : ""} title="${F.aadOk || F.aadConsent ? "" : "Tick the consent below to verify"}">${F.aadOk ? "Verified" : "Verify with DigiLocker"}</button></div>`;
   else if (f.t === "date") ctl = `<input class="ui-input" type="date" data-k="${f.k}" value="${cjpDmyToIso(v)}" ${dis} ${ro}>`;
-  else ctl = `<input class="ui-input" data-k="${f.k}" value="${esc(v)}" placeholder="${esc(f.ph || "")}" ${f.t === "num" ? 'inputmode="decimal"' : ""} ${dis} ${ro} autocomplete="off">`;
+  else ctl = `<input class="ui-input" data-k="${f.k}" value="${esc(v)}" placeholder="${esc(f.ph || "")}" ${f.t === "num" ? 'inputmode="decimal"' : ""} ${f.maxlen ? `maxlength="${f.maxlen}"` : ""} ${dis} ${ro} autocomplete="off">`;
   const err = sfErrOf(f);
-  return `<div class="ui-field${f.full || f.t === "area" ? " sf-full" : ""}" data-field="${f.k}">${lab}${ctl}<span class="ui-help${err ? " is-error" : ""}" ${err ? "" : "hidden"}>${err ? HELP_ICON["is-error"] + esc(err) : ""}</span></div>`;
+  return `<div class="ui-field${f.full || f.t === "area" || f.t === "list" ? " sf-full" : ""}" data-field="${f.k}">${lab}${ctl}<span class="ui-help${err ? " is-error" : ""}" ${err ? "" : "hidden"}>${err ? HELP_ICON["is-error"] + esc(err) : ""}</span></div>`;
 }
 function sfStepHtml(i) {
-  if (i === 5) return sfDocsHtml();
-  if (i === 6) return sfReviewHtml();
+  if (i === sfDocI()) return sfDocsHtml();
+  if (i === sfRevI()) return sfReviewHtml();
   let extra = "";
   const subs = sfSubsOf(i); SF.sub = Math.min(SF.sub || 0, Math.max(subs.length - 1, 0));
   return subs.slice(SF.sub, SF.sub + 1).map(s => {
-    if (i === 3 && s.t === "Income Details") extra = F.incApi === true ? `<div class="sf-note is-ok sf-full">${iconSvg("check", "l", 16)}<span>Income details received from the income API (locked).</span></div>` : F.incApi === false ? `<div class="sf-note is-warn sf-full">${iconSvg("warning", "f", 16)}<span>Details were not received. Enter the income yourself and upload the Income Certificate in Upload Documents.</span></div>` : "";
-    else if (i === 4) extra = F.aadOk ? `<div class="sf-note is-ok sf-full">${iconSvg("check", "l", 16)}<span>Verified with DigiLocker · XXXX XXXX ${SF_AADHAAR_LAST4}. Your DigiLocker photo is added to Upload Documents.</span></div>` : "";
+    if (s.f.some(f => f.t === "fetch")) extra = SCH.code === "ISEL" && F.incApi === false ? `<div class="sf-note is-warn sf-full">${iconSvg("warning", "f", 16)}<span>Unable to fetch the income details. Please check the certificate number and try again.</span></div>` : F.incApi === true ? `<div class="sf-note is-ok sf-full">${iconSvg("check", "l", 16)}<span>Income details received from the income API (locked).</span></div>` : F.incApi === false ? `<div class="sf-note is-warn sf-full">${iconSvg("warning", "f", 16)}<span>Details were not received. Enter the income yourself and upload the Income Certificate in Upload Documents.</span></div>` : "";
+    else if (i === 4 && SCH.code !== "ISEL") extra = F.aadOk ? `<div class="sf-note is-ok sf-full">${iconSvg("check", "l", 16)}<span>Verified with DigiLocker · XXXX XXXX ${SF_AADHAAR_LAST4}. Your DigiLocker photo is added to Upload Documents.</span></div>` : "";
     else extra = "";
-    if (i === 4) extra = sfAadConsent() + extra;   // 26/11 (user): the bank-link note is removed – the consent checkbox already says it
+    if (i === 4 && SCH.code !== "ISEL") extra = sfAadConsent() + extra;   // 26/11 (user): the bank-link note is removed – the consent checkbox already says it
     return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>${esc(s.t)}</h5><p>${esc(s.p)}</p></div><div class="sf-grid">${s.f.map(sfFieldHtml).join("")}${extra}</div></section>`;
   }).join("");
 }
@@ -12868,8 +12995,8 @@ function sfDocHtml(d) {
 function sfDocsHtml() {
   const g = sfDocGroups();
   const common = g[0], cats = g.slice(1);
-  return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>${SCH.code === "MYSY" ? "Documents" : "Common Documents"}</h5><p>${SCH.code === "MYSY" ? "Only the documents that apply to you are needed. Your photo is taken from DigiLocker. Aadhaar Card, Bank Passbook and Self-Declaration are not collected." : "Needed for every student. Your photo is taken from DigiLocker."}</p></div><div class="sf-docs">${common.items.map(sfDocHtml).join("")}</div></section>
-    ${SCH.code === "MYSY" ? "" : `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Category-wise Documents</h5><p>Only the documents of the categories you selected are needed.</p></div>
+  return `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>${SCH.code !== "CMSS" ? "Documents" : "Common Documents"}</h5><p>${SCH.code === "ISEL" ? "PDF only, max 2 MB each. Loan documents must be signed and stamped by the Bank Manager. The income certificate is not uploaded – only its number is used." : SCH.code === "MYSY" ? "Only the documents that apply to you are needed. Your photo is taken from DigiLocker. Aadhaar Card, Bank Passbook and Self-Declaration are not collected." : "Needed for every student. Your photo is taken from DigiLocker."}</p></div><div class="sf-docs">${common.items.map(sfDocHtml).join("")}</div></section>
+    ${SCH.code !== "CMSS" ? "" : `<section class="card sf-sec"><div class="ui-form-sec-head"><h5>Category-wise Documents</h5><p>Only the documents of the categories you selected are needed.</p></div>
     ${cats.map(c => `<div class="sf-grp"><div class="sf-grp-head"><span class="sf-tag">YOUR CATEGORY</span><b>${esc(c.t)}</b><small>${c.info ? "" : c.mode === "any" ? "Upload any one" : c.mode === "custom" ? esc(c.rule) : "Upload all"}</small></div>
       ${c.info ? `<div class="sf-note is-warn">${iconSvg("info", "o", 16)}<span>${esc(c.info)}</span></div>` : `${c.split ? `<p class="sf-docs-lbl">Any one of these ${c.split}</p><div class="sf-docs">${c.items.slice(0, c.split).map(d => sfDocHtml({ ...d, r: false })).join("")}</div><p class="sf-docs-lbl">Mandatory</p><div class="sf-docs">${c.items.slice(c.split).map(d => sfDocHtml({ ...d, r: true })).join("")}</div>` : `<div class="sf-docs">${c.items.map(d => sfDocHtml({ ...d, r: (c.mode === "all" && d.r !== false) || !!d.req })).join("")}</div>`}`}</div>`).join("") || `<p class="sf-note">${iconSvg("info", "o", 16)}<span>No category documents.</span></p>`}</section>`}
     <input type="file" id="sfFile" hidden>`;
@@ -12882,13 +13009,15 @@ function sfDocRows() {                                         // 25/11: a docum
 // Review rows: [label, value, source]
 function sfReviewData() {
   const vis = (i) => sfSecs()[i].filter(s => !s.show || s.show()).flatMap(s => s.f).filter(f => (sfEn(f) || SRC[f.k]) && String(F[f.k] ?? "").trim() !== "" && f.t !== "aadhaar");
-  return [0, 1, 2, 3].map(i => [SF_STEPS[i], i, vis(i).map(f => [f.l.replace(/\?$/, ""), /^(fees|mysyAmt|incAmt|tuition|otherFees|totalFees)$/.test(f.k) ? maRupee(+F[f.k]) : F[f.k], SRC[f.k] || ""])])
-    .concat([["Aadhaar Verification", 4, [["Aadhaar Number", `XXXX XXXX ${SF_AADHAAR_LAST4}`, "DigiLocker"], ["Consent for Aadhaar use", F.aadConsent ? "Given" : "Not given", ""]]],
+  const val = f => Array.isArray(F[f.k]) ? sfListText(f) : /^(fees|mysyAmt|incAmt|tuition|otherFees|totalFees|loanAmt|oCmssAmt)$/.test(f.k) ? maRupee(+F[f.k]) : F[f.k];
+  const steps = [0, 1, 2, 3].map(i => [sfStepList()[i], i, vis(i).map(f => [f.l.replace(/\?$/, ""), val(f), SRC[f.k] || ""])]);
+  if (SCH.code === "ISEL") return steps.concat([["Uploaded Documents", sfDocI(), sfDocRows()]]);          // 30/12: ISEL has no Aadhaar step
+  return steps.concat([["Aadhaar Verification", 4, [["Aadhaar Number", `XXXX XXXX ${SF_AADHAAR_LAST4}`, "DigiLocker"], ["Consent for Aadhaar use", F.aadConsent ? "Given" : "Not given", ""]]],
       ["Uploaded Documents", 5, sfDocRows()]]);
 }
 function sfReviewHtml() {
-  const data = sfReviewData(), rows = data.slice(0, 5).flatMap(d => d[2]);
-  const decl = rows.filter(r => r[2] === "Declaration").length, ver = rows.filter(r => r[2] && r[2] !== "Declaration").length, man = rows.length - ver - decl, docs = data[5][2].length;
+  const data = sfReviewData(), rows = data.slice(0, -1).flatMap(d => d[2]);
+  const decl = rows.filter(r => r[2] === "Declaration").length, ver = rows.filter(r => r[2] && r[2] !== "Declaration").length, man = rows.length - ver - decl, docs = data[data.length - 1][2].length;
   return `<div class="sf-sum"><div><b>${ver}</b><span>Fields verified from your records</span></div><div><b>${man}</b><span>Fields entered by you (to be verified)</span></div><div><b>${docs}</b><span>Documents uploaded</span></div></div>
     ${data.map(([t, step, list]) => `<section class="card sf-sec"><div class="sf-rv-head"><h5>${esc(t)}</h5><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-sf-go="${step}">${iconSvg("edit", "f", 14)}Edit</button></div>
       <div class="sf-kv">${list.map(([l, v, s]) => `<div><span>${esc(l)}</span><b>${esc(v)}</b>${s === "Declaration" ? `<i>From your declaration</i>` : s ? `<i class="is-ver">${iconSvg("check", "l", 12)}Verified · ${esc(s)}</i>` : `<i>Entered by you</i>`}</div>`).join("") || "<div><b>–</b></div>"}</div></section>`).join("")}
@@ -12896,8 +13025,9 @@ function sfReviewHtml() {
 }
 function sfRender() {
   const i = SF.step;
-  $("#sfSteps").innerHTML = SF_STEPS.map((t, n) => `<li class="ui-step${n < i ? " is-done" : n === i ? " is-current" : ""}" ${n === i ? 'aria-current="step"' : ""} ${n <= SF.maxStep && n !== i ? `data-sf-go="${n}" tabindex="0" role="button"` : ""}><span class="ui-step-dot">${n < i ? iconSvg("check", "l", 18) : n + 1}</span><div class="ui-step-body"><span class="ui-step-title">${t}</span></div></li>`).join("");
-  $("#sfMStep").innerHTML = `<span>Step ${i + 1} of ${SF_STEPS.length}</span><b>${SF_STEPS[i]}</b><div class="ui-progress"><i style="width:${(i + 1) / SF_STEPS.length * 100}%"></i></div>`;
+  const STEPS = sfStepList();
+  $("#sfSteps").innerHTML = STEPS.map((t, n) => `<li class="ui-step${n < i ? " is-done" : n === i ? " is-current" : ""}" ${n === i ? 'aria-current="step"' : ""} ${n <= SF.maxStep && n !== i ? `data-sf-go="${n}" tabindex="0" role="button"` : ""}><span class="ui-step-dot">${n < i ? iconSvg("check", "l", 18) : n + 1}</span><div class="ui-step-body"><span class="ui-step-title">${t}</span></div></li>`).join("");
+  $("#sfMStep").innerHTML = `<span>Step ${i + 1} of ${STEPS.length}</span><b>${STEPS[i]}</b><div class="ui-progress"><i style="width:${(i + 1) / STEPS.length * 100}%"></i></div>`;
   $("#sfBody").innerHTML = sfStepHtml(i);                    // also clamps SF.sub
   const subs = sfSubsOf(i), seen = Math.max(SF.seen?.[i] ?? 0, SF.sub || 0), passed = i < SF.maxStep;
   SF.seen = { ...(SF.seen || {}), [i]: seen };
@@ -12907,13 +13037,13 @@ function sfRender() {
   // build the dropdowns
   $$("#sfBody .ui-select[data-k]").forEach(el => { const f = sfField(el.dataset.k); cjpSel(el, sfOpts(f), F[f.k] || ""); });
   $("#sfPrev").disabled = i === 0 && !SF.sub;
-  $("#sfNext").innerHTML = i === 6 ? `Submit Application` : `Next${iconSvg("arrow-right", "l", 16)}`;
+  $("#sfNext").innerHTML = i === sfRevI() ? `Submit Application` : `Next${iconSvg("arrow-right", "l", 16)}`;
   sfSync();
 }
 function sfSync() {                                            // footer: Next enabled only when the step is complete
   const hasSubs = sfSubsOf(SF.step).length > 0, p = hasSubs ? sfPendingOf(SF.step, SF.sub) : sfPendingOf(SF.step);
   $("#sfNext").disabled = p.length > 0;
-  $("#sfPending").innerHTML = p.length ? `${HELP_ICON["is-error"] || ""}Complete: ${esc(p.slice(0, 3).join(", "))}${p.length > 3 ? ` and ${p.length - 3} more` : ""}` : SF.step === 6 ? "Ready to submit." : `All mandatory details of this ${hasSubs && sfSubsOf(SF.step).length > 1 ? "part" : "step"} are filled.`;
+  $("#sfPending").innerHTML = p.length ? `${HELP_ICON["is-error"] || ""}Complete: ${esc(p.slice(0, 3).join(", "))}${p.length > 3 ? ` and ${p.length - 3} more` : ""}` : SF.step === sfRevI() ? "Ready to submit." : `All mandatory details of this ${hasSubs && sfSubsOf(SF.step).length > 1 ? "part" : "step"} are filled.`;
   $("#sfPending").classList.toggle("is-error", p.length > 0);
 }
 function sfGo(n, sub = 0) { SF.step = n; SF.sub = sub; SF.maxStep = Math.max(SF.maxStep, n); sfRender(); scrollTo(0, 0); }
@@ -12925,17 +13055,19 @@ $("#sfBody").addEventListener("input", e => {
   const el = e.target, k = el.dataset.k; if (!k) return;
   if (k === "aadhaar") el.value = el.value.replace(/\D/g, "").slice(0, 12);
   const f0 = sfField(k);
+  if (f0 && f0.upper) el.value = el.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, f0.maxlen || 30);   // 30/12 ISEL: IFSC / passport in capitals
   F[k] = f0 && f0.t === "date" ? cjpIsoToDmy(el.value) : el.value; SF.touched = true;
   const c = $(`#sfBody [data-count="${k}"]`); if (c) c.textContent = `${el.value.length} / ${sfField(k).max || 250}`;
   const f = sfField(k); if (f) { const box = el.closest(".ui-field"), err = sfErrOf(f); cjpErr(box, err); }
   if (k === "incNo") F.incApi = undefined;
+  if (k === "ifsc") slIfscFill();
   sfSync();
 });
 function sfClearKids(f) { (f.kids || []).forEach(k => { F[k] = ""; sfClearKids(sfField(k) || {}); }); }
 $("#sfBody").addEventListener("change", e => {
   if (e.target.matches("[data-sf-consent]")) { F.aadConsent = e.target.checked; SF.touched = true; const y = scrollY; sfRender(); scrollTo(0, y); return; }
   const el = e.target; if (el.type !== "radio" || !el.dataset.k) return;
-  const f = sfField(el.dataset.k); F[f.k] = el.value; if (el.value === "No") sfClearKids(f); SF.touched = true;
+  const f = sfField(el.dataset.k); F[f.k] = el.value; if (f.keep ? el.value !== f.keep : el.value === "No") sfClearKids(f); SF.touched = true;
   sfRender();
 });
 $("#sfBody").addEventListener("ui-select-change", e => {
@@ -12952,8 +13084,9 @@ $("#sfBody").addEventListener("click", e => {
     const no = String(F.incNo || "").trim(); if (!no) return cjpErr(fetchB.closest(".ui-field"), "Enter the income certificate number.");
     fetchB.classList.add("is-loading"); fetchB.disabled = true;
     return setTimeout(() => {
-      if (no.toUpperCase() === SF_INC_API.no) { F.incApi = true; F.incAmt = SF_INC_API.amt; F.incDate = SF_INC_API.date; SRC.incAmt = SRC.incDate = "Income API"; toast("Income details received"); }
-      else { F.incApi = false; delete SRC.incAmt; delete SRC.incDate; F.incAmt = F.incDate = ""; toast("Income details were not received – enter them yourself"); }
+      if (SCH.code === "ISEL" && no.toUpperCase() === ISEL_INC_HIGH) { F.incApi = true; F.incAmt = "720000"; F.incDate = SF_INC_API.date; SRC.incAmt = SRC.incDate = "Income API"; toast("Income details received"); }
+      else if (no.toUpperCase() === SF_INC_API.no) { F.incApi = true; F.incAmt = SF_INC_API.amt; F.incDate = SF_INC_API.date; SRC.incAmt = SRC.incDate = "Income API"; toast("Income details received"); }
+      else { F.incApi = false; delete SRC.incAmt; delete SRC.incDate; F.incAmt = F.incDate = ""; toast(SCH.code === "ISEL" ? "Unable to fetch the income details" : "Income details were not received – enter them yourself"); }
       sfRender();
     }, 700);
   }
@@ -12989,7 +13122,7 @@ $("#sfPrev").addEventListener("click", () => {                 // back one sub-s
 $("#sfNext").addEventListener("click", () => {
   if ($("#sfNext").disabled) return;
   if (SF.sub < sfSubsOf(SF.step).length - 1) return sfGo(SF.step, SF.sub + 1);   // next sub-step of this step
-  if (SF.step < 6) { sfGo(SF.step + 1); sfSaveDraft(); return; }              // 25/11 (VER-28): a completed step is saved when Next is clicked – no Save as Draft button
+  if (SF.step < sfRevI()) { sfGo(SF.step + 1); sfSaveDraft(); return; }              // 25/11 (VER-28): a completed step is saved when Next is clicked – no Save as Draft button
   sfSubmit();
 });
 
@@ -13000,12 +13133,12 @@ function sfSaveDraft() {
   const s = SCH_LIST.find(x => x.code === SCH.code);
   let a = MA_APPS.find(x => x.id === SF.draftId);
   if (!a) { SF.draftId = "0123" + String(Date.now()).slice(-10); a = { id: SF.draftId, scheme: SCH.code, year: SCH.year, type: SCH.type, status: "Draft" }; MA_APPS.unshift(a); }
-  Object.assign(a, { date: new Date(), step: SF.step + 1, deadline: s.deadline, form: { F: JSON.parse(JSON.stringify(F)), SRC: { ...SRC }, cats: [...SCH.cats], sm: { ...SM }, step: SF.step, sub: 0, seen: { ...(SF.seen || {}) }, maxStep: SF.maxStep } });
+  Object.assign(a, { date: new Date(), step: SF.step + 1, deadline: s.deadline, form: { F: JSON.parse(JSON.stringify(F)), SRC: { ...SRC }, cats: [...SCH.cats], sm: { ...SM }, sl: { ...SL }, step: SF.step, sub: 0, seen: { ...(SF.seen || {}) }, maxStep: SF.maxStep } });
   maRender();
 }
 function sfContinueDraft(a) {                                   // My Applications → Continue (a draft made by this form)
   SCH.code = a.scheme; SCH.type = a.type; SCH.cats = new Set(a.form.cats);
-  F = JSON.parse(JSON.stringify(a.form.F)); SRC = { ...a.form.SRC }; if (a.form.sm) Object.assign(SM, a.form.sm);
+  F = JSON.parse(JSON.stringify(a.form.F)); SRC = { ...a.form.SRC }; if (a.form.sm) Object.assign(SM, a.form.sm); if (a.form.sl) Object.assign(SL, a.form.sl); SF.lnew = {};
   SF.step = a.form.step; SF.sub = a.form.sub || 0; SF.seen = a.form.seen || {}; SF.maxStep = a.form.maxStep; SF.draftId = a.id;
   location.hash === "#sch-form" ? sfOpen() : (location.hash = "sch-form");
 }
@@ -13057,10 +13190,10 @@ function sfSubmit() {
   let a = MA_APPS.find(x => x.id === SF.draftId);
   if (!a) { a = { id: "0123" + String(Date.now()).slice(-10) }; MA_APPS.unshift(a); }
   const rv = sfReviewData();
-  Object.assign(a, { scheme: SCH.code, year: SCH.year, type: SCH.type, status: "Submitted", date: new Date(), course: `${F.program} – ${F.course}`, sem: F.studyYear, fee: +(F.fees || F.tuition) || 0,
-    details: rv.slice(0, 5).map(([t, , list]) => [t, list.map(([l, v, src]) => [l, String(v), src ? 1 : 0])]), docs: rv[5][2].map(r => r[0]) });
+  Object.assign(a, { scheme: SCH.code, year: SCH.year, type: SCH.type, status: "Submitted", date: new Date(), course: SCH.code === "ISEL" ? F.courseName : `${F.program} – ${F.course}`, sem: F.studyYear, fee: +(F.fees || F.tuition) || 0,
+    details: rv.slice(0, -1).map(([t, , list]) => [t, list.map(([l, v, src]) => [l, String(v), src && src !== "Declaration" ? 1 : 0])]), docs: rv[rv.length - 1][2].map(r => r[0]) });
   delete a.form; delete a.step; delete a.deadline;
-  verFromForm(a, rv);                                         // goes to the Help Center list (Phase 4)
+  if (SCH.code !== "ISEL") verFromForm(a, rv);                // 30/12: ISEL verification is not in the sheet yet (statuses Draft / Submitted only)                                         // goes to the Help Center list (Phase 4)
   { const vr = VER.find(x => x.id === a.id); if (vr) { vr.cats = SCH.code === "CMSS" ? [...SCH.cats] : []; vr.special = SCH.code === "MYSY" ? (SM.jawan === "Yes" ? "jawan" : SM.earner === "Yes" ? "earner" : "") : ""; } }   // 25/11: for the eligibility summary
   SF.draftId = null; maRender();
   $("#sfStepsCard").hidden = true; $("#sfSubsCard").hidden = true; $("#sfFoot").hidden = true; $("#sfBody").innerHTML = ""; $("#sfLayout").classList.add("is-done");
@@ -13241,14 +13374,226 @@ function sfMysyElig() {
   return fails;
 }
 // Pick the scholarship's schema / documents / rules
-const sfSecs = () => sfIsRenew() ? sfRenewSecs() : SCH.code === "MYSY" ? SF_MYSY_SECS : SF_CMSS_SECS;
-const sfDocGroups = () => sfIsRenew() ? sfRenewDocs() : SCH.code === "MYSY" ? sfMysyDocs() : sfCmssDocs();
-const sfEligibility = () => sfIsRenew() ? sfRenewElig() : SCH.code === "MYSY" ? sfMysyElig() : sfCmssElig();
+const sfSecs = () => sfIsRenew() ? sfRenewSecs() : SCH.code === "MYSY" ? SF_MYSY_SECS : SCH.code === "ISEL" ? SF_ISEL_SECS : SF_CMSS_SECS;
+const sfDocGroups = () => sfIsRenew() ? sfRenewDocs() : SCH.code === "MYSY" ? sfMysyDocs() : SCH.code === "ISEL" ? sfIselDocs() : sfCmssDocs();
+const sfEligibility = () => sfIsRenew() ? sfRenewElig() : SCH.code === "MYSY" ? sfMysyElig() : SCH.code === "ISEL" ? sfIselElig() : sfCmssElig();
 // Total Fees = Yearly Tuition Fee + Other Fees (auto, read only)
 $("#sfBody").addEventListener("input", e => {
   const k = e.target.dataset.k; if (k !== "tuition" && k !== "otherFees") return;
   const t = (+F.tuition || 0) + (+F.otherFees || 0); F.totalFees = t ? String(t) : "";
   const el = $('#sfBody [data-field="totalFees"] input'); if (el) el.value = F.totalFees;
+});
+
+/* ================= SCHOLARSHIPS – ISEL (30/12, sheet ISEL-Functional-Specification): Interest Subsidy Scheme on Education Loan =================
+   Fresh flow only: ISEL-01 card, ISEL-02 modal, ISEL-03 type check (Renewal → toast, ISEL-07 not in the sheet), ISEL-04 declaration (marks + loan bank),
+   ISEL-05 form (6 steps, same sf engine, no Aadhaar), ISEL-06 eligibility. No verification yet: the application stays "Submitted".
+   Sample lists: scheduled banks, IFSC codes and the eligible program check stand in for the PDF lists of the sheet. */
+const ISEL_BANKS = ["State Bank of India", "Bank of Baroda", "Punjab National Bank", "Bank of India", "Union Bank of India", "Canara Bank", "Central Bank of India", "Indian Bank", "HDFC Bank", "ICICI Bank", "Axis Bank", "Kotak Mahindra Bank"];
+const ISEL_NOT_LISTED = "My bank is not in this list";
+const ISEL_IFSC = { SBIN0001234: ["State Bank of India", "Navrangpura, Ahmedabad"], BARB0SANAND: ["Bank of Baroda", "Sanand"], PUNB0123400: ["Punjab National Bank", "Ashram Road, Ahmedabad"],
+  HDFC0000123: ["HDFC Bank", "C.G. Road, Ahmedabad"], ICIC0001122: ["ICICI Bank", "Vastrapur, Ahmedabad"], UBIN0533001: ["Union Bank of India", "Maninagar, Ahmedabad"] };
+const ISEL_INC_HIGH = "INC/AHD/2026/72000";                                    // sample: this certificate gives ₹7,20,000 (above the limit)
+const ISEL_COUNTRIES = ["India", "Australia", "Canada", "Germany", "Ireland", "New Zealand", "United Kingdom", "United States"];
+const SL = { marks: "", bank: "", last: "", adm: "" };                          // ISEL declaration answers (last / adm only when the record is missing)
+const slLast = () => SCH.student.lastPassed || SL.last;
+const slAdm = () => SCH.student.admittedIn || SL.adm;
+const slMarksLabel = () => slLast() === "Diploma" ? "Your Diploma percentage" : "Your Class 12 percentile";
+function slPreChecks() {                                                       // ELG-ISEL-F01.1 / F01.2 / F01.3 – from the admission record
+  const st = SCH.student, adm = slAdm(), last = slLast();
+  return [
+    [!last || ["Class 12", "Diploma"].includes(last), "Last passed qualification: " + (last || "to be answered below"), "Your admission is not eligible for ISEL."],
+    [!adm || ["UG", "PG"].includes(adm), "Admission: " + (adm ? adm + " course" : "to be answered below"), "Your admission is not eligible for ISEL."],
+    [st.iselCourse !== false, "Course in the ISEL eligible program list: " + (st.course || "–"), "Your course is not in the ISEL eligible program list."]
+  ];
+}
+function slRender() {
+  const st = SCH.student;
+  $("#slPre").innerHTML = slPreChecks().map(([ok, t]) => '<li class="' + (ok ? "" : "is-fail") + '">' + iconSvg(ok ? "check" : "close", "l", 14) + "<span>" + esc(t) + "</span></li>").join("");
+  const rq = (k, l, o) => '<div class="ui-field"><span class="ui-label">' + esc(l) + '<span class="ui-req">*</span></span><div class="cjp-radios" role="radiogroup" aria-label="' + esc(l) + '">' + o.map(v => '<label class="cjp-radio"><input type="radio" name="sl-' + k + '" value="' + v + '" data-sl="' + k + '" ' + (SL[k] === v ? "checked" : "") + ">" + v + "</label>").join("") + "</div></div>";
+  $("#slFields").innerHTML = (st.lastPassed ? "" : rq("last", "Last Passed Qualification", ["Class 12", "Diploma"])) + (st.admittedIn ? "" : rq("adm", "Admitted In", ["UG", "PG"])) +
+    '<div class="ui-field"><label class="ui-label" for="slMarks">' + slMarksLabel() + '<span class="ui-req">*</span></label><input class="ui-input" id="slMarks" data-sl="marks" inputmode="decimal" placeholder="0 to 100" value="' + esc(SL.marks) + '" autocomplete="off"><span class="ui-help" hidden></span></div>' +
+    '<div class="ui-field"><span class="ui-label">Education Loan Bank<span class="ui-req">*</span></span><div class="ui-select" id="slBank" data-search data-ph="Select your bank"></div><span class="ui-help">Only scheduled banks are listed.</span></div>';
+  cjpSel($("#slBank"), [...ISEL_BANKS, ISEL_NOT_LISTED], SL.bank);
+  slSync();
+}
+function slSync() {
+  const pre = slPreChecks().find(p => !p[0]);
+  const m = String(SL.marks).trim(), mOk = /^\d{1,3}(\.\d{1,2})?$/.test(m) && +m <= 100, box = $("#slMarks").closest(".ui-field");
+  cjpErr(box, m && !mOk ? "Enter a number from 0 to 100." : "");
+  let block = pre ? pre[2] : "";
+  if (!block && mOk && +m < 60) block = slMarksLabel() + " is below the minimum required for ISEL. You are not eligible.";
+  if (!block && SL.bank === ISEL_NOT_LISTED) block = "Your education loan must be from a scheduled bank.";
+  $("#slMsg").hidden = !block; $("#slMsg").innerHTML = block ? iconSvg("warning", "f", 16) + "<span>" + esc(block) + "</span>" : "";
+  const all = mOk && SL.bank && slLast() && slAdm();
+  $("#slContinue").disabled = !all || !!block;
+  $("#slHint").textContent = block ? "" : all ? "All answers are given." : "Answer all questions to continue.";
+}
+$("#slFields").addEventListener("input", e => { if (e.target.dataset.sl === "marks") { SL.marks = e.target.value; slSync(); } });
+$("#slFields").addEventListener("change", e => { const k = e.target.dataset.sl; if (k && k !== "marks") { SL[k] = e.target.value; slRender(); } });
+$("#slFields").addEventListener("ui-select-change", e => { if (e.target.id !== "slBank") return; const v = e.detail[0] || ""; if (v === SL.bank) return; SL.bank = v; slSync(); });
+$("#slSec").addEventListener("click", e => { if (e.target.closest("[data-sl-criteria]")) schOpenCriteria("ISEL"); });
+$("#slContinue").addEventListener("click", () => { if ($("#slContinue").disabled) return; sfStart(); location.hash = "sch-form"; });
+
+// ---------- ISEL form (ISEL-05.1 … 05.13) ----------
+function SF_ISEL_PREFILL() {
+  const D = "Declaration", A = "Agency data", G = "DigiLocker", L = slLast();
+  const o = {
+    fName: ["Aarav", G], lName: ["Patel", G], dob: ["14/03/2005", G], gender: ["Male", G], mobile: ["98XXXX3210", A], email: ["a•••••l@gmail.com", A],
+    addr: ["12, Shivam Society, Near Bus Stand, Sanand", A], district: ["Ahmedabad", A], taluka: ["Sanand", A], pin: ["382110", A],
+    admAfter: [L, D], colName: ["L.D. College of Engineering, Ahmedabad", A], colAddr: ["Navrangpura, Ahmedabad - 380015", A], colCountry: ["India", A],
+    courseName: [SCH.student.course || "BE/B-Tech – Computer Engineering", A], courseDept: ["Technical", A], courseDisc: ["Engineering", A], colAdmYear: ["2024-25", A],
+    univEnr: ["230280107001", A], durYears: ["4", A], durMonths: ["0", A], loanBank: [SL.bank, D]
+  };
+  if (L === "Class 12") Object.assign(o, { hSchool: ["Shree Swaminarayan Vidyalaya, Sanand", A], hBoard: ["Gujarat Board (GSHSEB)", A], hStream: [SCH.student.stream || "Science", A], hSeat: ["B1234567", A], hPctl: [SL.marks, D] });
+  if (L === "Diploma") Object.assign(o, { dPct: [SL.marks, D] });
+  return o;
+}
+const slNum = v => /^\d+$/.test(v) ? "" : "Use numbers only.";
+const slAmt = v => /^\d+$/.test(v) && +v > 0 ? "" : "Enter an amount greater than 0.";
+const slPast = msg => v => !sfDateOk(v) ? "Enter a valid date (dd/mm/yyyy)." : sfFuture(v) ? msg : "";
+const slAbroad = () => F.abroad === "Abroad";
+const SF_ISEL_SECS = [
+  [ // 1 Basic Details (ISEL-05.1, 05.2)
+    { t: "Personal Details", p: "Prefilled from your verified records. Fill only what is missing.", f: [
+      { k: "fName", l: "First Name", t: "text", r: true, v: smName }, { k: "mName", l: "Middle Name", t: "text", r: true, v: smName }, { k: "lName", l: "Last Name", t: "text", r: true, v: smName },
+      { k: "dob", l: "Date Of Birth", t: "date", r: true }, { k: "gender", l: "Gender", t: "sel", o: ["Male", "Female", "Other"], r: true },
+      { k: "socialCat", l: "Student Category", t: "sel", o: ["General", "EWS", "SEBC", "SC", "ST"], r: true },
+      { k: "mobile", l: "Mobile Number", t: "text", r: true }, { k: "email", l: "Email Address", t: "text", r: true }] },
+    { t: "Address Details", p: "Your current address. District, Taluka and City / Village open one after another.", f: [
+      { k: "addr", l: "Current Address", t: "area", r: true, full: true, max: 250 },
+      { k: "district", l: "District", t: "sel", o: () => sfSubGeo("Gujarat"), r: true, kids: ["taluka", "city"] },
+      { k: "taluka", l: "Taluka", t: "sel", o: () => sfSubGeo("Gujarat", F.district), r: true, en: () => !!F.district, kids: ["city"] },
+      { k: "city", l: "City / Village", t: "sel", o: () => sfSubGeo("Gujarat", F.district, F.taluka), r: true, en: () => !!F.taluka, search: true },
+      { k: "pin", l: "Pincode", t: "text", r: true, ph: "6 digits", v: smPin }] }
+  ],
+  [ // 2 Family Details (ISEL-05.3)
+    { t: "Family Income & Ration Card", p: "Enter your income certificate number and click Fetch. The income certificate is not uploaded. The ration card shows your domicile.", f: [
+      { k: "incNo", l: "Income Certificate Number", t: "fetch", r: true, strict: true, ph: "e.g. " + SF_INC_API.no },
+      { k: "incAmt", l: "Family Income (₹)", t: "num", r: true, en: () => F.incApi === true, v: v => +v > 600000 ? "Family income must be Rs. 6,00,000 or less to apply for ISEL." : "" },
+      { k: "rcNo", l: "Ration Card Number", t: "text", r: true, ph: "Numbers only", v: slNum },
+      { k: "rcMem", l: "Ration Card Member ID", t: "text", r: true, ph: "Numbers only", v: slNum },
+      { k: "rcMem2", l: "Confirm Ration Card Member ID", t: "text", r: true, v: v => v === String(F.rcMem || "") ? "" : "Ration Card Member ID does not match." }] }
+  ],
+  [ // 3 Academic Details (ISEL-05.4 … 05.8)
+    { t: "Previous Academic Details", p: "As per your last passed qualification. Your percentile is taken from the declaration (locked).", show: () => slLast() === "Class 12", f: [
+      { k: "admAfter", l: "Admission After", t: "text", r: true },
+      { k: "hSchool", l: "HSC School Name", t: "text", r: true }, { k: "hSchoolAddr", l: "HSC School Address", t: "area", r: true, max: 250 },
+      { k: "hBoard", l: "HSC School Board", t: "sel", o: ["Gujarat Board (GSHSEB)", "CBSE", "CISCE", "Other State Board"], r: true },
+      { k: "hStream", l: "HSC Stream", t: "sel", o: ["Science", "General", "Commerce", "Arts"], r: true },
+      { k: "hSeat", l: "HSC Seat Number", t: "text", r: true }, { k: "hPctl", l: "HSC Result Percentile", t: "num", r: true },
+      { k: "hState", l: "Exam Appeared From State", t: "sel", o: () => Object.keys(SF_GEO), r: true }] },
+    { t: "Previous Academic Details", p: "As per your last passed qualification. Your percentage is taken from the declaration (locked).", show: () => slLast() === "Diploma", f: [
+      { k: "admAfter", l: "Admission After", t: "text", r: true },
+      { k: "dUniv", l: "Diploma University Name", t: "text", r: true }, { k: "dInst", l: "Diploma Institute Name", t: "text", r: true },
+      { k: "dEnr", l: "Diploma Enrollment No", t: "text", r: true }, { k: "dPct", l: "Diploma Marks (%)", t: "num", r: true }] },
+    { t: "Loan Taken For", p: "The course level of your education loan. It is the level of your current course.", f: [
+      { k: "loanFor", l: "Benefit Of Subsidy", t: "radio", o: ["Graduation", "Post Graduation", "PG Diploma"], r: true, full: true }] },
+    { t: "Current Academic Details", p: "From your admission record. A student studying abroad fills the missing details.", f: [
+      { k: "colName", l: "College Name", t: "text", r: true }, { k: "colAddr", l: "College Address", t: "area", r: true, max: 250 },
+      { k: "colCountry", l: "College Country", t: "sel", o: ISEL_COUNTRIES, r: true }, { k: "courseName", l: "Course Name", t: "text", r: true },
+      { k: "courseDept", l: "Course Department", t: "sel", o: ["Technical", "Medical", "Higher Education", "Management", "Other"], r: true },
+      { k: "courseDisc", l: "Course Discipline", t: "sel", o: ["Engineering", "Pharmacy", "Science", "Commerce", "Arts", "Medicine", "Management", "Other"], r: true },
+      { k: "colAdmYear", l: "College Admission Year", t: "sel", o: ["2026-27", "2025-26", "2024-25", "2023-24", "2022-23"], r: true },
+      { k: "univEnr", l: "University Enrollment No", t: "text", r: true },
+      { k: "admDate", l: "Course Admission Date", t: "date", r: true, v: slPast("Course admission date cannot be a future date.") },
+      { k: "durYears", l: "College Course Duration (Years)", t: "sel", o: ["1", "2", "3", "4", "5", "6"], r: true },
+      { k: "durMonths", l: "College Course Duration (Months)", t: "sel", o: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], r: true },
+      { k: "tuition", l: "Yearly Tuition Fee (₹)", t: "num", r: true, v: slAmt }] },
+    { t: "Other Scheme Benefits", p: "Tell us if you get the benefit of another scheme.", f: [
+      { k: "oMysy", l: "Benefit From MYSY Scheme?", t: "radio", r: true }, { k: "oCmss", l: "Benefit From CMSS Scheme?", t: "radio", r: true, kids: ["oCmssAmt"] },
+      { k: "oCmssAmt", l: "CMSS Scholarship Amount (₹)", t: "num", r: () => yes("oCmss"), en: () => yes("oCmss"), v: slAmt },
+      { k: "oGov", l: "Benefit From State / Central Government Scheme?", t: "radio", r: true }] },
+    { t: "Study Abroad Details", p: "Passport and visa details are needed only if you study abroad.", f: [
+      { k: "abroad", l: "Country Of Further Study", t: "radio", o: ["India", "Abroad"], keep: "Abroad", r: true, full: true, kids: ["passport", "visaExp"] },
+      { k: "passport", l: "Passport Number", t: "text", r: slAbroad, en: slAbroad, upper: true, maxlen: 12, v: v => /^[A-Z0-9]{6,12}$/.test(v) ? "" : "Enter a valid passport number." },
+      { k: "visaExp", l: "Visa Expiry Date", t: "date", r: slAbroad, en: slAbroad }] }
+  ],
+  [ // 4 Loan Details (ISEL-05.9 … 05.11)
+    { t: "Education Loan Bank Details", p: "Enter the IFSC of your loan branch. Bank and branch are shown from the IFSC. Enter the loan account number, not the savings account number.", f: [
+      { k: "loanBank", l: "Education Loan Bank", t: "text", r: true },
+      { k: "ifsc", l: "IFSC / RTGS Code", t: "text", r: true, upper: true, maxlen: 11, ph: "e.g. SBIN0001234",
+        v: v => !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(v) || !ISEL_IFSC[v] ? "Enter a valid IFSC code." : ISEL_IFSC[v][0] !== F.loanBank ? "IFSC does not belong to the selected bank." : "" },
+      { k: "bankName", l: "Bank Name", t: "text", r: true, calc: true }, { k: "branchName", l: "Branch Name", t: "text", r: true, calc: true },
+      { k: "loanAcc", l: "Bank Loan Account Number", t: "text", r: true, ph: "6 to 20 digits", v: v => /^\d{6,20}$/.test(v) ? "" : "Enter a valid loan account number." },
+      { k: "loanAcc2", l: "Confirm Bank Loan Account Number", t: "text", r: true, v: v => v === String(F.loanAcc || "") ? "" : "Account numbers do not match." },
+      { k: "loanAmt", l: "Loan Amount (₹)", t: "num", r: true, v: slAmt },
+      { k: "sanDate", l: "Sanction Date", t: "date", r: true, v: slPast("Sanction date cannot be a future date.") },
+      { k: "firstDisb", l: "First Loan Disbursement Date", t: "date", r: true, v: slPast("Disbursement date cannot be a future date.") }] },
+    { t: "Loan Disbursement Details", p: "Add every disbursement of your education loan.", f: [
+      { k: "disb", l: "Loan Disbursements", t: "list", r: true, need: "Add at least one loan disbursement", empty: "No disbursement added yet.",
+        cols: [{ k: "d", l: "Loan Disbursement Date", t: "date" }, { k: "amt", l: "Disbursed Amount (₹)", t: "amt" }, { k: "roi", l: "Rate Of Interest (%)", t: "pct" }] }] },
+    { t: "Rate Of Interest Change", p: "Only if the rate of interest of your loan changed. If not, click Next.", f: [
+      { k: "roiChg", l: "Rate Of Interest Changes", t: "list", r: false, empty: "No change added.",
+        cols: [{ k: "d", l: "Rate Of Interest Change Date", t: "date" }, { k: "roi", l: "Rate Of Interest (%)", t: "pct" }] }] }
+  ],
+  [], []
+];
+// IFSC → bank and branch (sample list; the real bank API is not connected)
+function slIfscFill() {
+  const m = ISEL_IFSC[F.ifsc] || ["", ""];
+  F.bankName = m[0]; F.branchName = m[1];
+  [["bankName", m[0]], ["branchName", m[1]]].forEach(([k, v]) => { const el = $('#sfBody [data-field="' + k + '"] input'); if (el) el.value = v; });
+}
+// ISEL-05.12 documents (PDF, 2 MB; 8–10 only when studying abroad)
+function sfIselDocs() {
+  const ab = slAbroad(), bm = "Signed and stamped by the Bank Manager";
+  return [{ t: "Documents", common: true, items: [
+    { k: "iRation", l: "Ration Card", r: true, note: "For domicile" },
+    { k: "iAgree", l: "Education Loan Agreement", r: true, note: bm }, { k: "iSanc", l: "Education Loan Sanction Letter", r: true, note: bm },
+    { k: "iDisb", l: "Education Loan Disbursement Letter", r: true, note: bm },
+    { k: "iStmt", l: "Education Loan Account Statement", r: true, note: "From the loan disbursement date up to today. " + bm },
+    { k: "iInt", l: "Education Loan Interest Certificate", r: true, note: bm },
+    { k: "iFee", l: "College / University Fee Receipt", r: true, note: "First-year receipt; first two semesters for a semester course" },
+    ...(ab ? [{ k: "iPass", l: "Passport", r: true, note: "Study abroad" }, { k: "iVisa", l: "Visa / Visa Letter", r: true, note: "Study abroad" }, { k: "iPoa", l: "Power of Attorney", r: true, note: "Study abroad" }] : [])] }];
+}
+// ISEL-06: Qualification AND Income AND Education Loan (ELG-ISEL-F00)
+function sfIselElig() {
+  const fails = [], L = slLast();
+  slPreChecks().forEach(([ok, , msg]) => { if (!ok) fails.push(["Admission (ELG-ISEL-F01)", msg]); });
+  if (L === "Class 12" && !/GSHSEB|CBSE|CISCE/.test(F.hBoard || "")) fails.push(["Class 12 board (ELG-ISEL-F01.1)", "Class 12 must be passed from a recognized Gujarat Board or a recognized Central Board."]);
+  if (!(+SL.marks >= 60)) fails.push(["Previous marks (ELG-ISEL-F01)", slMarksLabel().replace(/^Your /, "") + " must be 60 or more."]);
+  if (!(+F.incAmt <= 600000)) fails.push(["Family income (ELG-ISEL-F02)", "Family income is above Rs. 6,00,000."]);
+  if (!ISEL_BANKS.includes(F.loanBank)) fails.push(["Education loan (ELG-ISEL-F03)", "Your education loan must be from a scheduled bank."]);
+  return fails;
+}
+
+// ---------- repeatable rows inside the form (t: "list" – ISEL disbursements and rate changes) ----------
+const sfListVal = (c, v) => c.t === "amt" ? maRupee(+v) : c.t === "pct" ? v + " %" : v;
+function sfListHtml(f) {
+  const rows = F[f.k] || [], nw = (SF.lnew = SF.lnew || {})[f.k] = (SF.lnew[f.k] || {}), cls = "is-c" + f.cols.length;
+  const ins = f.cols.map(c => '<div class="ui-field"><span class="ui-label">' + esc(c.l) + '<span class="ui-req">*</span></span>' +
+    (c.t === "date" ? '<input class="ui-input" type="date" data-lk="' + c.k + '" data-list="' + f.k + '" value="' + cjpDmyToIso(nw[c.k] || "") + '">'
+      : '<input class="ui-input" data-lk="' + c.k + '" data-list="' + f.k + '" value="' + esc(nw[c.k] || "") + '" inputmode="decimal" placeholder="' + (c.t === "pct" ? "0 to 100" : "Amount") + '" autocomplete="off">') +
+    '<span class="ui-help" hidden></span></div>').join("");
+  const list = rows.length ? '<div class="sf-lrows ' + cls + '"><div class="sf-lrow is-head">' + f.cols.map(c => "<span>" + esc(c.l) + "</span>").join("") + "<span></span></div>" +
+    rows.map((r, i) => '<div class="sf-lrow">' + f.cols.map(c => "<span>" + esc(sfListVal(c, r[c.k])) + "</span>").join("") +
+      '<button class="ui-act ui-act-delete" type="button" data-sf-ldel="' + f.k + ":" + i + '" title="Delete" aria-label="Delete row ' + (i + 1) + '">' + iconSvg("delete", "f", 16) + "</button></div>").join("") + "</div>"
+    : '<p class="sf-lnone">' + esc(f.empty || "No rows added.") + "</p>";
+  return '<div class="sf-list"><div class="sf-ladd ' + cls + '">' + ins + '<button class="ui-btn ui-btn-primary" type="button" data-sf-ladd="' + f.k + '">' + iconSvg("plus", "l", 16) + "Add</button></div>" + list + "</div>";
+}
+const sfListText = f => (F[f.k] || []).map(r => f.cols.map(c => sfListVal(c, r[c.k])).join(" · ")).join("; ");
+$("#sfBody").addEventListener("input", e => {
+  const el = e.target; if (!el.dataset.lk) return;
+  const L = (SF.lnew = SF.lnew || {})[el.dataset.list] = (SF.lnew[el.dataset.list] || {});
+  L[el.dataset.lk] = el.type === "date" ? cjpIsoToDmy(el.value) : el.value;
+  cjpErr(el.closest(".ui-field"), "");
+});
+$("#sfBody").addEventListener("click", e => {
+  const add = e.target.closest("[data-sf-ladd]"), del = e.target.closest("[data-sf-ldel]");
+  if (add) {
+    const f = sfField(add.dataset.sfLadd), nw = (SF.lnew || {})[f.k] || {};
+    let bad = false;
+    f.cols.forEach(c => {
+      const v = String(nw[c.k] || "").trim(), box = $('#sfBody [data-list="' + f.k + '"][data-lk="' + c.k + '"]').closest(".ui-field");
+      const msg = !v ? "This field is required." : c.t === "date" ? (!sfDateOk(v) ? "Enter a valid date (dd/mm/yyyy)." : sfFuture(v) ? "Date cannot be a future date." : "")
+        : c.t === "pct" ? (/^\d{1,3}(\.\d{1,2})?$/.test(v) && +v <= 100 ? "" : "Enter a rate of interest from 0 to 100.") : (/^\d+$/.test(v) && +v > 0 ? "" : "Enter the amount in numbers.");
+      cjpErr(box, msg); if (msg) bad = true;
+    });
+    if (bad) return;
+    F[f.k] = [...(F[f.k] || []), { ...nw }]; SF.lnew[f.k] = {}; SF.touched = true;
+    const y = scrollY; sfRender(); scrollTo(0, y); return;
+  }
+  if (del) { const [k, i] = del.dataset.sfLdel.split(":"); F[k] = (F[k] || []).filter((_, n) => n !== +i); SF.touched = true; const y = scrollY; sfRender(); scrollTo(0, y); }
 });
 
 /* ================= SCHOLARSHIPS – Phase 3: Renewal (CMSS-07 / CMSS-08, MYSY-07 / MYSY-08) =================
@@ -15589,6 +15934,147 @@ $("#saActYes").addEventListener("click", () => {
 });
 document.addEventListener("click", e => { const a = e.target.closest("[data-sa-soon]"); if (a) { e.preventDefault(); toast(a.dataset.saSoon + " will be added soon"); } });
 
+/* ================= STUDENT ADMIN (30/12) – Student Promotion / Detention Flow + Detained Students =================
+   One list of dummy students of SA_COLLEGE (SP_ROWS); detained = false → Promotion page (#sa-promote), true → Detained Students (#sa-detained).
+   Both pages are built by spPage(): "Select Academic Criteria" filter (4 required fields; no criteria = every student), select + one bulk action, search, Name sort, pager.
+   Promote (bulk) = next semester; Detain (row, Promotion page) = moves to Detained Students; Mark as Regular (bulk, Detained page) = back to the Promotion list. */
+const SP_NAMES = ["Aarav Patel","Riya Shah","Jigar Thakkar","Foram Desai","Karan Joshi","Meera Solanki","Devansh Raval","Nisha Parmar","Harsh Vyas","Priya Mehta","Yash Chauhan","Khushi Trivedi","Dhruv Pandya","Hetvi Bhatt","Parth Modi","Kinjal Rana","Smit Gohil","Janvi Prajapati","Rudra Vaghela","Ishita Dave","Manan Soni","Pooja Barot","Krish Jadeja","Tanvi Nayak","Vivek Dabhi","Zeel Parikh","Om Makwana","Ananya Shukla","Neel Upadhyay","Mansi Patel","Aditya Rathod","Sneha Joshi","Hardik Kapadia","Riddhi Shah","Jay Bhavsar","Vidhi Thakor","Kunal Pathak","Bhumi Mistry","Rohan Panchal","Shreya Vora","Tirth Contractor","Dhara Kothari","Meet Sutaria","Krupa Dalal","Arjun Zala","Palak Gandhi","Nirav Bhagat","Disha Kansara"];
+const SP_BR = { "BE/B-Tech": [["Computer Engineering", "07"], ["Information Technology", "16"], ["Mechanical Engineering", "19"], ["Civil Engineering", "06"]], "ME/M-Tech": [["Computer Engineering", "07"], ["Structural Engineering", "08"]] };
+const SP_MAX = { "BE/B-Tech": 8, "ME/M-Tech": 4 };
+const SP_DET0 = [2, 9, 14, 21, 27, 35, 38, 44];   // dummy students detained by default
+const SP_ROWS = SP_NAMES.map((name, i) => {
+  const me = i % 6 === 5, prog = me ? "ME/M-Tech" : "BE/B-Tech", br = SP_BR[prog][me ? Math.floor(i / 6) % 2 : i % 4];
+  const sem = me ? (Math.floor(i / 12) % 2 ? 3 : 1) : (Math.floor(i / 4) % 3 === 2 ? 3 : 5), year = i % 7 === 6 ? "2024-25" : "2025-26";
+  const enrol = (me ? "24" : "23") + "0280" + (me ? "8" : "1") + br[1] + String(i + 1).padStart(3, "0");
+  const usk = "USK" + ((i + 7) * 2654435761 >>> 0).toString(16).toUpperCase().padStart(8, "0") + ((i + 3) * 40503 % 4096).toString(16).toUpperCase().padStart(3, "0");
+  return { id: "sp" + (i + 1), name, usk, enrol, prog, branch: br[0], sem, year, detained: SP_DET0.includes(i) };
+});
+const SP_LAB = { prog: "Degree / Program", branch: "Branch / Subject", sem: "Semester / Year", year: "Academic Year" };
+const spSemTx = n => "Semester " + n;
+const spUniq = (rows, f) => [...new Set(rows.map(f))];
+const SPG = {};   // the 2 pages: SPG.sp (Promotion / Detention), SPG.sd (Detained Students)
+let SP_ACT = null;
+function spPage(p, det) {
+  const S = { crit: null, q: "", sel: new Set(), sort: 0, page: 1, per: 10, filled: false };
+  const $p = x => $("#" + p + x), el = k => $(`#${p}Flt [data-crit="${k}"]`), fld = k => $(`#${p}Flt [data-critf="${k}"]`);
+  const live = () => SP_ROWS.filter(r => r.detained === det);
+  function opts(prog) {   // dropdown lists; Branch and Semester follow the picked Degree / Program
+    const all = live(), byP = prog ? all.filter(r => r.prog === prog) : all;
+    return { prog: spUniq(all, r => r.prog).sort(), branch: spUniq(byP, r => r.branch).sort(), sem: spUniq(byP, r => r.sem).sort((a, b) => a - b).map(spSemTx), year: spUniq(all, r => r.year).sort().reverse() };
+  }
+  function fill(v = {}) { const o = opts(v.prog); Object.keys(SP_LAB).forEach(k => cjpSel(el(k), o[k], o[k].includes(v[k]) ? v[k] : "")); }
+  function read() { const v = {}; Object.keys(SP_LAB).forEach(k => v[k] = cjpVal(el(k)) || ""); return v; }
+  function match(r) {
+    const c = S.crit, q = S.q.trim().toLowerCase();
+    if (r.detained !== det) return false;
+    if (c && ((c.prog && r.prog !== c.prog) || (c.branch && r.branch !== c.branch) || (c.sem && spSemTx(r.sem) !== c.sem) || (c.year && r.year !== c.year))) return false;
+    return !q || r.name.toLowerCase().includes(q) || r.usk.toLowerCase().includes(q) || r.enrol.includes(q);
+  }
+  function chips() {
+    const c = S.crit || {}, on = Object.keys(SP_LAB).filter(k => c[k]);
+    $p("Chips").innerHTML = on.map(k => `<span class="ui-chip"><b>${SP_LAB[k]}:</b>${esc(c[k])}<button type="button" data-crit-rm="${k}" title="Remove ${SP_LAB[k]} filter" aria-label="Remove ${SP_LAB[k]} filter">${iconSvg("close", "l", 14)}</button></span>`).join("") + (on.length > 1 ? `<button class="ui-filter-clear" type="button" data-crit-clear>Clear all</button>` : "");
+    $p("FltCnt").hidden = !on.length; $p("FltCnt").textContent = on.length;
+    if (!on.length) S.crit = null;
+  }
+  function render() {
+    if (!S.filled) { S.filled = true; fill(S.crit || {}); }
+    chips();
+    let list = SP_ROWS.filter(match);
+    if (S.sort) list = [...list].sort((a, b) => a.name.localeCompare(b.name) * S.sort);
+    const pages = Math.max(1, Math.ceil(list.length / S.per)); S.page = Math.min(S.page, pages);
+    const from = (S.page - 1) * S.per, show = list.slice(from, from + S.per);
+    S.sel.forEach(id => { if (!list.some(r => r.id === id)) S.sel.delete(id); });
+    $p("FltPrev").innerHTML = S.crit ? `Showing <b>${list.length}</b> student${list.length === 1 ? "" : "s"} for the selected criteria` : "Showing all records";
+    $p("SortName").classList.toggle("is-active", !!S.sort);
+    $p("Body").innerHTML = show.map((r, i) => { const on = S.sel.has(r.id);
+      return `<tr class="${on ? "is-sel" : ""}"><td><input type="checkbox" class="ui-cb" data-cb="${r.id}" ${on ? "checked" : ""} aria-label="Select ${esc(r.name)}"></td>${det ? `<td>${from + i + 1}</td>` : ""}<td>${esc(r.name)}</td><td>${esc(r.usk)}</td><td>${esc(r.enrol)}</td><td>${esc(r.prog)}</td><td>${esc(r.branch)}</td><td>${spSemTx(r.sem)}</td>`
+        + (det ? `<td>${esc(r.year)}</td>` : `<td><div class="ui-acts"><button class="ui-act ui-act-delete" type="button" data-detain="${r.id}" title="Detain" aria-label="Detain ${esc(r.name)}">${iconSvg("ban", "f", 18)}</button></div></td>`) + "</tr>"; }).join("")
+      || `<tr class="ver-empty"><td colspan="${det ? 9 : 8}">${det ? "No detained students found." : "No students found for the selected criteria."}</td></tr>`;
+    const all = $p("All"), n = show.filter(r => S.sel.has(r.id)).length;
+    all.checked = !!show.length && n === show.length; all.indeterminate = n > 0 && n < show.length; all.disabled = !show.length;
+    const k = S.sel.size;
+    $p("SelTxt").textContent = k ? `${k} student${k === 1 ? "" : "s"} selected` : "No students selected";
+    $p("Act").disabled = !k;
+    $p("Showing").innerHTML = list.length ? `Showing <b>${from + 1}</b> to <b>${from + show.length}</b> of <b>${list.length}</b> entries` : "Showing <b>0</b> entries";
+    $p("Pager").innerHTML = pages > 1 ? pagerHtml(S.page, pages) : "";
+  }
+  S.render = render;
+  S.refresh = () => { if (S.filled) fill(S.crit || {}); render(); };   // after a data change: dropdown lists + table
+  $p("Flt").addEventListener("click", e => {
+    const panel = $p("FltPanel"), tg = $p("FltBtn"), close = () => { panel.hidden = true; tg.setAttribute("aria-expanded", false); };
+    if (e.target.closest("#" + p + "FltBtn")) { const open = panel.hidden; if (open) fill(S.crit || {}); panel.hidden = !open; tg.setAttribute("aria-expanded", open); return; }
+    if (e.target.closest("#" + p + "Apply")) {
+      const v = read(), miss = Object.keys(SP_LAB).filter(k => !v[k]);
+      Object.keys(SP_LAB).forEach(k => cjpErr(fld(k), miss.includes(k) ? "This field is required." : ""));
+      if (miss.length) return toast("Select all the academic criteria");
+      S.crit = v; S.page = 1; S.sel.clear(); close(); return render();
+    }
+    if (e.target.closest("#" + p + "Cancel") || e.target.closest("[data-crit-clear]")) {
+      S.crit = null; S.page = 1; S.sel.clear(); Object.keys(SP_LAB).forEach(k => cjpErr(fld(k), ""));
+      fill({}); if (e.target.closest("#" + p + "Cancel")) close(); return render();
+    }
+    const rm = e.target.closest("[data-crit-rm]"); if (rm) { const c = { ...S.crit }; c[rm.dataset.critRm] = ""; if (rm.dataset.critRm === "prog") { c.branch = ""; c.sem = ""; } S.crit = c; S.page = 1; fill(c); return render(); }
+  });
+  $p("Flt").addEventListener("ui-select-change", e => {
+    const x = e.target.closest("[data-crit]"); if (!x) return;
+    const k = x.dataset.crit, v = read();
+    if (v[k]) cjpErr(x.closest(".ui-field"), "");
+    if (k === "prog" && x.dataset.forProg !== v.prog) { x.dataset.forProg = v.prog; const o = opts(v.prog); cjpSel(el("branch"), o.branch, o.branch.includes(v.branch) ? v.branch : ""); cjpSel(el("sem"), o.sem, o.sem.includes(v.sem) ? v.sem : ""); }
+  });
+  $p("Search").addEventListener("input", e => { S.q = e.target.value; S.page = 1; render(); });
+  $p("SortName").addEventListener("click", () => { S.sort = S.sort === 0 ? 1 : S.sort === 1 ? -1 : 0; render(); });
+  $p("All").addEventListener("change", e => { $$("#" + p + "Body [data-cb]").forEach(c => e.target.checked ? S.sel.add(c.dataset.cb) : S.sel.delete(c.dataset.cb)); render(); });
+  $p("Body").addEventListener("change", e => { const c = e.target.closest("[data-cb]"); if (!c) return; c.checked ? S.sel.add(c.dataset.cb) : S.sel.delete(c.dataset.cb); render(); });
+  $p("Body").addEventListener("click", e => { const d = e.target.closest("[data-detain]"); if (d) spAsk("detain", d.dataset.detain); });
+  $p("Act").addEventListener("click", () => { if (S.sel.size) spAsk(det ? "regular" : "promote"); });
+  $p("Pager").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b || b.disabled) return; S.page = +b.dataset.p; render(); });
+  return S;
+}
+SPG.sp = spPage("sp", false);
+SPG.sd = spPage("sd", true);
+function spAsk(kind, id) {
+  const icon = $("#mdSpActIcon"), who = $("#spWho"), yes = $("#spActYes"), pl = n => n === 1 ? "" : "s";
+  SP_ACT = { kind, id };
+  if (kind === "detain") {
+    const r = SP_ROWS.find(x => x.id === id); if (!r) return;
+    icon.className = "ui-confirm-icon is-danger"; icon.innerHTML = iconSvg("ban", "f", 24);
+    $("#mdSpActTitle").textContent = "Detain student?";
+    $("#mdSpActSub").textContent = `The student stays in Semester ${r.sem} and moves to Detained Students.`;
+    who.innerHTML = `<div><span>Student Name</span><b>${esc(r.name)}</b></div><div><span>USK ID</span><b>${esc(r.usk)}</b></div><div><span>Enrollment No.</span><b>${esc(r.enrol)}</b></div>`;
+    who.hidden = false; yes.className = "ui-btn ui-btn-danger"; yes.textContent = "Detain";
+  } else {
+    const pg = kind === "promote" ? SPG.sp : SPG.sd, rows = SP_ROWS.filter(r => pg.sel.has(r.id)), n = rows.length, sems = spUniq(rows, r => r.sem);
+    icon.className = "ui-confirm-icon is-success"; who.hidden = true; yes.className = "ui-btn ui-btn-primary";
+    if (kind === "promote") {
+      icon.innerHTML = iconSvg("trending-up", "l", 24);
+      $("#mdSpActTitle").textContent = `Promote ${n} student${pl(n)}?`;
+      $("#mdSpActSub").textContent = sems.length === 1 ? `The selected student${pl(n)} will move from Semester ${sems[0]} to Semester ${sems[0] + 1}.` : "The selected students will move to their next semester.";
+      yes.textContent = "Promote";
+    } else {
+      icon.innerHTML = iconSvg("user-check", "l", 24);
+      $("#mdSpActTitle").textContent = `Mark ${n} student${pl(n)} as regular?`;
+      $("#mdSpActSub").textContent = `The selected student${pl(n)} will move back to the Student Promotion / Detention list in the same semester.`;
+      yes.textContent = "Mark as Regular";
+    }
+  }
+  openModal("mdSpAct");
+}
+$("#spActYes").addEventListener("click", () => {
+  const a = SP_ACT; if (!a) return;
+  let msg = "";
+  if (a.kind === "promote") {
+    let n = 0, top = 0; SP_ROWS.filter(r => SPG.sp.sel.has(r.id)).forEach(r => { if (r.sem < SP_MAX[r.prog]) { r.sem++; n++; } else top++; });
+    SPG.sp.sel.clear(); msg = `${n} student${n === 1 ? "" : "s"} promoted to the next semester` + (top ? ` · ${top} already in the last semester` : "");
+  } else if (a.kind === "regular") {
+    const rows = SP_ROWS.filter(r => SPG.sd.sel.has(r.id)); rows.forEach(r => { r.detained = false; });
+    SPG.sd.sel.clear(); msg = `${rows.length} student${rows.length === 1 ? "" : "s"} marked as regular`;
+  } else {
+    const r = SP_ROWS.find(x => x.id === a.id); if (!r) return;
+    r.detained = true; r.detainedOn = new Date(); SPG.sp.sel.delete(r.id); msg = `${r.name} detained – see Detained Students`;
+  }
+  closeModal($("#mdSpAct")); SPG.sp.refresh(); SPG.sd.refresh(); toast(msg);
+});
+
 /* ================= ATTENDANCE (20/11) – content of the live student-attendance.gyandiksha.in (Dashboard + Attendance History), Design System look =================
    Sample data only (no backend): Sundays = Week Off, a few holidays, some absent days; "today" 20/11/2026 is punched in, not yet out. */
 const ATT_TODAY = new Date(2026, 10, 20);
@@ -17185,6 +17671,8 @@ function showView(name) {
   if (ROLE === "sadmin") $(".h-title h2").textContent = SA_COLLEGE;
   $(".h-title p").textContent = ROLE === "sadmin" ? "ADMIN" : "Academic Year  ||  2023 - 2024";
   if (name === "sa-records") saRender();
+  if (name === "sa-promote") SPG.sp.render();
+  if (name === "sa-detained") SPG.sd.render();
   if (name === "unnati-my") unMyRender();
   if (name === "ksy-my") ksyMyRender();
   if (name === "unnati") unNoteRender();
