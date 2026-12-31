@@ -323,6 +323,9 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .sm-pre li.is-fail{color:var(--color-error-text)}
 .sm-pre li.is-fail svg{color:var(--color-error)}
 .sm-grid .cjp-radios{margin-bottom:0}
+#slFields{grid-template-columns:repeat(4,minmax(0,1fr))}   /* 31/12 (user): ISEL declaration – the 4 fields in one row */
+@media (max-width:1199.98px){#slFields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767.98px){#slFields{grid-template-columns:1fr}}
 /* 30/12 ISEL: repeatable rows in the form (loan disbursements, rate of interest changes) */
 .sf-list{display:grid;gap:var(--space-12)}
 .sf-ladd{display:grid;gap:var(--space-12);align-items:end}
@@ -5978,7 +5981,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <!-- 30/12 ISEL-04: marks and education loan bank (Fresh only) -->
       <section class="card sch-sec" id="slSec" hidden>
         <div class="ui-form-sec-head sch-sec-head">
-          <div><h5>Marks and Education Loan Bank</h5><p>Answer all questions. Your answers are checked now and shown again (locked) in the application form.</p></div>
+          <div><h5>Course, Marks and Education Loan Bank</h5><p>Answer all questions. Your answers are checked now and shown again (locked) in the application form.</p></div>
           <button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-sl-criteria><span data-icon="info:o:16"></span>View Eligibility Criteria</button>
         </div>
         <span class="sch-lbl">Checked from your admission record</span>
@@ -12700,7 +12703,7 @@ function schApply(code) {
   const type = schAppType(code);
   if (code === "ISEL" && type === "Renewal") return toast("The ISEL renewal form will be added later.");   // ISEL-07 is not in the sheet yet
   SCH.code = code; SCH.type = type; SCH.cats = new Set();
-  if (code === "ISEL") { Object.assign(SL, { marks: "", bank: "", last: "", adm: "" }); return location.hash === "#sch-declare" ? sdOpen() : (location.hash = "sch-declare"); }
+  if (code === "ISEL") { Object.assign(SL, { marks: "", bank: "", last: "", adm: "", course: "", dept: "" }); return location.hash === "#sch-declare" ? sdOpen() : (location.hash = "sch-declare"); }
   if (type === "Renewal" || type === "Renewal Delayed") {          // APT-COM-05: no declaration → straight to the renewal form (Phase 3)
     sfStartRenewal();
     return location.hash === "#sch-form" ? sfOpen() : (location.hash = "sch-form");
@@ -13416,7 +13419,14 @@ const ISEL_IFSC = { SBIN0001234: ["State Bank of India", "Navrangpura, Ahmedabad
   HDFC0000123: ["HDFC Bank", "C.G. Road, Ahmedabad"], ICIC0001122: ["ICICI Bank", "Vastrapur, Ahmedabad"], UBIN0533001: ["Union Bank of India", "Maninagar, Ahmedabad"] };
 const ISEL_INC_HIGH = "INC/AHD/2026/72000";                                    // sample: this certificate gives ₹7,20,000 (above the limit)
 const ISEL_COUNTRIES = ["India", "Australia", "Canada", "Germany", "Ireland", "New Zealand", "United Kingdom", "United States"];
-const SL = { marks: "", bank: "", last: "", adm: "" };                          // ISEL declaration answers (last / adm only when the record is missing)
+const SL = { marks: "", bank: "", last: "", adm: "", course: "", dept: "" };
+/* 31/12 (user): ISEL declaration also asks Course + Department (sample ISEL eligible program list: [course, department, discipline]; departments = the form's Course Department options) */
+const ISEL_COURSES = [["BE/B-Tech – Computer Engineering", "Technical", "Engineering"], ["BE/B-Tech – Mechanical Engineering", "Technical", "Engineering"], ["BE/B-Tech – Civil Engineering", "Technical", "Engineering"],
+  ["BE/B-Tech – Electrical Engineering", "Technical", "Engineering"], ["ME/M-Tech", "Technical", "Engineering"], ["B.Pharm", "Technical", "Pharmacy"], ["B.Arch", "Technical", "Other"], ["MCA", "Technical", "Other"],
+  ["MBBS", "Medical", "Medicine"], ["BDS", "Medical", "Medicine"], ["BAMS", "Medical", "Medicine"], ["BHMS", "Medical", "Medicine"], ["B.Sc Nursing", "Medical", "Medicine"],
+  ["B.Sc", "Higher Education", "Science"], ["M.Sc", "Higher Education", "Science"], ["B.Com", "Higher Education", "Commerce"], ["BA", "Higher Education", "Arts"], ["MBA", "Management", "Management"]];
+const ISEL_DEPTS = ["Technical", "Medical", "Higher Education", "Management", "Other"];
+const slCourseOf = n => ISEL_COURSES.find(x => x[0] === n);                          // ISEL declaration answers (last / adm only when the record is missing)
 const slLast = () => SCH.student.lastPassed || SL.last;
 const slAdm = () => SCH.student.admittedIn || SL.adm;
 const slMarksLabel = () => slLast() === "Diploma" ? "Your Diploma percentage" : "Your Class 12 percentile";
@@ -13433,9 +13443,12 @@ function slRender() {
   $("#slPre").innerHTML = slPreChecks().map(([ok, t]) => '<li class="' + (ok ? "" : "is-fail") + '">' + iconSvg(ok ? "check" : "close", "l", 14) + "<span>" + esc(t) + "</span></li>").join("");
   const rq = (k, l, o) => '<div class="ui-field"><span class="ui-label">' + esc(l) + '<span class="ui-req">*</span></span><div class="cjp-radios" role="radiogroup" aria-label="' + esc(l) + '">' + o.map(v => '<label class="cjp-radio"><input type="radio" name="sl-' + k + '" value="' + v + '" data-sl="' + k + '" ' + (SL[k] === v ? "checked" : "") + ">" + v + "</label>").join("") + "</div></div>";
   $("#slFields").innerHTML = (st.lastPassed ? "" : rq("last", "Last Passed Qualification", ["Class 12", "Diploma"])) + (st.admittedIn ? "" : rq("adm", "Admitted In", ["UG", "PG"])) +
+    '<div class="ui-field"><span class="ui-label">Course / Program<span class="ui-req">*</span></span><div class="ui-select" id="slCourse" data-search data-ph="Select your course / program"></div><span class="ui-help">Only ISEL eligible courses / programs are listed.</span></div>' +
+    '<div class="ui-field"><span class="ui-label">Department<span class="ui-req">*</span></span><div class="ui-select" id="slDept" data-ph="Select department"></div><span class="ui-help">Filled from the course – change it if needed.</span></div>' +
     '<div class="ui-field"><label class="ui-label" for="slMarks">' + slMarksLabel() + '<span class="ui-req">*</span></label><input class="ui-input" id="slMarks" data-sl="marks" inputmode="decimal" placeholder="0 to 100" value="' + esc(SL.marks) + '" autocomplete="off"><span class="ui-help" hidden></span></div>' +
     '<div class="ui-field"><span class="ui-label">Education Loan Bank<span class="ui-req">*</span></span><div class="ui-select" id="slBank" data-search data-ph="Select your bank"></div><span class="ui-help">Only scheduled banks are listed.</span></div>';
   cjpSel($("#slBank"), [...ISEL_BANKS, ISEL_NOT_LISTED], SL.bank);
+  cjpSel($("#slCourse"), ISEL_COURSES.map(x => x[0]), SL.course); cjpSel($("#slDept"), ISEL_DEPTS, SL.dept);
   slSync();
 }
 function slSync() {
@@ -13446,13 +13459,16 @@ function slSync() {
   if (!block && mOk && +m < 60) block = slMarksLabel() + " is below the minimum required for ISEL. You are not eligible.";
   if (!block && SL.bank === ISEL_NOT_LISTED) block = "Your education loan must be from a scheduled bank.";
   $("#slMsg").hidden = !block; $("#slMsg").innerHTML = block ? iconSvg("warning", "f", 16) + "<span>" + esc(block) + "</span>" : "";
-  const all = mOk && SL.bank && slLast() && slAdm();
+  const all = mOk && SL.bank && SL.course && SL.dept && slLast() && slAdm();
   $("#slContinue").disabled = !all || !!block;
   $("#slHint").textContent = block ? "" : all ? "All answers are given." : "Answer all questions to continue.";
 }
 $("#slFields").addEventListener("input", e => { if (e.target.dataset.sl === "marks") { SL.marks = e.target.value; slSync(); } });
 $("#slFields").addEventListener("change", e => { const k = e.target.dataset.sl; if (k && k !== "marks") { SL[k] = e.target.value; slRender(); } });
-$("#slFields").addEventListener("ui-select-change", e => { if (e.target.id !== "slBank") return; const v = e.detail[0] || ""; if (v === SL.bank) return; SL.bank = v; slSync(); });
+$("#slFields").addEventListener("ui-select-change", e => { const id = e.target.id, v = e.detail[0] || "";
+  if (id === "slBank") { if (v === SL.bank) return; SL.bank = v; slSync(); }
+  else if (id === "slCourse") { if (v === SL.course) return; SL.course = v; const m = slCourseOf(v); if (m && SL.dept !== m[1]) { SL.dept = m[1]; cjpSel($("#slDept"), ISEL_DEPTS, SL.dept); } slSync(); }   // the course fills its department
+  else if (id === "slDept") { if (v === SL.dept) return; SL.dept = v; slSync(); } });
 $("#slSec").addEventListener("click", e => { if (e.target.closest("[data-sl-criteria]")) schOpenCriteria("ISEL"); });
 $("#slContinue").addEventListener("click", () => { if ($("#slContinue").disabled) return; sfStart(); location.hash = "sch-form"; });
 
@@ -13463,7 +13479,7 @@ function SF_ISEL_PREFILL() {
     fName: ["Aarav", G], lName: ["Patel", G], dob: ["14/03/2005", G], gender: ["Male", G], mobile: ["98XXXX3210", A], email: ["a•••••l@gmail.com", A],
     addr: ["12, Shivam Society, Near Bus Stand, Sanand", A], district: ["Ahmedabad", A], taluka: ["Sanand", A], pin: ["382110", A],
     admAfter: [L, D], colName: ["L.D. College of Engineering, Ahmedabad", A], colAddr: ["Navrangpura, Ahmedabad - 380015", A], colCountry: ["India", A],
-    courseName: [SCH.student.course || "BE/B-Tech – Computer Engineering", A], courseDept: ["Technical", A], courseDisc: ["Engineering", A], colAdmYear: ["2024-25", A],
+    courseName: [SL.course || SCH.student.course || "BE/B-Tech – Computer Engineering", SL.course ? D : A], courseDept: [SL.dept || "Technical", SL.dept ? D : A], courseDisc: [(slCourseOf(SL.course) || [])[2] || "Engineering", SL.course ? D : A],   // 31/12: from the declaration colAdmYear: ["2024-25", A],
     univEnr: ["230280107001", A], durYears: ["4", A], durMonths: ["0", A], loanBank: [SL.bank, D]
   };
   if (L === "Class 12") Object.assign(o, { hSchool: ["Shree Swaminarayan Vidyalaya, Sanand", A], hBoard: ["Gujarat Board (GSHSEB)", A], hStream: [SCH.student.stream || "Science", A], hSeat: ["B1234567", A], hPctl: [SL.marks, D] });

@@ -2628,3 +2628,15 @@ Each entry: **asked** → **done** → **open**. Dates are DD/MM/YYYY (2026).
 - Asked: put the cards in a proper order everywhere; the user picked Pending → Approved → Returned.
 - Done (backup `index.before-cardorder.html` in the Claude scratchpad): Commissioner Office cards `#coStats` (CMSS + MYSY) = Pending · Approved · Returned (was Pending · Returned · Approved); its Status filter (`CO_ST`) in the same order; Help Center Status options (`hcStatusOpts`) end with Approved, Returned. Help Center cards unchanged (Total · Pending · Forwarded · Returned already fit).
 - Tested: both CO menus, both Status dropdowns, no console errors. Nothing committed.
+
+**31/12/2026 – ISEL declaration: Course and Department dropdowns**
+- Asked (screenshot of the ISEL declaration): add 2 more dropdowns there – Course and Department.
+- Done (backup `index.before-iselcourse.html` in the Claude scratchpad): `#slFields` now = **Course*** (`#slCourse`, search, sample ISEL eligible list `ISEL_COURSES` [course, department, discipline] – 18 courses: BE/B-Tech branches, ME/M-Tech, B.Pharm, B.Arch, MCA, MBBS, BDS, BAMS, BHMS, B.Sc Nursing, B.Sc, M.Sc, B.Com, BA, MBA; help "Only ISEL eligible courses are listed.") · **Department*** (`#slDept`, `ISEL_DEPTS` = the form's Course Department options Technical / Medical / Higher Education / Management / Other; picking a course fills its department, still changeable) · Class 12 percentile · Education Loan Bank. `SL.course` / `SL.dept` (reset in `schApply`, saved in drafts with `sl`); Continue needs both. The form's Course Name, Course Department and Course Discipline are prefilled from the declaration (locked, source Declaration). Card title now "Course, Marks and Education Loan Bank". The pre-check line "Course in the ISEL eligible program list" (from the admission record) stays.
+- Tested: labels, MBBS → Medical, manual change kept, Continue gating, form prefill, 375 one column, no console errors. Nothing committed.
+- Open: real ISEL course / department lists (sample now); should the course choice replace the admission-record pre-check?
+
+**31/12/2026 – ISEL declaration: label "Course" → "Course / Program"**
+- Asked: name it Course / Program. Done: label, placeholder "Select your course / program" and help "Only ISEL eligible courses / programs are listed." (`#slCourse`). Nothing committed.
+
+**31/12/2026 – ISEL declaration: the 4 fields in one row**
+- Asked: keep the 4 fields in one row. Done: `#slFields` = 4 equal columns (307px each at 1366), 2 columns ≤1199px, 1 column ≤767px (page CSS after `.sm-grid .cjp-radios`). Tested 1366 + 375, no console errors. Nothing committed.
