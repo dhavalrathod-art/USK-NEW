@@ -2671,3 +2671,5 @@ Each entry: **asked** → **done** → **open**. Dates are DD/MM/YYYY (2026).
 - Asked: the Approval Order download is only inside View, students will not find it – show it in the table.
 - Done (backup `index.before-unordertbl.html` in the Claude scratchpad): in `unMyRender` every row with an approval order (`r.appr`: Approved and later claim stages) gets an outline sm button **Approval Order** with the `download:l:14` icon (`data-un-order`, tooltip "Download Approval Order <order no.>") after the View / Download icons and before Reimbursement; click → `unOrderPdf(r)` (same PDF as the View page button, which stays). `.un-acts-cell` got `white-space:nowrap` so the buttons stay on one line (the table scrolls inside its card).
 - Tested: Draft / Submitted no button, 3 Approved + Claim Approved with the button, PDF `KCG_UNNATI_2026_0013.pdf`, no page sideways scroll, no console errors. Nothing committed.
+
+**31/12/2026 – Unnati My Applications: "The newest one is on top." removed** – asked: remove that text. Done: subtitle is now only "Track every Unnati Yojana application you have submitted." (list is still latest first). Nothing committed.
