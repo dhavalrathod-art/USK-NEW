@@ -2640,3 +2640,34 @@ Each entry: **asked** → **done** → **open**. Dates are DD/MM/YYYY (2026).
 
 **31/12/2026 – ISEL declaration: the 4 fields in one row**
 - Asked: keep the 4 fields in one row. Done: `#slFields` = 4 equal columns (307px each at 1366), 2 columns ≤1199px, 1 column ≤767px (page CSS after `.sm-grid .cjp-radios`). Tested 1366 + 375, no console errors. Nothing committed.
+
+**31/12/2026 – ISEL declaration: Last Passed Qualification always asked**
+- Asked: show "Last Passed Qualification (Class 12 / Diploma)" on the ISEL declaration now (before, it appeared only when the admission record had no value).
+- Done (backup `index.before-isellast.html` in the Claude scratchpad): the radio **Last Passed Qualification*** (Class 12 / Diploma) is always the first field of `#slFields`; it starts from the admission record (`schApply` sets `SL.last = SCH.student.lastPassed`) and the student can change it; `slLast()` now prefers `SL.last`. Picking Diploma changes the marks field to "Your Diploma percentage", the pre-check line, and the form (Previous Qualification = Diploma section, percentage locked from the declaration). `#slFields` = `repeat(auto-fit,minmax(200px,1fr))` so the 5 fields sit in one row at 1366 (≤1199px 2 columns, ≤767px 1 column). Admitted In (UG / PG) still shows only when the record has no value.
+- **Slip caught while testing:** a `//` comment added in the middle of the `schApply` ISEL line commented out the rest of the line (`return …`) → "Unexpected end of input", the whole script stopped. Fixed with a `/* */` comment; all scripts syntax-checked. Lesson (already in the rules): never `//` in the middle of a code line.
+- Tested: 5 fields on one row, default Class 12, Diploma → label + pre-check change, Continue → form `admAfter` Diploma + `dPct` 72 (Declaration), 375 one column 315px, no sideways scroll, no new console errors. Nothing committed.
+
+**31/12/2026 – Eligibility modal: icons on the Department + Application period boxes (CMSS, MYSY, ISEL)**
+- Asked (screenshot of the 2 boxes): set icons in these 2 boxes for ISEL, CMSS and MYSY.
+- Done (backup `index.before-elmeta.html` in the Claude scratchpad): in `schOpenCriteria` (one modal `#mdSchElig` for all 3) each box is now `.sch-el-box` = 40px navy-tint `.ui-icon-box.is-primary` + text `.sch-el-tx` (label + value): Department → `building:f:18`, Application period → `calendar:f:18`. Old `.sch-el-meta div / span / b` rules replaced by child-scoped ones so the icon box is not hit. 2 columns, 1 column ≤575px as before.
+- Tested: CMSS, MYSY, ISEL – icons centred (offset 0), 375 boxes full width, no console errors. Nothing committed.
+
+**31/12/2026 – Unnati My Applications: Download Application (every status except Draft)**
+- Asked: in Unnati My Applications every application except Draft must be downloadable – add a download icon in Action, like the scholarship one.
+- Done (backup `index.before-unappdl.html`, patch `unappdl.js` in the Claude scratchpad): `unMyRender` adds the DS `.ui-act.ui-act-download` button (`download:l:18`, `data-un-dl`, title "Download application") next to View for every non-draft row (Draft keeps only Continue). New `unAppPdf(r)` (jsPDF, same look as the Approval Order / scholarship PDF: navy header "UNNATI Yojana - Application" + "Education Department, Government of Gujarat"): Submission Details (ID, status `unStLabel`, Applied On, + Approval Order No. / Approved On and Claim Submitted On when present), Personal, Current Academic (or Employment), Course Details (shared row helpers), Aadhaar XXXX XXXX 4321 (Verified), Uploaded Documents, Declarations (Accepted); footer ID + download date + page x of y; ₹ written as "Rs."; file `UNNATI_<id>.pdf`; error toast "Unable to download. Please try again.". The Approval Order download on the View page is unchanged.
+- Tested: Draft row = Continue only, the 5 other rows = View + Download, PDF 2 pages with all sections (checked from the PDF text), no console errors. Nothing committed.
+
+**31/12/2026 – Unnati View page: Download Approval Order also after the claim**
+- Asked: make the "Download Approval Order" button (Approval Order card head, right side) work as explained – it was hidden once the claim was approved.
+- Done (backup `index.before-unorderbtn.html` in the Claude scratchpad): in `unReviewRender` the student button shows when the application has an approval order (`r.appr`), not only at stage `approved` – so also Claim Submitted / Claim Forwarded / Claim Approved. Click → `unOrderPdf(r)` (unchanged, file `KCG_UNNATI_2026_xxxx.pdf`).
+- Tested: Submitted = no button, 3 Approved + 1 Claim Approved = button, PDF file name correct, no console errors. Nothing committed. Open (suggested, not built): show the real order content in the Approval Order View drawer instead of the sample page.
+
+**31/12/2026 – Unnati My Applications: new subtitle + highlighted reimbursement tip**
+- Asked: the old subtitle ("…latest first. Claim the reimbursement…") was Claude own text (not in the sheets); write it again in Claude own way and highlight something.
+- Done (backup `index.before-unmytip.html` in the Claude scratchpad): subtitle = "Track every Unnati Yojana application you have submitted. The newest one is on top." Under the page head a highlighted tip `.un-mytip` (info-bg, info border, 4px info left bar, 8px radius; white 40px `.ui-icon-box.is-info` with `rupee:f:20`): bold "Course completed? Get your fee back." + "Once your approved course ends, click **Reimbursement** in the Action column and upload the Completion Certificate and Fee Receipt." Page CSS before `.ksy-note.is-info`.
+- Tested: desktop + 375 (tip 347px, icon centred, no sideways scroll), no console errors. Nothing committed.
+
+**31/12/2026 – Unnati My Applications: Approval Order download in the table**
+- Asked: the Approval Order download is only inside View, students will not find it – show it in the table.
+- Done (backup `index.before-unordertbl.html` in the Claude scratchpad): in `unMyRender` every row with an approval order (`r.appr`: Approved and later claim stages) gets an outline sm button **Approval Order** with the `download:l:14` icon (`data-un-order`, tooltip "Download Approval Order <order no.>") after the View / Download icons and before Reimbursement; click → `unOrderPdf(r)` (same PDF as the View page button, which stays). `.un-acts-cell` got `white-space:nowrap` so the buttons stay on one line (the table scrolls inside its card).
+- Tested: Draft / Submitted no button, 3 Approved + Claim Approved with the button, PDF `KCG_UNNATI_2026_0013.pdf`, no page sideways scroll, no console errors. Nothing committed.

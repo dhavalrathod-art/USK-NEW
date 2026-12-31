@@ -289,9 +289,11 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .sch-none[hidden]{display:none}
 /* eligibility modal */
 .sch-el-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-12);margin-bottom:var(--space-20)}
-.sch-el-meta div{padding:var(--space-12);border:1px solid var(--color-border-default);border-radius:8px}
-.sch-el-meta span{display:block;font-size:var(--font-size-caption);color:var(--color-text-secondary)}
-.sch-el-meta b{font-size:var(--font-size-body);color:var(--color-text-heading)}
+.sch-el-box{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12);border:1px solid var(--color-border-default);border-radius:8px}   /* 31/12: icon box + text (CMSS, MYSY, ISEL eligibility modal) */
+.sch-el-box > .ui-icon-box{width:40px;height:40px;flex:none}
+.sch-el-tx{min-width:0}
+.sch-el-tx > span{display:block;font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.sch-el-tx > b{font-size:var(--font-size-body);color:var(--color-text-heading)}
 .sch-el h5{margin:var(--space-20) 0 var(--space-8);font-size:var(--font-size-h6);font-weight:var(--font-weight-semibold);color:var(--color-primary-600)}
 .sch-el h5:first-child{margin-top:0}
 .sch-el .table-wrap{border:1px solid var(--color-border-default);border-radius:8px}
@@ -323,7 +325,7 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .sm-pre li.is-fail{color:var(--color-error-text)}
 .sm-pre li.is-fail svg{color:var(--color-error)}
 .sm-grid .cjp-radios{margin-bottom:0}
-#slFields{grid-template-columns:repeat(4,minmax(0,1fr))}   /* 31/12 (user): ISEL declaration – the 4 fields in one row */
+#slFields{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}   /* 31/12 (user): ISEL declaration – all fields in one row (Last Passed, Course / Program, Department, marks, bank) */
 @media (max-width:1199.98px){#slFields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767.98px){#slFields{grid-template-columns:1fr}}
 /* 30/12 ISEL: repeatable rows in the form (loan disbursements, rate of interest changes) */
@@ -660,7 +662,7 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .un-bud span{display:block;font-size:var(--font-size-caption);color:var(--color-text-secondary)}
 .un-bud b{display:block;margin-top:2px;font-size:var(--font-size-h5);font-weight:var(--font-weight-semibold);color:var(--color-text-heading)}
 .un-decls{display:grid;gap:var(--space-12)}
-.un-acts-cell{display:flex;align-items:center;gap:var(--space-8)}
+.un-acts-cell{display:flex;align-items:center;gap:var(--space-8);white-space:nowrap}
 .md-list{display:flex;flex-direction:column}
 /* 26/12: first-visit instruction modal (#mdWelcome) */
 .wl-intro{margin:0 0 var(--space-12);color:var(--color-text-body)}
@@ -746,6 +748,12 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .ksy-note b{font-weight:var(--font-weight-bold)}
 .ksy-note.is-success{background:var(--color-success-bg);border-color:var(--color-success-border);color:var(--color-success-text);font-size:var(--font-size-body-lg)}
 .ksy-note.is-success svg{color:var(--color-success)}
+.un-mytip{display:flex;align-items:center;gap:var(--space-12);margin-bottom:var(--space-16);padding:var(--space-12) var(--space-16);border:1px solid var(--color-info-border);border-left:4px solid var(--color-info);border-radius:8px;background:var(--color-info-bg)}   /* 31/12: Unnati My Applications highlighted tip */
+.un-mytip > .ui-icon-box{width:40px;height:40px;flex:none;background:var(--color-bg-surface)}
+.un-mytip-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.un-mytip-tx > b{font-size:var(--font-size-body);color:var(--color-info-text)}
+.un-mytip-tx > span{font-size:var(--font-size-body-sm);color:var(--color-text-body)}
+.un-mytip-tx strong{color:var(--color-info-text)}
 .ksy-note.is-info{background:var(--color-info-bg);border-color:var(--color-info-border);color:var(--color-info-text)}
 .ksy-note.is-error{background:var(--color-error-bg);border-color:var(--color-error-border);color:var(--color-error-text)}
 .sf-sec .ui-help[hidden]{display:none}
@@ -6770,7 +6778,8 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
     <!-- ===== VIEW: Unnati Yojana – My Applications ===== -->
     <main class="content" id="view-unnati-my" hidden>
-      <div class="page-head"><div><h3>My Applications</h3><p>Your Unnati Yojana applications, latest first. Claim the reimbursement of an approved course after it ends.</p></div></div>
+      <div class="page-head"><div><h3>My Applications</h3><p>Track every Unnati Yojana application you have submitted. The newest one is on top.</p></div></div>
+      <div class="un-mytip" role="note"><span class="ui-icon-box is-info"><span data-icon="rupee:f:20"></span></span><div class="un-mytip-tx"><b>Course completed? Get your fee back.</b><span>Once your approved course ends, click <strong>Reimbursement</strong> in the Action column and upload the Completion Certificate and Fee Receipt.</span></div></div>
       <section class="card table-card">
         <div class="table-wrap"><table>
           <thead><tr><th>Application ID</th><th>Course Name</th><th>Training Provider / Platform</th><th>Course Start Date – End Date</th><th>Applied On</th><th>Status</th><th>Action</th></tr></thead>
@@ -12671,7 +12680,7 @@ function schOpenCriteria(code) {
   $("#mdSchEligSub").textContent = s.name;
   const rows = (head, data) => `<div class="table-wrap"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${data.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   $("#mdSchEligBody").innerHTML = `<div class="sch-el">
-    <div class="sch-el-meta"><div><span>Department</span><b>${esc(s.dept)}</b></div><div><span>Application period</span><b>${s.period}</b></div></div>
+    <div class="sch-el-meta"><div class="sch-el-box"><span class="ui-icon-box is-primary">${iconSvg("building", "f", 18)}</span><div class="sch-el-tx"><span>Department</span><b>${esc(s.dept)}</b></div></div><div class="sch-el-box"><span class="ui-icon-box is-primary">${iconSvg("calendar", "f", 18)}</span><div class="sch-el-tx"><span>Application period</span><b>${s.period}</b></div></div></div>
     <h5>${c.freshLbl || "Eligibility checks"}</h5>${rows(["#", "Criteria", "Requirement"], c.checks.map((r, i) => [i + 1, ...r]))}
     ${c.renew ? `<h5>Eligibility for Renewal applicants</h5>${rows(["#", "Criteria", "Requirement"], c.renew.map((r, i) => [i + 1, ...r]))}` : ""}
     ${c.cats ? `<h5>Special categories and supporting documents</h5>${rows(["#", "Who can apply", "Documents"], c.cats)}` : ""}
@@ -12703,7 +12712,7 @@ function schApply(code) {
   const type = schAppType(code);
   if (code === "ISEL" && type === "Renewal") return toast("The ISEL renewal form will be added later.");   // ISEL-07 is not in the sheet yet
   SCH.code = code; SCH.type = type; SCH.cats = new Set();
-  if (code === "ISEL") { Object.assign(SL, { marks: "", bank: "", last: "", adm: "", course: "", dept: "" }); return location.hash === "#sch-declare" ? sdOpen() : (location.hash = "sch-declare"); }
+  if (code === "ISEL") { Object.assign(SL, { marks: "", bank: "", last: SCH.student.lastPassed || "", adm: "", course: "", dept: "" }); /* 31/12: Last Passed starts from the admission record, student can change it */ return location.hash === "#sch-declare" ? sdOpen() : (location.hash = "sch-declare"); }
   if (type === "Renewal" || type === "Renewal Delayed") {          // APT-COM-05: no declaration → straight to the renewal form (Phase 3)
     sfStartRenewal();
     return location.hash === "#sch-form" ? sfOpen() : (location.hash = "sch-form");
@@ -13427,7 +13436,7 @@ const ISEL_COURSES = [["BE/B-Tech – Computer Engineering", "Technical", "Engin
   ["B.Sc", "Higher Education", "Science"], ["M.Sc", "Higher Education", "Science"], ["B.Com", "Higher Education", "Commerce"], ["BA", "Higher Education", "Arts"], ["MBA", "Management", "Management"]];
 const ISEL_DEPTS = ["Technical", "Medical", "Higher Education", "Management", "Other"];
 const slCourseOf = n => ISEL_COURSES.find(x => x[0] === n);                          // ISEL declaration answers (last / adm only when the record is missing)
-const slLast = () => SCH.student.lastPassed || SL.last;
+const slLast = () => SL.last || SCH.student.lastPassed;   // 31/12 (user): the student always answers Last Passed Qualification
 const slAdm = () => SCH.student.admittedIn || SL.adm;
 const slMarksLabel = () => slLast() === "Diploma" ? "Your Diploma percentage" : "Your Class 12 percentile";
 function slPreChecks() {                                                       // ELG-ISEL-F01.1 / F01.2 / F01.3 – from the admission record
@@ -13442,7 +13451,7 @@ function slRender() {
   const st = SCH.student;
   $("#slPre").innerHTML = slPreChecks().map(([ok, t]) => '<li class="' + (ok ? "" : "is-fail") + '">' + iconSvg(ok ? "check" : "close", "l", 14) + "<span>" + esc(t) + "</span></li>").join("");
   const rq = (k, l, o) => '<div class="ui-field"><span class="ui-label">' + esc(l) + '<span class="ui-req">*</span></span><div class="cjp-radios" role="radiogroup" aria-label="' + esc(l) + '">' + o.map(v => '<label class="cjp-radio"><input type="radio" name="sl-' + k + '" value="' + v + '" data-sl="' + k + '" ' + (SL[k] === v ? "checked" : "") + ">" + v + "</label>").join("") + "</div></div>";
-  $("#slFields").innerHTML = (st.lastPassed ? "" : rq("last", "Last Passed Qualification", ["Class 12", "Diploma"])) + (st.admittedIn ? "" : rq("adm", "Admitted In", ["UG", "PG"])) +
+  $("#slFields").innerHTML = rq("last", "Last Passed Qualification", ["Class 12", "Diploma"]) + (st.admittedIn ? "" : rq("adm", "Admitted In", ["UG", "PG"])) +
     '<div class="ui-field"><span class="ui-label">Course / Program<span class="ui-req">*</span></span><div class="ui-select" id="slCourse" data-search data-ph="Select your course / program"></div><span class="ui-help">Only ISEL eligible courses / programs are listed.</span></div>' +
     '<div class="ui-field"><span class="ui-label">Department<span class="ui-req">*</span></span><div class="ui-select" id="slDept" data-ph="Select department"></div><span class="ui-help">Filled from the course – change it if needed.</span></div>' +
     '<div class="ui-field"><label class="ui-label" for="slMarks">' + slMarksLabel() + '<span class="ui-req">*</span></label><input class="ui-input" id="slMarks" data-sl="marks" inputmode="decimal" placeholder="0 to 100" value="' + esc(SL.marks) + '" autocomplete="off"><span class="ui-help" hidden></span></div>' +
@@ -15279,12 +15288,12 @@ function unMyRender() {
   $("#unMyBody").innerHTML = list.map(r => {
     const acts = r.stage === "draft"
       ? `<button class="ui-act ui-act-edit" type="button" data-un-cont="${r.id}" title="Continue application" aria-label="Continue application ${r.id}">${iconSvg("edit", "f", 18)}</button>`
-      : `<a class="ui-act ui-act-view" href="#un-review" data-un-view="${r.id}" title="View application" aria-label="View application ${r.id}">${iconSvg("view", "f", 18)}</a>`;
+      : `<a class="ui-act ui-act-view" href="#un-review" data-un-view="${r.id}" title="View application" aria-label="View application ${r.id}">${iconSvg("view", "f", 18)}</a><button class="ui-act ui-act-download" type="button" data-un-dl="${r.id}" title="Download application" aria-label="Download application ${r.id}">${iconSvg("download", "l", 18)}</button>`;   /* 31/12: every non-draft application can be downloaded */
     const rb = r.stage !== "approved" ? "" : unEnded(r)
       ? `<button class="ui-btn ui-btn-primary ui-btn-sm" type="button" data-un-cmp="${r.id}">Reimbursement</button>`
       : `<button class="ui-btn ui-btn-primary ui-btn-sm" type="button" disabled title="Available from ${esc(r.f.end)}">Reimbursement</button>`;
     return `<tr><td><span class="ma-id">${esc(r.id)}</span></td><td><b>${esc(r.f.course || "Course not selected yet")}</b></td><td>${esc(r.f.provider || "–")}</td>
-      <td>${r.f.start ? esc(r.f.start) + " – " + esc(r.f.end) : "–"}</td><td>${r.sub ? fmt(r.sub) : "–"}</td><td>${unBadge(r)}</td><td><div class="un-acts-cell"><div class="ui-acts">${acts}</div>${rb}</div></td></tr>`;
+      <td>${r.f.start ? esc(r.f.start) + " – " + esc(r.f.end) : "–"}</td><td>${r.sub ? fmt(r.sub) : "–"}</td><td>${unBadge(r)}</td><td><div class="un-acts-cell"><div class="ui-acts">${acts}</div>${r.appr ? `<button class="ui-btn ui-btn-outline ui-btn-sm" type="button" data-un-order="${r.id}" title="Download Approval Order ${esc(r.appr.order)}">${iconSvg("download", "l", 14)}Approval Order</button>` : ""}${rb}</div></td></tr>`;   /* 31/12: Approval Order download right in the table */
   }).join("") || `<tr class="ver-empty"><td colspan="7">You have not applied yet.</td></tr>`;
 }
 $("#view-unnati").addEventListener("click", e => {
@@ -15296,7 +15305,9 @@ $("#view-unnati").addEventListener("click", e => {
   UN.kind = b.dataset.unNew; UN.draftId = null; UN.f = unBlank(UN.kind); UN.step = 0; UN.maxStep = 0; location.hash = "unnati-form";
 });
 $("#unMyBody").addEventListener("click", e => {
-  const c = e.target.closest("[data-un-cont]"), v = e.target.closest("[data-un-view]"), k = e.target.closest("[data-un-cmp]");
+  const c = e.target.closest("[data-un-cont]"), v = e.target.closest("[data-un-view]"), k = e.target.closest("[data-un-cmp]"), dl = e.target.closest("[data-un-dl]");
+  if (dl) return unAppPdf(UN_APPS.find(x => x.id === dl.dataset.unDl));
+  const od = e.target.closest("[data-un-order]"); if (od) return unOrderPdf(UN_APPS.find(x => x.id === od.dataset.unOrder));
   if (c) { const r = UN_APPS.find(x => x.id === c.dataset.unCont); UN.kind = r.kind; UN.draftId = r.id; UN.f = JSON.parse(JSON.stringify(r.f)); UN.step = r.step || 0; UN.maxStep = UN.step; location.hash = "unnati-form"; }
   if (v) { e.preventDefault(); unOpenReview(v.dataset.unView); }
   if (k) { UN.cmpId = k.dataset.unCmp; UN.cmp = null; location.hash = "unnati-complete"; }
@@ -15724,6 +15735,46 @@ function unTracker(r) {
     <ol class="ui-steps" style="margin-top:var(--space-12)">${T.map((t, i) => `<li class="ui-step${i < cur ? " is-done" : i === cur ? " is-current" : ""}"><span class="ui-step-dot">${i < cur ? iconSvg("check", "l", 16) : i + 1}</span><div class="ui-step-body"><span class="ui-step-title">${esc(t)}</span></div></li>`).join("")}</ol>
     <p class="ui-help${r.stage === "paid" ? " is-success" : ""}" style="margin-top:var(--space-12)">${esc(msg)}</p></section>`;
 }
+function unAppPdf(r) {                                     // 31/12: Download Application (student My Applications, every status except Draft) – same look as the Approval Order PDF
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "pt", format: "a4" }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 48;
+    let y = M;
+    const need = n => { if (y + n > H - M) { doc.addPage(); y = M; } };
+    const text = (size, bold, color = [31, 41, 55]) => { doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size); doc.setTextColor(...color); };
+    const clean = v => String(v == null || v === "" ? "-" : v).replace(/₹\s?/g, "Rs. ").replace(/[–—]/g, "-");
+    doc.setFillColor(35, 60, 90); doc.rect(0, 0, W, 72, "F");
+    text(18, true, [255, 255, 255]); doc.text("UNNATI Yojana - Application", M, 34);
+    text(9, false, [214, 223, 234]); doc.text("Education Department, Government of Gujarat", M, 52);
+    y = 100;
+    const section = (title, rows) => {
+      need(40); text(12, true, [35, 60, 90]); doc.text(title, M, y); y += 6;
+      doc.setDrawColor(228, 233, 240); doc.line(M, y, W - M, y); y += 16;
+      rows.forEach(([k, v]) => {
+        const lines = doc.splitTextToSize(clean(v && v.html ? v.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : v), W - M * 2 - 170);
+        need(lines.length * 13 + 6);
+        text(9, false, [107, 114, 128]); doc.text(clean(k), M, y);
+        text(10, true); doc.text(lines, M + 170, y);
+        y += lines.length * 13 + 6;
+      });
+      y += 10;
+    };
+    const st = r.kind === "student";
+    const sub = [["Application ID", r.id], ["Status", unStLabel(r)], ["Applied On", r.sub ? fmt(r.sub) : "-"]];
+    if (r.appr) sub.push(["Approval Order No.", r.appr.order], ["Approved On", fmt(r.appr.d)]);
+    if (r.claim) sub.push(["Claim Submitted On", fmt(r.claim.d)]);
+    section("Submission Details", sub);
+    section("Personal Details", unPersonalRows(r));
+    section(st ? "Current Academic Details" : "Employment Details", unAcadRows(r));
+    section("Course Details", unCourseRows(r));
+    section("Aadhaar Verification", [["Aadhaar Number", "XXXX XXXX " + SF_AADHAAR_LAST4 + " (Verified)"]]);
+    section("Uploaded Documents", (st ? [["Colour Photograph", r.f.photo ? r.f.photo.name : "Uploaded"]] : []).concat([["Catalog Of Course", r.f.catalog ? r.f.catalog.name : "Uploaded"]]));
+    section("Declarations (Accepted)", [["Declaration 1", UN_DECL1], ["Declaration 2", UN_DECL2]]);
+    const pages = doc.getNumberOfPages();
+    for (let p = 1; p <= pages; p++) { doc.setPage(p); text(8, false, [154, 168, 184]); doc.text("Application ID " + r.id + "  |  Downloaded on " + fmt(new Date()) + "  |  Page " + p + " of " + pages, M, H - 24); }
+    doc.save("UNNATI_" + r.id + ".pdf"); toast("Application downloaded");
+  } catch (e) { toast("Unable to download. Please try again."); }
+}
 function unOrderPdf(r) {                                   // UNN-04.1: Download Approval Order (same look as the scholarship Application PDF, 03/12)
   try {
     const { jsPDF } = window.jspdf;
@@ -15776,7 +15827,7 @@ function unReviewRender(keep) {
   const sg = ["claimfwd", "paid"].includes(r.stage) && r.cfwd ? r.cfwd : r.fwd;
   const sigImg = s => s ? (s.url ? `<img class="un-sig-img" src="${s.url}" alt="">` : esc(s.name || "On file")) : "On file";
   const ver = sg && ROLE !== "student" ? kv("Recommended and verified by", [["Sign", { html: sigImg(sg.sign) }], ["Seal", { html: sigImg(sg.seal) }], ["Name", UN_SIGNERS[sg.by] || "–"], ["Designation", sg.by], ["College / University", inst], ["Date and time", unDT(sg.d)]]) : "";
-  const dl = ROLE === "student" && r.stage === "approved" ? `<button class="ui-btn ui-btn-primary ui-btn-sm" type="button" data-ur-act="orderdl">${iconSvg("download", "l", 14)}Download Approval Order</button>` : "";
+  const dl = ROLE === "student" && r.appr ? `<button class="ui-btn ui-btn-primary ui-btn-sm" type="button" data-ur-act="orderdl">${iconSvg("download", "l", 14)}Download Approval Order</button>` : "";
   const order = r.appr ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Approval Order</h5>${dl}</div><div class="sf-kv"><div><span>Order No.</span><b>${esc(r.appr.order)}</b></div><div><span>Approved On</span><b>${fmt(r.appr.d)} by the CEO, KCG</b></div></div><div class="sf-docs" style="margin-top:var(--space-12)">${doc("Approval Order", { name: r.appr.order.replace(/\//g, "_") + ".pdf" })}</div></section>` : "";
   const claim = r.claim ? `<section class="card sf-sec"><div class="sf-rv-head"><h5>Reimbursement Claim</h5><span class="ui-help">Submitted on ${fmt(r.claim.d)} · course amount ${unRs(f.fee)}</span></div>
     <div class="sf-kv" style="margin-bottom:var(--space-12)"><div><span>Course Start Date and End Date</span><b>${esc(f.start)} – ${esc(f.end)}</b></div>${r.cfwd ? `<div><span>Forwarded to KCG</span><b>${fmt(r.cfwd.d)}</b></div>` : ""}</div>
