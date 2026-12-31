@@ -612,6 +612,9 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 @media (max-width:767.98px){.k2l-kcg-grid{grid-template-columns:1fr}.k2l-box + .k2l-box{border-left:0;border-top:1px solid var(--color-border-default)}}
 @media (max-width:1199.98px){.k2l-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}   /* 28/12: 4 KSY cards like Dashboard New */
 @media (max-width:575.98px){.k2l-stats{grid-template-columns:1fr}}
+.k2l-stats.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hc-cards{row-gap:var(--space-24);margin-bottom:var(--space-32)}   /* 31/12: clickable Help Center cards – room for the pointer */   /* 31/12: 3 cards (Commissioner Office, Phase) */
+@media (max-width:767.98px){.k2l-stats.is-3{grid-template-columns:1fr}}
 .k2-rep thead th:last-child,.k2-rep tbody td:last-child,.k2-rep tfoot td:last-child{position:static;box-shadow:none}
 .k2-rep tbody tr:hover td,.k2-rep tbody tr.is-on td{background:var(--color-primary-50)}
 .k2-rep tfoot td{font-size:11.5px;font-weight:var(--font-weight-semibold);color:var(--color-text-heading);background:var(--table-head-bg);border-top:1px solid var(--table-head-border);padding:14px 12px;vertical-align:middle}
@@ -1542,6 +1545,20 @@ mark{background:#ffe9b8;color:inherit;border-radius:2px;padding:0 1px}
 .app.is-sa .h-title p{display:block;font-size:var(--font-size-caption);font-weight:600;letter-spacing:.08em;color:var(--color-text-secondary)}
 .nav a .nav-chev{margin-left:auto;opacity:.7;display:inline-flex}
 .app.collapsed .nav a .nav-chev{display:none}
+/* 31/12: sidebar main menu with sub-items (Commissioner Office CMSS / MYSY) */
+.nav a.nav-grp .nav-chev{transition:transform .2s}
+.nav a.nav-grp[aria-expanded="false"] .nav-chev{transform:rotate(-90deg)}
+.nav a.nav-grp.has-active{color:#fff;font-weight:600}
+.nav a.nav-sub{padding-left:36px;font-size:12.5px}
+.nav-subs{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}   /* slides open / closed like the Advanced Filter */
+.nav-subs.is-closed{grid-template-rows:0fr}
+.nav-subs > div{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+.nav a.nav-grp[hidden] + .nav-subs{display:none}
+.app.collapsed .nav a.nav-grp{display:none!important}
+.app.collapsed .nav a.nav-sub{padding:0}
+.app.collapsed .nav-subs.is-closed{grid-template-rows:1fr}
+.app.collapsed .nav-subs > div{align-items:center}
+@media (prefers-reduced-motion:reduce){.nav-subs,.nav a.nav-grp .nav-chev{transition:none}}
 .sa-who{width:100%;box-sizing:border-box;margin:var(--space-12) 0 0;padding:var(--space-12) var(--space-16);background:var(--color-bg-page);border:1px solid var(--color-border-default);border-radius:8px;text-align:left;display:grid;gap:var(--space-4)}
 .sa-who div{display:grid;grid-template-columns:120px 1fr;gap:var(--space-8);font-size:var(--font-size-body)}
 .sa-who span{color:var(--color-text-secondary);min-width:96px}
@@ -3821,9 +3838,18 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         <span data-icon="graduation:f:18"></span>
         <span class="nav-label">Scholarships</span>
       </a>
-      <a href="#hc" data-view="hc" data-tip="Verify Applications" data-role="hc" hidden><span data-icon="document:f:18"></span><span class="nav-label">Verify Applications</span></a>
-      <a href="#co" data-view="co" data-tip="Review Applications" data-role="co" hidden><span data-icon="view:f:18"></span><span class="nav-label">Review Applications</span></a>
-      <a href="#co-phase" data-view="co-phase" data-tip="Phase – Application" data-role="co" hidden><span data-icon="document:f:18"></span><span class="nav-label">Phase – Application</span></a>
+      <a href="#hc" data-view="hc" data-tip="CMSS Applications" data-role="hc" hidden><span data-icon="graduation:f:18"></span><span class="nav-label">CMSS Applications</span></a>   <!-- 31/12 (user): renamed from Verify Applications -->
+      <!-- 31/12 (user): Commissioner Office sidebar = 2 main menus (CMSS, MYSY), each with its Applications + Phase pages -->
+      <a href="#" class="nav-grp" data-nav-grp="co-cmss" data-tip="CMSS" data-role="co" aria-expanded="true" hidden><span data-icon="graduation:f:18"></span><span class="nav-label">CMSS</span><span data-icon-class="nav-chev" data-icon="chevron-down:l:14"></span></a>
+      <div class="nav-subs" data-grp-box="co-cmss"><div>
+      <a href="#co" class="nav-sub" data-grp="co-cmss" data-view="co" data-tip="CMSS Applications" data-role="co" hidden><span data-icon="document:f:16"></span><span class="nav-label">CMSS Applications</span></a>
+      <a href="#co-phase" class="nav-sub" data-grp="co-cmss" data-view="co-phase" data-tip="Phase – CMSS" data-role="co" hidden><span data-icon="clipboard:f:16"></span><span class="nav-label">Phase – CMSS</span></a>
+      </div></div>
+      <a href="#" class="nav-grp" data-nav-grp="co-mysy" data-tip="MYSY" data-role="co" aria-expanded="true" hidden><span data-icon="award:f:18"></span><span class="nav-label">MYSY</span><span data-icon-class="nav-chev" data-icon="chevron-down:l:14"></span></a>
+      <div class="nav-subs" data-grp-box="co-mysy"><div>
+      <a href="#co-mysy" class="nav-sub" data-grp="co-mysy" data-view="co-mysy" data-tip="MYSY Applications" data-role="co" hidden><span data-icon="document:f:16"></span><span class="nav-label">MYSY Applications</span></a>
+      <a href="#co-phase-mysy" class="nav-sub" data-grp="co-mysy" data-view="co-phase-mysy" data-tip="Phase – MYSY" data-role="co" hidden><span data-icon="clipboard:f:16"></span><span class="nav-label">Phase – MYSY</span></a>
+      </div></div>
       <a href="#cogent" data-view="cogent" data-tip="Dashboard" data-role="cogent" hidden><span data-icon="home:f:18"></span><span class="nav-label">Dashboard</span></a>
       <a href="#kcg-lots" data-view="kcg-lots" data-tip="Lot List" data-role="kcg" hidden><span data-icon="document:f:18"></span><span class="nav-label">Lot List</span></a>
       <!-- KSY 3-level review roles (18/11) -->
@@ -3846,8 +3872,8 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
       <a href="#ksy2-latest" data-view="ksy2-latest" data-tip="Dashboard-Latest (V2)" data-role="nep" data-kv="2" hidden><span data-icon="home:f:18"></span><span class="nav-label">Dashboard-Latest</span></a>
       <!-- Student Admin (02/12): only Student Records is built; the other menus show a toast for now -->
       <a href="#sa-records" data-view="sa-records" data-tip="Student Records" data-role="sadmin" hidden><span data-icon="user:f:18"></span><span class="nav-label">Student Records</span></a>
-      <a href="#" data-sa-soon="Division Management" data-tip="Division Management" data-role="sadmin" hidden><span data-icon="document:f:18"></span><span class="nav-label">Division Management</span><span class="nav-chev" data-icon="chevron-down:l:14"></span></a>
-      <a href="#" data-sa-soon="Student Management" data-tip="Student Management" data-role="sadmin" hidden><span data-icon="graduation:f:18"></span><span class="nav-label">Student Management</span><span class="nav-chev" data-icon="chevron-down:l:14"></span></a>
+      <a href="#" data-sa-soon="Division Management" data-tip="Division Management" data-role="sadmin" hidden><span data-icon="document:f:18"></span><span class="nav-label">Division Management</span><span data-icon-class="nav-chev" data-icon="chevron-down:l:14"></span></a>
+      <a href="#" data-sa-soon="Student Management" data-tip="Student Management" data-role="sadmin" hidden><span data-icon="graduation:f:18"></span><span class="nav-label">Student Management</span><span data-icon-class="nav-chev" data-icon="chevron-down:l:14"></span></a>
       <a href="#" data-sa-soon="Government Announcement" data-tip="Government Announcement" data-role="sadmin" hidden><span data-icon="bell:f:18"></span><span class="nav-label">Government Announcement</span></a>
       <a href="#" data-sa-soon="Education Dashboard Analytics" data-tip="Education Dashboard Analytics" data-role="sadmin" hidden><span data-icon="star:f:18"></span><span class="nav-label">Education Dashboard Analytics</span></a>
       <a href="#sa-promote" data-view="sa-promote" data-tip="Student Promotion / Detention" data-role="sadmin" hidden><span data-icon="award:f:18"></span><span class="nav-label">Student Promotion / Detention</span></a>
@@ -6020,8 +6046,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
     <!-- ===== VIEW: Help Center – application list (HC-01) ===== -->
     <main class="content" id="view-hc" hidden>
-      <div class="page-head"><div><h3>Verify Applications</h3><p>Scholarship applications of your college: Submitted and Resubmitted to review, Forwarded to see (read only).</p></div></div>
-      <div class="ver-stats" id="hcStats"></div>
+      <div class="page-head"><div><h3>CMSS Verify Applications</h3><p>Scholarship applications of your college: Submitted and Resubmitted to review, Forwarded to see (read only).</p></div></div>
       <section class="card ui-filter">
         <div class="ui-filter-top">
           <div class="ui-filter-title"><span class="ui-icon-box is-primary"><span data-icon="filter:f:18"></span></span><h5>Advanced Filter</h5></div>
@@ -6029,9 +6054,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </div>
         <div class="ui-filter-panel" id="hcAdv" hidden>
           <div class="ui-filter-grid">
-            <div class="ui-field"><label class="ui-label" for="hcSearch">Search</label><input class="ui-input" id="hcSearch" placeholder="Application ID or student name" autocomplete="off"></div>
             <div class="ui-field"><span class="ui-label">College</span><div class="ui-select" id="hcCollege" data-search></div></div>
-            <div class="ui-field"><span class="ui-label">Scholarship</span><div class="ui-select" id="hcScheme"></div></div>
             <div class="ui-field"><span class="ui-label">Academic Year</span><div class="ui-select" id="hcYear"></div></div>
             <div class="ui-field"><span class="ui-label">Application Type</span><div class="ui-select" id="hcType"></div></div>
             <div class="ui-field"><span class="ui-label">Status</span><div class="ui-select" id="hcStatus"></div></div>
@@ -6046,8 +6069,11 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </div>
         <div class="ui-filter-chips" id="hcChips"></div>
       </section>
+      <div class="k2l-stats k2d-tint hc-cards" id="hcStats"></div>   <!-- 31/12: same card look as the KSY V2 dashboards (user); 31/12: below the Advanced Filter (user) -->
       <section class="card table-card">
-        <div class="ma-toolbar"><span id="hcCount"></span><span>Latest first</span></div>
+        <div class="ma-toolbar k2-rep-bar"><div class="k2-rep-ttl"><b id="hcListTtl">Total Applications</b><span id="hcCount"></span></div>   <!-- 31/12 (user): search moved from the Advanced Filter to the table toolbar (same as the KSY V2 lists) -->
+          <div class="k2d-tools"><div class="ui-input-wrap has-left k2-rep-search"><span data-icon="search:o:16"></span><input class="ui-input" id="hcSearch" placeholder="Search Application ID or student name" aria-label="Search applications" autocomplete="off"></div></div>
+        </div>
         <div class="table-wrap"><table>
           <thead><tr><th>Application ID</th><th>Student Name</th><th>Course</th><th>Application Type</th><th>Submitted / Resubmitted</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="hcBody"></tbody>
@@ -6057,14 +6083,7 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
     <!-- ===== VIEW: Commissioner Office – application list (CO-01) ===== -->
     <main class="content" id="view-co" hidden>
-      <div class="page-head"><div><h3>Review Applications</h3><p>Applications forwarded by the Help Center for your department. To Review is shown by default.</p></div></div>
-      <div class="ver-tabs" role="tablist" aria-label="Scholarship" id="coTabs"></div>
-      <div class="ver-stats" id="coStats"></div>
-      <!-- CO-01 / VER-27 (25/11): progress table by course group / course type – counts only, no seats; a row click filters the list -->
-      <section class="card ver-prog">
-        <button class="ver-prog-head" type="button" id="coProgBtn" aria-expanded="true" aria-controls="coProg"><span class="ui-icon-box is-primary"><span data-icon="document:f:18"></span></span><span class="ver-prog-tt"><b>Progress</b><small id="coProgSub"></small></span><span class="ver-prog-chev" data-icon="chevron-down:l:16"></span></button>
-        <div id="coProg"></div>
-      </section>
+      <div class="page-head"><div><h3 id="coTitle">CMSS Applications</h3><p>Applications forwarded by the Help Center for your department. Pending is shown by default.</p></div></div>
       <section class="card ui-filter">
         <div class="ui-filter-top">
           <div class="ui-filter-title"><span class="ui-icon-box is-primary"><span data-icon="filter:f:18"></span></span><h5>Advanced Filter</h5></div>
@@ -6072,7 +6091,6 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </div>
         <div class="ui-filter-panel" id="coAdv" hidden>
           <div class="ui-filter-grid">
-            <div class="ui-field"><label class="ui-label" for="coSearch">Search</label><input class="ui-input" id="coSearch" placeholder="Application ID or student name" autocomplete="off"></div>
             <div class="ui-field"><span class="ui-label">Academic Year</span><div class="ui-select" id="coYear"></div></div>
             <div class="ui-field"><span class="ui-label">Application Type</span><div class="ui-select" id="coType"></div></div>
             <div class="ui-field"><span class="ui-label">Status</span><div class="ui-select" id="coStatus"></div></div>
@@ -6089,8 +6107,11 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
         </div>
         <div class="ui-filter-chips" id="coChips"></div>
       </section>
+      <div class="k2l-stats k2d-tint is-3" id="coStats"></div>   <!-- 31/12: KSY V2 card look; below the Advanced Filter (user) -->
       <section class="card table-card">
-        <div class="ma-toolbar"><span id="coCount"></span><span>Latest first</span></div>
+        <div class="ma-toolbar k2-rep-bar"><div class="k2-rep-ttl"><b>Applications</b><span id="coCount"></span></div>   <!-- 31/12 (user): search moved from the Advanced Filter to the table toolbar (same as Help Center) -->
+          <div class="k2d-tools"><div class="ui-input-wrap has-left k2-rep-search"><span data-icon="search:o:16"></span><input class="ui-input" id="coSearch" placeholder="Search Application ID or student name" aria-label="Search applications" autocomplete="off"></div></div>
+        </div>
         <div class="table-wrap"><table>
           <thead id="coHead"></thead>
           <tbody id="coBody"></tbody>
@@ -6100,12 +6121,11 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
 
     <!-- ===== VIEW: Phase – Application (25/11; moved out from under the Review table into its own menu) – CO-07/VER-22/23: approved applications grouped by office + scholarship + academic year; Send Lot to KCG sends only the not-yet-sent ones ===== -->
     <main class="content" id="view-co-phase" hidden>
-      <div class="page-head"><div><h3>Phase – Application</h3><p>Approved applications of your office. Select the ones to send and click Send to KCG – each send creates a new lot.</p></div></div>
+      <div class="page-head"><div><h3 id="cpTitle">Phase – CMSS</h3><p>Approved applications of your office. Select the ones to send and click Send to KCG – each send creates a new lot.</p></div></div>
       <div class="cp-tabsrow">
-        <div class="ver-tabs" role="tablist" aria-label="Scholarship" id="cpScheme"></div>
         <div class="ver-tabs" role="tablist" aria-label="View" id="cpView"></div>
       </div>
-      <div class="ver-stats" id="cpStats"></div>
+      <div class="k2l-stats k2d-tint is-3" id="cpStats"></div>   <!-- 31/12: KSY V2 card look (user) -->
       <!-- CO-07 (Spec 14): approved applications – select and Send to KCG -->
       <div id="cpApps">
         <section class="card ui-filter">
@@ -6115,7 +6135,6 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           </div>
           <div class="ui-filter-panel" id="cpAdv" hidden>
             <div class="ui-filter-grid">
-              <div class="ui-field"><label class="ui-label" for="cpSearch">Search</label><input class="ui-input" id="cpSearch" placeholder="Application ID or student name" autocomplete="off"></div>
               <div class="ui-field"><span class="ui-label">Academic Year</span><div class="ui-select" id="cpYear"></div></div>
               <div class="ui-field"><span class="ui-label">Show</span><div class="ui-select" id="cpShow"></div></div>
               <div class="ui-field"><span class="ui-label">Application Type</span><div class="ui-select" id="cpType"></div></div>
@@ -6132,6 +6151,9 @@ a.af-item:focus-visible{outline:0;box-shadow:0 0 0 3px var(--color-focus-ring)}
           <div class="ui-filter-chips" id="cpChips"></div>
         </section>
         <section class="card table-card">
+          <div class="ma-toolbar k2-rep-bar"><div class="k2-rep-ttl"><b>Approved applications</b><span id="cpCount"></span></div>   <!-- 31/12 (user): search moved from the Advanced Filter to the table toolbar -->
+            <div class="k2d-tools"><div class="ui-input-wrap has-left k2-rep-search"><span data-icon="search:o:16"></span><input class="ui-input" id="cpSearch" placeholder="Search Application ID or student name" aria-label="Search applications" autocomplete="off"></div></div>
+          </div>
           <div class="ui-bulk">
             <label class="cp-all"><input type="checkbox" class="ui-cb" id="cpAll">Select all not yet in a lot</label>
             <span class="ui-bulk-count"><b id="cpSelTxt">No applications selected</b></span>
@@ -13822,19 +13844,25 @@ const verTime = d => `${fmt(d)} ${String(d.getHours()).padStart(2, "0")}:${Strin
 const verShort = c => (c.match(/^[^,]+/) || [c])[0].replace(/^Government Engineering College/, "GEC").replace(/^Vishwakarma Government Engineering College/, "VGEC").replace(/^L\.D\. College of Engineering/, "LDCE");
 
 // ---------- Help Center list (HC-01, VER-01) ----------
-const HC = { college: VER_COLLEGES[0], scheme: "All", year: "All", type: "All", status: "All", q: "", current: null, from: "hc" };
+const HC = { college: VER_COLLEGES[0], scheme: "CMSS",   /* 31/12 (user): no Scholarship filter – the scholarship comes from the sidebar menu (CMSS Applications) */ year: "All", type: "All", status: "All", q: "", current: null, from: "hc" };
 // VER-01 (19/11): the Help Center table shows only Submitted / Resubmitted now – Returned is with the student, Under Review/Approved are with the Commissionerate Office
 const HC_STATUSES = ["Submitted", "Resubmitted"];
 // 25/11 (user): the Help Center also sees the applications it forwarded – status "Forwarded" (Under Review), read only
 const HC_LIST_ST = ["Submitted", "Resubmitted", "Under Review"];
+/* 31/12 (user): the 4 status cards are clickable – each card shows its own applications in the table; Total Applications is active by default */
+const HC_CARDS = [["total", "Total Applications", "warning", null], ["pending", "Pending", "info", HC_STATUSES], ["forwarded", "Forwarded", "success", ["Under Review"]], ["returned", "Returned", "error", ["Returned"]]];
+const hcCardSt = () => (HC_CARDS.find(x => x[0] === (HC.card || "total")) || HC_CARDS[0])[3];
 const hcStLabel = s => s === "Under Review" ? "Forwarded" : s;
 function hcInit() {
-  cjpSel($("#hcCollege"), VER_COLLEGES, HC.college); cjpSel($("#hcScheme"), ["All", "CMSS", "MYSY"], HC.scheme); cjpSel($("#hcYear"), ["All", "2026-27"], HC.year);
-  cjpSel($("#hcType"), ["All", "Fresh", "Delayed", "Renewal", "Renewal Delayed"], HC.type); cjpSel($("#hcStatus"), ["All", "Submitted", "Resubmitted", "Forwarded"], HC.status); $("#hcSearch").value = HC.q;
+  cjpSel($("#hcCollege"), VER_COLLEGES, HC.college); cjpSel($("#hcYear"), ["All", "2026-27"], HC.year);
+  cjpSel($("#hcType"), ["All", "Fresh", "Delayed", "Renewal", "Renewal Delayed"], HC.type); cjpSel($("#hcStatus"), ["All", ...hcStatusOpts()], HC.status); $("#hcSearch").value = HC.q;
 }
 // VER-07 (19/11): statistics cards – scoped to the selected college + scholarship only, every application counted once by its current status
 // 26/11 (user): status cards with an icon – one helper for every verification page (Help Center, Commissionerate Office, Phase)
 function verStat(n, label, icon, tone) { const [nm, st] = icon.split(":"); return `<div class="ver-stat"><span class="ui-icon-box is-${tone}">${iconSvg(nm, st, 20)}</span><div class="ver-stat-tx"><b>${n}</b><span>${esc(label)}</span></div></div>`; }
+/* 31/12 (user): status card like the KSY V2 Nodal / Principal / KCG dashboards – number in a tinted box, label, % of the total; not clickable */
+function hcStatusOpts() { const cs = hcCardSt(), order = ["Submitted", "Resubmitted", "Forwarded", "Approved", "Returned"], have = new Set(VER.filter(r => r.college === HC.college && (HC.scheme === "All" || r.scheme === HC.scheme) && (!cs || cs.includes(r.status))).map(r => hcStLabel(r.status))); return order.filter(s => have.has(s)); }
+function kStat(tone, n, label, of) { const pc = of != null ? `<em class="k2d-pct3" title="${of ? Math.round(n * 100 / of) : 0}% of all applications">(${of ? Math.round(n * 100 / of) : 0}%)</em>` : ""; return `<div class="k2d-part k2d-v-b k2l-sc is-${tone}"><span class="k2d-part-top"><b class="k2d-num">${n}</b>${pc}</span><span class="k2d-part-l">${esc(label)}</span></div>`; }
 function hcStats() {
   const scoped = VER.filter(r => r.college === HC.college && (HC.scheme === "All" || r.scheme === HC.scheme));
   return { total: scoped.length, toReview: scoped.filter(r => HC_STATUSES.includes(r.status)).length, forwarded: scoped.filter(r => r.status === "Under Review").length, returned: scoped.filter(r => r.status === "Returned").length };
@@ -13842,18 +13870,21 @@ function hcStats() {
 function hcRender() {
   const list = hcList(HC).sort((a, b) => b.date - a.date); hcChips();
   const st = hcStats();
-  $("#hcStats").innerHTML = verStat(st.total, "Total Applications", "document:f", "primary") + verStat(st.toReview, "To Review", "view:f", "info") + verStat(st.forwarded, "Forwarded", "arrow-right:l", "success") + verStat(st.returned, "Returned", "warning:f", "warning");
+  const num = { total: st.total, pending: st.toReview, forwarded: st.forwarded, returned: st.returned }, on = HC.card || "total";
+  $("#hcStats").innerHTML = HC_CARDS.map(([k, l, tone]) => { const pc = k === "total" ? "" : `<em class="k2d-pct3" title="${st.total ? Math.round(num[k] * 100 / st.total) : 0}% of all applications">(${st.total ? Math.round(num[k] * 100 / st.total) : 0}%)</em>`;
+    return `<button type="button" class="k2d-part k2d-v-b is-${tone}${k === on ? " is-on" : ""}" data-hc-card="${k}" aria-pressed="${k === on}"><span class="k2d-part-top"><b class="k2d-num">${num[k]}</b>${pc}</span><span class="k2d-part-l">${l}</span>${k === on ? K2D_PTR : ""}</button>`; }).join("");
+  $("#hcListTtl").textContent = HC_CARDS.find(x => x[0] === on)[1];
   $("#hcCount").textContent = `${list.length} application${list.length === 1 ? "" : "s"}`;
   $("#hcBody").innerHTML = list.map(r => `<tr><td><span class="ma-id">${r.id}</span></td><td><span class="ver-name">${esc(r.name)}</span></td>
     <td>${esc(r.program)}<br><small>${esc(r.course)}</small></td><td>${esc(r.type)}</td><td>${verTime(r.date)}</td><td><span class="ui-badge ui-badge-${VER_BADGE[r.status] || "neutral"}">${hcStLabel(r.status)}</span></td>
     <td><div class="ui-acts"><a class="ui-act ui-act-view" href="#ver-view" data-ver="${r.id}" title="View application" aria-label="View application ${r.id}">${iconSvg("view", "f", 18)}</a></div></td></tr>`).join("")
-    || `<tr class="ver-empty"><td colspan="7">No applications to verify.</td></tr>`;
+    || `<tr class="ver-empty"><td colspan="7">No applications found.</td></tr>`;
 }
 // Advanced Filter (17/11, DS .ui-filter): the fields are a draft – Apply filters the list, Cancel clears all and closes
-const HC_F = { college: "College", scheme: "Scholarship", year: "Academic Year", type: "Application Type", status: "Status", q: "Search" };
-const hcDef = () => ({ college: VER_COLLEGES[0], scheme: "All", year: "All", type: "All", status: "All", q: "" });
-const hcRead = () => ({ college: cjpVal($("#hcCollege")) || VER_COLLEGES[0], scheme: cjpVal($("#hcScheme")) || "All", year: cjpVal($("#hcYear")) || "All", type: cjpVal($("#hcType")) || "All", status: cjpVal($("#hcStatus")) || "All", q: $("#hcSearch").value.trim() });
-const hcList = f => { const q = f.q.toLowerCase(); return VER.filter(r => HC_LIST_ST.includes(r.status) && r.college === f.college && (f.scheme === "All" || r.scheme === f.scheme) && (f.year === "All" || r.year === f.year)
+const HC_F = { college: "College", year: "Academic Year", type: "Application Type", status: "Status" };   // 31/12: no Search chip – search lives in the table toolbar
+const hcDef = () => ({ college: VER_COLLEGES[0], scheme: HC.scheme, year: "All", type: "All", status: "All", q: "" });
+const hcRead = () => ({ college: cjpVal($("#hcCollege")) || VER_COLLEGES[0], scheme: HC.scheme, year: cjpVal($("#hcYear")) || "All", type: cjpVal($("#hcType")) || "All", status: cjpVal($("#hcStatus")) || "All", q: HC.q });
+const hcList = f => { const q = f.q.toLowerCase(); const cs = hcCardSt(); return VER.filter(r => (!cs || cs.includes(r.status)) && r.college === f.college && (f.scheme === "All" || r.scheme === f.scheme) && (f.year === "All" || r.year === f.year)
   && (f.type === "All" || r.type === f.type) && (f.status === "All" || hcStLabel(r.status) === f.status) && (!q || r.id.includes(q) || r.name.toLowerCase().includes(q))); };
 const hcPreview = () => { const n = hcList(hcRead()).length; $("#hcPreview").innerHTML = `<b>${n}</b> ${n === 1 ? "application matches" : "applications match"} these filters`; };
 function hcChips() {
@@ -13862,22 +13893,23 @@ function hcChips() {
   $("#hcCnt").hidden = !keys.length; $("#hcCnt").textContent = keys.length;
 }
 const hcClose = () => { $("#hcAdv").hidden = true; $("#hcFilterBtn").setAttribute("aria-expanded", false); };
-$("#hcFilterBtn").addEventListener("click", () => { const open = $("#hcAdv").hidden; $("#hcAdv").hidden = !open; $("#hcFilterBtn").setAttribute("aria-expanded", open); if (open) { hcInit(); hcPreview(); $("#hcSearch").focus(); } });
+$("#hcFilterBtn").addEventListener("click", () => { const open = $("#hcAdv").hidden; $("#hcAdv").hidden = !open; $("#hcFilterBtn").setAttribute("aria-expanded", open); if (open) { hcInit(); hcPreview(); } });
 $("#hcAdv").addEventListener("input", hcPreview);
 $("#hcAdv").addEventListener("ui-select-change", hcPreview);
-$("#hcSearch").addEventListener("keydown", e => { if (e.key === "Enter") $("#hcApply").click(); });
+$("#hcSearch").addEventListener("input", e => { HC.q = e.target.value.trim(); hcRender(); });   // 31/12: live search in the table toolbar
 $("#hcApply").addEventListener("click", () => { Object.assign(HC, hcRead()); hcRender(); hcClose(); toast("Filters applied"); });
-$("#hcCancel").addEventListener("click", () => { Object.assign(HC, hcDef()); hcInit(); hcRender(); hcClose(); });
-$("#hcChips").addEventListener("click", e => { const rm = e.target.closest("[data-hc-rm]"), all = e.target.closest("[data-hc-clear]"); if (rm) HC[rm.dataset.hcRm] = hcDef()[rm.dataset.hcRm]; else if (all) Object.assign(HC, hcDef()); else return; hcInit(); hcRender(); });
+$("#hcCancel").addEventListener("click", () => { Object.assign(HC, hcDef(), { q: HC.q }); hcInit(); hcRender(); hcClose(); });
+$("#hcChips").addEventListener("click", e => { const rm = e.target.closest("[data-hc-rm]"), all = e.target.closest("[data-hc-clear]"); if (rm) HC[rm.dataset.hcRm] = hcDef()[rm.dataset.hcRm]; else if (all) Object.assign(HC, hcDef(), { q: HC.q }); else return; hcInit(); hcRender(); });
+$("#hcStats").addEventListener("click", e => { const b = e.target.closest("[data-hc-card]"); if (!b || b.dataset.hcCard === (HC.card || "total")) return; HC.card = b.dataset.hcCard; HC.status = "All"; hcInit(); hcRender(); });   // 31/12: card click = that list (Status filter reset, like the KSY dashboards)
 $("#hcBody").addEventListener("click", e => { const a = e.target.closest("[data-ver]"); if (a) { HC.current = a.dataset.ver; HC.from = "hc"; } });
 
 // ---------- Commissioner Office list (CO-01, VER-12) ----------
 // 25/11 (CO-01 v11): the list shows To Review (default), Returned and Approved; filters Academic Year, Application Type, Status, Course group + Special Category (CMSS) / Course Type (MYSY); progress table by group
-const CO_ST = { "To Review": "Under Review", Returned: "Returned", Approved: "Approved" };
+const CO_ST = { Pending: "Under Review", Approved: "Approved", Returned: "Returned" };   // 31/12: same order as the cards
 const CO_CATS = ["1", "2", "3", "4", "5", "6", "7"].map(n => "Category " + n);
-const CO = { tab: "CMSS", year: "All", type: "All", status: "To Review", cls: "All", cat: "All", q: "" };
+const CO = { tab: "CMSS", year: "All", type: "All", status: "Pending", cls: "All", cat: "All", q: "" };
 function coInit() {
-  $("#coTabs").innerHTML = ["CMSS", "MYSY"].map(t => `<button class="ui-btn ${t === CO.tab ? "ui-btn-primary" : "ui-btn-outline"}" type="button" role="tab" aria-selected="${t === CO.tab}" data-co-tab="${t}">${t}</button>`).join("");
+  $("#coTitle").textContent = CO.tab + " Applications";   // 31/12: the scheme comes from the sidebar menu (no page tabs)
   const cmss = CO.tab === "CMSS";
   $("#coClsLbl").textContent = cmss ? "Course group" : "MYSY Course Type";
   cjpSel($("#coCls"), ["All", ...(cmss ? VER_GROUPS : VER_TYPES)], CO.cls);
@@ -13892,22 +13924,12 @@ function coStats() {
   const scoped = coScoped();
   return { toReview: scoped.filter(r => r.status === "Under Review").length, returned: scoped.filter(r => r.status === "Returned").length, approved: scoped.filter(r => r.status === "Approved").length };
 }
-const coStLabel = s => s === "Under Review" ? "To Review" : s;
-function coProgRender() {
-  const cmss = CO.tab === "CMSS", key = r => cmss ? verGroupOf(r) : verTypeOf(r), all = coScoped().filter(r => ["Under Review", "Returned", "Approved"].includes(r.status));
-  const groups = (cmss ? VER_GROUPS : VER_TYPES).filter(g => all.some(r => key(r) === g));
-  const cnt = (list, s) => list.filter(r => r.status === s).length;
-  $("#coProgSub").textContent = `By ${cmss ? "course group" : "course type"} · ${CO.year === "All" ? "all years" : "Academic year " + CO.year} · counts only, seats are checked in the final lot`;
-  $("#coProg").innerHTML = `<div class="table-wrap"><table class="ver-prog-t"><thead><tr><th>${cmss ? "Course group" : "Course Type"}</th><th>Approved</th><th>To Review</th><th>Returned</th></tr></thead><tbody>
-    ${groups.map(g => { const l = all.filter(r => key(r) === g); return `<tr class="${CO.cls === g ? "is-sel" : ""}" data-co-prog="${esc(g)}" tabindex="0" role="button" aria-label="Filter the list by ${esc(g)}"><td>${esc(g.replace(/ \(.*$/, ""))}</td><td>${cnt(l, "Approved")}</td><td>${cnt(l, "Under Review")}</td><td>${cnt(l, "Returned")}</td></tr>`; }).join("")
-      || `<tr class="ver-empty"><td colspan="4">No forwarded applications yet.</td></tr>`}
-    </tbody>${groups.length ? `<tfoot><tr><td>Total</td><td>${cnt(all, "Approved")}</td><td>${cnt(all, "Under Review")}</td><td>${cnt(all, "Returned")}</td></tr></tfoot>` : ""}</table></div>`;
-}
+const coStLabel = s => s === "Under Review" ? "Pending" : s;   // 31/12 (user): To Review -> Pending
+/* 31/12 (user): the Progress card (by course group / course type) was removed from the Commissioner Office page */
 function coRender() {
   const cmss = CO.tab === "CMSS", list = coList(CO).sort((a, b) => b.locked - a.locked); coChips();
   const st = coStats();
-  $("#coStats").innerHTML = verStat(st.toReview, "To Review", "view:f", "info") + verStat(st.returned, "Returned", "warning:f", "warning") + verStat(st.approved, "Approved", "check:l", "success");
-  coProgRender();
+  $("#coStats").innerHTML = kStat("info", st.toReview, "Pending") + kStat("success", st.approved, "Approved") + kStat("error", st.returned, "Returned");   // 31/12 (user): order Pending → Approved → Returned everywhere
   $("#coCount").textContent = `${list.length} application${list.length === 1 ? "" : "s"}`;
   $("#coBody").innerHTML = list.map(r => `<tr><td><span class="ma-id">${r.id}</span></td><td><span class="ver-name">${esc(r.name)}</span><br><small>${esc(r.program)} – ${esc(r.course)}</small></td><td>${esc(r.type)}</td><td>${esc(r.dept || "–")}</td>
     <td>${esc((cmss ? verGroupOf(r) : verTypeOf(r)).replace(/ \(.*$/, "") || "–")}</td><td>${r.locked ? fmt(r.locked) : "–"}</td><td><span class="ui-badge ui-badge-${VER_BADGE[r.status] || "neutral"}">${coStLabel(r.status)}</span></td>
@@ -13932,8 +13954,8 @@ function cpList(f = CP) {
     && (f.type === "All" || r.type === f.type) && (f.cls === "All" || cpClsOf(r) === f.cls) && (!q || r.id.includes(q) || r.name.toLowerCase().includes(q)))
     .sort((a, b) => (cpApprovedOn(b) || 0) - (cpApprovedOn(a) || 0));
 }
-const cpLbl = k => ({ q: "Search", year: "Academic Year", show: "Show", type: "Application Type", cls: CP.scheme === "CMSS" ? "Course group" : "Course Type" })[k];
-const cpRead = () => ({ q: $("#cpSearch").value.trim(), year: cjpVal($("#cpYear")) || "All", show: cjpVal($("#cpShow")) || CP_SHOW[0], type: cjpVal($("#cpType")) || "All", cls: cjpVal($("#cpCls")) || "All" });
+const cpLbl = k => ({ year: "Academic Year", show: "Show", type: "Application Type", cls: CP.scheme === "CMSS" ? "Course group" : "Course Type" })[k];
+const cpRead = () => ({ q: CP.q, year: cjpVal($("#cpYear")) || "All", show: cjpVal($("#cpShow")) || CP_SHOW[0], type: cjpVal($("#cpType")) || "All", cls: cjpVal($("#cpCls")) || "All" });
 function cpInit() {
   $("#cpSearch").value = CP.q;
   cjpSel($("#cpYear"), ["All", "2026-27"], CP.year);
@@ -13945,7 +13967,7 @@ function cpInit() {
 const cpPreview = () => { const n = cpList(cpRead()).length; $("#cpPreview").innerHTML = `<b>${n}</b> ${n === 1 ? "application matches" : "applications match"} these filters`; };
 const cpClose = () => { $("#cpAdv").hidden = true; $("#cpFilterBtn").setAttribute("aria-expanded", false); };
 function cpChips() {
-  const d = cpDef(), keys = Object.keys(d).filter(k => CP[k] !== d[k]);
+  const d = cpDef(), keys = Object.keys(d).filter(k => k !== "q" && CP[k] !== d[k]);   // 31/12: no Search chip
   $("#cpChips").innerHTML = keys.length ? keys.map(k => `<span class="ui-chip"><b>${cpLbl(k)}:</b>${esc(cpShort(CP[k]))}<button type="button" data-cp-rm="${k}" title="Remove ${cpLbl(k)} filter" aria-label="Remove ${cpLbl(k)} filter">${iconSvg("close", "l", 14)}</button></span>`).join("") + (keys.length > 1 ? `<button class="ui-filter-clear" type="button" data-cp-clear>Clear all</button>` : "") : "";
   $("#cpCnt").hidden = !keys.length; $("#cpCnt").textContent = keys.length;
 }
@@ -13957,11 +13979,11 @@ function cpBulk() {
 }
 function coPhaseRender() {
   const tab = (id, list, cur, attr) => { $(id).innerHTML = list.map(([v, t]) => `<button class="ui-btn ${v === cur ? "ui-btn-primary" : "ui-btn-outline"}" type="button" role="tab" aria-selected="${v === cur}" ${attr}="${v}">${t}</button>`).join(""); };
-  tab("#cpScheme", [["CMSS", "CMSS"], ["MYSY", "MYSY"]], CP.scheme, "data-cp-scheme");
+  $("#cpTitle").textContent = "Phase – " + CP.scheme;   // 31/12: the scheme comes from the sidebar menu (no page buttons)
   tab("#cpView", [["apps", "Approved applications"], ["lots", "Lots"]], CP.view, "data-cp-view");
   const all = cpApproved(), inLot = all.filter(r => r.lotNo != null).length, lots = cpLots();
-  $("#cpStats").innerHTML = CP.view === "apps" ? verStat(all.length, "Approved", "check:l", "success") + verStat(all.length - inLot, "Not yet in a lot", "warning:f", "warning") + verStat(inLot, "In lots", "document:f", "primary")
-    : verStat(lots.length, "Lots created", "document:f", "primary") + verStat(inLot, "Applications in lots", "check:l", "success") + verStat(all.length - inLot, "Not yet in a lot", "warning:f", "warning");
+  $("#cpStats").innerHTML = CP.view === "apps" ? kStat("success", all.length, "Approved") + kStat("warning", all.length - inLot, "Not yet in a lot", all.length) + kStat("info", inLot, "In lots", all.length)
+    : kStat("info", lots.length, "Lots created") + kStat("success", inLot, "Applications in lots", all.length) + kStat("warning", all.length - inLot, "Not yet in a lot", all.length);
   $("#cpApps").hidden = CP.view !== "apps"; $("#cpLots").hidden = CP.view !== "lots";
   if (CP.view === "lots") return cpLotsRender(lots);
   cpChips();
@@ -13974,6 +13996,7 @@ function coPhaseRender() {
       <td><span class="ui-badge ${lot ? "ui-badge-approved" : "ui-badge-neutral"}">${esc(cpLotTxt(r))}</span></td>
       <td><div class="ui-acts"><a class="ui-act ui-act-view" href="#ver-view" data-ver="${r.id}" title="View application" aria-label="View application ${r.id}">${iconSvg("view", "f", 18)}</a></div></td></tr>`; }).join("")
     || `<tr class="ver-empty"><td colspan="9">No applications found.</td></tr>`;
+  $("#cpCount").textContent = `${list.length} application${list.length === 1 ? "" : "s"}`;
   $("#cpShowing").textContent = list.length ? `Showing ${from + 1} to ${from + rows.length} of ${list.length} entries` : "Showing 0 entries";
   $("#cpPager").innerHTML = pages > 1 ? pagerHtml(CP.page, pages) : "";
   cpBulk();
@@ -13989,19 +14012,20 @@ function cpLotsRender(lots) {
           <td><div class="ui-acts"><a class="ui-act ui-act-view" href="#ver-view" data-ver="${r.id}" title="View application" aria-label="View application ${r.id}">${iconSvg("view", "f", 18)}</a></div></td></tr>`).join("")}</tbody></table></div></div></div></div></div>`; }).join("")}</div>`
     : `<section class="card ma-none"><div class="ma-empty"><span class="ui-icon-box is-primary">${iconSvg("document", "o", 24)}</span><b>No lots yet.</b><span>Select approved applications and click Send to KCG to create the first lot.</span></div></section>`;
 }
-$("#cpScheme").addEventListener("click", e => { const b = e.target.closest("[data-cp-scheme]"); if (!b || b.dataset.cpScheme === CP.scheme) return; Object.assign(CP, cpDef(), { scheme: b.dataset.cpScheme, page: 1, sel: new Set(), open: null }); cpInit(); cpClose(); coPhaseRender(); });
+/* 31/12 (user): Phase CMSS / MYSY are sidebar menus (#co-phase, #co-phase-mysy); a scheme change clears the filters / selection like the old buttons did */
+function cpOpenScheme(s) { if (s !== CP.scheme) { Object.assign(CP, cpDef(), { scheme: s, page: 1, sel: new Set(), open: null }); cpClose(); } cpInit(); coPhaseRender(); }
 $("#cpView").addEventListener("click", e => { const b = e.target.closest("[data-cp-view]"); if (!b || b.dataset.cpView === CP.view) return; CP.view = b.dataset.cpView; coPhaseRender(); });
-$("#cpFilterBtn").addEventListener("click", () => { const open = $("#cpAdv").hidden; $("#cpAdv").hidden = !open; $("#cpFilterBtn").setAttribute("aria-expanded", open); if (open) { cpInit(); cpPreview(); $("#cpSearch").focus(); } });
+$("#cpFilterBtn").addEventListener("click", () => { const open = $("#cpAdv").hidden; $("#cpAdv").hidden = !open; $("#cpFilterBtn").setAttribute("aria-expanded", open); if (open) { cpInit(); cpPreview(); } });
 $("#cpAdv").addEventListener("input", cpPreview);
 $("#cpAdv").addEventListener("ui-select-change", cpPreview);
-$("#cpSearch").addEventListener("keydown", e => { if (e.key === "Enter") $("#cpApply").click(); });
+$("#cpSearch").addEventListener("input", e => { CP.q = e.target.value.trim(); CP.page = 1; coPhaseRender(); });   // 31/12: live search in the table toolbar
 $("#cpApply").addEventListener("click", () => { Object.assign(CP, cpRead(), { page: 1 }); coPhaseRender(); cpClose(); toast("Filters applied"); });
-$("#cpCancel").addEventListener("click", () => { Object.assign(CP, cpDef(), { page: 1 }); cpInit(); coPhaseRender(); cpClose(); });
-$("#cpChips").addEventListener("click", e => { const rm = e.target.closest("[data-cp-rm]"), all = e.target.closest("[data-cp-clear]"); if (rm) CP[rm.dataset.cpRm] = cpDef()[rm.dataset.cpRm]; else if (all) Object.assign(CP, cpDef()); else return; CP.page = 1; cpInit(); coPhaseRender(); });
+$("#cpCancel").addEventListener("click", () => { Object.assign(CP, cpDef(), { page: 1, q: CP.q }); cpInit(); coPhaseRender(); cpClose(); });
+$("#cpChips").addEventListener("click", e => { const rm = e.target.closest("[data-cp-rm]"), all = e.target.closest("[data-cp-clear]"); if (rm) CP[rm.dataset.cpRm] = cpDef()[rm.dataset.cpRm]; else if (all) Object.assign(CP, cpDef(), { q: CP.q }); else return; CP.page = 1; cpInit(); coPhaseRender(); });
 $("#cpPager").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b || b.disabled) return; CP.page = +b.dataset.p; coPhaseRender(); });
 $("#cpBody").addEventListener("change", e => { const cb = e.target.closest("[data-cp-row]"); if (!cb) return; cb.checked ? CP.sel.add(cb.dataset.cpRow) : CP.sel.delete(cb.dataset.cpRow); cpBulk(); });
 $("#cpAll").addEventListener("change", e => { const free = cpList().filter(r => r.lotNo == null); if (e.target.checked) free.forEach(r => CP.sel.add(r.id)); else free.forEach(r => CP.sel.delete(r.id)); coPhaseRender(); });   // every page, current filters
-["#cpBody", "#cpLots"].forEach(s => $(s).addEventListener("click", e => { const a = e.target.closest("[data-ver]"); if (a) { HC.current = a.dataset.ver; HC.from = "co"; } }));
+["#cpBody", "#cpLots"].forEach(s => $(s).addEventListener("click", e => { const a = e.target.closest("[data-ver]"); if (a) { HC.current = a.dataset.ver; HC.from = "co"; HC.coBack = CP.scheme === "MYSY" ? "co-phase-mysy" : "co-phase"; } }));
 $("#cpLots").addEventListener("click", e => { const it = e.target.closest(".ui-acc-head") && e.target.closest("[data-cp-lot]"); if (it) CP.open = it.classList.contains("is-open") ? null : it.dataset.cpLot; });
 $("#cpSend").addEventListener("click", () => {
   const ids = [...CP.sel].filter(id => { const r = VER.find(x => x.id === id); return r && r.lotNo == null; }); if (!ids.length) return;
@@ -14022,33 +14046,30 @@ $("#sendLotYes").addEventListener("click", () => {
   $("#mdSendLot")._groups = null; CP.sel.clear(); closeModal($("#mdSendLot")); coPhaseRender();
   toast(made.length ? `Lot ${made.join(", ")} created and sent to KCG` : "Nothing to send");
 });
-$("#coTabs").addEventListener("click", e => { const b = e.target.closest("[data-co-tab]"); if (!b || b.dataset.coTab === CO.tab) return; CO.tab = b.dataset.coTab; Object.assign(CO, coDef()); coInit(); coRender(); coClose(); });
+/* 31/12 (user): CMSS / MYSY are sidebar menus (#co, #co-mysy) – coOpenTab sets the scheme; a change clears the filters like the old tabs did */
+function coOpenTab(t) { if (t !== CO.tab) { CO.tab = t; Object.assign(CO, coDef()); coClose(); } coInit(); coRender(); }
 // Advanced Filter (17/11, DS .ui-filter) – same behaviour as the Help Center list; the CMSS / MYSY tabs stay above it
-const coDef = () => ({ year: "All", type: "All", status: "To Review", cls: "All", cat: "All", q: "" });
-const coLbl = k => ({ year: "Academic Year", type: "Application Type", status: "Status", cls: CO.tab === "CMSS" ? "Course group" : "Course Type", cat: "Special Category", q: "Search" })[k];
-const coRead = () => ({ year: cjpVal($("#coYear")) || "All", type: cjpVal($("#coType")) || "All", status: cjpVal($("#coStatus")) || "All", cls: cjpVal($("#coCls")) || "All", cat: CO.tab === "CMSS" ? cjpVal($("#coCat")) || "All" : "All", q: $("#coSearch").value.trim() });
+const coDef = () => ({ year: "All", type: "All", status: "Pending", cls: "All", cat: "All", q: "" });
+const coLbl = k => ({ year: "Academic Year", type: "Application Type", status: "Status", cls: CO.tab === "CMSS" ? "Course group" : "Course Type", cat: "Special Category" })[k];
+const coRead = () => ({ year: cjpVal($("#coYear")) || "All", type: cjpVal($("#coType")) || "All", status: cjpVal($("#coStatus")) || "All", cls: cjpVal($("#coCls")) || "All", cat: CO.tab === "CMSS" ? cjpVal($("#coCat")) || "All" : "All", q: CO.q });
 const coList = f => { const cmss = CO.tab === "CMSS", q = f.q.toLowerCase(); return coScoped().filter(r => (f.status === "All" ? Object.values(CO_ST).includes(r.status) : r.status === CO_ST[f.status])
   && (f.year === "All" || r.year === f.year) && (f.type === "All" || r.type === f.type) && (f.cls === "All" || (cmss ? verGroupOf(r) : verTypeOf(r)) === f.cls)
   && (!cmss || f.cat === "All" || (r.cats || []).includes(f.cat.replace("Category ", ""))) && (!q || r.id.includes(q) || r.name.toLowerCase().includes(q))); };
 const coPreview = () => { const n = coList(coRead()).length; $("#coPreview").innerHTML = `<b>${n}</b> ${n === 1 ? "application matches" : "applications match"} these filters`; };
 function coChips() {
-  const keys = ["q", "year", "type", "status", "cls", "cat"].filter(k => CO[k] !== coDef()[k]);
+  const keys = ["year", "type", "status", "cls", "cat"].filter(k => CO[k] !== coDef()[k]);   // 31/12: no Search chip
   $("#coChips").innerHTML = keys.length ? keys.map(k => `<span class="ui-chip"><b>${coLbl(k)}:</b>${esc(String(CO[k]).replace(/ \(.*$/, ""))}<button type="button" data-co-rm="${k}" title="Remove ${coLbl(k)} filter" aria-label="Remove ${coLbl(k)} filter">${iconSvg("close", "l", 14)}</button></span>`).join("") + (keys.length > 1 ? `<button class="ui-filter-clear" type="button" data-co-clear>Clear all</button>` : "") : "";
   $("#coCnt").hidden = !keys.length; $("#coCnt").textContent = keys.length;
 }
-$("#coProgBtn").addEventListener("click", () => { const open = $("#coProgBtn").getAttribute("aria-expanded") === "true"; $("#coProgBtn").setAttribute("aria-expanded", !open); $("#coProg").hidden = open; });
-const coProgPick = tr => { const g = tr.dataset.coProg; CO.cls = CO.cls === g ? "All" : g; coInit(); coRender(); };
-$("#coProg").addEventListener("click", e => { const tr = e.target.closest("[data-co-prog]"); if (tr) coProgPick(tr); });
-$("#coProg").addEventListener("keydown", e => { const tr = e.target.closest("[data-co-prog]"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); coProgPick(tr); } });
 const coClose = () => { $("#coAdv").hidden = true; $("#coFilterBtn").setAttribute("aria-expanded", false); };
-$("#coFilterBtn").addEventListener("click", () => { const open = $("#coAdv").hidden; $("#coAdv").hidden = !open; $("#coFilterBtn").setAttribute("aria-expanded", open); if (open) { coInit(); coPreview(); $("#coSearch").focus(); } });
+$("#coFilterBtn").addEventListener("click", () => { const open = $("#coAdv").hidden; $("#coAdv").hidden = !open; $("#coFilterBtn").setAttribute("aria-expanded", open); if (open) { coInit(); coPreview(); } });
 $("#coAdv").addEventListener("input", coPreview);
 $("#coAdv").addEventListener("ui-select-change", coPreview);
-$("#coSearch").addEventListener("keydown", e => { if (e.key === "Enter") $("#coApply").click(); });
+$("#coSearch").addEventListener("input", e => { CO.q = e.target.value.trim(); coRender(); });   // 31/12: live search in the table toolbar
 $("#coApply").addEventListener("click", () => { Object.assign(CO, coRead()); coRender(); coClose(); toast("Filters applied"); });
-$("#coCancel").addEventListener("click", () => { Object.assign(CO, coDef()); coInit(); coRender(); coClose(); });
-$("#coChips").addEventListener("click", e => { const rm = e.target.closest("[data-co-rm]"), all = e.target.closest("[data-co-clear]"); if (rm) CO[rm.dataset.coRm] = coDef()[rm.dataset.coRm]; else if (all) Object.assign(CO, coDef()); else return; coInit(); coRender(); });
-$("#coBody").addEventListener("click", e => { const a = e.target.closest("[data-ver]"); if (a) { HC.current = a.dataset.ver; HC.from = "co"; } });
+$("#coCancel").addEventListener("click", () => { Object.assign(CO, coDef(), { q: CO.q }); coInit(); coRender(); coClose(); });
+$("#coChips").addEventListener("click", e => { const rm = e.target.closest("[data-co-rm]"), all = e.target.closest("[data-co-clear]"); if (rm) CO[rm.dataset.coRm] = coDef()[rm.dataset.coRm]; else if (all) Object.assign(CO, coDef(), { q: CO.q }); else return; coInit(); coRender(); });
+$("#coBody").addEventListener("click", e => { const a = e.target.closest("[data-ver]"); if (a) { HC.current = a.dataset.ver; HC.from = "co"; HC.coBack = CO.tab === "MYSY" ? "co-mysy" : "co"; } });
 
 // ---------- KCG – Lot List (KCG-01) + Export Excel (KCG-02, VER-24/25, step 4) ----------
 function verFindField(r, labelSub) {                                  // best-effort lookup of a field by label substring, across every section
@@ -14250,7 +14271,7 @@ function verApprovedCount(r) {
 // ---------- Review page (HC-02 / HC-02.1 / CO-02, VER-02 / 03 / 04 / 13) ----------
 function vvOpen() {
   const r = VER.find(x => x.id === HC.current), co = HC.from === "co";
-  $("#vvBack").href = co ? "#co" : "#hc";
+  $("#vvBack").href = co ? "#" + (HC.coBack || "co") : "#hc";   // 31/12: back to the menu the review was opened from
   if (!r) { $("#vvTitle").textContent = "Application not found"; $("#vvSub").textContent = ""; $("#vvBody").innerHTML = ""; return; }
   if (co) {                                                      // CO-02…07 (19/11 spec update, step 3): the Commissionerate Office's own step-wise Approve / Return screen
     $("#vvTitle").textContent = `${r.scheme} Application ${r.id}`;
@@ -17634,16 +17655,20 @@ document.addEventListener("click", e => {
 });
 $("#socDelYes").addEventListener("click", () => { delete SOCIAL[SOC.del]; closeModal($("#mdSocDel")); socRender(); toast(SOC.del + " link removed"); });
 socRender();
+/* 31/12: sidebar main menus – a header click opens / closes its sub-items; the group of the active page is opened and marked */
+function navGrpSync() { $$(".nav a.nav-grp").forEach(g => { const subs = $$(`.nav a.nav-sub[data-grp="${g.dataset.navGrp}"]`), open = g.getAttribute("aria-expanded") !== "false";
+  g.classList.toggle("has-active", subs.some(s => s.classList.contains("active"))); $(`.nav-subs[data-grp-box="${g.dataset.navGrp}"]`)?.classList.toggle("is-closed", !open); }); }
+document.addEventListener("click", e => { const g = e.target.closest(".nav a.nav-grp"); if (!g) return; e.preventDefault(); g.setAttribute("aria-expanded", g.getAttribute("aria-expanded") === "false"); navGrpSync(); });
 function showView(name) {
   const SV = window.SV || (window.SV = { prev: "", prevSide: false, prevAtt: false, pfSide: false, pfAtt: false });   // where the student came from (for the Profile sidebar, 02/12)
   if (name === "ksy2-college" && (ROLE !== "nep" || !K2L.college)) name = "ksy2-latest";   // 28/12: KCG college page needs a picked college
   if (name === "ksy2-nodals" && ROLE !== "nep") name = ROLE_HOME[ROLE];   // 28/12: KSY Nodal Officers page is for KCG only
-  const vName = name === "ksy2-college" ? "ksy2-dash" : name;   // the college page is the Dashboard New page in college mode
+  const vName = name === "ksy2-college" ? "ksy2-dash" : name === "co-mysy" ? "co" : name === "co-phase-mysy" ? "co-phase" : name;   // 31/12: MYSY menu = the same Commissioner Office page   // the college page is the Dashboard New page in college mode
   if (!document.getElementById("view-" + vName)) name = "dashboard";
   if (ROLE === "sadmin" && !/^sa-/.test(name)) name = "sa-records";   // Student Admin only has its own pages
   if (/^profile(-edit)?$/.test(name) && ROLE !== "student") name = ROLE_HOME[ROLE];   // the Student Profile is only for the student
   if (name === "dashboard" && ROLE !== "student") name = ROLE_HOME[ROLE];   // Help Center / Commissioner Office have no student dashboard
-  $$(".content[id^='view-']").forEach(v => v.hidden = v.id !== "view-" + (name === "ksy2-college" ? "ksy2-dash" : name));
+  $$(".content[id^='view-']").forEach(v => v.hidden = v.id !== "view-" + vName);
   if (name === "dashboard" && ROLE === "student") wlMaybeShow();   // 26/12: first-visit instruction modal
   if (name === "profile-edit") peOpen();
   // 26/11 (user): Kaushalya Sahaay Yojana + Unnati Yojana work like Scholarships – full width, no sidebar, 2 module buttons in the header
@@ -17663,9 +17688,10 @@ function showView(name) {
   SV.prev = name; SV.prevSide = !$("#app").classList.contains("is-dash"); SV.prevAtt = $("#app").classList.contains("is-att") && /^att-/.test(name);
   const schTab = schMod === "ksy2" ? (/^(ksy2-my|ksy2-review)$/.test(name) ? "ksy2-my" : "ksy2") : schMod === "ksy" ? (/^(ksy-my|ksy-review)$/.test(name) ? "ksy-my" : "ksy") : schMod === "un" ? (/^(unnati-my|un-review|unnati-complete)$/.test(name) ? "unnati-my" : "unnati") : /^(my-apps|my-apps-view|ma-update)$/.test(name) ? "my-apps" : "scholarships";
   $$("[data-schnav]").forEach(a => { const on = schFull && a.dataset.schnav === schTab; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? HC.from : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? (K2.rv.from === "ksy2-college" ? "ksy2-latest" : "ksy2-" + K2.rv.role) : name === "ksy2-college" || name === "ksy2-nodals" ? "ksy2-latest" : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
+  const navName = name === "un-review" ? (ROLE === "student" ? "unnati" : ROLE === "principal" ? "un-inst" : "un-kcg") : name === "unnati-complete" ? "unnati" : name === "ver-view" ? (HC.from === "co" ? HC.coBack || "co" : HC.from) : name === "ksy-review" ? "ksy-" + KSY.reviewRole : name === "ksy2-review" ? (K2.rv.from === "ksy2-college" ? "ksy2-latest" : "ksy2-" + K2.rv.role) : name === "ksy2-college" || name === "ksy2-nodals" ? "ksy2-latest" : name.replace(/-(skills|view|form)$/, "").replace(/^sch-.*/, "scholarships").replace(/^ma-update$/, "my-apps");
   $$(".nav a").forEach(a => a.classList.toggle("active", a.dataset.view === navName));
-  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "ipad-home": "iPad App", "ipad-placement": "iPad App", "ipad-profile": "iPad App", "ipad-events": "iPad App", "ipad-common": "iPad App", "ipad-attendance": "iPad App", "ipad-scholarship": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
+  $$(".nav a.nav-sub.active").forEach(s => $(`.nav a.nav-grp[data-nav-grp="${s.dataset.grp}"]`)?.setAttribute("aria-expanded", "true")); navGrpSync();   // 31/12: open the group of the active page
+  $(".h-title h2").textContent = ({ dashboard: "Dashboard", cogent: "Cogent", "co-phase": "Phase – Application", "co-phase-mysy": "Phase – Application", profile: "My Profile", "profile-edit": "Edit Profile", jobs: "Job Opportunities", "company-job": "Company Job Post", "company-job-form": "Company Job Post", "my-apps": "My Applications", "my-apps-view": "My Applications", scholarships: "Scholarships", "sch-declare": "Scholarships", "sch-form": "Scholarships", hc: "Help Center", co: "Commissioner Office", "co-mysy": "Commissioner Office", "ver-view": HC.from === "co" ? "Commissioner Office" : "Help Center", "ma-update": "My Applications", "mobile-app": "Mobile App", modals: "Modals", ksy: "Kaushalya Sahaay Yojana", "ksy-form": "Kaushalya Sahaay Yojana", "ksy-nodal": "KSY – Nodal Officer", "ksy-principal": "KSY – Principal", "ksy-nep": "KSY – NEP Cell, KCG", "ksy-nep-pay": "KSY – NEP Cell, KCG", "ksy-review": "Kaushalya Sahaay Yojana", "kcg-lots": "KCG – Lot List", "app-flows": "Mobile App", "app-login": "Mobile App", "app-home": "Mobile App", "app-passport": "Mobile App", "ipad-flows": "iPad App", "ipad-login": "iPad App", "ipad-home": "iPad App", "ipad-placement": "iPad App", "ipad-profile": "iPad App", "ipad-events": "iPad App", "ipad-common": "iPad App", "ipad-attendance": "iPad App", "ipad-scholarship": "iPad App", "att-dash": ATT_COLLEGE, "att-history": ATT_COLLEGE })[name] || "Student Profile";
   if (/^ksy2/.test(name)) $(".h-title h2").textContent = "KSY – Version 2";
   if (/^(unnati|un-)/.test(name)) $(".h-title h2").textContent = "Unnati Yojana";
   if (ROLE === "sadmin") $(".h-title h2").textContent = SA_COLLEGE;
@@ -17682,8 +17708,8 @@ function showView(name) {
   if (name === "un-kcg") unKcgRender();
   if (name === "un-review") unReviewRender();
   if (name === "hc") { hcInit(); hcRender(); }
-  if (name === "co") { coInit(); coRender(); }
-  if (name === "co-phase") { cpInit(); coPhaseRender(); }
+  if (name === "co" || name === "co-mysy") coOpenTab(name === "co" ? "CMSS" : "MYSY");
+  if (name === "co-phase" || name === "co-phase-mysy") cpOpenScheme(name === "co-phase" ? "CMSS" : "MYSY");
   if (name === "kcg-lots") { kcgInit(); kcgRender(); }
   if (name === "att-dash") attDashRender();
   if (name === "att-history") attHistRender();
